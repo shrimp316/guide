@@ -1,0 +1,27 @@
+name: Refresh New World maps
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: pioneers-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh the production event cache
+        run: |
+          curl --fail --silent --show-error --retry 2 --max-time 70 \
+            https://brickguide.vercel.app/api/pioneers-events -o /tmp/pioneers-events.json
+          python3 - <<'PY'
+          import json, datetime
+          with open('/tmp/pioneers-events.json') as f:
+              data = json.load(f)
+          assert data.get('checkedAt') and not data.get('stale'), 'Event refresh is stale or unavailable'
+          checked = datetime.datetime.fromisoformat(data['checkedAt'].replace('Z', '+00:00'))
+          assert (datetime.datetime.now(datetime.timezone.utc) - checked).total_seconds() < 1800, 'Last successful check is too old'
+          print('Event cache checked:', data['checkedAt'], 'seasons:', len(data['events']))
+          PY

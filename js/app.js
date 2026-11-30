@@ -1,6 +1,7 @@
 import { parsePostRoute } from './post-links.js';
 
 const SEARCH_ITEMS = [
+  { name:'개척자 지도', desc:'신세계 시즌 시드 자동 갱신 · 일반 어려움 극한 광맥 지도', type:'도구', page:'calc-pioneers' },
   { name:'신 이전', desc:'신 이전 구간 가이드', type:'가이드', page:'guide-pre-god' },
   { name:'신1 ~ 신4', desc:'신1부터 신4까지 구간 가이드', type:'가이드', page:'guide-god1-4' },
   { name:'신4 ~ 신7', desc:'신4부터 신7까지 구간 가이드', type:'가이드', page:'guide-god4-7' },
@@ -25,6 +26,7 @@ const SEARCH_ITEMS = [
 ];
 
 const IFRAME_PAGES = {
+  'calc-pioneers': { src:'calc/pioneers/index.html', title:'개척자 지도' },
   'calc-ascension': { src:'calc/ascension.html', title:'득도·승천 계산기' },
   'calc-forge': { src:'calc/forge.html', title:'제련 계산기' },
   'calc-beast-cal': { src:'calc/beast-cal/beast-cal.html', title:'신수 계산기' },

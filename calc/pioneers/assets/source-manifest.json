@@ -1,0 +1,162 @@
+[
+  {
+    "name": "pioneers_icon_ore",
+    "file": "pioneers_icon_ore.png",
+    "size": [
+      70,
+      62
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -9090155020628345268
+  },
+  {
+    "name": "pioneers_ore",
+    "file": "pioneers_ore.png",
+    "size": [
+      135,
+      136
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -8160378829518123997
+  },
+  {
+    "name": "pioneers_grass_a",
+    "file": "pioneers_grass_a.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -7263546500818433510
+  },
+  {
+    "name": "pioneers_select",
+    "file": "pioneers_select.png",
+    "size": [
+      85,
+      85
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -6767541883974330240
+  },
+  {
+    "name": "pioneers_ui_crystal",
+    "file": "pioneers_ui_crystal.png",
+    "size": [
+      84,
+      88
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -6564495943142898787
+  },
+  {
+    "name": "pioneers_forest_3",
+    "file": "pioneers_forest_3.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": -5420235005953104684
+  },
+  {
+    "name": "pioneers_forest_2",
+    "file": "pioneers_forest_2.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": 77842562793713584
+  },
+  {
+    "name": "pioneers_forest_1",
+    "file": "pioneers_forest_1.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": 3844293114233633606
+  },
+  {
+    "name": "pioneers_grass_b",
+    "file": "pioneers_grass_b.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": 4929195046736440777
+  },
+  {
+    "name": "pioneers_magic_land",
+    "file": "pioneers_magic_land.png",
+    "size": [
+      180,
+      180
+    ],
+    "source": "CAB-d7d928c53e8739c6e200af4af0abff55",
+    "pathId": 7467937002489665835
+  },
+  {
+    "name": "ui_soul",
+    "file": "ui_soul.png",
+    "size": [
+      102,
+      102
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": -7365563845420341582
+  },
+  {
+    "name": "ui_mana_stone",
+    "file": "ui_mana_stone.png",
+    "size": [
+      90,
+      92
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": -6592598047020354186
+  },
+  {
+    "name": "ui_gold",
+    "file": "ui_gold.png",
+    "size": [
+      97,
+      97
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": -6228842680312634659
+  },
+  {
+    "name": "ui_science_point",
+    "file": "ui_science_point.png",
+    "size": [
+      102,
+      102
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": 783727222983297521
+  },
+  {
+    "name": "ui_power",
+    "file": "ui_power.png",
+    "size": [
+      83,
+      102
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": 2582592750194197603
+  },
+  {
+    "name": "ui_mana",
+    "file": "ui_mana.png",
+    "size": [
+      94,
+      101
+    ],
+    "source": "CAB-d0134bb64c8377c084bd08c10b45fee0",
+    "pathId": 7036898114182939722
+  }
+]
