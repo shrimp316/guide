@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11161d">
+  <meta name="description" content="벽돌주식회사 차원 기술 배치를 설계하고, 프리셋 코드를 가져오거나 내보내세요.">
+  <title>차원 기술 연구소 · Dimension Lab</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="차원 기술 연구소 홈"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>DIMENSION<span class="brand-light"> / LAB</span></span></a>
+    <nav class="main-nav" aria-label="작업 선택" role="tablist">
+      <button class="nav-item active" id="tab-preset" aria-selected="true" role="tab" aria-controls="preset-view">프리셋 제작<span class="nav-index">01</span></button>
+      <button class="nav-item" id="tab-optimize" aria-selected="false" role="tab" aria-controls="optimize-view">배치 최적화<span class="nav-index">02</span></button>
+    </nav>
+    <div class="header-meta"><span class="status-dot"></span><span>게임 데이터 <b>2.7.3</b></span><span class="version-tag">BETA</span></div>
+  </header>
+
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">BRICK INC. / DIMENSIONAL TECH</p><h1>당신의 다음 차원을 설계하세요.</h1><p class="heading-desc">기술을 연결하고, 배치를 검증하고, 코드 하나로 가져가세요.</p></div><button id="import-open" class="button secondary"><span aria-hidden="true">↙</span> 코드 가져오기</button></div>
+
+    <section id="preset-view" role="tabpanel" aria-labelledby="tab-preset">
+      <div class="studio-layout">
+        <aside class="panel setup-panel" aria-label="프리셋 설정">
+          <div class="panel-heading"><span class="section-number">01</span><h2>프리셋 설정</h2><span class="small-label">SETUP</span></div>
+          <div class="setup-content">
+            <label class="field-label" for="preset-name">프리셋 이름</label><input id="preset-name" maxlength="60" value="메인 · 예시" autocomplete="off" placeholder="나만의 배치 이름">
+            <div class="field-label budget-heading"><label for="budget">사용 가능한 포인트</label><span>최대 100</span></div>
+            <div class="budget-control"><button id="budget-minus" aria-label="포인트 1 줄이기">−</button><input id="budget" type="number" min="1" max="100" value="100" inputmode="numeric"><button id="budget-plus" aria-label="포인트 1 늘리기">+</button></div>
+            <input type="range" id="budget-range" min="1" max="100" value="100" aria-label="사용 가능한 포인트 조절">
+            <div class="points-summary"><div><span class="muted">선택한 기술</span><p><strong id="selected-count">—</strong><span> / <span id="budget-total">100</span></span></p></div><div class="remaining"><span class="muted">남은 포인트</span><strong id="remaining-count">—</strong></div></div>
+            <div class="points-track"><span id="points-fill"></span></div>
+            <div id="validation-box" class="validation-box"><div class="validation-title"><span id="validation-icon" aria-hidden="true">○</span><strong id="validation-title">데이터 불러오는 중</strong></div><p id="validation-description">잠시만 기다려 주세요.</p><ul id="validation-messages" hidden></ul></div>
+            <div class="ring-summary"><div class="mini-heading"><h3>링별 선택</h3><span>SELECTED / TOTAL</span></div><div id="ring-counts"></div></div>
+            <button id="save-preset" class="button primary full"><span aria-hidden="true">＋</span> 내 프리셋에 저장</button>
+            <p class="local-note">이 브라우저에만 저장됩니다.</p>
+          </div>
+          <div class="saved-section"><div class="mini-heading"><h3>내 프리셋</h3><span id="saved-count">0</span></div><div id="saved-presets"><p class="empty-message">완성한 배치를 저장해 두세요.</p></div></div>
+        </aside>
+
+        <section class="panel map-panel" aria-labelledby="map-title">
+          <div class="map-heading"><div><div class="overline"><span class="cyan-dot"></span> DIMENSIONAL GATE</div><h2 id="map-title">차원 기술 맵</h2></div><div class="map-tools"><button id="load-sample" class="text-button">예시 불러오기</button><span class="tool-separator"></span><button id="reset-grid" class="icon-button" title="선택 초기화" aria-label="선택 초기화">↺</button></div></div>
+          <div class="map-toolbar"><div class="filter-group" aria-label="기술 표시 강조"><button class="filter active" data-filter="all" aria-pressed="true">전체</button><button class="filter" data-filter="base" aria-pressed="false">일반 기술</button><button class="filter" data-filter="expansion" aria-pressed="false">확장 기술 <span class="tiny-diamond">◇</span></button></div><label class="map-number-control" for="map-number-mode">번호 표시<select id="map-number-mode"><option value="native">기술 이름</option><option value="photo">이미지 번호 1–41</option><option value="step">실제 투자 순서</option></select></label></div>
+          <p id="map-guide-note" class="map-guide-note" hidden></p>
+          <div class="board-scroll"><div id="tech-board" class="tech-board" aria-label="차원 기술 11행 11열 배치"><div class="board-loading">기술 맵을 준비하고 있습니다<span class="loading-dots">...</span></div></div></div>
+          <div class="map-bottom"><div class="legend"><span><i class="legend-swatch selected"></i>선택</span><span><i class="legend-swatch"></i>미선택</span><span><i class="legend-swatch expansion"></i>확장</span><span><i class="legend-swatch issue"></i>조건 미충족</span></div><span class="map-total">5 RINGS · 120 TECH</span></div>
+          <div class="map-footnote"><span aria-hidden="true">⌘</span><p>중앙의 신의 권능은 기본 노드입니다. 포인트와 프리셋 코드에는 포함되지 않습니다.</p></div>
+          <div class="milestone-section"><div class="milestone-heading"><div><p class="overline">MILESTONES</p><h3>확장이 만드는 추가 보너스</h3></div><div class="milestone-score"><strong id="milestone-points">0</strong><span>점</span></div></div><div class="milestone-progress"><span id="milestone-progress-fill"></span></div><p id="milestone-next" class="milestone-next">확장 기술을 선택하면 마일스톤 점수가 올라갑니다.</p><div id="milestone-recent" class="milestone-recent"></div><details class="milestone-details"><summary>활성 마일스톤 모두 보기 <span id="milestone-active-count">0</span></summary><div id="milestone-all" class="milestone-all"></div></details></div>
+        </section>
+
+        <aside class="inspector-column">
+          <section class="panel inspector-panel" aria-labelledby="inspector-title"><div class="panel-heading"><span class="section-number">02</span><h2 id="inspector-title">기술 상세</h2><span class="small-label">INSPECT</span></div>
+            <div class="node-detail"><div class="detail-topline"><span id="detail-ring" class="badge">중앙</span><span id="detail-state" class="detail-state">기본 노드</span></div><div id="detail-glyph" class="detail-glyph" aria-hidden="true">✦</div><h3 id="detail-name">신의 권능</h3><p id="detail-id" class="mono detail-id">CENTRAL NODE · 16001</p><div class="detail-divider"></div><p class="field-label">기술 효과</p><div id="detail-effects"><p class="effect-description">환생이 윤회로 업그레이드됩니다.</p></div><p id="detail-requirement" class="detail-requirement">기술 맵의 노드를 살펴보세요.</p><button id="detail-toggle" class="button secondary full" disabled>기본 노드</button></div>
+          </section>
+          <section class="panel export-panel" aria-labelledby="export-title"><div class="panel-heading"><span class="section-number">03</span><h2 id="export-title">코드 내보내기</h2><span class="small-label">EXPORT</span></div><div class="export-content"><p class="export-description">만든 배치를 게임의 차원 기술<br>프리셋에 붙여 넣으세요.</p><label for="export-code" class="sr-only">생성된 프리셋 코드</label><textarea id="export-code" class="code-output" readonly spellcheck="false" placeholder="기술을 선택하면 코드가 생성됩니다."></textarea><button id="copy-code" class="button primary full" disabled><span aria-hidden="true">⧉</span> 프리셋 코드 복사</button><p id="export-note" class="local-note">배치 조건을 확인한 후 사용할 수 있습니다.</p></div></section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="optimize-view" class="optimization-view" role="tabpanel" aria-labelledby="tab-optimize" hidden>
+      <div class="optimizer-intro"><span class="eyebrow">MAIN & DIMENSIONAL DIVE / PLANNER</span><h2>메인 모드부터 다음 다이브까지.</h2><p>포인트와 기술 연결 조건 안에서, 목표에 맞는 배치를 탐색합니다.</p></div>
+      <div id="optimizer-mount" class="optimizer-layout">
+        <section class="panel optimizer-controls">
+          <div class="panel-heading"><span class="section-number">01</span><h2>배치 조건</h2><span class="small-label">BUILD</span></div>
+          <div class="optimizer-form">
+            <p class="field-label">플레이 모드</p>
+            <div class="mode-switch" role="group" aria-label="최적화 모드"><button data-mode="main" class="active" aria-pressed="true">메인 모드</button><button data-mode="dive" aria-pressed="false">차원 다이브</button></div>
+            <p id="opt-mode-note" class="control-note">메인은 가이드에 정해진 순서대로 포인트를 배정합니다.</p>
+            <div id="main-stage-controls"><p class="field-label">차원 기술 확장 상태</p><div class="mode-switch stage-switch" role="group" aria-label="차원 기술 확장 상태"><button data-stage="before" aria-pressed="false">확장 전</button><button data-stage="after" class="active" aria-pressed="true">확장 후</button></div><p id="main-stage-note" class="control-note">일반 1–24 → 연결용 35·40 → 외곽 59개 → 남은 일반 15개</p></div>
+            <div id="dive-objective-controls" hidden><label class="field-label" for="opt-objective">우선할 효과</label><select id="opt-objective"><option value="damage">모든 무기 피해량</option><option value="gold">골드 획득량</option><option value="energy">차원 에너지 획득량</option></select></div>
+            <label class="field-label" for="opt-budget">포인트 예산</label><input id="opt-budget" type="number" min="1" max="100" value="100" inputmode="numeric">
+            <div id="dive-lock-controls" hidden><label class="check-field"><input id="opt-lock" type="checkbox"><span>현재 선택한 기술 유지</span></label><p class="control-note">유지하지 않으면 현재 배치도 바꿔가며 탐색합니다.</p></div>
+            <div class="optimizer-model-note"><span aria-hidden="true">↳</span><p id="optimizer-method-note">메인 배치는 <b>고정 투자 순서</b>를 따릅니다. 현재 프리셋의 선택 기술이나 효과 목표는 배정에 영향을 주지 않습니다.</p></div>
+            <button id="run-optimizer" class="button primary full"><span aria-hidden="true">✧</span><span id="run-button-label">순서대로 배정하기</span></button><p id="optimizer-status" class="local-note" role="status">이미지의 일반 기술 41개를 기준으로 배정</p>
+          </div>
+        </section>
+        <section class="panel optimizer-result">
+          <div class="panel-heading"><span class="section-number">02</span><h2 id="optimizer-result-title">투자 계획</h2><span class="small-label">PREVIEW</span></div>
+          <div class="optimizer-result-body">
+            <div id="comparison-grid" class="comparison-grid" hidden><div class="comparison-stat"><span>현재 배치 지표</span><strong id="opt-baseline">—</strong><small id="opt-baseline-count">현재 프리셋 기준</small></div><span class="compare-arrow" aria-hidden="true">→</span><div class="comparison-stat proposed"><span>추천 배치 지표</span><strong id="opt-score">—</strong><small id="opt-proposal-count">계산 후 표시됩니다</small></div></div>
+            <div id="main-sequence-guide" class="main-sequence-guide"><div data-phase="base-start"><b>01</b><span>일반 1–24</span><strong>24개</strong></div><i>→</i><div data-phase="base-connect"><b>02</b><span>연결 35·40</span><strong>2개</strong></div><i>→</i><div data-phase="outer"><b>03</b><span>외곽 기술</span><strong>59개</strong></div><i>→</i><div data-phase="base-finish"><b>04</b><span>남은 일반</span><strong>15개</strong></div></div>
+            <div id="opt-result-empty" class="optimization-empty"><div class="orbit-symbol" aria-hidden="true"><i></i><i></i><span>✦</span></div><h3 id="opt-empty-title">포인트에 맞춰 다음 단계를 준비하세요.</h3><p id="opt-empty-description">차원 기술 확장 상태와 예산을 정하면<br>투자 순서와 남는 포인트를 보여드립니다.</p></div>
+            <div id="opt-result-content" hidden>
+              <div class="opt-result-topline"><span id="opt-improvement" class="improvement-badge"></span><span id="opt-result-valid" class="detail-state">적용 조건 확인</span></div>
+              <div id="main-plan-progress" class="main-plan-progress" hidden><div><span>현재 단계</span><strong id="main-current-phase">—</strong></div><div><span>배정 / 예산</span><strong id="main-allocated">—</strong></div><div><span>미배정 포인트</span><strong id="main-unallocated">—</strong></div><p id="main-next-step"></p></div>
+              <div id="proposal-number-control" class="proposal-number-control" hidden><label for="proposal-number-mode">미리보기 번호</label><select id="proposal-number-mode"><option value="photo">이미지 번호 1–41</option><option value="step">실제 투자 순서</option></select></div>
+              <div class="proposal-body"><div id="proposal-grid" class="proposal-grid" aria-label="추천 기술 배치 미리보기"></div><div class="proposal-summary"><div><span>선택 기술</span><strong id="opt-count">—</strong></div><div><span>마일스톤 점수</span><strong id="opt-milestone">—</strong></div><div><span>활성 마일스톤</span><strong id="opt-milestone-count">—</strong></div><p id="opt-next-milestone"></p></div></div>
+              <details id="investment-details" class="investment-details" hidden><summary>전체 투자 순서 확인 <span id="investment-total">100</span></summary><p>이미지 번호는 일반 기술 1–41의 번호입니다. 투자 순서는 외곽 투자를 포함한 실제 배정 순서입니다.</p><div id="investment-list" class="investment-list"></div></details>
+              <div id="opt-bonus-changes" class="opt-bonus-changes"></div><div class="proposal-actions"><p>배치를 적용한 뒤,<br>프리셋 화면에서 코드를 복사하세요.</p><button id="apply-proposal" class="button primary">이 배치 적용 <span aria-hidden="true">↗</span></button></div>
+            </div>
+            <p id="opt-model-note" class="optimizer-disclaimer">확장 후에는 85포인트에 마일스톤 59점, 100포인트에 전체 가이드 배정을 완료합니다.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <footer class="site-footer"><span>DIMENSION / LAB <i>·</i> 벽돌주식회사 차원 기술 도구</span><span>APK 2.7.3 데이터 기반 <i>·</i> 게임 내 최종 적용은 별도 확인</span></footer>
+  </main>
+
+  <dialog id="import-dialog"><form id="import-form"><div class="dialog-heading"><div><p class="eyebrow">IMPORT PRESET</p><h2>프리셋 코드 가져오기</h2></div><button type="button" id="import-close" class="icon-button" aria-label="닫기">×</button></div><p class="dialog-description">게임에서 복사한 전체 문구나 <code>*DT*…*</code> 코드를 붙여 넣으세요.</p><label class="field-label" for="import-code">프리셋 코드</label><textarea id="import-code" rows="5" spellcheck="false" placeholder="[100] Dimensional Tech : 메인 (*DT*…*)" required></textarea><p id="import-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button type="button" id="import-example" class="text-button">예시 코드 입력</button><button type="submit" id="import-submit" class="button primary">배치 가져오기 <span aria-hidden="true">↗</span></button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toast-message"></span><button id="toast-undo" hidden>되돌리기</button></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

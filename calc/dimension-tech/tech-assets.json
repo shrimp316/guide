@@ -1,0 +1,3113 @@
+{
+  "version": 1,
+  "nodes": {
+    "16536": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16537": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16538": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16539": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png"
+      ]
+    },
+    "16540": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png"
+      ]
+    },
+    "16501": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png",
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16502": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16503": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16504": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16505": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16506": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16535": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16429": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16430": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16431": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png"
+      ]
+    },
+    "16432": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png"
+      ]
+    },
+    "16401": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png",
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16402": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16403": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16404": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16405": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16507": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16534": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16428": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png"
+      ]
+    },
+    "16322": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16323": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png",
+        "./assets/tech/ui_bo_keep_research.png"
+      ]
+    },
+    "16324": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png",
+        "./assets/tech/ui_bo_research_cost_down.png",
+        "./assets/tech/ui_bo_weapon_enhance_cost_down.png"
+      ]
+    },
+    "16301": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_keep_research.png",
+        "./assets/tech/ui_bo_enhance_research.png"
+      ]
+    },
+    "16302": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png",
+        "./assets/tech/ui_bo_enhance_research.png",
+        "./assets/tech/ui_bo_enhance_research.png"
+      ]
+    },
+    "16303": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png",
+        "./assets/tech/ui_bo_enhance_research.png",
+        "./assets/tech/ui_bo_challenge_licence_gold.png"
+      ]
+    },
+    "16304": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16406": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16508": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16533": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png"
+      ]
+    },
+    "16427": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png"
+      ]
+    },
+    "16321": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_research_cost_down.png",
+        "./assets/tech/ui_bo_keep_field.png"
+      ]
+    },
+    "16215": {
+      "frameKey": "Legend",
+      "frame": "./assets/tech/dimension_tech_grade_legend.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16216": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_research.png",
+        "./assets/tech/ui_bo_challenge_licence_gold.png"
+      ]
+    },
+    "16201": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_research.png",
+        "./assets/tech/ui_bo_enhance_research.png"
+      ]
+    },
+    "16202": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16203": {
+      "frameKey": "Legend",
+      "frame": "./assets/tech/dimension_tech_grade_legend.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16305": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png",
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_weapon_enhance_bonus.png"
+      ]
+    },
+    "16407": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png"
+      ]
+    },
+    "16509": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png"
+      ]
+    },
+    "16532": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png"
+      ]
+    },
+    "16426": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png"
+      ]
+    },
+    "16320": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_soul_altar.png",
+        "./assets/tech/ui_bo_enhance_soul_altar.png"
+      ]
+    },
+    "16214": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png",
+        "./assets/tech/ui_bo_enhance_soul_altar.png",
+        "./assets/tech/ui_bo_enhance_soul_altar.png"
+      ]
+    },
+    "16108": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16101": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold.png",
+        "./assets/tech/ui_bo_power.png"
+      ]
+    },
+    "16102": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16204": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png",
+        "./assets/tech/ui_bo_enhance_eternity_cube.png"
+      ]
+    },
+    "16306": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png",
+        "./assets/tech/ui_bo_enhance_eternity_cube.png"
+      ]
+    },
+    "16408": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png"
+      ]
+    },
+    "16510": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png"
+      ]
+    },
+    "16531": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png",
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16425": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png",
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16319": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png",
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16213": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png",
+        "./assets/tech/ui_bo_enhance_soul_altar.png",
+        "./assets/tech/ui_bo_meditation_time.png"
+      ]
+    },
+    "16107": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_prestige_bonus.png"
+      ]
+    },
+    "16001": {
+      "frameKey": "Center",
+      "frame": "./assets/tech/dimension_tech_grade_center.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_center_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_center.png",
+      "activeColor": [
+        0.01568627543747425,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "icons": []
+    },
+    "16103": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png"
+      ]
+    },
+    "16205": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_bonus.png",
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_super_cri_dmg.png"
+      ]
+    },
+    "16307": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_eternity_cube.png",
+        "./assets/tech/ui_bo_enhance_eternity_cube.png"
+      ]
+    },
+    "16409": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png",
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16511": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_all_weapon_dmg.png",
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png"
+      ]
+    },
+    "16530": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16424": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16318": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_soul_altar.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png"
+      ]
+    },
+    "16212": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_soul_altar.png",
+        "./assets/tech/ui_bo_challenge_wall_block_hp_down.png",
+        "./assets/tech/ui_bo_meditation_time.png"
+      ]
+    },
+    "16106": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16105": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_battle_atk.png",
+        "./assets/tech/ui_bo_battle_hp.png"
+      ]
+    },
+    "16104": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16206": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_eternity_cube.png",
+        "./assets/tech/ui_bo_challenge_wall_block_hp_down.png"
+      ]
+    },
+    "16308": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_weapon_enhance_bonus.png",
+        "./assets/tech/ui_bo_enhance_eternity_cube.png"
+      ]
+    },
+    "16410": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png"
+      ]
+    },
+    "16512": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png"
+      ]
+    },
+    "16529": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16423": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png"
+      ]
+    },
+    "16317": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_keep_field.png",
+        "./assets/tech/ui_bo_soul_enhance_max_level_up.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png"
+      ]
+    },
+    "16211": {
+      "frameKey": "Legend",
+      "frame": "./assets/tech/dimension_tech_grade_legend.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16210": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_battle_hp.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png"
+      ]
+    },
+    "16209": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_block_hp_down.png",
+        "./assets/tech/ui_bo_divine_beast_hp_down.png"
+      ]
+    },
+    "16208": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_battle_atk.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png"
+      ]
+    },
+    "16207": {
+      "frameKey": "Legend",
+      "frame": "./assets/tech/dimension_tech_grade_legend.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16309": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_artifact_drop.png",
+        "./assets/tech/ui_bo_challenge_wall_block_hp_down.png"
+      ]
+    },
+    "16411": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png"
+      ]
+    },
+    "16513": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_cri_dmg.png",
+        "./assets/tech/ui_bo_all_weapon_spd.png"
+      ]
+    },
+    "16528": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16422": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16316": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16315": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_keep_field.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png",
+        "./assets/tech/ui_bo_battle_hp.png",
+        "./assets/tech/ui_bo_battle_atk.png"
+      ]
+    },
+    "16314": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_keep_field.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png",
+        "./assets/tech/ui_bo_battle_hp.png",
+        "./assets/tech/ui_bo_battle_atk.png"
+      ]
+    },
+    "16313": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_enhance_divine_beast.png",
+        "./assets/tech/ui_bo_enhance_divine_beast.png"
+      ]
+    },
+    "16312": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_gold_brick_chance.png",
+        "./assets/tech/ui_bo_rune_chance.png",
+        "./assets/tech/ui_bo_forge_speed.png"
+      ]
+    },
+    "16311": {
+      "frameKey": "Common",
+      "frame": "./assets/tech/dimension_tech_grade_normal.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_mining_speed.png",
+        "./assets/tech/ui_bo_forge_speed.png"
+      ]
+    },
+    "16310": {
+      "frameKey": "Rare",
+      "frame": "./assets/tech/dimension_tech_grade_rare.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_select.png",
+      "hiddenFrame": "./assets/tech/tt_item_bg_00.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_ether.png"
+      ]
+    },
+    "16412": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16514": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16527": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16421": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16420": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16419": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16418": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16417": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png",
+        "./assets/tech/ui_bo_rank_special_bonus_time.png"
+      ]
+    },
+    "16416": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16415": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16414": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16413": {
+      "frameKey": "ExpansionPlus",
+      "frame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png",
+        "./assets/tech/ui_bo_rank_power_down.png"
+      ]
+    },
+    "16515": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16526": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16525": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16524": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_dstone.png"
+      ]
+    },
+    "16523": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_time.png"
+      ]
+    },
+    "16522": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16521": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16520": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_up.png"
+      ]
+    },
+    "16519": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_rank_special_bonus_time.png"
+      ]
+    },
+    "16518": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16517": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    },
+    "16516": {
+      "frameKey": "Expansion",
+      "frame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeFrame": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "hiddenFrame": "./assets/tech/dimension_tech_grade_exp.png",
+      "activeColor": [
+        0.803921639919281,
+        0.2196078598499298,
+        1.0,
+        1.0
+      ],
+      "icons": [
+        "./assets/tech/ui_bo_science_point.png"
+      ]
+    }
+  },
+  "frames": {
+    "Center": {
+      "prefab": "Center",
+      "layers": [
+        {
+          "role": "Select",
+          "sprite": "dimension_tech_grade_center_select",
+          "color": [
+            0.01568627543747425,
+            1.0,
+            0.0,
+            1.0
+          ],
+          "size": {
+            "x": 111.0,
+            "y": 111.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "dimension_tech_grade_center",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_center_select.png",
+        "width": 99,
+        "height": 99,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-710586226179848969",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.01568627543747425,
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_center.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-6470721179772471434",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/dimension_tech_grade_center.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-6470721179772471434",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Common": {
+      "prefab": "Common",
+      "layers": [
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_normal",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Icon",
+          "sprite": "ui_bo_gold",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 40.0,
+            "y": 40.0
+          },
+          "position": {
+            "x": 50.0,
+            "y": -50.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "tt_item_bg_00",
+          "color": [
+            0.0,
+            0.0,
+            0.0,
+            0.501960813999176
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Active",
+          "sprite": "dimension_tech_grade_select",
+          "color": [
+            0.803921639919281,
+            0.2196078598499298,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_normal.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-2051679826799460529",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/tt_item_bg_00.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_artsociety_eb67499e81236ffd8f1cd5fc3f72cd12.bundle",
+        "spritePathId": "-5674891144095047612",
+        "sourceSha256": "cabd4430f2c5b79e5a45d997eddbc447ec0ebf782f97e1c6b90f76acbc5e835d",
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.501960813999176
+        ]
+      },
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_select.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3758249141979076934",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.803921639919281,
+          0.2196078598499298,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Rare": {
+      "prefab": "Rare",
+      "layers": [
+        {
+          "role": "Image",
+          "sprite": "dimension_tech_grade_deco_01",
+          "color": [
+            1.0,
+            0.767616868019104,
+            0.0,
+            0.2549019753932953
+          ],
+          "size": {
+            "x": 145.0,
+            "y": 145.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_rare",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Icon",
+          "sprite": "ui_bo_gold",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 40.0,
+            "y": 40.0
+          },
+          "position": {
+            "x": 50.0,
+            "y": -50.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "tt_item_bg_00",
+          "color": [
+            0.0,
+            0.0,
+            0.0,
+            0.501960813999176
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Active",
+          "sprite": "dimension_tech_grade_select",
+          "color": [
+            0.803921639919281,
+            0.2196078598499298,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "decoration": {
+        "src": "./assets/tech/dimension_tech_grade_deco_01.png",
+        "width": 125,
+        "height": 125,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-8275873710571162050",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          0.767616868019104,
+          0.0,
+          0.2549019753932953
+        ]
+      },
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_rare.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3479001606198981129",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/tt_item_bg_00.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_artsociety_eb67499e81236ffd8f1cd5fc3f72cd12.bundle",
+        "spritePathId": "-5674891144095047612",
+        "sourceSha256": "cabd4430f2c5b79e5a45d997eddbc447ec0ebf782f97e1c6b90f76acbc5e835d",
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.501960813999176
+        ]
+      },
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_select.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3758249141979076934",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.803921639919281,
+          0.2196078598499298,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Legend": {
+      "prefab": "Legend",
+      "layers": [
+        {
+          "role": "Image",
+          "sprite": "dimension_tech_grade_deco_02",
+          "color": [
+            0.6784313917160034,
+            0.1568627506494522,
+            0.18039216101169586,
+            0.4000000059604645
+          ],
+          "size": {
+            "x": 170.0,
+            "y": 170.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_legend",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Icon",
+          "sprite": "ui_bo_gold",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 40.0,
+            "y": 40.0
+          },
+          "position": {
+            "x": 50.0,
+            "y": -50.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "tt_item_bg_00",
+          "color": [
+            0.0,
+            0.0,
+            0.0,
+            0.501960813999176
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Active",
+          "sprite": "dimension_tech_grade_select",
+          "color": [
+            0.803921639919281,
+            0.2196078598499298,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "decoration": {
+        "src": "./assets/tech/dimension_tech_grade_deco_02.png",
+        "width": 146,
+        "height": 146,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3092353829793341036",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.6784313917160034,
+          0.1568627506494522,
+          0.18039216101169586,
+          0.4000000059604645
+        ]
+      },
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_legend.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-2315889951261171755",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/tt_item_bg_00.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_artsociety_eb67499e81236ffd8f1cd5fc3f72cd12.bundle",
+        "spritePathId": "-5674891144095047612",
+        "sourceSha256": "cabd4430f2c5b79e5a45d997eddbc447ec0ebf782f97e1c6b90f76acbc5e835d",
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.501960813999176
+        ]
+      },
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_select.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3758249141979076934",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.803921639919281,
+          0.2196078598499298,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Expansion": {
+      "prefab": "DimensionTechIconView_Expansion",
+      "layers": [
+        {
+          "role": "Image",
+          "sprite": "dimension_tech_grade_deco_02",
+          "color": [
+            0.6784313917160034,
+            0.1568627506494522,
+            0.18039216101169586,
+            0.4000000059604645
+          ],
+          "size": {
+            "x": 170.0,
+            "y": 170.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_exp",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Icon",
+          "sprite": "ui_bo_gold",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 40.0,
+            "y": 40.0
+          },
+          "position": {
+            "x": 50.0,
+            "y": -50.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "dimension_tech_grade_exp",
+          "color": [
+            0.0,
+            0.0,
+            0.0,
+            0.501960813999176
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Active",
+          "sprite": "dimension_tech_grade_exp_select",
+          "color": [
+            0.803921639919281,
+            0.2196078598499298,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "decoration": {
+        "src": "./assets/tech/dimension_tech_grade_deco_02.png",
+        "width": 146,
+        "height": 146,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-3092353829793341036",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.6784313917160034,
+          0.1568627506494522,
+          0.18039216101169586,
+          0.4000000059604645
+        ]
+      },
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_exp.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-8369471090772041499",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/dimension_tech_grade_exp.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-8369471090772041499",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.501960813999176
+        ]
+      },
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_exp_select.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-2843342498541770225",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.803921639919281,
+          0.2196078598499298,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "ExpansionPlus": {
+      "prefab": "DimensionTechIconView_Expansion_Plus",
+      "layers": [
+        {
+          "role": "Image",
+          "sprite": "dimension_tech_grade_exp_deco",
+          "color": [
+            0.4431372582912445,
+            0.0,
+            0.8117647171020508,
+            1.0
+          ],
+          "size": {
+            "x": 120.0,
+            "y": 120.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Bg",
+          "sprite": "dimension_tech_grade_exp_plus",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Icon",
+          "sprite": "ui_bo_gold",
+          "color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 40.0,
+            "y": 40.0
+          },
+          "position": {
+            "x": 50.0,
+            "y": -50.0
+          }
+        },
+        {
+          "role": "Hidden",
+          "sprite": "dimension_tech_grade_exp_plus",
+          "color": [
+            0.0,
+            0.0,
+            0.0,
+            0.501960813999176
+          ],
+          "size": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "role": "Active",
+          "sprite": "dimension_tech_grade_exp_select",
+          "color": [
+            0.803921639919281,
+            0.2196078598499298,
+            1.0,
+            1.0
+          ],
+          "size": {
+            "x": 100.0,
+            "y": 100.0
+          },
+          "position": {
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "decoration": {
+        "src": "./assets/tech/dimension_tech_grade_exp_deco.png",
+        "width": 92,
+        "height": 92,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "2457423027278838842",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.4431372582912445,
+          0.0,
+          0.8117647171020508,
+          1.0
+        ]
+      },
+      "base": {
+        "src": "./assets/tech/dimension_tech_grade_exp_plus.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "253503221583015115",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "hidden": {
+        "src": "./assets/tech/dimension_tech_grade_exp_plus.png",
+        "width": 83,
+        "height": 83,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "253503221583015115",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.0,
+          0.0,
+          0.0,
+          0.501960813999176
+        ]
+      },
+      "active": {
+        "src": "./assets/tech/dimension_tech_grade_exp_select.png",
+        "width": 91,
+        "height": 91,
+        "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+        "spritePathId": "-2843342498541770225",
+        "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558",
+        "color": [
+          0.803921639919281,
+          0.2196078598499298,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "sprites": {
+    "dimension_tech_grade_center_select": {
+      "src": "./assets/tech/dimension_tech_grade_center_select.png",
+      "width": 99,
+      "height": 99,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-710586226179848969",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_center": {
+      "src": "./assets/tech/dimension_tech_grade_center.png",
+      "width": 91,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-6470721179772471434",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_normal": {
+      "src": "./assets/tech/dimension_tech_grade_normal.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-2051679826799460529",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "tt_item_bg_00": {
+      "src": "./assets/tech/tt_item_bg_00.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_artsociety_eb67499e81236ffd8f1cd5fc3f72cd12.bundle",
+      "spritePathId": "-5674891144095047612",
+      "sourceSha256": "cabd4430f2c5b79e5a45d997eddbc447ec0ebf782f97e1c6b90f76acbc5e835d"
+    },
+    "dimension_tech_grade_select": {
+      "src": "./assets/tech/dimension_tech_grade_select.png",
+      "width": 91,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-3758249141979076934",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_deco_01": {
+      "src": "./assets/tech/dimension_tech_grade_deco_01.png",
+      "width": 125,
+      "height": 125,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-8275873710571162050",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_rare": {
+      "src": "./assets/tech/dimension_tech_grade_rare.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-3479001606198981129",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_deco_02": {
+      "src": "./assets/tech/dimension_tech_grade_deco_02.png",
+      "width": 146,
+      "height": 146,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-3092353829793341036",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_legend": {
+      "src": "./assets/tech/dimension_tech_grade_legend.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-2315889951261171755",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_exp": {
+      "src": "./assets/tech/dimension_tech_grade_exp.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-8369471090772041499",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_exp_select": {
+      "src": "./assets/tech/dimension_tech_grade_exp_select.png",
+      "width": 91,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "-2843342498541770225",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_exp_deco": {
+      "src": "./assets/tech/dimension_tech_grade_exp_deco.png",
+      "width": 92,
+      "height": 92,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "2457423027278838842",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "dimension_tech_grade_exp_plus": {
+      "src": "./assets/tech/dimension_tech_grade_exp_plus.png",
+      "width": 83,
+      "height": 83,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_ui_dimension_cb1432790e8110e2da5429ab4e21f62b.bundle",
+      "spritePathId": "253503221583015115",
+      "sourceSha256": "b00dcaafa9e861ad4a4ac97716b436456b401ee76af3561eaf7ad70d21ccd558"
+    },
+    "ui_bo_gold": {
+      "src": "./assets/tech/ui_bo_gold.png",
+      "width": 94,
+      "height": 87,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "82546215858796063",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_research_cost_down": {
+      "src": "./assets/tech/ui_bo_research_cost_down.png",
+      "width": 85,
+      "height": 98,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "4936752455530927618",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_weapon_enhance_cost_down": {
+      "src": "./assets/tech/ui_bo_weapon_enhance_cost_down.png",
+      "width": 86,
+      "height": 92,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "1224864359868792093",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_power": {
+      "src": "./assets/tech/ui_bo_power.png",
+      "width": 90,
+      "height": 99,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "1825170024675866982",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_rank_power_down": {
+      "src": "./assets/tech/ui_bo_rank_power_down.png",
+      "width": 102,
+      "height": 97,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "6711148086039313970",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_science_point": {
+      "src": "./assets/tech/ui_bo_science_point.png",
+      "width": 93,
+      "height": 87,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "7171497649039479201",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_ether": {
+      "src": "./assets/tech/ui_bo_ether.png",
+      "width": 89,
+      "height": 93,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-8984646799140080483",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_keep_research": {
+      "src": "./assets/tech/ui_bo_keep_research.png",
+      "width": 85,
+      "height": 98,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "719904899500180825",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_enhance_research": {
+      "src": "./assets/tech/ui_bo_enhance_research.png",
+      "width": 84,
+      "height": 98,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "5264311318300156897",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_challenge_licence_gold": {
+      "src": "./assets/tech/ui_bo_challenge_licence_gold.png",
+      "width": 95,
+      "height": 87,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-3344468426282606072",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_prestige_bonus": {
+      "src": "./assets/tech/ui_bo_prestige_bonus.png",
+      "width": 93,
+      "height": 87,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "1856073637096363864",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_keep_field": {
+      "src": "./assets/tech/ui_bo_keep_field.png",
+      "width": 89,
+      "height": 92,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "7683912176158008441",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_dstone": {
+      "src": "./assets/tech/ui_bo_dstone.png",
+      "width": 94,
+      "height": 89,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "3427047482368097414",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_all_weapon_dmg": {
+      "src": "./assets/tech/ui_bo_all_weapon_dmg.png",
+      "width": 95,
+      "height": 95,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "7055732997803589837",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_cri_dmg": {
+      "src": "./assets/tech/ui_bo_cri_dmg.png",
+      "width": 102,
+      "height": 102,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "1669883198175239604",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_weapon_enhance_bonus": {
+      "src": "./assets/tech/ui_bo_weapon_enhance_bonus.png",
+      "width": 97,
+      "height": 99,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-2065564265941495780",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_enhance_soul_altar": {
+      "src": "./assets/tech/ui_bo_enhance_soul_altar.png",
+      "width": 90,
+      "height": 96,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-1811302863309088058",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_all_weapon_spd": {
+      "src": "./assets/tech/ui_bo_all_weapon_spd.png",
+      "width": 98,
+      "height": 98,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-912652850287969797",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_enhance_eternity_cube": {
+      "src": "./assets/tech/ui_bo_enhance_eternity_cube.png",
+      "width": 93,
+      "height": 99,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-1763472284027136664",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_soul_enhance_max_level_up": {
+      "src": "./assets/tech/ui_bo_soul_enhance_max_level_up.png",
+      "width": 93,
+      "height": 102,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-4557766715850560992",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_meditation_time": {
+      "src": "./assets/tech/ui_bo_meditation_time.png",
+      "width": 92,
+      "height": 93,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "8098852018449900563",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_super_cri_dmg": {
+      "src": "./assets/tech/ui_bo_super_cri_dmg.png",
+      "width": 102,
+      "height": 102,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-5538931530532616846",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_enhance_divine_beast": {
+      "src": "./assets/tech/ui_bo_enhance_divine_beast.png",
+      "width": 102,
+      "height": 97,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-4260220548732061315",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_challenge_wall_block_hp_down": {
+      "src": "./assets/tech/ui_bo_challenge_wall_block_hp_down.png",
+      "width": 87,
+      "height": 88,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-2453943404573091209",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_battle_atk": {
+      "src": "./assets/tech/ui_bo_battle_atk.png",
+      "width": 95,
+      "height": 90,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "2908831207716286495",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_battle_hp": {
+      "src": "./assets/tech/ui_bo_battle_hp.png",
+      "width": 98,
+      "height": 86,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-2259920862245174013",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_block_hp_down": {
+      "src": "./assets/tech/ui_bo_block_hp_down.png",
+      "width": 93,
+      "height": 86,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "7141225240702473784",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_divine_beast_hp_down": {
+      "src": "./assets/tech/ui_bo_divine_beast_hp_down.png",
+      "width": 102,
+      "height": 96,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-9104624020413270035",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_artifact_drop": {
+      "src": "./assets/tech/ui_bo_artifact_drop.png",
+      "width": 95,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "5875547788991136047",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_gold_brick_chance": {
+      "src": "./assets/tech/ui_bo_gold_brick_chance.png",
+      "width": 95,
+      "height": 95,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "7703112992509593191",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_rune_chance": {
+      "src": "./assets/tech/ui_bo_rune_chance.png",
+      "width": 97,
+      "height": 90,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "8049941214246891359",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_forge_speed": {
+      "src": "./assets/tech/ui_bo_forge_speed.png",
+      "width": 91,
+      "height": 86,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-2394778981751826811",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_mining_speed": {
+      "src": "./assets/tech/ui_bo_mining_speed.png",
+      "width": 98,
+      "height": 100,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-6800632121854219560",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_rank_special_bonus_up": {
+      "src": "./assets/tech/ui_bo_rank_special_bonus_up.png",
+      "width": 95,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-2563922369937939900",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    },
+    "ui_bo_rank_special_bonus_time": {
+      "src": "./assets/tech/ui_bo_rank_special_bonus_time.png",
+      "width": 95,
+      "height": 91,
+      "sourceBundle": "aa\\Android\\atlas_assets_atlas_atlas_icon_bonus_01e02804630e0217050ee6d42d404c3f.bundle",
+      "spritePathId": "-3141523398239549504",
+      "sourceSha256": "fca13e11e4848c511d659c75f827d666ecd8932cc5e9dca241d69c577ddbea49"
+    }
+  },
+  "evidence": {
+    "iconRule": "DimensionTechIconView.Build 0x3e86884: every TypeList entry; IconSlot.Load 0x3e87350: request type502; ResolveIcon 0x427d96c/0x427dd28 and LoadIconFromAtlas 0x427e718: atlas_icon_bonus, ui_bo_ + ToSnakeCase(enum).",
+    "frameRule": "DimensionTechPanel.BuildUI 0x3e89410..0x3e89820: expansion grade6=>ViewExpansionPlus, other expansion=>ViewExpansion; nonexpansion grade3=>ViewRare, grade6=>ViewLegend, else ViewCommon. Center uses ViewCenter. Prefab _buildData gives exact object references.",
+    "prefabBundle": "ui-altar-dimension-dimensiongate_assets_all_a23b4a789c8c165d4a0758795db348d8.bundle",
+    "extraction": "UnityPy Sprite.image; original RGBA; no redraw, recolor, or manual approximate crop. Runtime tint retained separately in manifest."
+  }
+}

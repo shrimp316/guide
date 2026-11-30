@@ -1,0 +1,4656 @@
+{
+  "metadata": {
+    "game": "Brick Inc. Idle Breaker",
+    "version": "2.7.3",
+    "nodeCount": 121,
+    "encodedNodes": 120,
+    "maxPoints": 100,
+    "expansionThreshold": 24,
+    "source": "APK 내장 MasterDimensionTech / MasterDimensionMilestone; ARM64 프리셋·활성화 함수",
+    "sourceSha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "effectNotes": "표시 단위는 MasterUpgradeValueType 열거형 기준. 실제 합산·곱연산 순서와 대상별 효율은 별도 검증 필요.",
+    "codec": "15-byte LSB-first mask; Brotli; standard Base64; *DT* framing",
+    "milestonePointRule": "countExpansion"
+  },
+  "nodes": [
+    {
+      "id": 16536,
+      "circle": 5,
+      "number": 36,
+      "x": 0,
+      "y": 0,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "A-4",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 8.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×8"
+        }
+      ],
+      "grade": 1,
+      "sort": 104
+    },
+    {
+      "id": 16537,
+      "circle": 5,
+      "number": 37,
+      "x": 1,
+      "y": 0,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "A-3",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 8.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×8"
+        }
+      ],
+      "grade": 1,
+      "sort": 103
+    },
+    {
+      "id": 16538,
+      "circle": 5,
+      "number": 38,
+      "x": 2,
+      "y": 0,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "A-2",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 8.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×8"
+        }
+      ],
+      "grade": 1,
+      "sort": 102
+    },
+    {
+      "id": 16539,
+      "circle": 5,
+      "number": 39,
+      "x": 3,
+      "y": 0,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "B-L3",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 1,
+      "sort": 203
+    },
+    {
+      "id": 16540,
+      "circle": 5,
+      "number": 40,
+      "x": 4,
+      "y": 0,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "B-L4",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 1,
+      "sort": 204
+    },
+    {
+      "id": 16501,
+      "circle": 5,
+      "number": 1,
+      "x": 5,
+      "y": 0,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "B-5",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷100"
+        },
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 1,
+      "sort": 255
+    },
+    {
+      "id": 16502,
+      "circle": 5,
+      "number": 2,
+      "x": 6,
+      "y": 0,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "B-R4",
+      "effects": [
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 1,
+      "sort": 214
+    },
+    {
+      "id": 16503,
+      "circle": 5,
+      "number": 3,
+      "x": 7,
+      "y": 0,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "B-R3",
+      "effects": [
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 1,
+      "sort": 213
+    },
+    {
+      "id": 16504,
+      "circle": 5,
+      "number": 4,
+      "x": 8,
+      "y": 0,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "C-6",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 30.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×30"
+        }
+      ],
+      "grade": 1,
+      "sort": 306
+    },
+    {
+      "id": 16505,
+      "circle": 5,
+      "number": 5,
+      "x": 9,
+      "y": 0,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "C-5",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 30.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×30"
+        }
+      ],
+      "grade": 1,
+      "sort": 305
+    },
+    {
+      "id": 16506,
+      "circle": 5,
+      "number": 6,
+      "x": 10,
+      "y": 0,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "C-4",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 12.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×12"
+        }
+      ],
+      "grade": 1,
+      "sort": 304
+    },
+    {
+      "id": 16535,
+      "circle": 5,
+      "number": 35,
+      "x": 0,
+      "y": 1,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "A-5",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×20"
+        }
+      ],
+      "grade": 1,
+      "sort": 105
+    },
+    {
+      "id": 16429,
+      "circle": 4,
+      "number": 29,
+      "x": 1,
+      "y": 1,
+      "left": false,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "A-EX",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×50"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 199
+    },
+    {
+      "id": 16430,
+      "circle": 4,
+      "number": 30,
+      "x": 2,
+      "y": 1,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "A-1",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 8.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×8"
+        }
+      ],
+      "grade": 1,
+      "sort": 101
+    },
+    {
+      "id": 16431,
+      "circle": 4,
+      "number": 31,
+      "x": 3,
+      "y": 1,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "B-L2",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷50"
+        }
+      ],
+      "grade": 1,
+      "sort": 202
+    },
+    {
+      "id": 16432,
+      "circle": 4,
+      "number": 32,
+      "x": 4,
+      "y": 1,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "B-L1",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷50"
+        }
+      ],
+      "grade": 1,
+      "sort": 201
+    },
+    {
+      "id": 16401,
+      "circle": 4,
+      "number": 1,
+      "x": 5,
+      "y": 1,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "B-EX",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 250.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷250"
+        },
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 250.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷250"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 299
+    },
+    {
+      "id": 16402,
+      "circle": 4,
+      "number": 2,
+      "x": 6,
+      "y": 1,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "B-R1",
+      "effects": [
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷50"
+        }
+      ],
+      "grade": 1,
+      "sort": 211
+    },
+    {
+      "id": 16403,
+      "circle": 4,
+      "number": 3,
+      "x": 7,
+      "y": 1,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "B-R2",
+      "effects": [
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷50"
+        }
+      ],
+      "grade": 1,
+      "sort": 212
+    },
+    {
+      "id": 16404,
+      "circle": 4,
+      "number": 4,
+      "x": 8,
+      "y": 1,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "C-7",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 30.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×30"
+        }
+      ],
+      "grade": 1,
+      "sort": 307
+    },
+    {
+      "id": 16405,
+      "circle": 4,
+      "number": 5,
+      "x": 9,
+      "y": 1,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "C-EX",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 75.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×75"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 399
+    },
+    {
+      "id": 16507,
+      "circle": 5,
+      "number": 7,
+      "x": 10,
+      "y": 1,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "C-3",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 12.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×12"
+        }
+      ],
+      "grade": 1,
+      "sort": 303
+    },
+    {
+      "id": 16534,
+      "circle": 5,
+      "number": 34,
+      "x": 0,
+      "y": 2,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "A-6",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×20"
+        }
+      ],
+      "grade": 1,
+      "sort": 106
+    },
+    {
+      "id": 16428,
+      "circle": 4,
+      "number": 28,
+      "x": 1,
+      "y": 2,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "A-7",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "골드 획득량",
+          "displayValue": "×20"
+        }
+      ],
+      "grade": 1,
+      "sort": 107
+    },
+    {
+      "id": 16322,
+      "circle": 3,
+      "number": 22,
+      "x": 2,
+      "y": 2,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-22",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16323,
+      "circle": 3,
+      "number": 23,
+      "x": 3,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": false,
+      "name": "3-23",
+      "effects": [
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "÷1000"
+        },
+        {
+          "type": "KeepResearch",
+          "typeCode": 400,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "연구 보존",
+          "displayValue": "+5"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16324,
+      "circle": 3,
+      "number": 24,
+      "x": 4,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-24",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "골드 획득량",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": -90.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 비용",
+          "displayValue": "-90%"
+        },
+        {
+          "type": "WeaponEnhanceCostDown",
+          "typeCode": 71,
+          "targetId": 0,
+          "value": -90.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 구입 및 강화 비용",
+          "displayValue": "-90%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16301,
+      "circle": 3,
+      "number": 1,
+      "x": 5,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "3-01",
+      "effects": [
+        {
+          "type": "KeepResearch",
+          "typeCode": 400,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "연구 보존",
+          "displayValue": "+5"
+        },
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3184,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16302,
+      "circle": 3,
+      "number": 2,
+      "x": 6,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-02",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 250.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "골드 획득량",
+          "displayValue": "+250%"
+        },
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3162,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3155,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+200%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16303,
+      "circle": 3,
+      "number": 3,
+      "x": 7,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "3-03",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 250.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "파워 획득량",
+          "displayValue": "+250%"
+        },
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3172,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "ChallengeLicenceGold",
+          "typeCode": 510,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "황금의 제단: 골드 획득량",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16304,
+      "circle": 3,
+      "number": 4,
+      "x": 8,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "3-04",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16406,
+      "circle": 4,
+      "number": 6,
+      "x": 9,
+      "y": 2,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "C-1",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 12.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×12"
+        }
+      ],
+      "grade": 1,
+      "sort": 301
+    },
+    {
+      "id": 16508,
+      "circle": 5,
+      "number": 8,
+      "x": 10,
+      "y": 2,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "C-2",
+      "effects": [
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 12.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "파워 획득량",
+          "displayValue": "×12"
+        }
+      ],
+      "grade": 1,
+      "sort": 302
+    },
+    {
+      "id": 16533,
+      "circle": 5,
+      "number": 33,
+      "x": 0,
+      "y": 3,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "D-R3",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×25"
+        }
+      ],
+      "grade": 1,
+      "sort": 413
+    },
+    {
+      "id": 16427,
+      "circle": 4,
+      "number": 27,
+      "x": 1,
+      "y": 3,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "D-R2",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×25"
+        }
+      ],
+      "grade": 1,
+      "sort": 412
+    },
+    {
+      "id": 16321,
+      "circle": 3,
+      "number": 21,
+      "x": 2,
+      "y": 3,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-21",
+      "effects": [
+        {
+          "type": "ResearchCostDown",
+          "typeCode": 201,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "연구 비용",
+          "displayValue": "÷1000"
+        },
+        {
+          "type": "KeepField",
+          "typeCode": 401,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "필드 보존",
+          "displayValue": "+15"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16215,
+      "circle": 2,
+      "number": 15,
+      "x": 3,
+      "y": 3,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": false,
+      "expansion": false,
+      "name": "2-15",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "DStone",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 6,
+      "sort": 0
+    },
+    {
+      "id": 16216,
+      "circle": 2,
+      "number": 16,
+      "x": 4,
+      "y": 3,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-16",
+      "effects": [
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3154,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "ChallengeLicenceGold",
+          "typeCode": 510,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "황금의 제단: 골드 획득량",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16201,
+      "circle": 2,
+      "number": 1,
+      "x": 5,
+      "y": 3,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "2-01",
+      "effects": [
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3142,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "EnhanceResearch",
+          "typeCode": 380,
+          "targetId": 3151,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "연구 효과 강화",
+          "displayValue": "+500%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16202,
+      "circle": 2,
+      "number": 2,
+      "x": 6,
+      "y": 3,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-02",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "골드 획득량",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": -99.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "-99%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16203,
+      "circle": 2,
+      "number": 3,
+      "x": 7,
+      "y": 3,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-03",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "DStone",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 6,
+      "sort": 0
+    },
+    {
+      "id": 16305,
+      "circle": 3,
+      "number": 5,
+      "x": 8,
+      "y": 3,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-05",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 대미지",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "치명타 대미지",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "WeaponEnhanceBonus",
+          "typeCode": 70,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 강화 효과",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16407,
+      "circle": 4,
+      "number": 7,
+      "x": 9,
+      "y": 3,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "E-L2",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 6.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×6"
+        }
+      ],
+      "grade": 1,
+      "sort": 502
+    },
+    {
+      "id": 16509,
+      "circle": 5,
+      "number": 9,
+      "x": 10,
+      "y": 3,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "E-L3",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 6.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×6"
+        }
+      ],
+      "grade": 1,
+      "sort": 503
+    },
+    {
+      "id": 16532,
+      "circle": 5,
+      "number": 32,
+      "x": 0,
+      "y": 4,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "D-R4",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 75.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×75"
+        }
+      ],
+      "grade": 1,
+      "sort": 414
+    },
+    {
+      "id": 16426,
+      "circle": 4,
+      "number": 26,
+      "x": 1,
+      "y": 4,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "D-R1",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×25"
+        }
+      ],
+      "grade": 1,
+      "sort": 411
+    },
+    {
+      "id": 16320,
+      "circle": 3,
+      "number": 20,
+      "x": 2,
+      "y": 4,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-20",
+      "effects": [
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 41,
+          "value": 350.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+350%"
+        },
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 43,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16214,
+      "circle": 2,
+      "number": 14,
+      "x": 3,
+      "y": 4,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-14",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼 획득량",
+          "displayValue": "+1000%"
+        },
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 34,
+          "value": 600.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+600%"
+        },
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 37,
+          "value": 600.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+600%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16108,
+      "circle": 1,
+      "number": 8,
+      "x": 4,
+      "y": 4,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "1-08",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16101,
+      "circle": 1,
+      "number": 1,
+      "x": 5,
+      "y": 4,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "1-01",
+      "effects": [
+        {
+          "type": "Gold",
+          "typeCode": 1,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "골드 획득량",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "Power",
+          "typeCode": 2,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "파워 획득량",
+          "displayValue": "+500%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16102,
+      "circle": 1,
+      "number": 2,
+      "x": 6,
+      "y": 4,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "1-02",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16204,
+      "circle": 2,
+      "number": 4,
+      "x": 7,
+      "y": 4,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-04",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 250.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 대미지",
+          "displayValue": "+250%"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+10%"
+        },
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 1,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+200%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16306,
+      "circle": 3,
+      "number": 6,
+      "x": 8,
+      "y": 4,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-06",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 대미지",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 3,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+200%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16408,
+      "circle": 4,
+      "number": 8,
+      "x": 9,
+      "y": 4,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "E-L1",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 6.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×6"
+        }
+      ],
+      "grade": 1,
+      "sort": 501
+    },
+    {
+      "id": 16510,
+      "circle": 5,
+      "number": 10,
+      "x": 10,
+      "y": 4,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "E-L4",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×15"
+        }
+      ],
+      "grade": 1,
+      "sort": 504
+    },
+    {
+      "id": 16531,
+      "circle": 5,
+      "number": 31,
+      "x": 0,
+      "y": 5,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "D-5",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 75.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×75"
+        },
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+4"
+        }
+      ],
+      "grade": 1,
+      "sort": 455
+    },
+    {
+      "id": 16425,
+      "circle": 4,
+      "number": 25,
+      "x": 1,
+      "y": 5,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "D-EX",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 150.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "영혼 획득량",
+          "displayValue": "×150"
+        },
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+5"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 499
+    },
+    {
+      "id": 16319,
+      "circle": 3,
+      "number": 19,
+      "x": 2,
+      "y": 5,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-19",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼 획득량",
+          "displayValue": "+1000%"
+        },
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+2"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16213,
+      "circle": 2,
+      "number": 13,
+      "x": 3,
+      "y": 5,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-13",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼 획득량",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 39,
+          "value": 150.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+150%"
+        },
+        {
+          "type": "MeditationTime",
+          "typeCode": 341,
+          "targetId": 0,
+          "value": -50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "명상 시간",
+          "displayValue": "-50%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16107,
+      "circle": 1,
+      "number": 7,
+      "x": 4,
+      "y": 5,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "1-07",
+      "effects": [
+        {
+          "type": "PrestigeBonus",
+          "typeCode": 300,
+          "targetId": 0,
+          "value": 4000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼 획득량",
+          "displayValue": "+4000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16001,
+      "circle": 0,
+      "number": 1,
+      "x": 5,
+      "y": 5,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "신의 권능",
+      "effects": [
+        {
+          "type": "None",
+          "typeCode": 0,
+          "targetId": 0,
+          "value": 0.0,
+          "valueType": "None",
+          "valueTypeCode": 0,
+          "label": "None",
+          "displayValue": "0"
+        }
+      ],
+      "grade": 0,
+      "sort": 0
+    },
+    {
+      "id": 16103,
+      "circle": 1,
+      "number": 3,
+      "x": 6,
+      "y": 5,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "1-03",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 대미지",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16205,
+      "circle": 2,
+      "number": 5,
+      "x": 7,
+      "y": 5,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "2-05",
+      "effects": [
+        {
+          "type": "WeaponEnhanceBonus",
+          "typeCode": 70,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 강화 효과",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "치명타 대미지",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "SuperCriDmg",
+          "typeCode": 53,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "슈퍼 치명타 대미지",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16307,
+      "circle": 3,
+      "number": 7,
+      "x": 8,
+      "y": 5,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-07",
+      "effects": [
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 12,
+          "value": 400.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+400%"
+        },
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 17,
+          "value": 400.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+400%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16409,
+      "circle": 4,
+      "number": 9,
+      "x": 9,
+      "y": 5,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "E-EX",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 30.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×30"
+        },
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×20"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+20%"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 599
+    },
+    {
+      "id": 16511,
+      "circle": 5,
+      "number": 11,
+      "x": 10,
+      "y": 5,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "E-5",
+      "effects": [
+        {
+          "type": "AllWeaponDmg",
+          "typeCode": 30,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "무기 대미지",
+          "displayValue": "×15"
+        },
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×10"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+15%"
+        }
+      ],
+      "grade": 1,
+      "sort": 555
+    },
+    {
+      "id": 16530,
+      "circle": 5,
+      "number": 30,
+      "x": 0,
+      "y": 6,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "D-L4",
+      "effects": [
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+4"
+        }
+      ],
+      "grade": 1,
+      "sort": 404
+    },
+    {
+      "id": 16424,
+      "circle": 4,
+      "number": 24,
+      "x": 1,
+      "y": 6,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "D-L1",
+      "effects": [
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+2"
+        }
+      ],
+      "grade": 1,
+      "sort": 401
+    },
+    {
+      "id": 16318,
+      "circle": 3,
+      "number": 18,
+      "x": 2,
+      "y": 6,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-18",
+      "effects": [
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 40,
+          "value": 600.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+600%"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9018,
+          "value": 250.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+250%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16212,
+      "circle": 2,
+      "number": 12,
+      "x": 3,
+      "y": 6,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-12",
+      "effects": [
+        {
+          "type": "EnhanceSoulAltar",
+          "typeCode": 381,
+          "targetId": 50,
+          "value": 250.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영혼의 제단 효과 강화",
+          "displayValue": "+250%"
+        },
+        {
+          "type": "ChallengeWallBlockHpDown",
+          "typeCode": 500,
+          "targetId": 0,
+          "value": -90.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영겁의 벽: 벽돌 내구도",
+          "displayValue": "-90%"
+        },
+        {
+          "type": "MeditationTime",
+          "typeCode": 341,
+          "targetId": 0,
+          "value": -50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "명상 시간",
+          "displayValue": "-50%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16106,
+      "circle": 1,
+      "number": 6,
+      "x": 4,
+      "y": 6,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "1-06",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16105,
+      "circle": 1,
+      "number": 5,
+      "x": 5,
+      "y": 6,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "1-05",
+      "effects": [
+        {
+          "type": "BattleAtk",
+          "typeCode": 371,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 공격력",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "BattleHp",
+          "typeCode": 370,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 생명력",
+          "displayValue": "+500%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16104,
+      "circle": 1,
+      "number": 4,
+      "x": 6,
+      "y": 6,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "1-04",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16206,
+      "circle": 2,
+      "number": 6,
+      "x": 7,
+      "y": 6,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-06",
+      "effects": [
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 6,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "ChallengeWallBlockHpDown",
+          "typeCode": 500,
+          "targetId": 0,
+          "value": -95.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영겁의 벽: 벽돌 내구도",
+          "displayValue": "-95%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16308,
+      "circle": 3,
+      "number": 8,
+      "x": 8,
+      "y": 6,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-08",
+      "effects": [
+        {
+          "type": "WeaponEnhanceBonus",
+          "typeCode": 70,
+          "targetId": 0,
+          "value": 350.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 강화 효과",
+          "displayValue": "+350%"
+        },
+        {
+          "type": "EnhanceEternityCube",
+          "typeCode": 383,
+          "targetId": 8,
+          "value": 350.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영원의 함 효과 강화",
+          "displayValue": "+350%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16410,
+      "circle": 4,
+      "number": 10,
+      "x": 9,
+      "y": 6,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "E-R1",
+      "effects": [
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×4"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+10%"
+        }
+      ],
+      "grade": 1,
+      "sort": 511
+    },
+    {
+      "id": 16512,
+      "circle": 5,
+      "number": 12,
+      "x": 10,
+      "y": 6,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "E-R4",
+      "effects": [
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×10"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+15%"
+        }
+      ],
+      "grade": 1,
+      "sort": 514
+    },
+    {
+      "id": 16529,
+      "circle": 5,
+      "number": 29,
+      "x": 0,
+      "y": 7,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "D-L3",
+      "effects": [
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+2"
+        }
+      ],
+      "grade": 1,
+      "sort": 403
+    },
+    {
+      "id": 16423,
+      "circle": 4,
+      "number": 23,
+      "x": 1,
+      "y": 7,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "D-L2",
+      "effects": [
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+2"
+        }
+      ],
+      "grade": 1,
+      "sort": 402
+    },
+    {
+      "id": 16317,
+      "circle": 3,
+      "number": 17,
+      "x": 2,
+      "y": 7,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-17",
+      "effects": [
+        {
+          "type": "KeepField",
+          "typeCode": 401,
+          "targetId": 0,
+          "value": 15.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "필드 보존",
+          "displayValue": "+15"
+        },
+        {
+          "type": "SoulEnhanceMaxLevelUp",
+          "typeCode": 203,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "영혼 강화 최대 레벨",
+          "displayValue": "+2"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9033,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16211,
+      "circle": 2,
+      "number": 11,
+      "x": 3,
+      "y": 7,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-11",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "DStone",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 6,
+      "sort": 0
+    },
+    {
+      "id": 16210,
+      "circle": 2,
+      "number": 10,
+      "x": 4,
+      "y": 7,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-10",
+      "effects": [
+        {
+          "type": "BattleHp",
+          "typeCode": 370,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 생명력",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9039,
+          "value": 1000.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+1000%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16209,
+      "circle": 2,
+      "number": 9,
+      "x": 5,
+      "y": 7,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "2-09",
+      "effects": [
+        {
+          "type": "BlockHpDown",
+          "typeCode": 200,
+          "targetId": 0,
+          "value": -99.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "벽돌 내구도",
+          "displayValue": "-99%"
+        },
+        {
+          "type": "DivineBeastHpDown",
+          "typeCode": 204,
+          "targetId": 0,
+          "value": -90.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 생명력",
+          "displayValue": "-90%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16208,
+      "circle": 2,
+      "number": 8,
+      "x": 6,
+      "y": 7,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-08",
+      "effects": [
+        {
+          "type": "BattleAtk",
+          "typeCode": 371,
+          "targetId": 0,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 공격력",
+          "displayValue": "+500%"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9045,
+          "value": 500.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+500%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16207,
+      "circle": 2,
+      "number": 7,
+      "x": 7,
+      "y": 7,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "2-07",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "DStone",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 6,
+      "sort": 0
+    },
+    {
+      "id": 16309,
+      "circle": 3,
+      "number": 9,
+      "x": 8,
+      "y": 7,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "3-09",
+      "effects": [
+        {
+          "type": "ArtifactDrop",
+          "typeCode": 360,
+          "targetId": 0,
+          "value": 20.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "혼돈의 신전 아이템 추가 드랍",
+          "displayValue": "+20"
+        },
+        {
+          "type": "ChallengeWallBlockHpDown",
+          "typeCode": 500,
+          "targetId": 0,
+          "value": -75.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "영겁의 벽: 벽돌 내구도",
+          "displayValue": "-75%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16411,
+      "circle": 4,
+      "number": 11,
+      "x": 9,
+      "y": 7,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "E-R2",
+      "effects": [
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×4"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+10%"
+        }
+      ],
+      "grade": 1,
+      "sort": 512
+    },
+    {
+      "id": 16513,
+      "circle": 5,
+      "number": 13,
+      "x": 10,
+      "y": 7,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "E-R3",
+      "effects": [
+        {
+          "type": "CriDmg",
+          "typeCode": 51,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "치명타 대미지",
+          "displayValue": "×4"
+        },
+        {
+          "type": "AllWeaponSpd",
+          "typeCode": 31,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "무기 공격속도",
+          "displayValue": "+10%"
+        }
+      ],
+      "grade": 1,
+      "sort": 513
+    },
+    {
+      "id": 16528,
+      "circle": 5,
+      "number": 28,
+      "x": 0,
+      "y": 8,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "F-2",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 1.5,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×1.5"
+        }
+      ],
+      "grade": 1,
+      "sort": 602
+    },
+    {
+      "id": 16422,
+      "circle": 4,
+      "number": 22,
+      "x": 1,
+      "y": 8,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "F-1",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 1.5,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×1.5"
+        }
+      ],
+      "grade": 1,
+      "sort": 601
+    },
+    {
+      "id": 16316,
+      "circle": 3,
+      "number": 16,
+      "x": 2,
+      "y": 8,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "3-16",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16315,
+      "circle": 3,
+      "number": 15,
+      "x": 3,
+      "y": 8,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": false,
+      "name": "3-15",
+      "effects": [
+        {
+          "type": "KeepField",
+          "typeCode": 401,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "필드 보존",
+          "displayValue": "+10"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9030,
+          "value": 400.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+400%"
+        },
+        {
+          "type": "BattleHp",
+          "typeCode": 370,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 생명력",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "BattleAtk",
+          "typeCode": 371,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 공격력",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16314,
+      "circle": 3,
+      "number": 14,
+      "x": 4,
+      "y": 8,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-14",
+      "effects": [
+        {
+          "type": "KeepField",
+          "typeCode": 401,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "필드 보존",
+          "displayValue": "+10"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9048,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "BattleHp",
+          "typeCode": 370,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 생명력",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "BattleAtk",
+          "typeCode": 371,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "전투 공격력",
+          "displayValue": "+100%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16313,
+      "circle": 3,
+      "number": 13,
+      "x": 5,
+      "y": 8,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": false,
+      "expansion": false,
+      "name": "3-13",
+      "effects": [
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9054,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+300%"
+        },
+        {
+          "type": "EnhanceDivineBeast",
+          "typeCode": 382,
+          "targetId": 9057,
+          "value": 300.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "신수 능력 강화",
+          "displayValue": "+300%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16312,
+      "circle": 3,
+      "number": 12,
+      "x": 6,
+      "y": 8,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": true,
+      "expansion": false,
+      "name": "3-12",
+      "effects": [
+        {
+          "type": "GoldBrickChance",
+          "typeCode": 110,
+          "targetId": 0,
+          "value": 1.1,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "황금 벽돌 등장 빈도",
+          "displayValue": "×1.1"
+        },
+        {
+          "type": "RuneChance",
+          "typeCode": 112,
+          "targetId": 0,
+          "value": 1.1,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "룬 발견 확률",
+          "displayValue": "×1.1"
+        },
+        {
+          "type": "ForgeSpeed",
+          "typeCode": 330,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "제련 속도",
+          "displayValue": "+10%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16311,
+      "circle": 3,
+      "number": 11,
+      "x": 7,
+      "y": 8,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": false,
+      "name": "3-11",
+      "effects": [
+        {
+          "type": "MiningSpeed",
+          "typeCode": 310,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "광산 채굴 보상량",
+          "displayValue": "+50%"
+        },
+        {
+          "type": "ForgeSpeed",
+          "typeCode": 330,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "제련 속도",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 1,
+      "sort": 0
+    },
+    {
+      "id": 16310,
+      "circle": 3,
+      "number": 10,
+      "x": 8,
+      "y": 8,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": false,
+      "name": "3-10",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 200.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "과학 포인트 생산량",
+          "displayValue": "+200%"
+        },
+        {
+          "type": "Ether",
+          "typeCode": 340,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "에테르 생산량",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 3,
+      "sort": 0
+    },
+    {
+      "id": 16412,
+      "circle": 4,
+      "number": 12,
+      "x": 9,
+      "y": 8,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "H-7",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×4"
+        }
+      ],
+      "grade": 1,
+      "sort": 807
+    },
+    {
+      "id": 16514,
+      "circle": 5,
+      "number": 14,
+      "x": 10,
+      "y": 8,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "H-6",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×4"
+        }
+      ],
+      "grade": 1,
+      "sort": 806
+    },
+    {
+      "id": 16527,
+      "circle": 5,
+      "number": 27,
+      "x": 0,
+      "y": 9,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "F-3",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 1.5,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×1.5"
+        }
+      ],
+      "grade": 1,
+      "sort": 603
+    },
+    {
+      "id": 16421,
+      "circle": 4,
+      "number": 21,
+      "x": 1,
+      "y": 9,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "F-EX",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 7.5,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×7.5"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 699
+    },
+    {
+      "id": 16420,
+      "circle": 4,
+      "number": 20,
+      "x": 2,
+      "y": 9,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "F-7",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 3.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×3"
+        }
+      ],
+      "grade": 1,
+      "sort": 607
+    },
+    {
+      "id": 16419,
+      "circle": 4,
+      "number": 19,
+      "x": 3,
+      "y": 9,
+      "left": false,
+      "right": true,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "G-R2",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 1,
+      "sort": 712
+    },
+    {
+      "id": 16418,
+      "circle": 4,
+      "number": 18,
+      "x": 4,
+      "y": 9,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "G-R1",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 1,
+      "sort": 711
+    },
+    {
+      "id": 16417,
+      "circle": 4,
+      "number": 17,
+      "x": 5,
+      "y": 9,
+      "left": false,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "G-EX",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+100%"
+        },
+        {
+          "type": "RankSpecialBonusTime",
+          "typeCode": 601,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "랭크 스페셜 보너스 발동 시간 단축",
+          "displayValue": "+5"
+        }
+      ],
+      "grade": 6,
+      "sort": 799
+    },
+    {
+      "id": 16416,
+      "circle": 4,
+      "number": 16,
+      "x": 6,
+      "y": 9,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "G-L1",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 1,
+      "sort": 701
+    },
+    {
+      "id": 16415,
+      "circle": 4,
+      "number": 15,
+      "x": 7,
+      "y": 9,
+      "left": true,
+      "right": false,
+      "up": false,
+      "down": true,
+      "expansion": true,
+      "name": "G-L2",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 25.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+25%"
+        }
+      ],
+      "grade": 1,
+      "sort": 702
+    },
+    {
+      "id": 16414,
+      "circle": 4,
+      "number": 14,
+      "x": 8,
+      "y": 9,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "H-1",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×2"
+        }
+      ],
+      "grade": 1,
+      "sort": 801
+    },
+    {
+      "id": 16413,
+      "circle": 4,
+      "number": 13,
+      "x": 9,
+      "y": 9,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "H-EX",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 10.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×10"
+        },
+        {
+          "type": "RankPowerDown",
+          "typeCode": 202,
+          "targetId": 0,
+          "value": 100.0,
+          "valueType": "Divide",
+          "valueTypeCode": 4,
+          "label": "랭크업에 필요한 파워",
+          "displayValue": "÷100"
+        }
+      ],
+      "grade": 6,
+      "sort": 899
+    },
+    {
+      "id": 16515,
+      "circle": 5,
+      "number": 15,
+      "x": 10,
+      "y": 9,
+      "left": false,
+      "right": false,
+      "up": true,
+      "down": true,
+      "expansion": true,
+      "name": "H-5",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 4.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×4"
+        }
+      ],
+      "grade": 1,
+      "sort": 805
+    },
+    {
+      "id": 16526,
+      "circle": 5,
+      "number": 26,
+      "x": 0,
+      "y": 10,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "F-4",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 1.5,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×1.5"
+        }
+      ],
+      "grade": 1,
+      "sort": 604
+    },
+    {
+      "id": 16525,
+      "circle": 5,
+      "number": 25,
+      "x": 1,
+      "y": 10,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "F-5",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 3.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×3"
+        }
+      ],
+      "grade": 1,
+      "sort": 605
+    },
+    {
+      "id": 16524,
+      "circle": 5,
+      "number": 24,
+      "x": 2,
+      "y": 10,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "F-6",
+      "effects": [
+        {
+          "type": "DStone",
+          "typeCode": 350,
+          "targetId": 0,
+          "value": 3.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "DStone",
+          "displayValue": "×3"
+        }
+      ],
+      "grade": 1,
+      "sort": 606
+    },
+    {
+      "id": 16523,
+      "circle": 5,
+      "number": 23,
+      "x": 3,
+      "y": 10,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "G-R3",
+      "effects": [
+        {
+          "type": "RankSpecialBonusTime",
+          "typeCode": 601,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "랭크 스페셜 보너스 발동 시간 단축",
+          "displayValue": "+5"
+        }
+      ],
+      "grade": 1,
+      "sort": 713
+    },
+    {
+      "id": 16522,
+      "circle": 5,
+      "number": 22,
+      "x": 4,
+      "y": 10,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "G-R4",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+50%"
+        }
+      ],
+      "grade": 1,
+      "sort": 714
+    },
+    {
+      "id": 16521,
+      "circle": 5,
+      "number": 21,
+      "x": 5,
+      "y": 10,
+      "left": true,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "G-5",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+50%"
+        }
+      ],
+      "grade": 1,
+      "sort": 705
+    },
+    {
+      "id": 16520,
+      "circle": 5,
+      "number": 20,
+      "x": 6,
+      "y": 10,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "G-L4",
+      "effects": [
+        {
+          "type": "RankSpecialBonusUp",
+          "typeCode": 600,
+          "targetId": 0,
+          "value": 50.0,
+          "valueType": "Percent",
+          "valueTypeCode": 2,
+          "label": "랭크 스페셜 보너스 효과",
+          "displayValue": "+50%"
+        }
+      ],
+      "grade": 1,
+      "sort": 704
+    },
+    {
+      "id": 16519,
+      "circle": 5,
+      "number": 19,
+      "x": 7,
+      "y": 10,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "G-L3",
+      "effects": [
+        {
+          "type": "RankSpecialBonusTime",
+          "typeCode": 601,
+          "targetId": 0,
+          "value": 5.0,
+          "valueType": "Add",
+          "valueTypeCode": 1,
+          "label": "랭크 스페셜 보너스 발동 시간 단축",
+          "displayValue": "+5"
+        }
+      ],
+      "grade": 1,
+      "sort": 703
+    },
+    {
+      "id": 16518,
+      "circle": 5,
+      "number": 18,
+      "x": 8,
+      "y": 10,
+      "left": false,
+      "right": true,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "H-2",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×2"
+        }
+      ],
+      "grade": 1,
+      "sort": 802
+    },
+    {
+      "id": 16517,
+      "circle": 5,
+      "number": 17,
+      "x": 9,
+      "y": 10,
+      "left": true,
+      "right": true,
+      "up": false,
+      "down": false,
+      "expansion": true,
+      "name": "H-3",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×2"
+        }
+      ],
+      "grade": 1,
+      "sort": 803
+    },
+    {
+      "id": 16516,
+      "circle": 5,
+      "number": 16,
+      "x": 10,
+      "y": 10,
+      "left": true,
+      "right": false,
+      "up": true,
+      "down": false,
+      "expansion": true,
+      "name": "H-4",
+      "effects": [
+        {
+          "type": "SciencePoint",
+          "typeCode": 320,
+          "targetId": 0,
+          "value": 2.0,
+          "valueType": "Multiply",
+          "valueTypeCode": 3,
+          "label": "과학 포인트 생산량",
+          "displayValue": "×2"
+        }
+      ],
+      "grade": 1,
+      "sort": 804
+    }
+  ],
+  "milestones": [
+    {
+      "level": 1,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 2,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1500.0,
+      "label": "파워 획득량",
+      "displayValue": "+1500%"
+    },
+    {
+      "level": 3,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 3000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+3000%"
+    },
+    {
+      "level": 4,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 5,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 6,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 7,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 8,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 800.0,
+      "label": "무기 대미지",
+      "displayValue": "+800%"
+    },
+    {
+      "level": 9,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 10,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 11,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 12,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1500.0,
+      "label": "파워 획득량",
+      "displayValue": "+1500%"
+    },
+    {
+      "level": 13,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 3000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+3000%"
+    },
+    {
+      "level": 14,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 15,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 16,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 17,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 18,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 800.0,
+      "label": "무기 대미지",
+      "displayValue": "+800%"
+    },
+    {
+      "level": 19,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 20,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 21,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 22,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1500.0,
+      "label": "파워 획득량",
+      "displayValue": "+1500%"
+    },
+    {
+      "level": 23,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 3000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+3000%"
+    },
+    {
+      "level": 24,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 25,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 26,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 27,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 28,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 800.0,
+      "label": "무기 대미지",
+      "displayValue": "+800%"
+    },
+    {
+      "level": 29,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 30,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 31,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 32,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1500.0,
+      "label": "파워 획득량",
+      "displayValue": "+1500%"
+    },
+    {
+      "level": 33,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 3000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+3000%"
+    },
+    {
+      "level": 34,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 35,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 36,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "골드 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 37,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 38,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 800.0,
+      "label": "무기 대미지",
+      "displayValue": "+800%"
+    },
+    {
+      "level": 39,
+      "type": "RankPowerDown",
+      "typeCode": 202,
+      "valueType": "Divide",
+      "valueTypeCode": 4,
+      "value": 100.0,
+      "label": "랭크업에 필요한 파워",
+      "displayValue": "÷100"
+    },
+    {
+      "level": 40,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 200.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+200%"
+    },
+    {
+      "level": 41,
+      "type": "SoulEnhanceMaxLevelUp",
+      "typeCode": 203,
+      "valueType": "Add",
+      "valueTypeCode": 1,
+      "value": 2.0,
+      "label": "영혼 강화 최대 레벨",
+      "displayValue": "+2"
+    },
+    {
+      "level": 42,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 300.0,
+      "label": "골드 획득량",
+      "displayValue": "+300%"
+    },
+    {
+      "level": 43,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 500.0,
+      "label": "파워 획득량",
+      "displayValue": "+500%"
+    },
+    {
+      "level": 44,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 45,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 300.0,
+      "label": "골드 획득량",
+      "displayValue": "+300%"
+    },
+    {
+      "level": 46,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 47,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 48,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 250.0,
+      "label": "무기 대미지",
+      "displayValue": "+250%"
+    },
+    {
+      "level": 49,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 50,
+      "type": "BattleStat",
+      "typeCode": 372,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "BattleStat",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 51,
+      "type": "SoulEnhanceMaxLevelUp",
+      "typeCode": 203,
+      "valueType": "Add",
+      "valueTypeCode": 1,
+      "value": 2.0,
+      "label": "영혼 강화 최대 레벨",
+      "displayValue": "+2"
+    },
+    {
+      "level": 52,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 300.0,
+      "label": "골드 획득량",
+      "displayValue": "+300%"
+    },
+    {
+      "level": 53,
+      "type": "Power",
+      "typeCode": 2,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 500.0,
+      "label": "파워 획득량",
+      "displayValue": "+500%"
+    },
+    {
+      "level": 54,
+      "type": "SciencePoint",
+      "typeCode": 320,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "과학 포인트 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 55,
+      "type": "Gold",
+      "typeCode": 1,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 300.0,
+      "label": "골드 획득량",
+      "displayValue": "+300%"
+    },
+    {
+      "level": 56,
+      "type": "PrestigeBonus",
+      "typeCode": 300,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "영혼 획득량",
+      "displayValue": "+1000%"
+    },
+    {
+      "level": 57,
+      "type": "QuantumPoint",
+      "typeCode": 530,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "양자 포인트 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 58,
+      "type": "AllWeaponDmg",
+      "typeCode": 30,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 250.0,
+      "label": "무기 대미지",
+      "displayValue": "+250%"
+    },
+    {
+      "level": 59,
+      "type": "Ether",
+      "typeCode": 340,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 100.0,
+      "label": "에테르 생산량",
+      "displayValue": "+100%"
+    },
+    {
+      "level": 60,
+      "type": "BattleStat",
+      "typeCode": 372,
+      "valueType": "Percent",
+      "valueTypeCode": 2,
+      "value": 1000.0,
+      "label": "BattleStat",
+      "displayValue": "+1000%"
+    }
+  ]
+}

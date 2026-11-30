@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "test:dimension-tech": "node --test tests/dimension-tech/*.test.mjs",
     "test:server": "node --test server/content-diff.test.mjs server/official-update-monitor.test.mjs api/check-official-updates.test.mjs"
   },
   "dependencies": {
