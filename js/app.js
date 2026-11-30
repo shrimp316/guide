@@ -17,6 +17,7 @@ const SEARCH_ITEMS = [
   { name:'제련 계산기', desc:'재화별 제련 비용 계산', type:'계산기', page:'calc-forge' },
   { name:'신수 계산기', desc:'신수 각성 및 폭주 비용 계산', type:'계산기', page:'calc-beast-cal' },
   { name:'차원탐사 기댓값', desc:'차원탐사 기댓값 계산', type:'계산기', page:'calc-dimension-ev' },
+  { name:'차원 기술 계산기', desc:'Dimensional Tech 프리셋 제작·투자 배정·다이브 추천', type:'계산기', externalUrl:'https://dimension.hjuns.com/' },
   { name:'신세계 계산기', desc:'신세계 종료시간 및 필요 다이아 계산', type:'계산기', page:'calc-new-world' },
   { name:'진리의 길', desc:'진리 최적 경로 찾기', type:'도구', page:'tool-path' },
   { name:'진리의 나무', desc:'세팅 프리셋 및 누적 효과', type:'도구', page:'tool-tree' },
@@ -278,10 +279,10 @@ function renderSearchResults(query) {
     list.innerHTML = '<p class="dashboard-empty">일치하는 가이드나 도구가 없습니다. 다른 검색어를 입력해 주세요.</p>';
     return;
   }
-  list.innerHTML = matches.map(item => `<button class="search-result" type="button" data-page="${escHtml(item.page)}">
+  list.innerHTML = matches.map(item => `<button class="search-result" type="button" ${item.externalUrl ? `data-external-url="${escHtml(item.externalUrl)}" aria-label="${escHtml(item.name)} (새 탭)"` : `data-page="${escHtml(item.page)}"`}>
     <span class="search-result-type">${escHtml(item.type)}</span>
     <span><strong>${escHtml(item.name)}</strong><small>${escHtml(item.desc)}</small></span>
-    <span aria-hidden="true">→</span>
+    <span aria-hidden="true">${item.externalUrl ? '↗' : '→'}</span>
   </button>`).join('');
 }
 
@@ -406,7 +407,7 @@ function bindEvents() {
     const pageTarget = event.target.closest('[data-page]');
     if (pageTarget) return navigate(pageTarget.dataset.page);
     const externalTarget = event.target.closest('[data-external-url]');
-    if (externalTarget) return window.open(externalTarget.dataset.externalUrl, '_blank');
+    if (externalTarget) return window.open(externalTarget.dataset.externalUrl, '_blank', 'noopener,noreferrer');
     const modalClose = event.target.closest('[data-modal-close]');
     if (modalClose) return closeAccessibleModal(modalClose.dataset.modalClose);
     if (event.target.closest('[data-inapp-close]')) return document.getElementById('inappBanner').classList.remove('show');
@@ -531,3 +532,4 @@ async function bootstrap() {
 }
 
 bootstrap();
+
