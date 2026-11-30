@@ -5,11 +5,14 @@ const LEASE_MS = 90_000;
 const AUTH_URL = 'https://player-auth.services.api.unity.com/v1/authentication/';
 const EVENTS_URL = 'https://api.seasoninggames.services/events?platform=android';
 const AUTH_HEADERS = { ProjectId: 'c3c279f2-ba72-4d2a-afdb-711a5ea52736', UnityEnvironment: 'production', 'Content-Type': 'application/json' };
+const CACHE_SCHEMA = 2;
+const integerValue = value => typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
 
 export function normalizeEvents(rows) {
   if (!Array.isArray(rows)) throw new Error('invalid-events');
   return rows.filter(row => row.category === 'NEW_WORLD').map(row => {
-    const { Number: number, Seed: seed } = row.configData || {};
+    // The live API encodes configData values as decimal strings.
+    const number = integerValue(row.configData?.Number), seed = integerValue(row.configData?.Seed);
     const start = Date.parse(row.startAt), end = Date.parse(row.endAt);
     if (!Number.isInteger(number) || number < 1 || number > 0x7fffffff
         || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff
@@ -100,8 +103,8 @@ export async function getPioneersEvents() {
     const store = {
       claim: (now, leaseId, leaseMs) => db.runTransaction(async tx => {
         const state = (await tx.get(ref)).data() || {};
-        if (state.leaseUntil > now || state.nextAttemptAt > now) return { acquired: false, state };
-        tx.set(ref, { leaseId, leaseUntil: now + leaseMs, nextAttemptAt: now + REFRESH_MS }, { merge: true });
+        if (state.leaseUntil > now || (state.schemaVersion === CACHE_SCHEMA && state.nextAttemptAt > now)) return { acquired: false, state };
+        tx.set(ref, { schemaVersion: CACHE_SCHEMA, leaseId, leaseUntil: now + leaseMs, nextAttemptAt: now + REFRESH_MS }, { merge: true });
         return { acquired: true, state };
       }),
       update: (leaseId, patch) => db.runTransaction(async tx => {

@@ -5,7 +5,7 @@ import { createEventService, normalizeEvents, seal, unseal, REFRESH_MS } from '.
 import { currentSeason, eventStatus, generateMaps } from '../../calc/pioneers/model.js';
 
 const seedEvent = JSON.parse(readFileSync(new URL('../../calc/pioneers/fallback.json',import.meta.url))).events[0];
-const row = e => ({category:'NEW_WORLD',eventKey:e.eventKey,startAt:e.startAt,endAt:e.endAt,configData:{Number:e.Number,Seed:e.Seed}});
+const row = e => ({category:'NEW_WORLD',eventKey:e.eventKey,startAt:e.startAt,endAt:e.endAt,configData:{Number:String(e.Number),Seed:String(e.Seed)}});
 function harness(initial={}) {
   let now=Date.parse('2026-11-30T00:00:00Z'),state=structuredClone(initial), calls=[],fail=false,rows=[row(seedEvent)];
   const store={
@@ -28,7 +28,8 @@ function harness(initial={}) {
 test('normalization accepts seed zero, canonicalizes dates and rejects invalid game inputs',()=>{
   assert.equal(normalizeEvents([row({...seedEvent,Seed:0})])[0].Seed,0);
   assert.deepEqual(normalizeEvents([{category:'OTHER'}]),[]);
-  for(const seed of [-1,2**32,'12',NaN]) assert.throws(()=>normalizeEvents([row({...seedEvent,Seed:seed})]));
+  for(const seed of [-1,2**32,'12abc',NaN,'',null,'1.2']) assert.throws(()=>normalizeEvents([row({...seedEvent,Seed:seed})]));
+  assert.equal(normalizeEvents([row({...seedEvent,Seed:'12'})])[0].Seed,12);
   assert.throws(()=>normalizeEvents([row({...seedEvent,endAt:seedEvent.startAt})]));
   assert.equal(normalizeEvents([row({...seedEvent,startAt:'2026-11-28T15:00:00Z'})])[0].startAt,seedEvent.startAt);
 });
