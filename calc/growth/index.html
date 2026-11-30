@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>성장 효율 계산기 (임시) · 벽돌주식회사</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><div><p class="eyebrow">BRICK INC. / GROWTH LAB</p><h1>성장 효율 계산기</h1><p>커뮤니티 ID로 스펙을 불러와, 제련 시간 대비 파워 배율과 다음 투자 순서를 비교하세요.</p></div><span class="badge">임시 · 스펙 자동 조회</span></header>
+  <section class="panel lookup-panel" aria-labelledby="lookup-title">
+    <h2 id="lookup-title">커뮤니티 ID로 불러오기</h2>
+    <form id="lookup-form" class="lookup-form">
+      <label>커뮤니티 ID<input id="community-id" name="communityId" required minlength="6" maxlength="6" pattern="[A-Za-z0-9]{6}" placeholder="영문·숫자 6자리" autocomplete="off" spellcheck="false" autocapitalize="characters"></label>
+      <button id="lookup-button" type="submit" class="primary">스펙 불러오기 <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="fine">게임 프로필의 커뮤니티 ID를 입력하세요. 비공개 통계는 불러올 수 없습니다.</p>
+    <p id="lookup-status" role="status" aria-live="polite">ID를 입력하면 서버에서 통계를 가져옵니다.</p>
+  </section>
+  <section id="account" class="panel account-panel" aria-labelledby="account-name" hidden>
+    <div class="section-head"><div><p class="eyebrow">CONNECTED PROFILE</p><h2 id="account-name"></h2><p id="account-id" class="fine"></p></div><button id="export-snapshot" class="secondary" type="button">통계 JSON 저장</button></div>
+    <div class="freshness"><p id="snapshot-time"></p><p id="retrieved-time" class="fine"></p></div>
+    <div id="coverage" class="coverage"></div>
+    <p class="fine">아래 값은 표시된 갱신 시각의 공개 통계입니다. 최고 기록이 포함되며, 현재 장착·프리셋·시간당 수급량을 모두 나타내지는 않습니다.</p>
+  </section>
+  <div id="snapshot-view" hidden>
+    <section id="content-progress" class="panel" aria-labelledby="unlock-title" hidden>
+      <div class="section-head"><div><p class="eyebrow">CONTENT PROGRESS</p><h2 id="unlock-title">콘텐츠 해금 지도</h2></div><span id="unlock-count" class="small-label"></span></div>
+      <p class="fine">콘텐츠와 확장 단계별 기록을 확인된 선행 조건과 대조합니다. ‘확인 필요’는 미해금이라는 뜻이 아니며, 조건 충족만으로 해금 완료를 단정하지 않습니다.</p>
+      <div class="grid two"><label>해금 상태<select id="unlock-filter" aria-label="해금 상태"><option value="next">미해금·확인 필요</option><option value="all">전체 콘텐츠</option><option value="unlocked">해금 완료</option></select></label><label>콘텐츠 검색<input id="unlock-search" type="search" aria-label="콘텐츠 검색" placeholder="콘텐츠 이름 또는 해금 키"></label></div>
+      <div id="unlock-cards" class="unlock-cards" aria-live="polite"></div>
+    </section>
+    <section id="growth-panel" class="panel growth-panel" aria-labelledby="growth-title" hidden>
+      <div class="section-head"><div><p class="eyebrow">NEXT INVESTMENT</p><h2 id="growth-title">해금과 큰 상승을 잇는 성장 경로</h2></div><div class="growth-actions"><button id="growth-refresh" class="secondary" type="button">최신 스펙으로 다시 추천</button><button id="growth-export" class="secondary" type="button" disabled>추천 경로 저장</button></div></div>
+      <p>새 목표를 여는 투자와 큰 폭의 스펙 상승을 구분합니다. 선행 준비부터 보상 획득까지 비교하고, 각 투자를 적용한 뒤 다음 순위를 다시 계산합니다.</p>
+      <div class="grid four growth-controls">
+        <label>목표 보너스<select id="growth-objective" aria-label="목표 보너스"></select></label>
+        <label>기본 제련 시간 예산<select id="growth-budget" aria-label="기본 제련 시간 예산"><option value="0">제한 없이 비교</option><option value="24">24시간</option><option value="72">3일</option><option value="168">7일</option><option value="720">30일</option></select></label>
+        <label>추천 묶음 수<select id="growth-steps" aria-label="추천 묶음 수"><option value="3">3묶음</option><option value="6" selected>6묶음</option><option value="10">10묶음</option></select></label>
+        <label>큰 상승 기준<select id="growth-spike" aria-label="큰 상승 기준"><option value="2">2배 이상</option><option value="10" selected>10배 이상</option><option value="100">100배 이상</option></select></label>
+      </div>
+      <p id="growth-status" class="fine" role="status" aria-live="polite"></p>
+      <p id="growth-coverage" class="fine"></p>
+      <p id="growth-model-note" class="fine"></p>
+      <p class="growth-assumptions">기초 재료가 충분하다는 조건의 기본 제련 작업량입니다. 속도·축복·병렬 슬롯 보정 전이며 실제 대기 시간이 아닙니다. 각성은 현재 게이지를 알 수 없어 최대 소모 기준으로 비교합니다.</p>
+      <div class="opportunity-grid">
+        <section class="opportunity"><h3>지금 진행</h3><p class="fine">선행 투자 없이 비교 가능한 상위 후보입니다. 재료 보유 여부는 별도입니다.</p><div id="opportunity-ready"></div></section>
+        <section class="opportunity"><h3>다음 해금 목표</h3><p class="fine">강화 단계·제작 조건을 열고 보상까지 가는 경로입니다.</p><div id="opportunity-unlock"></div></section>
+        <section class="opportunity"><h3>큰 상승 구간</h3><p class="fine">상승폭 기준입니다. 비용 대비 효율 순위와 다를 수 있습니다.</p><div id="opportunity-spikes"></div></section>
+        <section class="opportunity"><h3>나중에 진행</h3><p class="fine">예산을 넘거나 현재 우선순위가 낮은 후보입니다.</p><div id="opportunity-later"></div></section>
+      </div>
+      <p class="fine">한 투자가 해금과 큰 상승에 동시에 해당할 수 있습니다. ‘큰 상승 기준’은 분류만 바꾸며 효율 순위는 바꾸지 않습니다.</p>
+      <section id="parallel-section" class="opportunity" hidden><h3>제련 외 재화 투자</h3><p class="fine">다음 한 단계의 비용과 효과입니다. 재화 수급 시간을 알 수 없어 제련 효율 순위에는 섞지 않습니다.</p><div id="opportunity-parallel"></div></section>
+      <section id="training-section" class="opportunity" hidden><h3>이후 획득량을 늘리는 투자</h3><p class="fine">앞으로 콘텐츠를 진행할 때 받는 보상 변화입니다. 현재 스펙의 즉시 상승 배율과 별도로 비교하세요.</p><div id="training-opportunities"></div></section>
+      <details id="blocked-targets-section"><summary>조건·비용 확인이 필요한 목표</summary><div id="blocked-targets"></div></details>
+      <h3 class="route-title">추천 진행 순서</h3><p class="fine">한 묶음 안에서는 선행 준비 → 해금 조건 충족 → 보상 획득 순서로 진행합니다. 실제 완료 후 위의 다시 추천 버튼으로 최신 통계를 불러오세요.</p>
+      <div id="growth-summary" class="growth-summary"></div>
+      <p id="growth-empty" class="empty" hidden></p><ol id="growth-route" class="growth-route"></ol>
+      <div id="growth-materials" class="growth-materials"></div>
+      <details><summary>지금 시점의 다른 투자 후보</summary><div id="growth-alternatives"></div></details>
+      <details><summary>추천 범위와 계산 조건</summary>
+        <div id="growth-scope"></div>
+        <div id="growth-model-details"></div>
+        <p class="fine">계산에 연결된 콘텐츠 안에서 비교합니다. 전체 게임의 최적 순위를 의미하지 않으며 실제 파워·클리어 시간과 다를 수 있습니다.</p>
+        <p class="fine">시간은 제련 속도 보너스를 적용하기 전의 기본 작업 시간 합계입니다. 기초 재료가 충분하고 완제품 재고는 0인 조건에서, 해금된 반복 제작식의 단일 배치와 대량·소량 혼합 조합을 비교합니다. 실제 재료 파밍 시간, 동시 제작 슬롯, 강화 실행 시간은 포함하지 않습니다.</p>
+        <p class="fine">제작 단위 올림과 경로 안에서 생긴 잔여 재료를 반영하며, 확인된 선행 투자의 비용도 합산합니다. 아직 비용을 모르는 해금은 효율 순위에 넣지 않습니다. 제한된 목표·선행 경로를 비교하는 순차 추천이며 전역 최적해를 보장하지 않습니다.</p>
+        <p class="fine">효율 = log₁₀(목표 보너스의 강화 후/전 배율) ÷ 기본 제련 시간. 서로 다른 목표 보너스는 별도로 비교합니다.</p>
+      </details>
+      <details><summary>제외·보류한 항목</summary><ul id="growth-excluded" class="fine"></ul></details>
+    </section>
+    <section class="panel" aria-labelledby="currencies-title"><div class="section-head"><h2 id="currencies-title">보유 재화</h2><span class="small-label">통계 시점 기준</span></div><div id="currency-cards" class="currency-cards"></div>
+      <details><summary>재화 전체 보기</summary><div id="currency-table" class="table-wrap"></div></details>
+    </section>
+    <section class="panel" aria-labelledby="groups-title"><div class="section-head"><h2 id="groups-title">육성 항목</h2><span id="group-count" class="fine"></span></div>
+      <div class="grid two"><label>분야<select id="group-select"></select></label><label>항목 검색<input id="item-search" type="search" placeholder="이름 또는 항목 ID" autocomplete="off"></label></div>
+      <p id="group-note" class="fine"></p><div id="group-table" class="table-wrap"></div>
+    </section>
+    <section class="panel"><details><summary>진행 기록 <span id="record-count"></span></summary><div id="record-table" class="table-wrap"></div></details></section>
+    <section class="panel"><details><summary>보너스 <span id="bonus-count"></span></summary><p class="fine">서버가 제공한 보너스 원값입니다. 항목별 단위를 검증하기 전까지 배율·퍼센트로 단정하지 않습니다. 임시 효과는 빠질 수 있습니다.</p><div id="bonus-table" class="table-wrap"></div></details></section>
+    <section class="panel"><details><summary>해금 및 확장 정보</summary><p class="fine">서버의 해금·확장 키를 그대로 표시합니다.</p><div id="unlock-list" class="key-list"></div></details></section>
+  </div>
+  <section id="empty-state" class="empty-state"><div class="empty-icon" aria-hidden="true">▦</div><h2>스펙을 직접 옮겨 적지 않아도 됩니다.</h2><p>커뮤니티 ID를 입력하고 재화, 강화 항목, 진행 기록을 불러오세요.</p></section>
+  <footer><p>게임 통계는 실시간 값과 다를 수 있습니다. <a href="https://www.seasoninggames.com/post/2-7-update-patch-note" target="_blank" rel="noopener noreferrer">공식 통계 안내 ↗</a></p></footer>
+</main>
+</body>
+</html>

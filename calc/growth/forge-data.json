@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "installed-apk-flatbuffer",
+    "masterSha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "masterAsset": "assets/bin/Data/d5ec85c8acb12e64fa313da283e3e1da",
+    "recipeVectorVtable": 334,
+    "sourceVectorVtable": 336,
+    "selectionRule": "recipeId >= 200; native UserData.SelectForgeRecipe 0x3b50320 and Forge 0x3b50694",
+    "timeBasis": "unmodified base forge seconds; no speed/luck/clock/parallel slot adjustments"
+  },
+  "materials": {
+    "103:0": {
+      "name": "마법서",
+      "type": 103,
+      "itemId": 0,
+      "textKey": "spell_book"
+    },
+    "14:0": {
+      "name": "룬",
+      "type": 14,
+      "itemId": 0,
+      "textKey": "rune"
+    },
+    "401:0:item_rare": {
+      "name": "희귀 부스트 아이템 상자",
+      "type": 401,
+      "itemId": 0,
+      "textKey": "name_gacha_item_rare"
+    },
+    "401:0:item_heroic": {
+      "name": "영웅 부스트 아이템 상자",
+      "type": 401,
+      "itemId": 0,
+      "textKey": "name_gacha_item_heroic"
+    },
+    "20:0": {
+      "name": "마법시계",
+      "type": 20,
+      "itemId": 0,
+      "textKey": "magic_clock"
+    },
+    "10:0": {
+      "name": "부스터 포인트",
+      "type": 10,
+      "itemId": 0,
+      "textKey": "booster_point"
+    },
+    "107:0": {
+      "name": "에테르",
+      "type": 107,
+      "itemId": 0,
+      "textKey": "ether"
+    },
+    "20:1": {
+      "name": "황금 마법시계",
+      "type": 20,
+      "itemId": 1,
+      "textKey": "magic_clock_gold"
+    },
+    "16:0": {
+      "name": "축복의 정수",
+      "type": 16,
+      "itemId": 0,
+      "textKey": "blessing"
+    },
+    "17:0": {
+      "name": "각성의 돌",
+      "type": 17,
+      "itemId": 0,
+      "textKey": "ex_star"
+    },
+    "21:0": {
+      "name": "지도",
+      "type": 21,
+      "itemId": 0,
+      "textKey": "map"
+    },
+    "21:1": {
+      "name": "황금 지도",
+      "type": 21,
+      "itemId": 1,
+      "textKey": "map_gold"
+    },
+    "31:0": {
+      "name": "두루마리",
+      "type": 31,
+      "itemId": 0,
+      "textKey": "scroll"
+    },
+    "31:1": {
+      "name": "황금 두루마리",
+      "type": 31,
+      "itemId": 1,
+      "textKey": "scroll_gold"
+    },
+    "114:0": {
+      "name": "프리즘 스톤",
+      "type": 114,
+      "itemId": 0,
+      "textKey": "prism_stone"
+    },
+    "109:0": {
+      "name": "프리즘 결정",
+      "type": 109,
+      "itemId": 0,
+      "textKey": "prism_crystal"
+    },
+    "28:0": {
+      "name": "프리즘 소환 티켓",
+      "type": 28,
+      "itemId": 0,
+      "textKey": "prism_ticket"
+    },
+    "104:2": {
+      "name": "104:2",
+      "type": 104,
+      "itemId": 2,
+      "textKey": null
+    },
+    "129:0": {
+      "name": "프리즘 큐브",
+      "type": 129,
+      "itemId": 0,
+      "textKey": "prism_cube"
+    },
+    "22:0": {
+      "name": "파멸의 조각",
+      "type": 22,
+      "itemId": 0,
+      "textKey": "ruin_shard"
+    },
+    "23:0": {
+      "name": "파멸의 돌",
+      "type": 23,
+      "itemId": 0,
+      "textKey": "ruin_stone"
+    },
+    "26:0": {
+      "name": "차원 파편",
+      "type": 26,
+      "itemId": 0,
+      "textKey": "d_shard"
+    },
+    "30:0": {
+      "name": "차원 스타",
+      "type": 30,
+      "itemId": 0,
+      "textKey": "d_star"
+    },
+    "137:0": {
+      "name": "붕괴 파편",
+      "type": 137,
+      "itemId": 0,
+      "textKey": "collapse_shard"
+    },
+    "133:0": {
+      "name": "붕괴석",
+      "type": 133,
+      "itemId": 0,
+      "textKey": "collapse_stone"
+    }
+  },
+  "recipes": [
+    {
+      "id": 201,
+      "name": "마법서",
+      "output": {
+        "key": "103:0",
+        "count": 50
+      },
+      "inputs": {
+        "14:0": 1000
+      },
+      "seconds": 54000,
+      "unlockLevel": 1,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 202,
+      "name": "마법서",
+      "output": {
+        "key": "103:0",
+        "count": 250
+      },
+      "inputs": {
+        "14:0": 5000
+      },
+      "seconds": 162000,
+      "unlockLevel": 5,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 203,
+      "name": "마법서",
+      "output": {
+        "key": "103:0",
+        "count": 750
+      },
+      "inputs": {
+        "14:0": 25000
+      },
+      "seconds": 324000,
+      "unlockLevel": 15,
+      "unique": true,
+      "deterministic": false
+    },
+    {
+      "id": 210,
+      "name": "희귀 부스트 아이템 상자",
+      "output": {
+        "key": "401:0:item_rare",
+        "count": 1
+      },
+      "inputs": {
+        "14:0": 1000
+      },
+      "seconds": 43200,
+      "unlockLevel": 1,
+      "unique": false,
+      "deterministic": false
+    },
+    {
+      "id": 220,
+      "name": "영웅 부스트 아이템 상자",
+      "output": {
+        "key": "401:0:item_heroic",
+        "count": 1
+      },
+      "inputs": {
+        "14:0": 2000
+      },
+      "seconds": 86400,
+      "unlockLevel": 3,
+      "unique": false,
+      "deterministic": false
+    },
+    {
+      "id": 250,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 3
+      },
+      "inputs": {
+        "10:0": 200
+      },
+      "seconds": 28800,
+      "unlockLevel": 2,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 251,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 3
+      },
+      "inputs": {
+        "107:0": 100,
+        "103:0": 150
+      },
+      "seconds": 28800,
+      "unlockLevel": 2,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 252,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 15
+      },
+      "inputs": {
+        "10:0": 1000
+      },
+      "seconds": 86400,
+      "unlockLevel": 6,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 253,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 15
+      },
+      "inputs": {
+        "107:0": 500,
+        "103:0": 750
+      },
+      "seconds": 86400,
+      "unlockLevel": 6,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 255,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 45
+      },
+      "inputs": {
+        "10:0": 3000
+      },
+      "seconds": 172800,
+      "unlockLevel": 17,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 256,
+      "name": "마법시계",
+      "output": {
+        "key": "20:0",
+        "count": 45
+      },
+      "inputs": {
+        "107:0": 1500,
+        "103:0": 2250
+      },
+      "seconds": 172800,
+      "unlockLevel": 17,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 254,
+      "name": "황금 마법시계",
+      "output": {
+        "key": "20:1",
+        "count": 1
+      },
+      "inputs": {
+        "20:0": 20,
+        "103:0": 150
+      },
+      "seconds": 86400,
+      "unlockLevel": 5,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 257,
+      "name": "황금 마법시계",
+      "output": {
+        "key": "20:1",
+        "count": 5
+      },
+      "inputs": {
+        "20:0": 100,
+        "103:0": 750
+      },
+      "seconds": 259200,
+      "unlockLevel": 17,
+      "unique": true,
+      "deterministic": false
+    },
+    {
+      "id": 230,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 1
+      },
+      "inputs": {
+        "107:0": 250,
+        "103:0": 150
+      },
+      "seconds": 28800,
+      "unlockLevel": 3,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 231,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 1
+      },
+      "inputs": {
+        "10:0": 250
+      },
+      "seconds": 28800,
+      "unlockLevel": 3,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 232,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 5
+      },
+      "inputs": {
+        "107:0": 1250,
+        "103:0": 750
+      },
+      "seconds": 86400,
+      "unlockLevel": 7,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 233,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 5
+      },
+      "inputs": {
+        "10:0": 1250
+      },
+      "seconds": 86400,
+      "unlockLevel": 7,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 234,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 15
+      },
+      "inputs": {
+        "107:0": 3750,
+        "103:0": 2250
+      },
+      "seconds": 172800,
+      "unlockLevel": 18,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 235,
+      "name": "축복의 정수",
+      "output": {
+        "key": "16:0",
+        "count": 15
+      },
+      "inputs": {
+        "10:0": 3750
+      },
+      "seconds": 172800,
+      "unlockLevel": 18,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 240,
+      "name": "각성의 돌",
+      "output": {
+        "key": "17:0",
+        "count": 1
+      },
+      "inputs": {
+        "107:0": 1000,
+        "16:0": 3,
+        "103:0": 250
+      },
+      "seconds": 57600,
+      "unlockLevel": 6,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 241,
+      "name": "각성의 돌",
+      "output": {
+        "key": "17:0",
+        "count": 5
+      },
+      "inputs": {
+        "107:0": 5000,
+        "16:0": 15,
+        "103:0": 1250
+      },
+      "seconds": 172800,
+      "unlockLevel": 9,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 242,
+      "name": "각성의 돌",
+      "output": {
+        "key": "17:0",
+        "count": 15
+      },
+      "inputs": {
+        "107:0": 15000,
+        "16:0": 45,
+        "103:0": 3750
+      },
+      "seconds": 345600,
+      "unlockLevel": 19,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 260,
+      "name": "지도",
+      "output": {
+        "key": "21:0",
+        "count": 5
+      },
+      "inputs": {
+        "14:0": 1500,
+        "103:0": 100
+      },
+      "seconds": 36000,
+      "unlockLevel": 10,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 261,
+      "name": "지도",
+      "output": {
+        "key": "21:0",
+        "count": 25
+      },
+      "inputs": {
+        "14:0": 7500,
+        "103:0": 500
+      },
+      "seconds": 108000,
+      "unlockLevel": 12,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 263,
+      "name": "지도",
+      "output": {
+        "key": "21:0",
+        "count": 75
+      },
+      "inputs": {
+        "14:0": 22500,
+        "103:0": 1500
+      },
+      "seconds": 216000,
+      "unlockLevel": 20,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 262,
+      "name": "황금 지도",
+      "output": {
+        "key": "21:1",
+        "count": 1
+      },
+      "inputs": {
+        "21:0": 5,
+        "16:0": 5,
+        "103:0": 750
+      },
+      "seconds": 108000,
+      "unlockLevel": 10,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 264,
+      "name": "황금 지도",
+      "output": {
+        "key": "21:1",
+        "count": 5
+      },
+      "inputs": {
+        "21:0": 25,
+        "16:0": 25,
+        "103:0": 3750
+      },
+      "seconds": 324000,
+      "unlockLevel": 20,
+      "unique": true,
+      "deterministic": false
+    },
+    {
+      "id": 320,
+      "name": "두루마리",
+      "output": {
+        "key": "31:0",
+        "count": 3
+      },
+      "inputs": {
+        "21:0": 3,
+        "103:0": 300
+      },
+      "seconds": 64800,
+      "unlockLevel": 17,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 321,
+      "name": "두루마리",
+      "output": {
+        "key": "31:0",
+        "count": 15
+      },
+      "inputs": {
+        "21:0": 15,
+        "103:0": 1500
+      },
+      "seconds": 194400,
+      "unlockLevel": 19,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 322,
+      "name": "두루마리",
+      "output": {
+        "key": "31:0",
+        "count": 45
+      },
+      "inputs": {
+        "21:0": 45,
+        "103:0": 4500
+      },
+      "seconds": 388800,
+      "unlockLevel": 24,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 323,
+      "name": "황금 두루마리",
+      "output": {
+        "key": "31:1",
+        "count": 1
+      },
+      "inputs": {
+        "31:0": 1,
+        "16:0": 5,
+        "103:0": 1500
+      },
+      "seconds": 144000,
+      "unlockLevel": 17,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 324,
+      "name": "황금 두루마리",
+      "output": {
+        "key": "31:1",
+        "count": 5
+      },
+      "inputs": {
+        "31:0": 5,
+        "16:0": 25,
+        "103:0": 7500
+      },
+      "seconds": 432000,
+      "unlockLevel": 24,
+      "unique": true,
+      "deterministic": false
+    },
+    {
+      "id": 290,
+      "name": "프리즘 스톤",
+      "output": {
+        "key": "114:0",
+        "count": 1
+      },
+      "inputs": {
+        "109:0": 1000,
+        "16:0": 3,
+        "17:0": 2
+      },
+      "seconds": 144000,
+      "unlockLevel": 13,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 291,
+      "name": "프리즘 스톤",
+      "output": {
+        "key": "114:0",
+        "count": 5
+      },
+      "inputs": {
+        "109:0": 5000,
+        "16:0": 15,
+        "17:0": 10
+      },
+      "seconds": 432000,
+      "unlockLevel": 15,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 292,
+      "name": "프리즘 스톤",
+      "output": {
+        "key": "114:0",
+        "count": 15
+      },
+      "inputs": {
+        "109:0": 15000,
+        "16:0": 45,
+        "17:0": 30
+      },
+      "seconds": 864000,
+      "unlockLevel": 22,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 300,
+      "name": "프리즘 소환 티켓",
+      "output": {
+        "key": "28:0",
+        "count": 3
+      },
+      "inputs": {
+        "104:2": 1,
+        "114:0": 1
+      },
+      "seconds": 432000,
+      "unlockLevel": 15,
+      "unique": true,
+      "deterministic": false
+    },
+    {
+      "id": 330,
+      "name": "프리즘 큐브",
+      "output": {
+        "key": "129:0",
+        "count": 1
+      },
+      "inputs": {
+        "109:0": 2500,
+        "114:0": 3
+      },
+      "seconds": 324000,
+      "unlockLevel": 20,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 331,
+      "name": "프리즘 큐브",
+      "output": {
+        "key": "129:0",
+        "count": 5
+      },
+      "inputs": {
+        "109:0": 12500,
+        "114:0": 15
+      },
+      "seconds": 972000,
+      "unlockLevel": 22,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 270,
+      "name": "파멸의 조각",
+      "output": {
+        "key": "22:0",
+        "count": 10
+      },
+      "inputs": {
+        "14:0": 5000,
+        "103:0": 250
+      },
+      "seconds": 43200,
+      "unlockLevel": 12,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 271,
+      "name": "파멸의 조각",
+      "output": {
+        "key": "22:0",
+        "count": 50
+      },
+      "inputs": {
+        "14:0": 25000,
+        "103:0": 1250
+      },
+      "seconds": 129600,
+      "unlockLevel": 14,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 272,
+      "name": "파멸의 조각",
+      "output": {
+        "key": "22:0",
+        "count": 150
+      },
+      "inputs": {
+        "14:0": 75000,
+        "103:0": 3750
+      },
+      "seconds": 259200,
+      "unlockLevel": 21,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 280,
+      "name": "파멸의 돌",
+      "output": {
+        "key": "23:0",
+        "count": 1
+      },
+      "inputs": {
+        "22:0": 5,
+        "17:0": 3,
+        "103:0": 500
+      },
+      "seconds": 172800,
+      "unlockLevel": 13,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 281,
+      "name": "파멸의 돌",
+      "output": {
+        "key": "23:0",
+        "count": 5
+      },
+      "inputs": {
+        "22:0": 25,
+        "17:0": 15,
+        "103:0": 2500
+      },
+      "seconds": 518400,
+      "unlockLevel": 15,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 282,
+      "name": "파멸의 돌",
+      "output": {
+        "key": "23:0",
+        "count": 15
+      },
+      "inputs": {
+        "22:0": 75,
+        "17:0": 45,
+        "103:0": 7500
+      },
+      "seconds": 1036800,
+      "unlockLevel": 22,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 360,
+      "name": "차원 파편",
+      "output": {
+        "key": "26:0",
+        "count": 25
+      },
+      "inputs": {
+        "109:0": 750,
+        "103:0": 150
+      },
+      "seconds": 43200,
+      "unlockLevel": 14,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 361,
+      "name": "차원 파편",
+      "output": {
+        "key": "26:0",
+        "count": 125
+      },
+      "inputs": {
+        "109:0": 3750,
+        "103:0": 750
+      },
+      "seconds": 129600,
+      "unlockLevel": 16,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 362,
+      "name": "차원 파편",
+      "output": {
+        "key": "26:0",
+        "count": 375
+      },
+      "inputs": {
+        "109:0": 11250,
+        "103:0": 2250
+      },
+      "seconds": 259200,
+      "unlockLevel": 22,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 310,
+      "name": "차원 스타",
+      "output": {
+        "key": "30:0",
+        "count": 1
+      },
+      "inputs": {
+        "26:0": 15,
+        "17:0": 1,
+        "114:0": 1,
+        "103:0": 375
+      },
+      "seconds": 216000,
+      "unlockLevel": 16,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 311,
+      "name": "차원 스타",
+      "output": {
+        "key": "30:0",
+        "count": 5
+      },
+      "inputs": {
+        "26:0": 75,
+        "17:0": 5,
+        "114:0": 5,
+        "103:0": 1875
+      },
+      "seconds": 648000,
+      "unlockLevel": 18,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 312,
+      "name": "차원 스타",
+      "output": {
+        "key": "30:0",
+        "count": 15
+      },
+      "inputs": {
+        "26:0": 225,
+        "17:0": 15,
+        "114:0": 15,
+        "103:0": 5625
+      },
+      "seconds": 1296000,
+      "unlockLevel": 23,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 340,
+      "name": "붕괴 파편",
+      "output": {
+        "key": "137:0",
+        "count": 10
+      },
+      "inputs": {
+        "22:0": 25,
+        "26:0": 50
+      },
+      "seconds": 115200,
+      "unlockLevel": 20,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 341,
+      "name": "붕괴 파편",
+      "output": {
+        "key": "137:0",
+        "count": 50
+      },
+      "inputs": {
+        "22:0": 125,
+        "26:0": 250
+      },
+      "seconds": 345600,
+      "unlockLevel": 22,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 350,
+      "name": "붕괴석",
+      "output": {
+        "key": "133:0",
+        "count": 2
+      },
+      "inputs": {
+        "137:0": 5,
+        "17:0": 5,
+        "23:0": 1,
+        "30:0": 1
+      },
+      "seconds": 432000,
+      "unlockLevel": 23,
+      "unique": false,
+      "deterministic": true
+    },
+    {
+      "id": 351,
+      "name": "붕괴석",
+      "output": {
+        "key": "133:0",
+        "count": 10
+      },
+      "inputs": {
+        "137:0": 25,
+        "17:0": 25,
+        "23:0": 5,
+        "30:0": 5
+      },
+      "seconds": 1296000,
+      "unlockLevel": 25,
+      "unique": false,
+      "deterministic": true
+    }
+  ]
+}

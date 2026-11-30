@@ -1,6 +1,7 @@
 import { parsePostRoute } from './post-links.js';
 
 const SEARCH_ITEMS = [
+  { name:'성장 효율 계산기 (임시)', desc:'커뮤니티 ID 스펙 자동 조회 · 통합 파워 배율 · 제련 시간·재료 비용·콘텐츠 해금 추천', type:'계산기', page:'calc-growth' },
   { name:'개척자 지도', desc:'신세계 시즌 시드 자동 갱신 · 일반 어려움 극한 광맥 지도', type:'도구', page:'calc-pioneers' },
   { name:'신 이전', desc:'신 이전 구간 가이드', type:'가이드', page:'guide-pre-god' },
   { name:'신1 ~ 신4', desc:'신1부터 신4까지 구간 가이드', type:'가이드', page:'guide-god1-4' },
@@ -26,6 +27,7 @@ const SEARCH_ITEMS = [
 ];
 
 const IFRAME_PAGES = {
+  'calc-growth': { src:'calc/growth/index.html', title:'성장 효율 계산기 (임시)' },
   'calc-pioneers': { src:'calc/pioneers/index.html', title:'개척자 지도' },
   'calc-ascension': { src:'calc/ascension.html', title:'득도·승천 계산기' },
   'calc-forge': { src:'calc/forge.html', title:'제련 계산기' },

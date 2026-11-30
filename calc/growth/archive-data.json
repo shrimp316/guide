@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "APK embedded master + native code",
+    "masterSha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "costEvidence": "GameData.LevelUpProhibitedCodex 0x3b67984 current level lookup;0x3b67a90 ModifyPrismCube(-Cost)",
+    "gateEvidence": "0x3b67994 ForbiddenBooks.Count >= MasterProhibitedCodex.NeedCount",
+    "effectEvidence": "UpgradeStatus.AddDimensionLibrary 0x3ae8198 codex Bonus;0x3ae865c multiply;0x3ae8894 AddBonus using library value type",
+    "bookEvidence": "MakeBook0x3b66804 fixed scroll/crystal costs and deterministic queue count; ProcessLibrariansRoom0x3b665c8 fixed600seconds,0x3b66690 ModifyBook(completedCount)",
+    "supportedMaximum": "maximum master codex Level=7; no extrapolation"
+  },
+  "codex": [
+    {
+      "Level": 1,
+      "NeedCount": 4,
+      "Bonus": 1,
+      "Cost": 5
+    },
+    {
+      "Level": 2,
+      "NeedCount": 8,
+      "Bonus": 4,
+      "Cost": 10
+    },
+    {
+      "Level": 3,
+      "NeedCount": 12,
+      "Bonus": 16,
+      "Cost": 15
+    },
+    {
+      "Level": 4,
+      "NeedCount": 16,
+      "Bonus": 64,
+      "Cost": 20
+    },
+    {
+      "Level": 5,
+      "NeedCount": 20,
+      "Bonus": 256,
+      "Cost": 25
+    },
+    {
+      "Level": 6,
+      "NeedCount": 24,
+      "Bonus": 1024,
+      "Cost": 30
+    },
+    {
+      "Level": 7,
+      "NeedCount": 28,
+      "Bonus": 4096,
+      "Cost": 35
+    }
+  ],
+  "libraries": [
+    {
+      "Id": 25001,
+      "Name": "lb_engineering",
+      "UnlockRank": 51,
+      "Sort": 3,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        201
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공학"
+    },
+    {
+      "Id": 25002,
+      "Name": "lb_power",
+      "UnlockRank": 51,
+      "Sort": 4,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        2
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 힘"
+    },
+    {
+      "Id": 25003,
+      "Name": "lb_authority",
+      "UnlockRank": 51,
+      "Sort": 5,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        202
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 권위"
+    },
+    {
+      "Id": 25004,
+      "Name": "lb_divinity",
+      "UnlockRank": 51,
+      "Sort": 6,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        204
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 신성"
+    },
+    {
+      "Id": 25005,
+      "Name": "lb_golden",
+      "UnlockRank": 54,
+      "Sort": 7,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        1
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 4.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 황금"
+    },
+    {
+      "Id": 25006,
+      "Name": "lb_science",
+      "UnlockRank": 54,
+      "Sort": 8,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        320
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 과학"
+    },
+    {
+      "Id": 25007,
+      "Name": "lb_weapon",
+      "UnlockRank": 54,
+      "Sort": 9,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        30
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 무기"
+    },
+    {
+      "Id": 25008,
+      "Name": "lb_soul",
+      "UnlockRank": 54,
+      "Sort": 10,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        300
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 영혼"
+    },
+    {
+      "Id": 25009,
+      "Name": "lb_strengthening",
+      "UnlockRank": 57,
+      "Sort": 11,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        70
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 강화"
+    },
+    {
+      "Id": 25010,
+      "Name": "lb_battle",
+      "UnlockRank": 57,
+      "Sort": 12,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        372
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 전투"
+    },
+    {
+      "Id": 25011,
+      "Name": "lb_destruction",
+      "UnlockRank": 57,
+      "Sort": 13,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        200
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 파괴"
+    },
+    {
+      "Id": 25012,
+      "Name": "lb_light",
+      "UnlockRank": 57,
+      "Sort": 14,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        343
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 빛"
+    },
+    {
+      "Id": 25013,
+      "Name": "lb_analysis",
+      "UnlockRank": 60,
+      "Sort": 15,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        51
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 분석"
+    },
+    {
+      "Id": 25014,
+      "Name": "lb_dimension",
+      "UnlockRank": 60,
+      "Sort": 16,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        350
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 차원"
+    },
+    {
+      "Id": 25015,
+      "Name": "lb_quantum",
+      "UnlockRank": 60,
+      "Sort": 17,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        530
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 양자"
+    },
+    {
+      "Id": 25016,
+      "Name": "lb_extinction",
+      "UnlockRank": 63,
+      "Sort": 18,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        542
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 멸종"
+    },
+    {
+      "Id": 25017,
+      "Name": "lb_future",
+      "UnlockRank": 63,
+      "Sort": 19,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        528
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 미래"
+    },
+    {
+      "Id": 25018,
+      "Name": "lb_space",
+      "UnlockRank": 63,
+      "Sort": 20,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        345
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공간"
+    }
+  ],
+  "forbiddenBookIds": [
+    26001,
+    26002,
+    26003,
+    26004,
+    26005,
+    26006,
+    26007,
+    26008,
+    26009,
+    26010,
+    26011,
+    26012,
+    26013,
+    26014,
+    26015,
+    26016,
+    26017,
+    26018,
+    26019,
+    26020,
+    26024,
+    26022,
+    26023,
+    26021,
+    26025,
+    26026,
+    26027,
+    26028,
+    26029
+  ],
+  "bookProduction": {
+    "BookCostPrismCrystal": 250,
+    "BookMakingTime": 600,
+    "BookCountByGoldenScroll": 25,
+    "BookCostPrismCrystalByGoldenScroll": 3750,
+    "BookCapacity": 250
+  },
+  "preparationRecipes": [
+    {
+      "id": "archive-book-normal",
+      "name": "서적 제작 (두루마리)",
+      "output": {
+        "key": "32:0",
+        "count": 1
+      },
+      "inputs": {
+        "31:0": 1,
+        "109:0": 250
+      },
+      "seconds": 0,
+      "productionSeconds": 600,
+      "queueCapacity": 250,
+      "unlockLevel": 0,
+      "unique": false,
+      "deterministic": true,
+      "kind": "preparation"
+    },
+    {
+      "id": "archive-book-golden",
+      "name": "서적 제작 (황금 두루마리)",
+      "output": {
+        "key": "32:0",
+        "count": 25
+      },
+      "inputs": {
+        "31:1": 1,
+        "109:0": 3750
+      },
+      "seconds": 0,
+      "productionSeconds": 15000,
+      "queueCapacity": 250,
+      "unlockLevel": 0,
+      "unique": false,
+      "deterministic": true,
+      "kind": "preparation"
+    }
+  ]
+}

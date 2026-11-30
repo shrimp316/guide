@@ -1,0 +1,2536 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "sha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "kind": "current APK master + ARM64 IL2CPP methods",
+    "cost": "CosmicLabUpgrade0x3b6e22c/GetCost0x416026c;extra0x416054c;ApplyCost0x3b6e504/57c",
+    "effect": "AddDimensionLibrary0x3ae8518/86cc;GetBonus0x415f820;GetValue0x4160590",
+    "snapshot": "ProfileStatistics.CosmicLabLevel0x3aa3d44 -> ItemValue.Level; BuildDimensionalArchive b__32 0x3ae0730"
+  },
+  "materials": {
+    "130:0": {
+      "name": "타임 크리스탈",
+      "note": "시간 관리국 재료. 수급 시간은 제련 시간에서 제외됩니다."
+    },
+    "131:0": {
+      "name": "타임 스톤",
+      "note": "시간 관리국 재료. 수급 시간은 제련 시간에서 제외됩니다."
+    }
+  },
+  "libraries": [
+    {
+      "Id": 25001,
+      "Name": "lb_engineering",
+      "UnlockRank": 51,
+      "Sort": 3,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        201
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공학"
+    },
+    {
+      "Id": 25002,
+      "Name": "lb_power",
+      "UnlockRank": 51,
+      "Sort": 4,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        2
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 힘"
+    },
+    {
+      "Id": 25003,
+      "Name": "lb_authority",
+      "UnlockRank": 51,
+      "Sort": 5,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        202
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 권위"
+    },
+    {
+      "Id": 25004,
+      "Name": "lb_divinity",
+      "UnlockRank": 51,
+      "Sort": 6,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        204
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 신성"
+    },
+    {
+      "Id": 25005,
+      "Name": "lb_golden",
+      "UnlockRank": 54,
+      "Sort": 7,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        1
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 4.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 황금"
+    },
+    {
+      "Id": 25006,
+      "Name": "lb_science",
+      "UnlockRank": 54,
+      "Sort": 8,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        320
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 과학"
+    },
+    {
+      "Id": 25007,
+      "Name": "lb_weapon",
+      "UnlockRank": 54,
+      "Sort": 9,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        30
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 무기"
+    },
+    {
+      "Id": 25008,
+      "Name": "lb_soul",
+      "UnlockRank": 54,
+      "Sort": 10,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        300
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 영혼"
+    },
+    {
+      "Id": 25009,
+      "Name": "lb_strengthening",
+      "UnlockRank": 57,
+      "Sort": 11,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        70
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 강화"
+    },
+    {
+      "Id": 25010,
+      "Name": "lb_battle",
+      "UnlockRank": 57,
+      "Sort": 12,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        372
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 전투"
+    },
+    {
+      "Id": 25011,
+      "Name": "lb_destruction",
+      "UnlockRank": 57,
+      "Sort": 13,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        200
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 파괴"
+    },
+    {
+      "Id": 25012,
+      "Name": "lb_light",
+      "UnlockRank": 57,
+      "Sort": 14,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        343
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 빛"
+    },
+    {
+      "Id": 25013,
+      "Name": "lb_analysis",
+      "UnlockRank": 60,
+      "Sort": 15,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        51
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 분석"
+    },
+    {
+      "Id": 25014,
+      "Name": "lb_dimension",
+      "UnlockRank": 60,
+      "Sort": 16,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        350
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 차원"
+    },
+    {
+      "Id": 25015,
+      "Name": "lb_quantum",
+      "UnlockRank": 60,
+      "Sort": 17,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        530
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 양자"
+    },
+    {
+      "Id": 25016,
+      "Name": "lb_extinction",
+      "UnlockRank": 63,
+      "Sort": 18,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        542
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 멸종"
+    },
+    {
+      "Id": 25017,
+      "Name": "lb_future",
+      "UnlockRank": 63,
+      "Sort": 19,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        528
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 미래"
+    },
+    {
+      "Id": 25018,
+      "Name": "lb_space",
+      "UnlockRank": 63,
+      "Sort": 20,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        345
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공간"
+    }
+  ],
+  "cosmicLab": [
+    {
+      "Id": 101,
+      "Target": 25001,
+      "Name": "lb_engineering",
+      "Sort": 10,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 공학"
+    },
+    {
+      "Id": 102,
+      "Target": 25002,
+      "Name": "lb_power",
+      "Sort": 11,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 힘"
+    },
+    {
+      "Id": 103,
+      "Target": 25003,
+      "Name": "lb_authority",
+      "Sort": 12,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 권위"
+    },
+    {
+      "Id": 104,
+      "Target": 25004,
+      "Name": "lb_divinity",
+      "Sort": 13,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 신성"
+    },
+    {
+      "Id": 105,
+      "Target": 25005,
+      "Name": "lb_golden",
+      "Sort": 14,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 황금"
+    },
+    {
+      "Id": 106,
+      "Target": 25006,
+      "Name": "lb_science",
+      "Sort": 15,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 과학"
+    },
+    {
+      "Id": 107,
+      "Target": 25007,
+      "Name": "lb_weapon",
+      "Sort": 16,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 무기"
+    },
+    {
+      "Id": 108,
+      "Target": 25008,
+      "Name": "lb_soul",
+      "Sort": 17,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 영혼"
+    },
+    {
+      "Id": 109,
+      "Target": 25009,
+      "Name": "lb_strengthening",
+      "Sort": 18,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 강화"
+    },
+    {
+      "Id": 110,
+      "Target": 25010,
+      "Name": "lb_battle",
+      "Sort": 19,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 전투"
+    },
+    {
+      "Id": 111,
+      "Target": 25011,
+      "Name": "lb_destruction",
+      "Sort": 20,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 파괴"
+    },
+    {
+      "Id": 112,
+      "Target": 25012,
+      "Name": "lb_light",
+      "Sort": 21,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 빛"
+    },
+    {
+      "Id": 113,
+      "Target": 25013,
+      "Name": "lb_analysis",
+      "Sort": 22,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 분석"
+    },
+    {
+      "Id": 114,
+      "Target": 25014,
+      "Name": "lb_dimension",
+      "Sort": 23,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 차원"
+    },
+    {
+      "Id": 115,
+      "Target": 25015,
+      "Name": "lb_quantum",
+      "Sort": 24,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 양자"
+    },
+    {
+      "Id": 116,
+      "Target": 25016,
+      "Name": "lb_extinction",
+      "Sort": 25,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 멸종"
+    },
+    {
+      "Id": 117,
+      "Target": 25017,
+      "Name": "lb_future",
+      "Sort": 26,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 미래"
+    },
+    {
+      "Id": 118,
+      "Target": 25018,
+      "Name": "lb_space",
+      "Sort": 27,
+      "UpgradeLevel": 100,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 2.0,
+      "ValueUp": 2.0,
+      "ValueUpType": 1,
+      "CostType": 130,
+      "CostId": 0,
+      "Cost": "10",
+      "CostUp": 1.35,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 0,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 공간"
+    },
+    {
+      "Id": 301,
+      "Target": 25001,
+      "Name": "lb_engineering",
+      "Sort": 43,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 공학"
+    },
+    {
+      "Id": 302,
+      "Target": 25002,
+      "Name": "lb_power",
+      "Sort": 44,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 힘"
+    },
+    {
+      "Id": 303,
+      "Target": 25003,
+      "Name": "lb_authority",
+      "Sort": 45,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 권위"
+    },
+    {
+      "Id": 304,
+      "Target": 25004,
+      "Name": "lb_divinity",
+      "Sort": 46,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 신성"
+    },
+    {
+      "Id": 305,
+      "Target": 25005,
+      "Name": "lb_golden",
+      "Sort": 47,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 황금"
+    },
+    {
+      "Id": 306,
+      "Target": 25006,
+      "Name": "lb_science",
+      "Sort": 48,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 과학"
+    },
+    {
+      "Id": 307,
+      "Target": 25007,
+      "Name": "lb_weapon",
+      "Sort": 49,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 무기"
+    },
+    {
+      "Id": 308,
+      "Target": 25008,
+      "Name": "lb_soul",
+      "Sort": 50,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 영혼"
+    },
+    {
+      "Id": 309,
+      "Target": 25009,
+      "Name": "lb_strengthening",
+      "Sort": 51,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 강화"
+    },
+    {
+      "Id": 310,
+      "Target": 25010,
+      "Name": "lb_battle",
+      "Sort": 52,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 전투"
+    },
+    {
+      "Id": 311,
+      "Target": 25011,
+      "Name": "lb_destruction",
+      "Sort": 53,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 파괴"
+    },
+    {
+      "Id": 312,
+      "Target": 25012,
+      "Name": "lb_light",
+      "Sort": 54,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 빛"
+    },
+    {
+      "Id": 313,
+      "Target": 25013,
+      "Name": "lb_analysis",
+      "Sort": 55,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 분석"
+    },
+    {
+      "Id": 314,
+      "Target": 25014,
+      "Name": "lb_dimension",
+      "Sort": 56,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 차원"
+    },
+    {
+      "Id": 315,
+      "Target": 25015,
+      "Name": "lb_quantum",
+      "Sort": 57,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 양자"
+    },
+    {
+      "Id": 316,
+      "Target": 25016,
+      "Name": "lb_extinction",
+      "Sort": 58,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 멸종"
+    },
+    {
+      "Id": 317,
+      "Target": 25017,
+      "Name": "lb_future",
+      "Sort": 59,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 미래"
+    },
+    {
+      "Id": 318,
+      "Target": 25018,
+      "Name": "lb_space",
+      "Sort": 60,
+      "UpgradeLevel": 20,
+      "Type": 0,
+      "ValueType": 2,
+      "Value": 5.0,
+      "ValueUp": 0,
+      "ValueUpType": 1,
+      "CostType": 131,
+      "CostId": 0,
+      "Cost": "1",
+      "CostUp": 2.0,
+      "CostUpType": 3,
+      "ExtraCostType": 20,
+      "ExtraCostId": 1,
+      "ExtraCost": 1,
+      "ExtraCostUp": 0,
+      "label": "학문 : 공간"
+    }
+  ],
+  "eternity": [
+    {
+      "Id": 1,
+      "Sort": 3,
+      "UnlockRank": 0,
+      "ArtifactCount": 2,
+      "Artifact1": 15001,
+      "Grade1": 4,
+      "Artifact2": 15002,
+      "Grade2": 4,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1
+      ],
+      "ValueTypeList": [
+        2
+      ],
+      "ValueList": [
+        100.0
+      ]
+    },
+    {
+      "Id": 2,
+      "Sort": 4,
+      "UnlockRank": 0,
+      "ArtifactCount": 3,
+      "Artifact1": 15004,
+      "Grade1": 4,
+      "Artifact2": 15007,
+      "Grade2": 4,
+      "Artifact3": 15010,
+      "Grade3": 4,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        2,
+        71
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        100.0,
+        -80.0
+      ]
+    },
+    {
+      "Id": 3,
+      "Sort": 5,
+      "UnlockRank": 0,
+      "ArtifactCount": 2,
+      "Artifact1": 15012,
+      "Grade1": 6,
+      "Artifact2": 15011,
+      "Grade2": 4,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        200,
+        202
+      ],
+      "ValueTypeList": [
+        4,
+        4
+      ],
+      "ValueList": [
+        5.0,
+        5.0
+      ]
+    },
+    {
+      "Id": 4,
+      "Sort": 6,
+      "UnlockRank": 0,
+      "ArtifactCount": 2,
+      "Artifact1": 15015,
+      "Grade1": 6,
+      "Artifact2": 15002,
+      "Grade2": 4,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        51,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        100.0,
+        50.0
+      ]
+    },
+    {
+      "Id": 5,
+      "Sort": 7,
+      "UnlockRank": 0,
+      "ArtifactCount": 2,
+      "Artifact1": 15003,
+      "Grade1": 6,
+      "Artifact2": 15015,
+      "Grade2": 6,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        300,
+        203
+      ],
+      "ValueTypeList": [
+        2,
+        1
+      ],
+      "ValueList": [
+        200.0,
+        1.0
+      ]
+    },
+    {
+      "Id": 6,
+      "Sort": 8,
+      "UnlockRank": 0,
+      "ArtifactCount": 4,
+      "Artifact1": 15011,
+      "Grade1": 6,
+      "Artifact2": 15012,
+      "Grade2": 6,
+      "Artifact3": 15001,
+      "Grade3": 4,
+      "Artifact4": 15007,
+      "Grade4": 4,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        200
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "ValueList": [
+        1.77,
+        3.77
+      ]
+    },
+    {
+      "Id": 7,
+      "Sort": 9,
+      "UnlockRank": 0,
+      "ArtifactCount": 4,
+      "Artifact1": 15003,
+      "Grade1": 6,
+      "Artifact2": 15007,
+      "Grade2": 6,
+      "Artifact3": 15006,
+      "Grade3": 4,
+      "Artifact4": 15013,
+      "Grade4": 4,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        202,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        -33.0,
+        99.0
+      ]
+    },
+    {
+      "Id": 21,
+      "Sort": 10,
+      "UnlockRank": 0,
+      "ArtifactCount": 5,
+      "Artifact1": 15004,
+      "Grade1": 6,
+      "Artifact2": 15010,
+      "Grade2": 6,
+      "Artifact3": 15012,
+      "Grade3": 6,
+      "Artifact4": 15005,
+      "Grade4": 4,
+      "Artifact5": 15015,
+      "Grade5": 4,
+      "TypeList": [
+        30,
+        340
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        66.0,
+        33.0
+      ]
+    },
+    {
+      "Id": 8,
+      "Sort": 11,
+      "UnlockRank": 0,
+      "ArtifactCount": 5,
+      "Artifact1": 15002,
+      "Grade1": 6,
+      "Artifact2": 15007,
+      "Grade2": 6,
+      "Artifact3": 15008,
+      "Grade3": 6,
+      "Artifact4": 15011,
+      "Grade4": 6,
+      "Artifact5": 15013,
+      "Grade5": 6,
+      "TypeList": [
+        370,
+        371
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "Id": 43,
+      "Sort": 12,
+      "UnlockRank": 0,
+      "ArtifactCount": 5,
+      "Artifact1": 15010,
+      "Grade1": 6,
+      "Artifact2": 15001,
+      "Grade2": 6,
+      "Artifact3": 15005,
+      "Grade3": 6,
+      "Artifact4": 15009,
+      "Grade4": 6,
+      "Artifact5": 15014,
+      "Grade5": 6,
+      "TypeList": [
+        32,
+        70
+      ],
+      "ValueTypeList": [
+        1,
+        2
+      ],
+      "ValueList": [
+        100.0,
+        75.0
+      ]
+    },
+    {
+      "Id": 9,
+      "Sort": 13,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15011,
+      "Grade1": 8,
+      "Artifact2": 15008,
+      "Grade2": 4,
+      "Artifact3": 15013,
+      "Grade3": 4,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        202,
+        350
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        -90.0,
+        10.0
+      ]
+    },
+    {
+      "Id": 10,
+      "Sort": 14,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15001,
+      "Grade1": 8,
+      "Artifact2": 15006,
+      "Grade2": 6,
+      "Artifact3": 15009,
+      "Grade3": 4,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        203
+      ],
+      "ValueTypeList": [
+        2,
+        1
+      ],
+      "ValueList": [
+        300.0,
+        1.0
+      ]
+    },
+    {
+      "Id": 11,
+      "Sort": 15,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15007,
+      "Grade1": 8,
+      "Artifact2": 15003,
+      "Grade2": 6,
+      "Artifact3": 15010,
+      "Grade3": 4,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        201,
+        71,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        -90.0,
+        -90.0,
+        100.0
+      ]
+    },
+    {
+      "Id": 12,
+      "Sort": 16,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15012,
+      "Grade1": 8,
+      "Artifact2": 15014,
+      "Grade2": 6,
+      "Artifact3": 15005,
+      "Grade3": 4,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        300,
+        370,
+        371
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        300.0,
+        100.0,
+        100.0
+      ]
+    },
+    {
+      "Id": 13,
+      "Sort": 17,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15010,
+      "Grade1": 8,
+      "Artifact2": 15004,
+      "Grade2": 6,
+      "Artifact3": 15015,
+      "Grade3": 6,
+      "Artifact4": 15002,
+      "Grade4": 4,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        30,
+        371
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        250.0,
+        75.0
+      ]
+    },
+    {
+      "Id": 14,
+      "Sort": 18,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15014,
+      "Grade1": 8,
+      "Artifact2": 15002,
+      "Grade2": 6,
+      "Artifact3": 15009,
+      "Grade3": 6,
+      "Artifact4": 15008,
+      "Grade4": 4,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        370,
+        300,
+        203
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        1
+      ],
+      "ValueList": [
+        100.0,
+        200.0,
+        1.0
+      ]
+    },
+    {
+      "Id": 15,
+      "Sort": 19,
+      "UnlockRank": 43,
+      "ArtifactCount": 5,
+      "Artifact1": 15006,
+      "Grade1": 8,
+      "Artifact2": 15002,
+      "Grade2": 6,
+      "Artifact3": 15010,
+      "Grade3": 6,
+      "Artifact4": 15005,
+      "Grade4": 4,
+      "Artifact5": 15015,
+      "Grade5": 4,
+      "TypeList": [
+        2,
+        320,
+        350
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        500.0,
+        100.0,
+        5.0
+      ]
+    },
+    {
+      "Id": 16,
+      "Sort": 20,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15004,
+      "Grade1": 8,
+      "Artifact2": 15001,
+      "Grade2": 6,
+      "Artifact3": 15006,
+      "Grade3": 6,
+      "Artifact4": 15008,
+      "Grade4": 6,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        2,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        333.0,
+        333.0,
+        111.0
+      ]
+    },
+    {
+      "Id": 17,
+      "Sort": 21,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15005,
+      "Grade1": 8,
+      "Artifact2": 15015,
+      "Grade2": 8,
+      "Artifact3": 15010,
+      "Grade3": 4,
+      "Artifact4": 15011,
+      "Grade4": 4,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        200,
+        204,
+        30
+      ],
+      "ValueTypeList": [
+        4,
+        4,
+        2
+      ],
+      "ValueList": [
+        10.0,
+        10.0,
+        500.0
+      ]
+    },
+    {
+      "Id": 18,
+      "Sort": 22,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15003,
+      "Grade1": 8,
+      "Artifact2": 15011,
+      "Grade2": 8,
+      "Artifact3": 15009,
+      "Grade3": 6,
+      "Artifact4": 15012,
+      "Grade4": 6,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        53,
+        300,
+        350
+      ],
+      "ValueTypeList": [
+        3,
+        3,
+        2
+      ],
+      "ValueList": [
+        6.0,
+        6.0,
+        10.0
+      ]
+    },
+    {
+      "Id": 19,
+      "Sort": 23,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15001,
+      "Grade1": 8,
+      "Artifact2": 15005,
+      "Grade2": 8,
+      "Artifact3": 15013,
+      "Grade3": 8,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        2,
+        202,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        4,
+        2
+      ],
+      "ValueList": [
+        500.0,
+        5.0,
+        300.0
+      ]
+    },
+    {
+      "Id": 22,
+      "Sort": 24,
+      "UnlockRank": 43,
+      "ArtifactCount": 5,
+      "Artifact1": 15002,
+      "Grade1": 8,
+      "Artifact2": 15008,
+      "Grade2": 8,
+      "Artifact3": 15009,
+      "Grade3": 8,
+      "Artifact4": 15001,
+      "Grade4": 6,
+      "Artifact5": 15014,
+      "Grade5": 6,
+      "TypeList": [
+        1,
+        340
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        500.0,
+        100.0
+      ]
+    },
+    {
+      "Id": 20,
+      "Sort": 25,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15003,
+      "Grade1": 8,
+      "Artifact2": 15004,
+      "Grade2": 8,
+      "Artifact3": 15007,
+      "Grade3": 8,
+      "Artifact4": 15014,
+      "Grade4": 8,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        30,
+        2,
+        350
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        400.0,
+        1000.0,
+        15.0
+      ]
+    },
+    {
+      "Id": 23,
+      "Sort": 26,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15001,
+      "Grade1": 11,
+      "Artifact2": 15009,
+      "Grade2": 8,
+      "Artifact3": 15010,
+      "Grade3": 8,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        201,
+        71
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        2500.0,
+        -90.0,
+        -90.0
+      ]
+    },
+    {
+      "Id": 24,
+      "Sort": 27,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15012,
+      "Grade1": 11,
+      "Artifact2": 15014,
+      "Grade2": 8,
+      "Artifact3": 15015,
+      "Grade3": 8,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        204,
+        370,
+        371
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        -99.0,
+        999.0,
+        999.0
+      ]
+    },
+    {
+      "Id": 25,
+      "Sort": 28,
+      "UnlockRank": 43,
+      "ArtifactCount": 2,
+      "Artifact1": 15005,
+      "Grade1": 11,
+      "Artifact2": 15014,
+      "Grade2": 11,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        2,
+        340
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        5000.0,
+        250.0
+      ]
+    },
+    {
+      "Id": 26,
+      "Sort": 29,
+      "UnlockRank": 43,
+      "ArtifactCount": 2,
+      "Artifact1": 15007,
+      "Grade1": 11,
+      "Artifact2": 15009,
+      "Grade2": 11,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        201,
+        320
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        1000.0,
+        -99.0,
+        1000.0
+      ]
+    },
+    {
+      "Id": 27,
+      "Sort": 30,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15004,
+      "Grade1": 11,
+      "Artifact2": 15013,
+      "Grade2": 11,
+      "Artifact3": 15006,
+      "Grade3": 8,
+      "Artifact4": 15012,
+      "Grade4": 8,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        30,
+        202
+      ],
+      "ValueTypeList": [
+        2,
+        4
+      ],
+      "ValueList": [
+        4000.0,
+        100.0
+      ]
+    },
+    {
+      "Id": 28,
+      "Sort": 31,
+      "UnlockRank": 43,
+      "ArtifactCount": 4,
+      "Artifact1": 15003,
+      "Grade1": 11,
+      "Artifact2": 15011,
+      "Grade2": 11,
+      "Artifact3": 15005,
+      "Grade3": 8,
+      "Artifact4": 15002,
+      "Grade4": 8,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        300,
+        200,
+        350
+      ],
+      "ValueTypeList": [
+        2,
+        4,
+        2
+      ],
+      "ValueList": [
+        666.0,
+        66.0,
+        66.0
+      ]
+    },
+    {
+      "Id": 29,
+      "Sort": 32,
+      "UnlockRank": 43,
+      "ArtifactCount": 5,
+      "Artifact1": 15002,
+      "Grade1": 11,
+      "Artifact2": 15014,
+      "Grade2": 11,
+      "Artifact3": 15008,
+      "Grade3": 8,
+      "Artifact4": 15007,
+      "Grade4": 8,
+      "Artifact5": 15013,
+      "Grade5": 8,
+      "TypeList": [
+        2,
+        370,
+        371
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        1000.0,
+        1000.0,
+        1000.0
+      ]
+    },
+    {
+      "Id": 30,
+      "Sort": 33,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15006,
+      "Grade1": 11,
+      "Artifact2": 15010,
+      "Grade2": 11,
+      "Artifact3": 15015,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        30,
+        71,
+        203
+      ],
+      "ValueTypeList": [
+        2,
+        4,
+        1
+      ],
+      "ValueList": [
+        5000.0,
+        100.0,
+        2.0
+      ]
+    },
+    {
+      "Id": 31,
+      "Sort": 34,
+      "UnlockRank": 43,
+      "ArtifactCount": 3,
+      "Artifact1": 15005,
+      "Grade1": 11,
+      "Artifact2": 15008,
+      "Grade2": 11,
+      "Artifact3": 15013,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        320,
+        340,
+        350
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        2
+      ],
+      "ValueList": [
+        999.0,
+        333.0,
+        111.0
+      ]
+    },
+    {
+      "Id": 33,
+      "Sort": 36,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15001,
+      "Grade1": 11,
+      "Artifact2": 15010,
+      "Grade2": 10,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        30
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        1500.0,
+        600.0
+      ]
+    },
+    {
+      "Id": 34,
+      "Sort": 37,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15005,
+      "Grade1": 11,
+      "Artifact2": 15003,
+      "Grade2": 10,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        2,
+        200
+      ],
+      "ValueTypeList": [
+        2,
+        4
+      ],
+      "ValueList": [
+        2000.0,
+        80.0
+      ]
+    },
+    {
+      "Id": 35,
+      "Sort": 38,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15004,
+      "Grade1": 11,
+      "Artifact2": 15013,
+      "Grade2": 10,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        350
+      ],
+      "ValueTypeList": [
+        2
+      ],
+      "ValueList": [
+        150.0
+      ]
+    },
+    {
+      "Id": 36,
+      "Sort": 39,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15009,
+      "Grade1": 11,
+      "Artifact2": 15006,
+      "Grade2": 10,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        300,
+        528
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        2500.0,
+        250.0
+      ]
+    },
+    {
+      "Id": 37,
+      "Sort": 40,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15005,
+      "Grade1": 11,
+      "Artifact2": 15014,
+      "Grade2": 11,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        320,
+        530
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        300.0,
+        300.0
+      ]
+    },
+    {
+      "Id": 38,
+      "Sort": 41,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15007,
+      "Grade1": 11,
+      "Artifact2": 15015,
+      "Grade2": 11,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        321,
+        531
+      ],
+      "ValueTypeList": [
+        1,
+        1
+      ],
+      "ValueList": [
+        25.0,
+        25.0
+      ]
+    },
+    {
+      "Id": 39,
+      "Sort": 42,
+      "UnlockRank": 58,
+      "ArtifactCount": 2,
+      "Artifact1": 15011,
+      "Grade1": 11,
+      "Artifact2": 15012,
+      "Grade2": 11,
+      "Artifact3": 0,
+      "Grade3": 0,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        30,
+        542
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        2000.0,
+        200.0
+      ]
+    },
+    {
+      "Id": 40,
+      "Sort": 43,
+      "UnlockRank": 73,
+      "ArtifactCount": 3,
+      "Artifact1": 15006,
+      "Grade1": 11,
+      "Artifact2": 15013,
+      "Grade2": 11,
+      "Artifact3": 15014,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        300,
+        370,
+        371
+      ],
+      "ValueTypeList": [
+        3,
+        3,
+        3
+      ],
+      "ValueList": [
+        50.0,
+        7.0,
+        7.0
+      ]
+    },
+    {
+      "Id": 41,
+      "Sort": 44,
+      "UnlockRank": 73,
+      "ArtifactCount": 3,
+      "Artifact1": 15010,
+      "Grade1": 11,
+      "Artifact2": 15012,
+      "Grade2": 11,
+      "Artifact3": 15015,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        202,
+        113
+      ],
+      "ValueTypeList": [
+        4,
+        1
+      ],
+      "ValueList": [
+        100.0,
+        1.0
+      ]
+    },
+    {
+      "Id": 42,
+      "Sort": 45,
+      "UnlockRank": 73,
+      "ArtifactCount": 3,
+      "Artifact1": 15002,
+      "Grade1": 11,
+      "Artifact2": 15005,
+      "Grade2": 11,
+      "Artifact3": 15007,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        800
+      ],
+      "ValueTypeList": [
+        2
+      ],
+      "ValueList": [
+        50.0
+      ]
+    },
+    {
+      "Id": 44,
+      "Sort": 46,
+      "UnlockRank": 73,
+      "ArtifactCount": 3,
+      "Artifact1": 15001,
+      "Grade1": 11,
+      "Artifact2": 15007,
+      "Grade2": 11,
+      "Artifact3": 15013,
+      "Grade3": 11,
+      "Artifact4": 0,
+      "Grade4": 0,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        1,
+        528
+      ],
+      "ValueTypeList": [
+        2,
+        2
+      ],
+      "ValueList": [
+        3000.0,
+        500.0
+      ]
+    },
+    {
+      "Id": 45,
+      "Sort": 47,
+      "UnlockRank": 73,
+      "ArtifactCount": 4,
+      "Artifact1": 15004,
+      "Grade1": 11,
+      "Artifact2": 15011,
+      "Grade2": 11,
+      "Artifact3": 15002,
+      "Grade3": 11,
+      "Artifact4": 15003,
+      "Grade4": 11,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        2,
+        202,
+        204
+      ],
+      "ValueTypeList": [
+        2,
+        4,
+        4
+      ],
+      "ValueList": [
+        7777.0,
+        99.0,
+        99.0
+      ]
+    },
+    {
+      "Id": 46,
+      "Sort": 47,
+      "UnlockRank": 73,
+      "ArtifactCount": 4,
+      "Artifact1": 15008,
+      "Grade1": 11,
+      "Artifact2": 15011,
+      "Grade2": 11,
+      "Artifact3": 15010,
+      "Grade3": 11,
+      "Artifact4": 15009,
+      "Grade4": 11,
+      "Artifact5": 0,
+      "Grade5": 0,
+      "TypeList": [
+        330,
+        200
+      ],
+      "ValueTypeList": [
+        2,
+        4
+      ],
+      "ValueList": [
+        5.0,
+        99.0
+      ]
+    },
+    {
+      "Id": 47,
+      "Sort": 47,
+      "UnlockRank": 73,
+      "ArtifactCount": 5,
+      "Artifact1": 15003,
+      "Grade1": 11,
+      "Artifact2": 15008,
+      "Grade2": 11,
+      "Artifact3": 15007,
+      "Grade3": 11,
+      "Artifact4": 15002,
+      "Grade4": 11,
+      "Artifact5": 15006,
+      "Grade5": 11,
+      "TypeList": [
+        53,
+        350,
+        576
+      ],
+      "ValueTypeList": [
+        2,
+        2,
+        3
+      ],
+      "ValueList": [
+        10000.0,
+        300.0,
+        5.0
+      ]
+    }
+  ],
+  "assumptions": [
+    "시간 관리국 연구의 제련 시간은 시계 제작만 반영하며 시간 결정·시간석 수급 시간은 포함하지 않습니다.",
+    "서재 강화는 해당 서재의 현재 채워진 서적 수를 기준으로 계산하며, 서적을 채우는 선행 계획이 있으면 그 수량을 반영합니다."
+  ]
+}

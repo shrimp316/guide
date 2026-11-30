@@ -1,0 +1,1438 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "APK embedded master",
+    "sha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "snapshotEvidence": "BuildDimensionalArchive b__16 GetLibraryData.Count; b__20 IsForbiddenBookCreated -> ItemValue.Done",
+    "costEvidence": "GameData.CreateForbiddenBook 0x3b68278 ModifyBook;0x3b682ac ModifyScroll(id=1)",
+    "effectEvidence": "UpgradeStatus.AddDimensionLibrary 0x3ae92fc..3ae938c uses BonusType/ValueTypeList/Value directly",
+    "libraryPathEvidence": "AddBookToLibrary 0x3b671d4 consumes one Book per filled slot; UpgradeLibraryCapacity 0x3b674f8 consumes one PrismStone per step; GetCapacity 0x415f934 = AddCount*(upgradeLevel+1); GetMaxCapacity 0x415f960 = MaxCount+AddCount*max(codexLevel-1,0)",
+    "librarySnapshotEvidence": "BuildDimensionalArchive b__16 0x3ae013c GetCapacity; 0x3ae0164 Min(maxCapacity,currentCapacity); 0x3ae0180 count -> ItemValue.Level(n,c)"
+  },
+  "materials": {
+    "32:0": {
+      "name": "서적",
+      "note": "제련 외 재료. 제작·수급 시간은 제련 시간에서 제외됩니다."
+    }
+  },
+  "libraries": [
+    {
+      "Id": 25001,
+      "Name": "lb_engineering",
+      "UnlockRank": 51,
+      "Sort": 3,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        201
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공학"
+    },
+    {
+      "Id": 25002,
+      "Name": "lb_power",
+      "UnlockRank": 51,
+      "Sort": 4,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        2
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 힘"
+    },
+    {
+      "Id": 25003,
+      "Name": "lb_authority",
+      "UnlockRank": 51,
+      "Sort": 5,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        202
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 권위"
+    },
+    {
+      "Id": 25004,
+      "Name": "lb_divinity",
+      "UnlockRank": 51,
+      "Sort": 6,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        204
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 신성"
+    },
+    {
+      "Id": 25005,
+      "Name": "lb_golden",
+      "UnlockRank": 54,
+      "Sort": 7,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        1
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 4.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 황금"
+    },
+    {
+      "Id": 25006,
+      "Name": "lb_science",
+      "UnlockRank": 54,
+      "Sort": 8,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        320
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 과학"
+    },
+    {
+      "Id": 25007,
+      "Name": "lb_weapon",
+      "UnlockRank": 54,
+      "Sort": 9,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        30
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 무기"
+    },
+    {
+      "Id": 25008,
+      "Name": "lb_soul",
+      "UnlockRank": 54,
+      "Sort": 10,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        300
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 5.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 영혼"
+    },
+    {
+      "Id": 25009,
+      "Name": "lb_strengthening",
+      "UnlockRank": 57,
+      "Sort": 11,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        70
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 강화"
+    },
+    {
+      "Id": 25010,
+      "Name": "lb_battle",
+      "UnlockRank": 57,
+      "Sort": 12,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        372
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 전투"
+    },
+    {
+      "Id": 25011,
+      "Name": "lb_destruction",
+      "UnlockRank": 57,
+      "Sort": 13,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        200
+      ],
+      "ValueTypeList": [
+        4
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": -3.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 파괴"
+    },
+    {
+      "Id": 25012,
+      "Name": "lb_light",
+      "UnlockRank": 57,
+      "Sort": 14,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        343
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 빛"
+    },
+    {
+      "Id": 25013,
+      "Name": "lb_analysis",
+      "UnlockRank": 60,
+      "Sort": 15,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        51
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 2.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 분석"
+    },
+    {
+      "Id": 25014,
+      "Name": "lb_dimension",
+      "UnlockRank": 60,
+      "Sort": 16,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        350
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 차원"
+    },
+    {
+      "Id": 25015,
+      "Name": "lb_quantum",
+      "UnlockRank": 60,
+      "Sort": 17,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        530
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 양자"
+    },
+    {
+      "Id": 25016,
+      "Name": "lb_extinction",
+      "UnlockRank": 63,
+      "Sort": 18,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        542
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.0,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 멸종"
+    },
+    {
+      "Id": 25017,
+      "Name": "lb_future",
+      "UnlockRank": 63,
+      "Sort": 19,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        528
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 미래"
+    },
+    {
+      "Id": 25018,
+      "Name": "lb_space",
+      "UnlockRank": 63,
+      "Sort": 20,
+      "NeedLibrary": 0,
+      "RequiredType": [],
+      "BonusType": [
+        345
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [],
+      "AddCount": 25,
+      "MaxCount": 1000,
+      "Bonus": 1.5,
+      "CostBook": 0,
+      "CostScroll": 0,
+      "label": "학문 : 공간"
+    }
+  ],
+  "forbiddenBooks": [
+    {
+      "Id": 26001,
+      "Name": "bk_golden_book",
+      "UnlockRank": 0,
+      "Sort": 26,
+      "NeedLibrary": 100,
+      "RequiredType": [
+        1,
+        201,
+        200
+      ],
+      "BonusType": [
+        1
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [
+        100.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 50,
+      "CostScroll": 1,
+      "label": "마이더스의 황금 책",
+      "requiredLibraryIds": [
+        25005,
+        25001,
+        25011
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26002,
+      "Name": "bk_necronomicon",
+      "UnlockRank": 0,
+      "Sort": 27,
+      "NeedLibrary": 100,
+      "RequiredType": [
+        300,
+        2,
+        202
+      ],
+      "BonusType": [
+        300,
+        200
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "Value": [
+        100.0,
+        10.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 50,
+      "CostScroll": 1,
+      "label": "네크로노미콘",
+      "requiredLibraryIds": [
+        25008,
+        25002,
+        25003
+      ],
+      "requiredRank": 54
+    },
+    {
+      "Id": 26003,
+      "Name": "bk_souls_oil",
+      "UnlockRank": 0,
+      "Sort": 28,
+      "NeedLibrary": 150,
+      "RequiredType": [
+        201,
+        2,
+        300
+      ],
+      "BonusType": [
+        2,
+        340
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        25.0,
+        3.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 60,
+      "CostScroll": 2,
+      "label": "기름 대신 영혼",
+      "requiredLibraryIds": [
+        25001,
+        25002,
+        25008
+      ],
+      "requiredRank": 54
+    },
+    {
+      "Id": 26004,
+      "Name": "bk_space_guide",
+      "UnlockRank": 0,
+      "Sort": 29,
+      "NeedLibrary": 150,
+      "RequiredType": [
+        350,
+        345,
+        343
+      ],
+      "BonusType": [
+        345,
+        350
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        15.0,
+        2.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 60,
+      "CostScroll": 2,
+      "label": "우주 여행 안내서: 개정판",
+      "requiredLibraryIds": [
+        25014,
+        25018,
+        25012
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26005,
+      "Name": "bk_surviving",
+      "UnlockRank": 0,
+      "Sort": 30,
+      "NeedLibrary": 200,
+      "RequiredType": [
+        1,
+        30,
+        372
+      ],
+      "BonusType": [
+        372,
+        204
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "Value": [
+        10.0,
+        50.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 70,
+      "CostScroll": 3,
+      "label": "미궁에서 살아남기",
+      "requiredLibraryIds": [
+        25005,
+        25007,
+        25010
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26006,
+      "Name": "bk_flagship_maintenance",
+      "UnlockRank": 0,
+      "Sort": 31,
+      "NeedLibrary": 200,
+      "RequiredType": [
+        2,
+        320,
+        30
+      ],
+      "BonusType": [
+        70,
+        201,
+        71
+      ],
+      "ValueTypeList": [
+        3,
+        4,
+        4
+      ],
+      "Value": [
+        20.0,
+        10.0,
+        10.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 70,
+      "CostScroll": 3,
+      "label": "쉽게 따라하는 기함 정비",
+      "requiredLibraryIds": [
+        25002,
+        25006,
+        25007
+      ],
+      "requiredRank": 54
+    },
+    {
+      "Id": 26007,
+      "Name": "bk_equivalent_exchange",
+      "UnlockRank": 0,
+      "Sort": 32,
+      "NeedLibrary": 250,
+      "RequiredType": [
+        204,
+        202,
+        343
+      ],
+      "BonusType": [
+        320,
+        530
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        10.0,
+        5.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 80,
+      "CostScroll": 4,
+      "label": "등가교환 개론",
+      "requiredLibraryIds": [
+        25004,
+        25003,
+        25012
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26008,
+      "Name": "bk_officers",
+      "UnlockRank": 0,
+      "Sort": 33,
+      "NeedLibrary": 250,
+      "RequiredType": [
+        202,
+        30,
+        300
+      ],
+      "BonusType": [
+        31,
+        372
+      ],
+      "ValueTypeList": [
+        2,
+        3
+      ],
+      "Value": [
+        10.0,
+        5.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 80,
+      "CostScroll": 4,
+      "label": "부대관리 지침서: 장교용",
+      "requiredLibraryIds": [
+        25003,
+        25007,
+        25008
+      ],
+      "requiredRank": 54
+    },
+    {
+      "Id": 26009,
+      "Name": "bk_apocalypse",
+      "UnlockRank": 0,
+      "Sort": 34,
+      "NeedLibrary": 300,
+      "RequiredType": [
+        204,
+        542,
+        300
+      ],
+      "BonusType": [
+        542
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [
+        6.6
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 90,
+      "CostScroll": 5,
+      "label": "종말 계시서",
+      "requiredLibraryIds": [
+        25004,
+        25016,
+        25008
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26010,
+      "Name": "bk_dawn_of_creation",
+      "UnlockRank": 0,
+      "Sort": 35,
+      "NeedLibrary": 300,
+      "RequiredType": [
+        1,
+        2,
+        30
+      ],
+      "BonusType": [
+        1,
+        2,
+        30
+      ],
+      "ValueTypeList": [
+        3,
+        3,
+        3
+      ],
+      "Value": [
+        8.0,
+        8.0,
+        8.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 90,
+      "CostScroll": 5,
+      "label": "태초",
+      "requiredLibraryIds": [
+        25005,
+        25002,
+        25007
+      ],
+      "requiredRank": 54
+    },
+    {
+      "Id": 26011,
+      "Name": "bk_future",
+      "UnlockRank": 0,
+      "Sort": 36,
+      "NeedLibrary": 350,
+      "RequiredType": [
+        528,
+        51,
+        70
+      ],
+      "BonusType": [
+        320,
+        202
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "Value": [
+        7.0,
+        777.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 100,
+      "CostScroll": 6,
+      "label": "미래 미리보기",
+      "requiredLibraryIds": [
+        25017,
+        25013,
+        25009
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26012,
+      "Name": "bk_pooka_cooka",
+      "UnlockRank": 0,
+      "Sort": 37,
+      "NeedLibrary": 350,
+      "RequiredType": [
+        204,
+        300,
+        542
+      ],
+      "BonusType": [
+        202,
+        300,
+        200
+      ],
+      "ValueTypeList": [
+        4,
+        3,
+        4
+      ],
+      "Value": [
+        25.0,
+        500.0,
+        25.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 100,
+      "CostScroll": 6,
+      "label": "푸카-쿠카",
+      "requiredLibraryIds": [
+        25004,
+        25008,
+        25016
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26013,
+      "Name": "bk_business",
+      "UnlockRank": 0,
+      "Sort": 38,
+      "NeedLibrary": 400,
+      "RequiredType": [
+        1,
+        202,
+        51
+      ],
+      "BonusType": [
+        1,
+        330
+      ],
+      "ValueTypeList": [
+        3,
+        2
+      ],
+      "Value": [
+        100.0,
+        5.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 110,
+      "CostScroll": 7,
+      "label": "100만 골드로 시작하는 사업",
+      "requiredLibraryIds": [
+        25005,
+        25003,
+        25013
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26014,
+      "Name": "bk_strength",
+      "UnlockRank": 0,
+      "Sort": 39,
+      "NeedLibrary": 400,
+      "RequiredType": [
+        30,
+        51,
+        70
+      ],
+      "BonusType": [
+        30,
+        200
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "Value": [
+        125.0,
+        100.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 110,
+      "CostScroll": 7,
+      "label": "머리 대신 힘 쓰기",
+      "requiredLibraryIds": [
+        25007,
+        25013,
+        25009
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26015,
+      "Name": "bk_quantum_computer",
+      "UnlockRank": 0,
+      "Sort": 40,
+      "NeedLibrary": 450,
+      "RequiredType": [
+        201,
+        51,
+        530
+      ],
+      "BonusType": [
+        530
+      ],
+      "ValueTypeList": [
+        3
+      ],
+      "Value": [
+        35.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 120,
+      "CostScroll": 8,
+      "label": "양자 컴퓨터 1급 자격증: 2098년 최신판",
+      "requiredLibraryIds": [
+        25001,
+        25013,
+        25015
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26016,
+      "Name": "bk_dimensional_map",
+      "UnlockRank": 0,
+      "Sort": 41,
+      "NeedLibrary": 450,
+      "RequiredType": [
+        530,
+        350,
+        528
+      ],
+      "BonusType": [
+        350,
+        528
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        10.0,
+        10.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 120,
+      "CostScroll": 8,
+      "label": "차원 지도 (1:1광년 축척)",
+      "requiredLibraryIds": [
+        25015,
+        25014,
+        25017
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26017,
+      "Name": "bk_era_of_war",
+      "UnlockRank": 0,
+      "Sort": 42,
+      "NeedLibrary": 500,
+      "RequiredType": [
+        2,
+        372,
+        320
+      ],
+      "BonusType": [
+        320,
+        30
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        7.5,
+        100.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 130,
+      "CostScroll": 9,
+      "label": "전쟁의 시대",
+      "requiredLibraryIds": [
+        25002,
+        25010,
+        25006
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26018,
+      "Name": "bk_cost_reduction",
+      "UnlockRank": 0,
+      "Sort": 43,
+      "NeedLibrary": 500,
+      "RequiredType": [
+        201,
+        343,
+        350
+      ],
+      "BonusType": [
+        345,
+        343
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        10.0,
+        25.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 130,
+      "CostScroll": 9,
+      "label": "원가 절감은 어떻게 이루어지는가",
+      "requiredLibraryIds": [
+        25001,
+        25012,
+        25014
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26019,
+      "Name": "bk_clock_mechanic",
+      "UnlockRank": 0,
+      "Sort": 44,
+      "NeedLibrary": 550,
+      "RequiredType": [
+        201,
+        320,
+        200
+      ],
+      "BonusType": [
+        711,
+        528
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        4.0,
+        10.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 140,
+      "CostScroll": 10,
+      "label": "오늘부터 나도 시계 정비공",
+      "requiredLibraryIds": [
+        25001,
+        25006,
+        25011
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26020,
+      "Name": "bk_fake_rune",
+      "UnlockRank": 0,
+      "Sort": 45,
+      "NeedLibrary": 550,
+      "RequiredType": [
+        1,
+        300,
+        343
+      ],
+      "BonusType": [
+        113
+      ],
+      "ValueTypeList": [
+        1
+      ],
+      "Value": [
+        1.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 140,
+      "CostScroll": 10,
+      "label": "가짜 룬 제조법",
+      "requiredLibraryIds": [
+        25005,
+        25008,
+        25012
+      ],
+      "requiredRank": 57
+    },
+    {
+      "Id": 26024,
+      "Name": "bk_eve",
+      "UnlockRank": 0,
+      "Sort": 46,
+      "NeedLibrary": 600,
+      "RequiredType": [
+        350,
+        343,
+        530
+      ],
+      "BonusType": [
+        321
+      ],
+      "ValueTypeList": [
+        1
+      ],
+      "Value": [
+        50.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 160,
+      "CostScroll": 12,
+      "label": "전쟁 인공지능: Eve",
+      "requiredLibraryIds": [
+        25014,
+        25012,
+        25015
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26022,
+      "Name": "bk_astrology",
+      "UnlockRank": 0,
+      "Sort": 47,
+      "NeedLibrary": 600,
+      "RequiredType": [
+        204,
+        300,
+        528
+      ],
+      "BonusType": [
+        300,
+        528
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        1000.0,
+        5.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 180,
+      "CostScroll": 14,
+      "label": "점성술 1급 기출 문제집",
+      "requiredLibraryIds": [
+        25004,
+        25008,
+        25017
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26023,
+      "Name": "bk_chrono_break",
+      "UnlockRank": 0,
+      "Sort": 48,
+      "NeedLibrary": 650,
+      "RequiredType": [
+        200,
+        542,
+        528
+      ],
+      "BonusType": [
+        350,
+        51
+      ],
+      "ValueTypeList": [
+        3,
+        3
+      ],
+      "Value": [
+        10.0,
+        25.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 200,
+      "CostScroll": 16,
+      "label": "크로노 브레이크",
+      "requiredLibraryIds": [
+        25011,
+        25016,
+        25017
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26021,
+      "Name": "bk_quantum_focus",
+      "UnlockRank": 0,
+      "Sort": 49,
+      "NeedLibrary": 650,
+      "RequiredType": [
+        530,
+        70,
+        51
+      ],
+      "BonusType": [
+        531
+      ],
+      "ValueTypeList": [
+        1
+      ],
+      "Value": [
+        50.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 225,
+      "CostScroll": 18,
+      "label": "양자초점",
+      "requiredLibraryIds": [
+        25015,
+        25009,
+        25013
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26025,
+      "Name": "bk_secret_seasoning",
+      "UnlockRank": 0,
+      "Sort": 50,
+      "NeedLibrary": 700,
+      "RequiredType": [
+        1,
+        343,
+        350
+      ],
+      "BonusType": [
+        1,
+        200
+      ],
+      "ValueTypeList": [
+        3,
+        4
+      ],
+      "Value": [
+        125.0,
+        400.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 250,
+      "CostScroll": 20,
+      "label": "비밀 시즈닝 소스 레시피",
+      "requiredLibraryIds": [
+        25005,
+        25012,
+        25014
+      ],
+      "requiredRank": 60
+    },
+    {
+      "Id": 26026,
+      "Name": "bk_4d_toolbox_manual",
+      "UnlockRank": 0,
+      "Sort": 51,
+      "NeedLibrary": 750,
+      "RequiredType": [
+        345,
+        530,
+        70
+      ],
+      "BonusType": [
+        800
+      ],
+      "ValueTypeList": [
+        2
+      ],
+      "Value": [
+        50.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 275,
+      "CostScroll": 22,
+      "label": "4차원 공구함 사용설명서",
+      "requiredLibraryIds": [
+        25018,
+        25015,
+        25009
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26027,
+      "Name": "bk_dimension_cut_theory",
+      "UnlockRank": 0,
+      "Sort": 52,
+      "NeedLibrary": 750,
+      "RequiredType": [
+        345,
+        350,
+        200
+      ],
+      "BonusType": [
+        350,
+        359
+      ],
+      "ValueTypeList": [
+        3,
+        2
+      ],
+      "Value": [
+        2.0,
+        25.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 275,
+      "CostScroll": 22,
+      "label": "차원 절단 이론",
+      "requiredLibraryIds": [
+        25018,
+        25014,
+        25011
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26028,
+      "Name": "bk_final_war_manual",
+      "UnlockRank": 0,
+      "Sort": 52,
+      "NeedLibrary": 750,
+      "RequiredType": [
+        372,
+        542,
+        2
+      ],
+      "BonusType": [
+        30,
+        372,
+        542
+      ],
+      "ValueTypeList": [
+        3,
+        3,
+        3
+      ],
+      "Value": [
+        150.0,
+        6.0,
+        5.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 275,
+      "CostScroll": 22,
+      "label": "최후의 전쟁 교범",
+      "requiredLibraryIds": [
+        25010,
+        25016,
+        25002
+      ],
+      "requiredRank": 63
+    },
+    {
+      "Id": 26029,
+      "Name": "bk_overclock",
+      "UnlockRank": 0,
+      "Sort": 54,
+      "NeedLibrary": 800,
+      "RequiredType": [
+        70,
+        320,
+        200
+      ],
+      "BonusType": [
+        2,
+        320,
+        201
+      ],
+      "ValueTypeList": [
+        3,
+        3,
+        4
+      ],
+      "Value": [
+        111.0,
+        11.0,
+        111.0
+      ],
+      "AddCount": 0,
+      "MaxCount": 0,
+      "Bonus": 0,
+      "CostBook": 300,
+      "CostScroll": 24,
+      "label": "오버클럭",
+      "requiredLibraryIds": [
+        25009,
+        25006,
+        25011
+      ],
+      "requiredRank": 57
+    }
+  ]
+}

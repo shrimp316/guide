@@ -1,0 +1,1650 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "kind": "APK embedded master + ProfileStatistics snapshot",
+    "sha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "rankGetter": "MasterRank.UnlockContents 0x409b71c: vtable 12, string vector",
+    "rankCount": 79
+  },
+  "policy": "Positive u/x proves unlocked; a missing entry never proves locked. Verified numeric gate below target proves locked. All gates met without positive evidence stays unknown. Rank fields are prerequisites, not priced upgrade actions.",
+  "contents": [
+    {
+      "id": "mine",
+      "name": "광산",
+      "snapshotKeys": {
+        "u": [
+          "mine"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 3,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=3 UnlockContents=mine",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "game_event",
+      "name": "게임 이벤트",
+      "snapshotKeys": {
+        "u": [
+          "game_event"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 4,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=4 UnlockContents=game_event",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge",
+      "name": "도전!",
+      "snapshotKeys": {
+        "u": [
+          "challenge"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 4,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=4 UnlockContents=challenge",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_wall",
+      "name": "벽 돌파",
+      "snapshotKeys": {
+        "u": [
+          "challenge_wall"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 4,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=4 UnlockContents=challenge_wall",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "prestige",
+      "name": "환생",
+      "snapshotKeys": {
+        "u": [
+          "prestige"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 5,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=5 UnlockContents=prestige",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "system_manager",
+      "name": "시스템 관리자",
+      "snapshotKeys": {
+        "u": [
+          "system_manager"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 5,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=5 UnlockContents=system_manager",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_licence",
+      "name": "라이선스",
+      "snapshotKeys": {
+        "u": [
+          "challenge_licence"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 6,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=6 UnlockContents=challenge_licence",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "soul_enhance",
+      "name": "영혼 강화",
+      "snapshotKeys": {
+        "u": [
+          "soul_enhance"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 7,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=7 UnlockContents=soul_enhance",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "science",
+      "name": "과학 재단",
+      "snapshotKeys": {
+        "u": [
+          "science"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 10,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=10 UnlockContents=science",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "innovation_lab",
+      "name": "혁신 연구실",
+      "snapshotKeys": {
+        "u": [
+          "innovation_lab"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 10,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=10 UnlockContents=innovation_lab",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "art_society",
+      "name": "예술 학회",
+      "snapshotKeys": {
+        "u": [
+          "art_society"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 12,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=12 UnlockContents=art_society",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "garden_of_truth",
+      "name": "진리의 정원",
+      "snapshotKeys": {
+        "u": [
+          "garden_of_truth"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 12,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=12 UnlockContents=garden_of_truth",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "devil_order",
+      "name": "악마 교단",
+      "snapshotKeys": {
+        "u": [
+          "devil_order"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 16,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=16 UnlockContents=devil_order",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "devil_order_curse",
+      "name": "저주",
+      "snapshotKeys": {
+        "u": [
+          "devil_order_curse"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 18,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=18 UnlockContents=devil_order_curse",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "sanctum",
+      "name": "생텀",
+      "snapshotKeys": {
+        "u": [
+          "sanctum"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 19,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=19 UnlockContents=sanctum",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_chaos",
+      "name": "혼돈의 사원",
+      "snapshotKeys": {
+        "u": [
+          "challenge_chaos"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 19,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=19 UnlockContents=challenge_chaos",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "divine_beast_ex",
+      "name": "신수 각성",
+      "snapshotKeys": {
+        "u": [
+          "divine_beast_ex"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 21,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=21 UnlockContents=divine_beast_ex",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "forge",
+      "name": "제련소",
+      "snapshotKeys": {
+        "u": [
+          "forge"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 22,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=22 UnlockContents=forge",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "war_ai",
+      "name": "전쟁 인공지능",
+      "snapshotKeys": {
+        "u": [
+          "war_ai"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 25,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=25 UnlockContents=war_ai",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "planet_mining",
+      "name": "행성 채굴",
+      "snapshotKeys": {
+        "u": [
+          "planet_mining"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 28,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=28 UnlockContents=planet_mining",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "war_ai_soul_altar",
+      "name": "전쟁 인공지능 제단",
+      "snapshotKeys": {
+        "u": [
+          "war_ai_soul_altar"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 30,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=30 UnlockContents=war_ai_soul_altar",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "new_world",
+      "name": "신세계",
+      "snapshotKeys": {
+        "u": [
+          "new_world"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 31,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=31 UnlockContents=new_world",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "divine_beast_surge",
+      "name": "신수 폭주",
+      "snapshotKeys": {
+        "u": [
+          "divine_beast_surge"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 33,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=33 UnlockContents=divine_beast_surge",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "golden_cube",
+      "name": "황금 큐브",
+      "snapshotKeys": {
+        "u": [
+          "golden_cube"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 34,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=34 UnlockContents=golden_cube",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "secret_area",
+      "name": "기밀구역-0",
+      "snapshotKeys": {
+        "u": [
+          "secret_area"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 36,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=36 UnlockContents=secret_area",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "golden_cube_innovation",
+      "name": "황금 큐브 혁신",
+      "snapshotKeys": {
+        "u": [
+          "golden_cube_innovation"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 40,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=40 UnlockContents=golden_cube_innovation",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "secret_area_expansion",
+      "name": "기밀구역 확장",
+      "snapshotKeys": {
+        "u": [
+          "secret_area_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 41,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=41 UnlockContents=secret_area_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "dimension",
+      "name": "차원",
+      "snapshotKeys": {
+        "u": [
+          "dimension"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 43,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=43 UnlockContents=dimension",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "dimension_gate",
+      "name": "차원문",
+      "snapshotKeys": {
+        "u": [
+          "dimension_gate"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 43,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=43 UnlockContents=dimension_gate",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "wheel_of_life",
+      "name": "윤회",
+      "snapshotKeys": {
+        "u": [
+          "wheel_of_life"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 43,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=43 UnlockContents=wheel_of_life",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "truth_garden_expansion",
+      "name": "진리의 정원 확장",
+      "snapshotKeys": {
+        "u": [
+          "truth_garden_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 46,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=46 UnlockContents=truth_garden_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "oracle",
+      "name": "오라클",
+      "snapshotKeys": {
+        "u": [
+          "oracle"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 49,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=49 UnlockContents=oracle",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "dimensional_archive",
+      "name": "차원의 서고",
+      "snapshotKeys": {
+        "u": [
+          "dimensional_archive"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 51,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=51 UnlockContents=dimensional_archive",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "nexus",
+      "name": "넥서스",
+      "snapshotKeys": {
+        "u": [
+          "nexus"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 53,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=53 UnlockContents=nexus",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "dimension_expansion",
+      "name": "차원 확장",
+      "snapshotKeys": {
+        "u": [
+          "dimension_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 55,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=55 UnlockContents=dimension_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_dive",
+      "name": "차원 잠수",
+      "snapshotKeys": {
+        "u": [
+          "challenge_dive"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 55,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=55 UnlockContents=challenge_dive",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_dive_deep",
+      "name": "차원 잠수 심층",
+      "snapshotKeys": {
+        "u": [
+          "challenge_dive_deep"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 57,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=57 UnlockContents=challenge_dive_deep",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "ragnarok",
+      "name": "라그나로크",
+      "snapshotKeys": {
+        "u": [
+          "ragnarok"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 58,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=58 UnlockContents=ragnarok",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "warframe",
+      "name": "워프레임",
+      "snapshotKeys": {
+        "u": [
+          "warframe"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 58,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=58 UnlockContents=warframe",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "challenge_lagrange",
+      "name": "라그랑주 점",
+      "snapshotKeys": {
+        "u": [
+          "challenge_lagrange"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 58,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=58 UnlockContents=challenge_lagrange",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "oracle_expansion",
+      "name": "오라클 확장",
+      "snapshotKeys": {
+        "u": [
+          "oracle_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 61,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=61 UnlockContents=oracle_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "dimensional_archive_expansion",
+      "name": "차원의 서고 확장",
+      "snapshotKeys": {
+        "u": [
+          "dimensional_archive_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 64,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=64 UnlockContents=dimensional_archive_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "nexus_expansion",
+      "name": "넥서스 확장",
+      "snapshotKeys": {
+        "u": [
+          "nexus_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 67,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=67 UnlockContents=nexus_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "singularity_panel",
+      "name": "특이 차원",
+      "snapshotKeys": {
+        "u": [
+          "singularity_panel"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 73,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=73 UnlockContents=singularity_panel",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "singularity_expansion",
+      "name": "특이 차원 확장",
+      "snapshotKeys": {
+        "u": [
+          "singularity_expansion"
+        ]
+      },
+      "conditions": [
+        {
+          "kind": "number",
+          "path": [
+            "r",
+            "rank_max",
+            "n"
+          ],
+          "target": 78,
+          "label": "최고 달성 랭크",
+          "source": "MasterRank.UnlockContents"
+        }
+      ],
+      "source": "MasterRank rank=78 UnlockContents=singularity_expansion",
+      "benefit": "해당 콘텐츠의 입장 또는 활성화 조건 충족",
+      "costKnown": false,
+      "note": "랭크 조건을 충족해도 활성화·확장 완료를 단정하지 않습니다."
+    },
+    {
+      "id": "divine_beast",
+      "name": "신수",
+      "snapshotKeys": {
+        "u": [
+          "divine_beast"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.divine_beast positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "science_foundation",
+      "name": "과학 재단 상태",
+      "snapshotKeys": {
+        "u": [
+          "science_foundation"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.science_foundation positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "curse",
+      "name": "저주 상태",
+      "snapshotKeys": {
+        "u": [
+          "curse"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.curse positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "war_ai_altar",
+      "name": "전쟁 인공지능 제단 상태",
+      "snapshotKeys": {
+        "u": [
+          "war_ai_altar"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.war_ai_altar positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "truth_tree2",
+      "name": "진리의 나무 II",
+      "snapshotKeys": {
+        "u": [
+          "truth_tree2"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.truth_tree2 positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "enlighten",
+      "name": "깨달음",
+      "snapshotKeys": {
+        "u": [
+          "enlighten"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.enlighten positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "truth_path_menu",
+      "name": "진리의 길",
+      "snapshotKeys": {
+        "u": [
+          "truth_path_menu"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.truth_path_menu positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "kardashev_device",
+      "name": "카르다쇼프 장치",
+      "snapshotKeys": {
+        "u": [
+          "kardashev_device"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.kardashev_device positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "prohibited_codex",
+      "name": "금지된 코덱스",
+      "snapshotKeys": {
+        "u": [
+          "prohibited_codex"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.prohibited_codex positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "royal_carriage",
+      "name": "왕실 마차",
+      "snapshotKeys": {
+        "u": [
+          "royal_carriage"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.royal_carriage positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "the_tribunal",
+      "name": "심판소",
+      "snapshotKeys": {
+        "u": [
+          "the_tribunal"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.the_tribunal positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "dimension_menu",
+      "name": "차원 메뉴",
+      "snapshotKeys": {
+        "u": [
+          "dimension_menu"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.dimension_menu positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "dimensional_collapse_protocol",
+      "name": "차원 붕괴 프로토콜",
+      "snapshotKeys": {
+        "u": [
+          "dimensional_collapse_protocol"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.dimensional_collapse_protocol positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "dimensional_collapse",
+      "name": "차원 붕괴",
+      "snapshotKeys": {
+        "u": [
+          "dimensional_collapse"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.dimensional_collapse positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "collapse_accel",
+      "name": "차원 붕괴 가속",
+      "snapshotKeys": {
+        "u": [
+          "collapse_accel"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.collapse_accel positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "collapse_amplify",
+      "name": "차원 붕괴 증폭",
+      "snapshotKeys": {
+        "u": [
+          "collapse_amplify"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.collapse_amplify positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "alliance_amplifier",
+      "name": "동맹 증폭기",
+      "snapshotKeys": {
+        "u": [
+          "alliance_amplifier"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.alliance_amplifier positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "oracle_destiny",
+      "name": "오라클 운명",
+      "snapshotKeys": {
+        "u": [
+          "oracle_destiny"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.oracle_destiny positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "stellar_reactor",
+      "name": "항성 반응로",
+      "snapshotKeys": {
+        "u": [
+          "stellar_reactor"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.stellar_reactor positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "overmind",
+      "name": "오버마인드",
+      "snapshotKeys": {
+        "u": [
+          "overmind"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.overmind positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "overmind_depths",
+      "name": "오버마인드 심층",
+      "snapshotKeys": {
+        "u": [
+          "overmind_depths"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.overmind_depths positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "singular_dimension",
+      "name": "특이 차원 상태",
+      "snapshotKeys": {
+        "u": [
+          "singular_dimension"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.singular_dimension positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "singular_enhance",
+      "name": "특이 강화",
+      "snapshotKeys": {
+        "u": [
+          "singular_enhance"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.singular_enhance positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "singular_space",
+      "name": "특이 공간",
+      "snapshotKeys": {
+        "u": [
+          "singular_space"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.singular_space positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "super_singular_space",
+      "name": "초특이 공간",
+      "snapshotKeys": {
+        "u": [
+          "super_singular_space"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.super_singular_space positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "golden_altar",
+      "name": "황금 제단",
+      "snapshotKeys": {
+        "u": [
+          "golden_altar"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.golden_altar positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "chaos_temple",
+      "name": "혼돈의 사원 상태",
+      "snapshotKeys": {
+        "u": [
+          "chaos_temple"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.chaos_temple positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "lagrange_point",
+      "name": "라그랑주 점 상태",
+      "snapshotKeys": {
+        "u": [
+          "lagrange_point"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.lagrange_point positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "dimensional_dive",
+      "name": "차원 잠수 상태",
+      "snapshotKeys": {
+        "u": [
+          "dimensional_dive"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.dimensional_dive positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "dive_hard",
+      "name": "차원 잠수 심층 상태",
+      "snapshotKeys": {
+        "u": [
+          "dive_hard"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.u.dive_hard positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "sigma",
+      "name": "시그마 확장",
+      "snapshotKeys": {
+        "x": [
+          "sigma"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.sigma positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "exploration",
+      "name": "탐사 확장",
+      "snapshotKeys": {
+        "x": [
+          "exploration"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.exploration positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "ruler",
+      "name": "지배자 확장",
+      "snapshotKeys": {
+        "x": [
+          "ruler"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.ruler positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "library_of_knowledge",
+      "name": "지식의 도서관 확장",
+      "snapshotKeys": {
+        "x": [
+          "library_of_knowledge"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.library_of_knowledge positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "cosmic_train",
+      "name": "우주 열차 확장",
+      "snapshotKeys": {
+        "x": [
+          "cosmic_train"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.cosmic_train positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    },
+    {
+      "id": "time_bureau",
+      "name": "시간 관리국 확장",
+      "snapshotKeys": {
+        "x": [
+          "time_bureau"
+        ]
+      },
+      "conditions": [],
+      "source": "ProfileStatistics snapshot.x.time_bureau positive completion marker",
+      "costKnown": false,
+      "note": "완료 표시가 없으면 알 수 없음. 선행 조건·비용은 아직 검증되지 않았습니다."
+    }
+  ]
+}
