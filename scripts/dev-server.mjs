@@ -1,6 +1,7 @@
 import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
+import shareHandler from '../api/share.js';
 
 const root = process.cwd();
 const port = Number.parseInt(process.argv[2] || '8080', 10);
@@ -31,6 +32,11 @@ function send(response, status, body, type = 'text/plain; charset=utf-8') {
 const server = http.createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, `http://${host}`).pathname);
+    if (pathname === '/share' || pathname === '/api/share') {
+      response.status = status => { response.statusCode = status; return response; };
+      await shareHandler(request, response);
+      return;
+    }
     const relativePath = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
     let filePath = resolve(root, relativePath);
     if (filePath !== root && !filePath.startsWith(`${root}${sep}`)) {

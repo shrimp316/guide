@@ -1,7 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/community-stats.js": { "maxDuration": 60 }
+    "api/community-stats.js": {
+      "maxDuration": 60
+    },
+    "api/share.js": {
+      "includeFiles": "index.html"
+    }
   },
   "crons": [
     {
@@ -11,6 +16,12 @@
     {
       "path": "/api/check-official-updates",
       "schedule": "0 0 * * *"
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/share",
+      "destination": "/api/share"
     }
   ]
 }

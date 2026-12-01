@@ -1,4 +1,5 @@
-import { buildPostLink, copyPostLink } from './post-links.js';
+import { updateShareTitle } from './share-metadata.js';
+import { buildPostLink, copyPostLink, parsePostRoute } from './post-links.js';
 import { ensureAuth, ensureBoardServices, ensureFirestore, ensureStorage } from './firebase-client.js';
 import { ensureQuill } from './quill-loader.js';
 import {
@@ -389,6 +390,9 @@ export async function openPost(postId) {
   document.getElementById('postModalBody').innerHTML = post.body;
   document.getElementById('postModalActions').innerHTML = buttons.join('');
   openAccessibleModal('postModal', trigger);
+  updateShareTitle(post.title);
+  const page = parsePostRoute(location.hash, location.search).page;
+  history.replaceState({ page }, '', buildPostLink(location.href, postId, page));
 }
 
 async function toggleLike(postId, button) {

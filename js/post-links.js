@@ -1,14 +1,29 @@
-export function parsePostRoute(hash) {
+export function parsePostRoute(hash, search = '') {
   const [page, query = ''] = hash.replace(/^#/, '').split('?');
-  const postId = new URLSearchParams(query).get('post');
+  const params = new URLSearchParams(hash ? query : search);
+  const postId = params.get('post');
   // Firestore document IDs cannot contain slashes.
-  return { page: page || 'home', postId: postId && !postId.includes('/') ? postId : null };
+  return { page: page || (postId ? 'guide-all' : params.get('page')) || 'home', postId: validPostId(postId) ? postId : null };
 }
 
-export function buildPostLink(href, postId) {
+export function validPostId(postId) {
+  return typeof postId === 'string' && postId.length > 0 && postId !== '.' && postId !== '..'
+    && !/[\/\u0000-\u001f\u007f]/.test(postId) && new TextEncoder().encode(postId).length <= 1500;
+}
+
+export function buildPostLink(href, postId, page = 'guide-all') {
   const url = new URL(href);
-  url.search = '';
-  url.hash = `guide-all?${new URLSearchParams({ post: postId })}`;
+  url.pathname = '/share';
+  url.search = new URLSearchParams({ post: postId }).toString();
+  url.hash = `${page}?${new URLSearchParams({ post: postId })}`;
+  return url.href;
+}
+
+export function buildPageLink(href, page, shareable = false) {
+  const url = new URL(href);
+  url.pathname = shareable ? '/share' : '/';
+  url.search = shareable ? new URLSearchParams({ page }).toString() : '';
+  url.hash = page === 'home' ? '' : page;
   return url.href;
 }
 

@@ -8,7 +8,7 @@
   "scripts": {
     "test:pioneers": "node --test tests/pioneers/*.test.mjs",
     "test:dimension-tech": "node --test tests/dimension-tech/*.test.mjs",
-    "test:server": "node --test server/content-diff.test.mjs server/official-update-monitor.test.mjs api/check-official-updates.test.mjs",
+    "test:server": "node --test server/content-diff.test.mjs server/official-update-monitor.test.mjs api/check-official-updates.test.mjs server/share-page.test.mjs",
     "dev:community": "node server/local-community-server.mjs",
     "test:growth": "node --test tests/growth/*.test.mjs server/community-decoder.test.mjs"
   },

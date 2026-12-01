@@ -1,4 +1,5 @@
-import { parsePostRoute } from './post-links.js';
+import { buildPageLink, buildPostLink, copyPostLink, parsePostRoute } from './post-links.js';
+import { IFRAME_PAGES, updateShareTitle } from './share-metadata.js';
 
 const SEARCH_ITEMS = [
   { name:'성장 효율 계산기 (임시)', desc:'커뮤니티 ID 스펙 자동 조회 · 통합 파워 배율 · 제련 시간·재료 비용·콘텐츠 해금 추천', type:'계산기', page:'calc-growth' },
@@ -25,19 +26,6 @@ const SEARCH_ITEMS = [
   { name:'진리의 나무', desc:'세팅 프리셋 및 누적 효과', type:'도구', page:'tool-tree' },
   { name:'건의게시판', desc:'기능 건의 및 공략 요청', type:'커뮤니티', page:'board-suggest' },
 ];
-
-const IFRAME_PAGES = {
-  'calc-growth': { src:'calc/growth/index.html', title:'성장 효율 계산기 (임시)' },
-  'calc-pioneers': { src:'calc/pioneers/index.html', title:'개척자 지도' },
-  'calc-ascension': { src:'calc/ascension.html', title:'득도·승천 계산기' },
-  'calc-forge': { src:'calc/forge.html', title:'제련 계산기' },
-  'calc-beast-cal': { src:'calc/beast-cal/beast-cal.html', title:'신수 계산기' },
-  'calc-dimension-ev': { src:'calc/dimension-ev.html', title:'차원탐사 기댓값' },
-  'calc-dimension-tech': { src:'calc/dimension-tech/index.html', title:'차원 기술 계산기' },
-  'calc-new-world': { src:'calc/new-world/index.html', title:'신세계 계산기' },
-  'tool-path': { src:'tool/path.html', title:'진리의 길' },
-  'tool-tree': { src:'tool/tree/tree.html', title:'진리의 나무' },
-};
 
 export const GUIDES = {
   'guide-pre-god': { title:'신 이전', desc:'신 이전 구간 공략 게시판' },
@@ -146,9 +134,10 @@ export function closeAccessibleModal(id, restoreFocus = true, clearPostLink = tr
   modalTriggers.delete(id);
   if (id === 'postModal') {
     window.dispatchEvent(new Event('brick-post-close'));
-    const route = parsePostRoute(location.hash);
+    updateShareTitle(IFRAME_PAGES[currentPage]?.title || GUIDES[currentPage]?.title || GUIDE_HUBS[currentPage]?.title);
+    const route = parsePostRoute(location.hash, location.search);
     if (clearPostLink && route.postId) {
-      history.replaceState({ page: route.page }, '', `${location.pathname}${location.search}#${route.page}`);
+      history.replaceState({ page: route.page }, '', buildPageLink(location.href, route.page, Boolean(IFRAME_PAGES[route.page])));
     }
   }
 }
@@ -166,7 +155,7 @@ function closeNavigation() {
 
 function navigate(page) {
   closeNavigation();
-  history.pushState({ page }, '', page === 'home' ? location.pathname : `${location.pathname}#${page}`);
+  history.pushState({ page }, '', buildPageLink(location.href, page, Boolean(IFRAME_PAGES[page])));
   showPage(page);
 }
 
@@ -198,10 +187,14 @@ async function performAdminPageLoad() {
 }
 
 function showPage(page) {
+  const route = parsePostRoute(location.hash, location.search);
+  history.replaceState({ page }, '', route.postId
+    ? buildPostLink(location.href, route.postId, page)
+    : buildPageLink(location.href, page, Boolean(IFRAME_PAGES[page])));
   renderedHash = location.hash;
   closeAccessibleModal('postModal', false, false);
   const routeHash = location.hash;
-  const { postId } = parsePostRoute(routeHash);
+  const { postId } = parsePostRoute(routeHash, location.search);
   if (postId && (GUIDES[page] || GUIDE_HUBS[page])) {
     getBoardModule().then(board => {
       if (location.hash === routeHash && isPageActive(page)) return board.openPost(postId);
@@ -211,6 +204,7 @@ function showPage(page) {
     });
   }
   currentPage = page;
+  updateShareTitle(IFRAME_PAGES[page]?.title || GUIDES[page]?.title || GUIDE_HUBS[page]?.title);
   document.querySelectorAll('.view,.view-iframe').forEach(view => view.classList.remove('active'));
   document.querySelectorAll('.nav-item[data-page]').forEach(item => {
     const active = item.dataset.page === page;
@@ -409,6 +403,10 @@ function bindEvents() {
       menu.hidden = !willOpen;
       return;
     }
+    if (event.target.closest('[data-share-calculator]')) {
+      return copyPostLink(buildPageLink(location.href, currentPage, true))
+        .then(copied => { if (copied) showToast('공유 링크를 복사했어요.'); });
+    }
     const pageTarget = event.target.closest('[data-page]');
     if (pageTarget) return navigate(pageTarget.dataset.page);
     const externalTarget = event.target.closest('[data-external-url]');
@@ -442,10 +440,10 @@ function bindEvents() {
     document.getElementById('menuBtn').setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
   });
   document.getElementById('overlay').addEventListener('click', closeNavigation);
-  window.addEventListener('popstate', () => showPage(parsePostRoute(location.hash).page));
+  window.addEventListener('popstate', () => showPage(parsePostRoute(location.hash, location.search).page));
   window.addEventListener('hashchange', () => {
     // History traversal can emit both events; only load the shared post once.
-    if (renderedHash !== location.hash) showPage(parsePostRoute(location.hash).page);
+    if (renderedHash !== location.hash) showPage(parsePostRoute(location.hash, location.search).page);
   });
 
   const focusableSelector = ['a[href]', 'button:not([disabled])', 'input:not([disabled]):not([type="hidden"])', 'select:not([disabled])', 'textarea:not([disabled])', '[contenteditable="true"]', '[tabindex]:not([tabindex="-1"])'].join(',');
@@ -513,7 +511,7 @@ function bindEvents() {
 }
 
 bindEvents();
-const initialPage = parsePostRoute(location.hash).page;
+const initialPage = parsePostRoute(location.hash, location.search).page;
 history.replaceState({ page: initialPage }, '', location.href);
 
 if (/kakaotalk|line|naver|instagram|facebook|twitter/i.test(navigator.userAgent)) {
