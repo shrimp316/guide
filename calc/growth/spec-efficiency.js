@@ -1,10 +1,12 @@
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
+import { bigNumberLog10 } from './snapshot-view.js';
 
 const own = (object, key) => Object.hasOwn(object || {}, key);
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const decreases = new Set([71, 200, 201, 202, 204]);
 const production = new Set([1, 300, 310, 311, 320, 330, 340, 343, 345, 350, 356, 360, 361, 362, 363, 364, 527, 528, 530, 540, 541, 542, 553, 711]);
+const bonusKeys={1:'Gold',2:'Power',30:'AllWeaponDmg',51:'CriDmg',53:'SuperCriDmg',70:'WeaponEnhanceBonus',71:'WeaponEnhanceCostDown',200:'BlockHpDown',201:'ResearchCostDown',202:'RankPowerDown',300:'PrestigeBonus',320:'SciencePoint',340:'Ether',343:'Tachyon',345:'DFuel',350:'DStone',356:'CollapsePoint',528:'DestinyEnergy',530:'QuantumPoint',542:'Ash'};
 const typeLabels = {
   1: '골드 획득량', 2: '파워', 10: '총알 장전', 11: '최대 총알', 21: '기본 발사대 속도',
   30: '모든 무기 대미지', 31: '모든 무기 발사 속도', 50: '치명타 확률', 51: '치명타 대미지',
@@ -161,6 +163,8 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
   const validSnapshot = snapshot?.v === 1;
   const epicRows = new Map(data.actions.filter(action => action.kind === 'epic').map(action => [action.row.Id, action]));
   const objectiveTypes = target.types;
+  const trackedTypes = new Set([...objectiveTypes,...production,71,201,
+    ...Object.values(inputs).flatMap(values=>Object.keys(values||{}).filter(key=>/^currentStat:\d+$/.test(key)).map(key=>Number(key.split(':')[1])))]);
   for (const action of data.actions) {
     if (!actionTypes(action).some(type => objectiveTypes.includes(type))) continue;
     const { row, kind } = action, values = inputs[action.id] || {};
@@ -168,7 +172,8 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
     const base = { id: action.id, name, family: action.family, contentId: action.contentId, objective, source: { record: row.recordKey, native: data.source.native }, stateProvenance: [] };
     const fields = [], missing = [];
     const field = (key, label, automatic = null, options = {}) => {
-      const entered = own(values, key), raw = entered ? values[key] : automatic;
+      const auto=automatic!==null&&automatic!==undefined;
+      const entered = !auto&&(own(inputs.__shared,key)||own(values,key)), raw = auto?automatic:own(inputs.__shared,key)?inputs.__shared[key]:values[key];
       const type = options.type || 'number';
       let value = raw;
       try {
@@ -230,7 +235,8 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
       // Alloy research adds to Type70 after epic/equipment multipliers. A layer
       // ratio is not automatically the final weapon-enhancement ratio.
       let affectedShare = 1;
-      if (objectiveTypes.includes(70) && actionTypes(action).includes(70)) {
+      const globalAdditive = ['epic', 'common'].includes(kind) && row.ValueType === 1;
+      if (trackedTypes.has(70) && actionTypes(action).includes(70) && !globalAdditive) {
         affectedShare = field('affectedShare:70', '현재 무기 강화 효과 중 이 강화의 영향을 받는 비중 (0~1)', null, { min: 0, max: 1 });
       }
       const gainRatio = (before, after, type) => {
@@ -238,26 +244,41 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
         return type === 70 ? affectedShare === null ? 0 : Math.log1p(Math.expm1(gain * Math.LN10) * affectedShare) / Math.LN10 : gain;
       };
       let gainLog10 = 0, costs = [], note = '', effects = [];
+      const recordRatio = (type,before,after) => {
+        if(objectiveTypes.includes(type))gainLog10+=gainRatio(before,after,type);
+        effects.push({type,before,after});
+      };
       if (kind === 'epicWeapon') {
         requireFields();
         costs = [cost('1:0', Math.log10(Number(row.EpicUpgradeCost)))];
         gainLog10 = Math.log10(1 + data.epicSetting.AllDmgBonus / 100);
+        effects.push({type:30,before:1,after:1+data.epicSetting.AllDmgBonus/100});
         const personal = (1 + data.epicSetting.WeaponUpgradeDmgBonus * (level + 1) / 100) / (1 + data.epicSetting.WeaponUpgradeDmgBonus * level / 100);
         note = `전체 무기 누적 보너스만 순위에 반영합니다. 이 무기의 개별 대미지는 추가로 ×${personal.toPrecision(5)}이며 전체 무기 배율로 합산하지 않습니다.`;
       } else if (kind === 'epic' || kind === 'common') {
         for (let index = 0; index < row.TypeList.length; index++) {
-          const type = row.TypeList[index]; if (!objectiveTypes.includes(type)) continue;
+          const type = row.TypeList[index]; if (!trackedTypes.has(type)) continue;
           if (row.ValueType === 1) {
-            const current = field(`currentStat:${type}`, `현재 전체 ${typeLabels[type] || type} (게임 표시 수치)`, null, { min: Number.MIN_VALUE, max: Number.MAX_VALUE });
-            const downstream = field(`incrementMultiplier:${type}`, '이번 증가분에 적용되는 후속 배율 (보정 없음을 확인한 경우 1)', null, { min: Number.MIN_VALUE, max: Number.MAX_VALUE });
+            const rawTotal=snapshot.b?.[bonusKeys[type]],profileLog=rawTotal&&typeof rawTotal==='object'?bigNumberLog10(rawTotal):logValue(rawTotal);
+            const current = field(`currentStat:${type}`, `현재 전체 ${typeLabels[type] || type} (게임 표시 수치)`, profileLog===null?null:fromLog(profileLog), { type:'text',shared:true });
+            const downstream = field(`incrementMultiplier:${type}`, '이번 증가분에 적용되는 후속 배율 (보정 없음을 확인한 경우 1)', null, { type:'text',shared:true });
             if (current !== null && downstream !== null && level !== null) {
-              const delta = (upgradeValue(row, index, level + 1) - upgradeValue(row, index, level)) * downstream;
-              gainLog10 += gainRatio(current, current + delta, type); effects.push({ type, delta });
+              const currentLog=logValue(current),downstreamLog=logValue(downstream);
+              if(!Number.isFinite(currentLog)||!Number.isFinite(downstreamLog))throw new Error('현재 전체 효과와 후속 배율은 양수여야 합니다.');
+              const delta = upgradeValue(row, index, level + 1) - upgradeValue(row, index, level);
+              const deltaLog10=delta?Math.log10(Math.abs(delta))+downstreamLog:-Infinity,deltaSign=Math.sign(delta);
+              let gain;
+              if(deltaSign<0){if(deltaLog10>=currentLog)throw new Error('가산 감소 후 전체 효과가 양수여야 합니다.');gain=Math.log1p(-(10**(deltaLog10-currentLog)))/Math.LN10;}
+              else {const relative=deltaLog10-currentLog;gain=relative>0?relative+Math.log1p(10**-relative)/Math.LN10:Math.log1p(10**relative)/Math.LN10;}
+              // current is the complete stat and downstream already converts
+              // this addition to that stat. Layer share would count it twice.
+              if(objectiveTypes.includes(type))gainLog10 += (decreases.has(type)?-1:1)*gain;
+              effects.push({ type, deltaLog10,deltaSign,statGainLog10:gain, globalAdditive: true });
             }
           } else if (level !== null) {
             const before = level === 0 ? 1 : factor(upgradeValue(row, index, level), row.ValueType);
             const after = factor(upgradeValue(row, index, level + 1), row.ValueType);
-            gainLog10 += gainRatio(before, after, type); effects.push({ type, before, after });
+            recordRatio(type,before,after);
           }
         }
         requireFields();
@@ -273,9 +294,9 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
         const multiplier = (1 + row.Bonus * (level + 1) / 100) / (1 + row.Bonus * level / 100);
         const equipment = action.equipment;
         const effect = (type, valueType, raw) => {
-          if (!objectiveTypes.includes(type) || !raw) return;
+          if (!trackedTypes.has(type) || !raw) return;
           const before = factor(raw * enhancer, valueType), after = factor(raw * enhancer * multiplier, valueType);
-          gainLog10 += gainRatio(before, after, type); effects.push({ type, before, after });
+          recordRatio(type,before,after);
         };
         array(equipment.Type).forEach((type, index) => {
           const raw = grades.reduce((sum, g) => sum + g.count * array(equipment[gradeField(g.grade, data.gradeNames)])[index], 0);
@@ -303,10 +324,10 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
         if (afterGrades.reduce((sum, g) => sum + g.count, 0) > 9) throw new Error('장착 개수가 최대 슬롯 수를 넘습니다.');
         const before = equipmentEffects(row, beforeGrades, data.gradeNames), after = equipmentEffects(row, afterGrades, data.gradeNames);
         for (let index = 0; index < before.length; index++) {
-          const a = before[index], b = after[index]; if (!objectiveTypes.includes(a.type) || !a.raw && !b.raw) continue;
+          const a = before[index], b = after[index]; if (!trackedTypes.has(a.type) || !a.raw && !b.raw) continue;
           const oldFactor = a.raw ? factor(a.raw * enhancer, a.valueType) : 1;
           const newFactor = b.raw ? factor(b.raw * enhancer, b.valueType) : 1;
-          gainLog10 += gainRatio(oldFactor, newFactor, a.type); effects.push({ type: a.type, before: oldFactor, after: newFactor });
+          recordRatio(a.type,oldFactor,newFactor);
         }
         costs = mergeRequirements(action, level);
         note = '미장착 재고를 한 등급 합성한 뒤 같은 종류의 장착품 1개와 교체하거나 열린 빈 슬롯에 넣는 경로입니다. 현재 장착품은 합성 재료로 쓰지 않습니다. 다른 종류 장비의 교체·추가 슬롯 해금·하위 등급 연쇄 합성은 포함하지 않습니다.';
@@ -314,9 +335,9 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
         const enhancer = field('targetMultiplier', '현재 이 영원의 함에 적용되는 강화 배율 (없음을 확인한 경우 1)', null, { min: Number.MIN_VALUE, max: Number.MAX_VALUE });
         requireFields();
         for (let index = 0; index < row.TypeList.length; index++) {
-          const type = row.TypeList[index]; if (!objectiveTypes.includes(type)) continue;
+          const type = row.TypeList[index]; if (!trackedTypes.has(type)) continue;
           if (row.ValueTypeList[index] === 1) throw new Error('이 영원의 함 가산 효과는 현재 전체 기준값 연결이 필요합니다.');
-          gainLog10 += gainRatio(1, factor(row.ValueList[index] * enhancer, row.ValueTypeList[index]), type);
+          recordRatio(type,1,factor(row.ValueList[index] * enhancer,row.ValueTypeList[index]));
         }
         const requirements = new Map();
         for (let index = 1; index <= row.ArtifactCount; index++) {

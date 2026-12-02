@@ -1,5 +1,13 @@
 성장 효율 계산기 (임시) 운영
 
+통합 추천 확장 운영 메모 (2026-12-02)
+- 최신 계산 범위는 calc/growth/UNIFIED_SCOPE.md를 기준으로 한다.
+- full/supplementary/advanced 데이터와 adapters, unified 후보/엔진/Worker/UI를 함께 배포한다.
+- Worker는 계정 변경 및 조건 변경 시 취소하며 공개 프로필 복사본으로만 경로를 계산한다.
+- 미제공 상태는 보충 입력, 재화 간 비교는 시간당 수급량 입력이 필요하다.
+- 기존 항목별·기존 성장 추천은 상세 보기로 남아 있으며 기본 화면은 통합 추천이다.
+- 아래 148/153개 테스트 기록과 68개 미지원 숫자는 이전 배포 기록이다.
+
 가이드 메뉴: https://brickguide.vercel.app/#calc-growth
 자동 조회: GET /api/community-stats?id=영문숫자6자리
 

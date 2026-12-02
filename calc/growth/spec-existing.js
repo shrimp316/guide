@@ -2,11 +2,12 @@ import { buildGrowthCatalog } from './growth-catalog.js';
 import { quoteGrowthGoal } from './forge-model.js';
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { CURRENCY_LABELS } from './stat-labels.js';
+import { resolveLegacyBonuses } from './legacy-bonus-model.js';
 
 // Bridge existing prerequisite-aware routes into resource-cost comparison.
 // quote.requirements includes internal intermediate goods; only leaves are
 // acquired externally. Base serial work is kept separate from resource farming.
-export function buildExistingEfficiency(snapshot, sources, objective = 'power') {
+export function buildExistingEfficiency(snapshot, sources, objective = 'power', { inputs = {}, sharedBonusModel = false } = {}) {
   if (!GROWTH_OBJECTIVES.some(row => row.id === objective)) return { candidates: [], resources: {} };
   const built = buildGrowthCatalog(snapshot, sources, objective);
   const forge = sources.forge;
@@ -58,5 +59,17 @@ export function buildExistingEfficiency(snapshot, sources, objective = 'power') 
     name: material.name,
     snapshotKey: Object.entries(CURRENCY_LABELS).find(([, name]) => name === material.name)?.[0] || null,
   }]));
-  return { candidates, resources };
+  if (!sharedBonusModel) return { candidates, resources };
+  const ready = [], blocked = [], definitions = new Map();
+  const contentIds = { beast:'beast_stages', forbidden:'forbidden_books', 'library-fill':'library_bonus', 'cosmic-library':'time_bureau_library', archive:'codex' };
+  for (const row of candidates) {
+    const candidate = { ...row, contentId: contentIds[row.contentId] || row.contentId };
+    const resolved = resolveLegacyBonuses(candidate, snapshot, sources, inputs);
+    for (const definition of resolved.inputDefinitions) definitions.set(definition.id, definition);
+    if (resolved.error) { blocked.push({ ...candidate, reason: resolved.error }); continue; }
+    if (!(resolved.gainLog10 > 0)) continue;
+    ready.push({ ...candidate, gainLog10: resolved.gainLog10, bonusEffects: resolved.bonusEffects, bonusInputPatches: resolved.bonusInputPatches,
+      note: `${candidate.note} 효과는 현재 대상의 실제 보정값 및 독립 추가 보너스를 기준으로 계산합니다.` });
+  }
+  return { candidates: ready, blocked, inputDefinitions: [...definitions.values()], resources };
 }

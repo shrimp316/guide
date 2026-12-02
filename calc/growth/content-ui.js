@@ -1,9 +1,8 @@
 import { CALCULATION_LABELS, contentCoverage, filterContentCoverage } from './content-coverage.js';
 import { compareManualInvestments, createManualScenario } from './manual-investments.js';
 import { GROWTH_OBJECTIVES } from './objectives.js';
-import { formatGain, formatLog } from './engine.js';
+import { formatGain, formatLog, logValue } from './engine.js';
 import { CURRENCY_LABELS } from './stat-labels.js';
-import { focusSpecContent } from './spec-efficiency-ui.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -22,10 +21,24 @@ function canonicalResource(value) {
   return Object.entries(CURRENCY_LABELS).find(([id, name]) => id === key || name === key)?.[0] || key;
 }
 function snapshotAmount(key) {
+  if (document.getElementById('unified-context')?.value === 'new-world') return '';
   const value = account?.snapshot?.c?.[key];
   if (value && typeof value === 'object' && Number.isFinite(value.c) && value.c >= 0 && Number.isSafeInteger(value.m ?? 0)) return `${value.c}e${3 * (value.m ?? 0)}`;
   if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return String(value);
   return typeof value === 'string' && /^\d+(\.\d+)?(e[+-]?\d+)?$/i.test(value) ? value : '';
+}
+const manualBonusKeys = { gold: 'Gold', rank: 'RankPowerDown', brick: 'BlockHpDown', science: 'SciencePoint', quantum: 'QuantumPoint', dimension: 'DStone', ether: 'Ether', soul: 'PrestigeBonus', destiny: 'DestinyEnergy', ash: 'Ash',
+  'stat:1': 'Gold', 'stat:2': 'Power', 'stat:30': 'AllWeaponDmg', 'stat:51': 'CriDmg', 'stat:53': 'SuperCriDmg', 'stat:70': 'WeaponEnhanceBonus', 'stat:71': 'WeaponEnhanceCostDown', 'stat:200': 'BlockHpDown', 'stat:201': 'ResearchCostDown', 'stat:202': 'RankPowerDown', 'stat:300': 'PrestigeBonus', 'stat:320': 'SciencePoint', 'stat:340': 'Ether', 'stat:343': 'Tachyon', 'stat:345': 'DFuel', 'stat:350': 'DStone', 'stat:528': 'DestinyEnergy', 'stat:530': 'QuantumPoint' };
+function syncManualBaseline() {
+  const objective = $('manual-objective').value, key = manualBonusKeys[objective];
+  const raw = document.getElementById('unified-context')?.value === 'new-world' ? null : account?.snapshot?.b?.[key];
+  let value = '';
+  if (raw && typeof raw === 'object' && Number.isFinite(raw.c) && raw.c > 0 && Number.isSafeInteger(raw.m ?? 0)) value = `${raw.c}e${3 * (raw.m ?? 0)}`;
+  else if ((typeof raw === 'number' || typeof raw === 'string') && String(raw).trim()) { try { const log = logValue(raw); if (log !== null && log !== -Infinity) value = String(raw); } catch {} }
+  $('manual-baseline').value = value || '1'; $('manual-baseline').readOnly = true;
+  $('manual-baseline-note').textContent = value
+    ? `공개 프로필의 ${key} 원값 ${value}를 자동 적용했습니다. 투자 후 값도 이 서버 값과 같은 단위로 입력하세요. 원값 단위와 게임 표시 단위가 다르면 그대로 비교하지 마세요.`
+    : `${objective === 'power' ? '5종 통합 파워는 프로필의 단일 Power 값과 같은 지표가 아닙니다. ' : ''}현재를 1로 정규화한 상대 비교입니다. 투자 후 20% 상승은 1.2, 10% 감소는 0.9로 입력하세요. 공개 통계의 실제 현재 수치로 추정한 값이 아닙니다.`;
 }
 function renderCoverage() {
   if (!registry) return;
@@ -47,7 +60,7 @@ function renderCoverage() {
     button.addEventListener('click', () => { $('manual-content').value = row.id; $('manual-name').value = row.name; $('manual-panel').open = true; $('manual-name').focus(); $('manual-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (row.calculation === 'conditional') {
       const automatic = node('button', account ? '비용 효율 계산 보기' : '계정 조회 후 비용 효율 계산', 'secondary'); automatic.type = 'button';
-      automatic.addEventListener('click', () => focusSpecContent(row.id)); article.append(automatic);
+      automatic.addEventListener('click', () => document.dispatchEvent(new CustomEvent('growth-focus-content', { detail: { contentId: row.id } }))); article.append(automatic);
     }
     article.append(button); body.append(article);
   }
@@ -68,7 +81,8 @@ function addCostRow() {
       input.addEventListener('change', () => {
         const balance = row.querySelector('[data-field="balance"]');
         balance.value = snapshotAmount(canonicalResource(input.value));
-        balance.title = balance.value ? '불러온 통계 시점의 보유량입니다. 수정할 수 있습니다.' : '';
+        balance.readOnly = balance.value !== '';
+        balance.title = balance.value !== '' ? '공개 프로필의 보유량을 자동 적용합니다.' : '';
       });
     }
     wrapper.append(input); row.append(wrapper);
@@ -90,9 +104,10 @@ function inputsCandidate() {
 }
 function comparison(candidates) {
   const objective = $('manual-objective').value;
-  return compareManualInvestments({ baseline: $('manual-baseline').value, direction: ['rank', 'brick'].includes(objective) ? 'decrease' : 'increase', candidates });
+  return compareManualInvestments({ baseline: $('manual-baseline').value, direction: ['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective) ? 'decrease' : 'increase', candidates });
 }
 function renderComparisons() {
+  document.dispatchEvent(new CustomEvent('growth-manual-change'));
   const candidates = scenario.candidates;
   const target = $('manual-results'); target.replaceChildren();
   if (!candidates.length) { target.append(node('p', '콘텐츠를 골라 실제 비용과 투자 후 값을 입력하면 이곳에서 비교합니다.', 'fine')); return; }
@@ -133,6 +148,7 @@ export function setContentAccount(next) {
     $('manual-objective').value = 'power'; $('manual-status').textContent = '';
   }
   $('manual-context').textContent = account ? `${account.communityId} · 통계 재화는 입력 행에서 선택하면 자동 채워집니다. 수급량과 투자 후 값은 직접 입력하세요.` : '계정 조회 없이도 직접 비교할 수 있습니다. 계정을 바꾸면 직접 입력한 비교는 초기화됩니다.';
+  syncManualBaseline();
   $('manual-costs').replaceChildren(); addCostRow();
   renderCoverage(); renderComparisons();
 }
@@ -145,17 +161,20 @@ export function initContentUI() {
   $('manual-currency-list').replaceChildren(...Object.entries(CURRENCY_LABELS).map(([id, label]) => { const option = document.createElement('option'); option.value = id; option.label = label; return option; }));
   $('content-search').addEventListener('input', renderCoverage); $('content-filter').addEventListener('change', renderCoverage);
   $('manual-add-cost').addEventListener('click', addCostRow);
+  $('manual-unified').addEventListener('change', renderComparisons);
   $('manual-clear').addEventListener('click', () => { scenario.clear(); renderComparisons(); });
   $('manual-baseline').addEventListener('input', renderComparisons);
-  $('manual-objective').addEventListener('change', () => { scenario.clear(); $('manual-status').textContent = '목표를 변경해 이전 비교를 초기화했습니다. 같은 목표의 투자만 비교하세요.'; renderComparisons(); });
+  $('manual-objective').addEventListener('change', () => { scenario.clear(); syncManualBaseline(); $('manual-status').textContent = '목표를 변경해 이전 비교를 초기화했습니다. 같은 목표의 투자만 비교하세요.'; renderComparisons(); });
+  document.addEventListener('growth-context-change', () => { scenario.clear(); syncManualBaseline(); $('manual-costs').replaceChildren(); addCostRow(); renderComparisons(); });
   $('manual-content').addEventListener('change', () => { $('manual-name').value = registry?.contents.find(row => row.id === $('manual-content').value)?.name || ''; });
   $('manual-form').addEventListener('submit', event => {
     event.preventDefault();
     try {
       const candidate = inputsCandidate(); candidate.id += `-${scenario.candidates.length}`;
+      candidate.context = document.getElementById('unified-context')?.value || 'main';
       const result = comparison([candidate]);
       if (result.excluded.length) throw new Error(result.excluded[0].reason);
-      scenario.add(candidate); $('manual-status').textContent = '입력한 가정으로 비교에 추가했습니다. 자동 추천 경로에는 합산되지 않습니다.'; renderComparisons();
+      scenario.add(candidate); $('manual-status').textContent = $('manual-unified').checked ? '입력한 가정으로 비교에 추가했습니다. 통합 추천에서 목표·범위와 조건을 확인합니다.' : '입력한 가정으로 별도 비교에 추가했습니다.'; renderComparisons();
     } catch (error) { $('manual-status').textContent = error.message; }
   });
   setContentAccount(account);
@@ -164,4 +183,9 @@ export function initContentUI() {
     $('manual-content').replaceChildren(new Option('직접 입력한 콘텐츠', ''), ...data.contents.map(row => new Option(row.name, row.id)));
     renderCoverage();
   }).catch(error => { $('content-summary').textContent = error.message; });
+}
+
+export function getManualUnifiedScenario() {
+  if (!$('manual-unified')?.checked || !account) return null;
+  return { communityId: account.communityId, objective: $('manual-objective').value, ...comparison(scenario.candidates) };
 }

@@ -27,13 +27,15 @@
         "WeaponSetting",
         "Parameter"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 무기별 레벨",
         "장착 무기·슬롯",
         "현재 강화 비용"
       ],
-      "scopeNote": "최고 기록과 현재 레벨을 구별해야 하며 공격 패턴·속도까지 반영한 전투 효율은 미검증."
+      "scopeNote": "일반 무기의 다음 강화 비용과 목표 대미지 증가를 통합 추천. 현재 강화 횟수·장착 기여도·공격 패턴 변화는 보충한다. 최초 구입·전체 배치 탐색은 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "research",
@@ -49,13 +51,15 @@
         "Upgrade",
         "Tier"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 연구별 레벨",
         "현재 티어",
         "현재 비용"
       ],
-      "scopeNote": "연구 레벨 통계의 최고 기록 여부와 개별 효과 합산을 확인해야 함."
+      "scopeNote": "일반 연구 139종의 다음 비용·효과를 계산한다. 공개 레벨은 최고 기록을 포함하므로 초기화 후 현재 단계는 보충한다. 연구 티어 이동 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "rank_field",
@@ -79,7 +83,9 @@
         "랭크업 요구 파워",
         "랭크 보너스 상태"
       ],
-      "scopeNote": "랭크 해금 조건 표시만 구현. 랭크업 경로·필드 보상 효율은 미계산."
+      "scopeNote": "랭크 해금 조건 표시만 구현. 랭크업 경로·필드 보상 효율은 미계산.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "prestige",
@@ -96,7 +102,9 @@
         "환생 예상 영혼",
         "현재 환생 진행도"
       ],
-      "scopeNote": "별도 콘텐츠이며 총 영혼 보너스 통계만으로 환생 투자 효과를 복원할 수 없음."
+      "scopeNote": "별도 콘텐츠이며 총 영혼 보너스 통계만으로 환생 투자 효과를 복원할 수 없음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "mining",
@@ -118,7 +126,9 @@
         "채굴 속도·시간",
         "재료 수급량"
       ],
-      "scopeNote": "채광은 재료 생산 경로로 다뤄야 하며 제련 기초 재료 무제한 가정과 구분."
+      "scopeNote": "채광은 재료 생산 경로로 다뤄야 하며 제련 기초 재료 무제한 가정과 구분.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "forge",
@@ -141,7 +151,9 @@
         "제련 속도·축복",
         "재료 재고"
       ],
-      "scopeNote": "반복 확정 제작식의 기본 직렬 작업량은 연결됨. 제련소 자체 투자와 확률 제작·병렬 완성시간 최적화는 미구현."
+      "scopeNote": "반복 확정 제작식의 기본 직렬 작업량은 연결됨. 제련소 자체 투자와 확률 제작·병렬 완성시간 최적화는 미구현.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "beast_base",
@@ -165,7 +177,9 @@
         "포획·전투 비용",
         "전투 능력치"
       ],
-      "scopeNote": "기본 레벨은 각성 계산의 입력이지만 획득·기본 레벨업 추천은 없음."
+      "scopeNote": "기본 레벨은 각성 계산의 입력이지만 획득·기본 레벨업 추천은 없음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "beast_stages",
@@ -186,7 +200,9 @@
         "각성·폭주 현재 게이지",
         "황금 큐브·특이 강화 보정"
       ],
-      "scopeNote": "각성·폭주 1~5단계와 추가 보너스·선행 각성 계산. 게이지 0 최대 소모 예산이며 큐브·특이 강화 보정은 1."
+      "scopeNote": "각성·폭주 1~5단계 및 추가 임계 보너스의 비용·효과 계산. 통합 추천의 퍼센트형 신수 효과는 현재 실제 대상 효과를 보충하여 큐브·특이 보정을 반영하며 단계마다 갱신한다. 게이지0 비용 상한 및 기본 제련 작업량 가정은 유지한다. 접힌 기존 추천은 배율1 기본 모델이므로 구분한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "epic",
@@ -206,7 +222,9 @@
         "가산형 현재 합계·후속 배율",
         "무기 강화 효과 적용 비중"
       ],
-      "scopeNote": "에픽 종합 강화 99개: 다음 레벨 보석 비용·목표 효과. 가산형은 현재 합계와 후속 배율, 무기 강화 효과는 적용 비중을 보충해야 함."
+      "scopeNote": "에픽 종합 강화 99개: 다음 레벨 보석 비용·목표 효과. 가산형은 현재 합계와 후속 배율, 무기 강화 효과는 적용 비중을 보충해야 함.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "epic_weapon",
@@ -225,7 +243,9 @@
         "현재 에픽 강화 레벨",
         "해금 여부"
       ],
-      "scopeNote": "에픽 무기 81개: 다음 레벨 보석 비용과 전체 무기 0.5% 배율만 비교. 해당 무기 자체 10% 증가는 설명에 표시하며 통합 순위에는 미합산."
+      "scopeNote": "에픽 무기 81개: 다음 레벨 보석 비용과 전체 무기 0.5% 배율만 비교. 해당 무기 자체 10% 증가는 설명에 표시하며 통합 순위에는 미합산.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "epic_shop",
@@ -245,7 +265,9 @@
         "상품 구매 상태",
         "상품별 현재 가격·잔여 한도"
       ],
-      "scopeNote": "상점 재고·서버 상품을 마스터 목록만으로 확정하지 않음."
+      "scopeNote": "상점 재고·서버 상품을 마스터 목록만으로 확정하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "cards",
@@ -263,13 +285,15 @@
         "Gacha",
         "GachaReward"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "카드별 레벨·등급·수량",
         "장착 상태",
         "획득·합성 비용"
       ],
-      "scopeNote": "일반 card_levels는 GetCardData의 레벨을 제공하며 Max는 상한의 0 하한 보정이다. 장착·등급·모드·뽑기 비용 모델은 별도 검증 필요."
+      "scopeNote": "일반·궁극·황금·신화 카드의 다음 강화 비용과 효과. 프로필 카드 단계는 자동 적용하고 미제공 카드 재고·주형·대상별 보정만 보충한다. 무작위 카드 획득 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "soul_altar",
@@ -283,12 +307,14 @@
         "SoulAltar",
         "SoulMenuSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 제단 레벨",
         "제단 비용"
       ],
-      "scopeNote": "기록 레벨과 현재 제단 상태를 구분."
+      "scopeNote": "다음 영혼 제단의 비용·효과 계산. 공개 soul_altar_level은 달성 최고 기록이므로 현재 제단 단계와 미제공 추가 보정은 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "soul_weapon",
@@ -303,12 +329,14 @@
         "Weapon",
         "SoulMenuSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "무기별 대미지·비용 강화 레벨",
         "현재 비용"
       ],
-      "scopeNote": "각 그룹은 복수 축 값을 가질 수 있으므로 n 하나로 축소하면 안 됨."
+      "scopeNote": "무기별 영혼 업그레이드·영혼 강화의 대미지/비용 감소 축을 계산. 공개 n/a 단계는 자동 적용하며 장착 기여도는 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "science",
@@ -324,13 +352,15 @@
         "ScienceSetting",
         "ModeContentScienceSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "과학 랭크 경험치",
         "생산 강화별 레벨",
         "현재 과학 포인트 생산량"
       ],
-      "scopeNote": "혁신·악마·전쟁AI·황금큐브 생산 투자 분리 필요."
+      "scopeNote": "혁신·악마·전쟁 AI·황금 큐브 생산 강화 4종의 비용과 생산량 증가를 계산. 생산량 증가는 해당 재화를 쓰는 투자와 선행 2단계 비교에 사용한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "innovation",
@@ -348,13 +378,15 @@
         "Weapon",
         "Block"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 혁신별 레벨",
         "대상 무기·벽돌 상태",
         "현재 비용"
       ],
-      "scopeNote": "세 그룹의 효과 대상과 선행 조건을 구분."
+      "scopeNote": "일반 혁신과 대상 무기·벽돌 혁신의 비용·효과 계산. 대상별 현재 효과·기여도는 미제공 시 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "devil",
@@ -374,13 +406,15 @@
         "Block",
         "DivineBeast"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "악마 랭크별 경험치",
         "개별 강화 레벨",
         "대상별 보정"
       ],
-      "scopeNote": "과학·영혼 랭크축과 대상 보정 포함 여부 미검증."
+      "scopeNote": "부패·타락·저주 강화 비용과 대상 효과 계산. 현재 랭크·대상 활성 조건·기여도 등 통계에 없는 값은 보충한다. 악마 랭크 진척 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "war_ai",
@@ -401,13 +435,15 @@
         "WarAISetting",
         "Upgrade"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "학습 목표·진행시간",
         "전쟁 랭크·경험치",
         "연구·제단 레벨"
       ],
-      "scopeNote": "누적 학습 보너스와 다음 학습 보상은 별개."
+      "scopeNote": "연구·영혼 제단 학습의 비용과 해당 대상 효과 증가 계산. 현재 대상 효과와 다른 보정 중 미제공 값은 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "golden_cube",
@@ -426,13 +462,15 @@
         "GoldenCubePower",
         "GoldenCubeSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "황금 파워 진행 게이지",
         "큐브 랭크·경험치",
         "개별 강화 비용"
       ],
-      "scopeNote": "신수 각성 효율에 영향을 주는 황금 큐브 보정도 현재 추천 모델에는 연결되지 않음."
+      "scopeNote": "신수·혁신 대상 황금 큐브 강화 비용·효과 계산. 현재 대상 기본 효과와 후속 보정이 필요하다. 카드 큐브 교환은 별도 범위.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "truth_tree",
@@ -453,7 +491,9 @@
         "사용 가능 진리 씨앗",
         "현재 프리셋"
       ],
-      "scopeNote": "활성 노드 개수 기록만으로 노드 배치·연결·효과를 알 수 없음."
+      "scopeNote": "활성 노드 개수 기록만으로 노드 배치·연결·효과를 알 수 없음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "meditation",
@@ -477,7 +517,9 @@
         "보상 빈도·등급",
         "현재 진행 게이지"
       ],
-      "scopeNote": "검증 범위의 다음 스킬 1회와 필요 상한 1회 비용·향후 동일 스킬 보상 증가만 별도 비교. 누적 보너스 소급 적용 아님."
+      "scopeNote": "검증 범위의 다음 스킬 1회와 필요 상한 1회 비용·향후 동일 스킬 보상 증가만 별도 비교. 누적 보너스 소급 적용 아님.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "enlighten",
@@ -496,7 +538,9 @@
         "수련별 레벨·진행도·시작시각",
         "득도 단계"
       ],
-      "scopeNote": "단계 기록 외에 수련별 투자 상태 필요."
+      "scopeNote": "단계 기록 외에 수련별 투자 상태 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "truth_path",
@@ -518,7 +562,9 @@
         "현재 격자·연결·등급",
         "진행 시간·보상 빈도"
       ],
-      "scopeNote": "동일 스킬 향후 보상 1회 비교만 구현. 경로 배치·누적 보상·시간당 효율은 별도."
+      "scopeNote": "동일 스킬 향후 보상 1회 비교만 구현. 경로 배치·누적 보상·시간당 효율은 별도.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "truth_research",
@@ -531,12 +577,14 @@
       "tables": [
         "TruthUpgrade"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 연구 레벨",
         "진리 재화·비용"
       ],
-      "scopeNote": "명상·진리의 길과 별개 강화."
+      "scopeNote": "진리 연구 18종의 다음 비용과 목표 효과 계산. 공개 단계 우선, 미제공 활성 조건과 효과 합산 보정은 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "ascension",
@@ -555,7 +603,9 @@
         "수련별 레벨·진행도",
         "현재 승천 단계"
       ],
-      "scopeNote": "별도 승천 계산기가 있어도 성장 추천으로 자동 연결되지는 않음."
+      "scopeNote": "별도 승천 계산기가 있어도 성장 추천으로 자동 연결되지는 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "artifacts",
@@ -577,7 +627,9 @@
         "교체 등급·조회에 없는 장착 구성",
         "현재 대상 강화 배율"
       ],
-      "scopeNote": "아티팩트 15종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급을 자동 반영하며 미장착 재고는 별도 입력. 뽑기 기대 비용·다른 종류 교체·슬롯 해금은 미반영."
+      "scopeNote": "아티팩트 15종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급 자동 반영, 미장착 재고 별도 입력. 보유 장비 장착·슬롯 해금은 신비 큐브 분야에 연결. 뽑기 기대 비용과 서로 다른 종류 간 전체 배치 최적화는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "mystic_cube",
@@ -591,13 +643,15 @@
         "MysticCubeSetting",
         "Artifact"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "슬롯 수·장착 유물",
         "아이템 등급·재고",
         "슬롯 비용"
       ],
-      "scopeNote": "공개 슬롯 요약을 전체 미장착 재고로 간주하지 않음."
+      "scopeNote": "아티팩트 보유 장비의 장착·교체와 잠긴 신비 큐브 슬롯 해금 비용·효과 계산. 공개 장착 등급과 열린 슬롯은 자동 적용하며 미장착 재고·장착할 등급·미제공 보정만 보충한다. 교체한 기존 장비는 재고로 반환한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "eternity",
@@ -617,7 +671,9 @@
         "필요 등급별 미장착 아티팩트 재고",
         "현재 대상 강화 배율"
       ],
-      "scopeNote": "영원의 함 46개 제작식의 등급별 아티팩트 비용. 검증된 배율형 효과만 비교하며 가산형 효과는 보류. 아티팩트 획득 시간은 수급량 입력 시만 환산."
+      "scopeNote": "영원의 함 46개 제작식의 등급별 아티팩트 비용. 검증된 배율형 효과만 비교하며 가산형 효과는 보류. 아티팩트 획득 시간은 수급량 입력 시만 환산.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "tachyon",
@@ -630,13 +686,15 @@
       "tables": [
         "TachyonSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "에테르 투입량·단위",
         "현재 생산 레벨",
         "생산 상태"
       ],
-      "scopeNote": "생산 강화와 자원 전환의 기회비용 필요."
+      "scopeNote": "생산 강화 4구간의 공유 횟수·구간별 룬 비용과 타키온 생산 증가를 계산. 타키온을 쓰는 모든 변환 경로의 최적화는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "chaos_chamber",
@@ -655,7 +713,9 @@
         "현재 강화 레벨",
         "해금 여부"
       ],
-      "scopeNote": "추가 드랍 강화의 다음 비용·목표 효과를 계산. 혼돈 통제실의 전체 성장 경로를 의미하지 않음."
+      "scopeNote": "추가 드랍 강화의 다음 비용·목표 효과를 계산. 혼돈 통제실의 전체 성장 경로를 의미하지 않음.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "exploration",
@@ -669,12 +729,14 @@
         "Exploration",
         "ExplorationSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "구역별 해금·속도·압축·다중 레벨",
         "활성 탐사 큐"
       ],
-      "scopeNote": "zone_dims만으로 모든 탐사 강화 상태를 복원할 수 없음."
+      "scopeNote": "탐사 시뮬레이션 8종과 공통 코어의 다음 비용·효과 계산. 현재 지역 최종 효과 등 프로필에 없는 값은 보충한다. 실제 탐사 이동·문명 발견 시간은 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "simulation",
@@ -696,7 +758,9 @@
         "현재 코어·문명 충전 상태",
         "구역별 현재 레벨"
       ],
-      "scopeNote": "일부 문명 레벨은 최고 기록일 수 있음."
+      "scopeNote": "일부 문명 레벨은 최고 기록일 수 있음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "library_prerequisites",
@@ -715,7 +779,9 @@
         "서적 재고",
         "서적 제작 큐"
       ],
-      "scopeNote": "금서·코덱스 선행 비용 연결. 기존 비어있지 않고 고급 연구가 확인된 서재의 상승량은 library_bonus에서 함께 계산. 빈 서재 활성화 효과는 제외."
+      "scopeNote": "금서·코덱스 선행 비용 연결. 기존 비어있지 않고 고급 연구가 확인된 서재의 상승량은 library_bonus에서 함께 계산. 빈 서재 활성화 효과는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "library_bonus",
@@ -739,7 +805,9 @@
         "고급 연구의 현재 레벨·상한",
         "서적 재고·제작 큐"
       ],
-      "scopeNote": "이미 비어있지 않고 고급 연구 레벨·해금 랭크가 확인된 서재만 권당 배율 계산. 빈 서재 첫 권 활성화와 미제공 효과는 제외. 사서 대기열은 별도."
+      "scopeNote": "이미 비어있지 않고 고급 연구 레벨·해금 랭크가 확인된 서재만 권당 배율 계산. 빈 서재 첫 권 활성화와 미제공 효과는 제외. 사서 대기열은 별도.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "forbidden_books",
@@ -761,7 +829,9 @@
         "서적 재고",
         "기초 재료 수급량"
       ],
-      "scopeNote": "목표 고정 배율·서재 선행 비용·랭크 조건 계산. 검증 조건을 충족한 기존 서재 증가 효과도 1회 합산. 랭크 상승 경로는 미계산."
+      "scopeNote": "목표 고정 배율·서재 선행 비용·랭크 조건 계산. 검증 조건을 충족한 기존 서재 증가 효과도 1회 합산. 랭크 상승 경로는 미계산.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "codex",
@@ -783,7 +853,9 @@
         "관련 서재별 수량",
         "프리즘 큐브 재고"
       ],
-      "scopeNote": "금서 보유 조건과 채워진 서재별 코덱스 배율·비용 계산. 미제공 서재 효과 제외."
+      "scopeNote": "금서 보유 조건과 채워진 서재별 코덱스 배율·비용 계산. 미제공 서재 효과 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "engine_room",
@@ -800,7 +872,9 @@
         "타키온 투입량",
         "열차 운행 상태"
       ],
-      "scopeNote": "훈련/서재 그룹에 포함되지 않는 별도 생산·항해 투자."
+      "scopeNote": "훈련/서재 그룹에 포함되지 않는 별도 생산·항해 투자.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "star_sign",
@@ -822,7 +896,9 @@
         "별자리별 거리·진행도",
         "연료 소비율"
       ],
-      "scopeNote": "기록 거리와 다음 항해 보상 효율 구분."
+      "scopeNote": "기록 거리와 다음 항해 보상 효율 구분.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "carriage",
@@ -835,12 +911,14 @@
       "tables": [
         "RoyalCarriage"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "객차별 해금·레벨",
         "현재 확장·진행 조건"
       ],
-      "scopeNote": "자료명 RoyalCarriage와 공개 그룹 carriage_levels는 같은 후보이나 개별 표시명은 현지화 확인 필요."
+      "scopeNote": "왕실 마차 49종 다음 단계 비용·효과 계산. 공개 단계 우선, 대상 효과의 후속 배율 등 미제공 값 보충.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "cosmic_dial",
@@ -859,7 +937,9 @@
         "다이얼 틱·강화별 레벨",
         "다음 완료 시간"
       ],
-      "scopeNote": "다이얼 횟수만으로 마법시계·룬·타임 크리스탈별 강화 상태를 알 수 없음."
+      "scopeNote": "다이얼 횟수만으로 마법시계·룬·타임 크리스탈별 강화 상태를 알 수 없음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "time_bureau_library",
@@ -882,7 +962,9 @@
         "대상 서재 수량",
         "시간 관리국 재료 수급량"
       ],
-      "scopeNote": "현재 검증한 서재 대상 타임 크리스탈·타임 스톤 연구만 계산. 전체 CosmicLab 71행 지원 아님."
+      "scopeNote": "현재 검증한 서재 대상 타임 크리스탈·타임 스톤 연구만 계산. 전체 CosmicLab 71행 지원 아님.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "cosmic_lab_other",
@@ -896,13 +978,15 @@
         "CosmicLab",
         "CosmicLabSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "연구별 현재 레벨",
         "해금 조건",
         "대상 시스템 상태"
       ],
-      "scopeNote": "다이얼·집행 등 서재 대상 이외 연구는 현재 직접 추천 어댑터에서 제외됨."
+      "scopeNote": "시간 관리국의 기존 서재 연구 외 35행 비용·효과 계산. 별자리 연구는 프로필 현재 거리와 원본 거리식을 사용하며 필요한 나머지 보정만 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "cosmic_box",
@@ -915,13 +999,15 @@
         "CosmicBoxBonus",
         "CosmicBoxUpgrade"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "슬롯·문명·투자·보너스 레벨",
         "시간 에너지",
         "자동화 상태"
       ],
-      "scopeNote": "별도 런타임 상태가 존재하지만 현재 78그룹에는 전용 그룹 없음."
+      "scopeNote": "코스믹 박스 강화 9종의 다음 비용·효과. 현재 강화 단계가 프로필에 없으면 보충한다. 박스 무작위 개봉 수익은 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "tribunal",
@@ -942,7 +1028,9 @@
         "집행 해금 수·파워·확률 레벨",
         "선고 진행 상태"
       ],
-      "scopeNote": "sentence_levels만으로 집행 상태와 시간 비용 전체를 복원하지 못함."
+      "scopeNote": "sentence_levels만으로 집행 상태와 시간 비용 전체를 복원하지 못함.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "wheel_of_life",
@@ -958,7 +1046,9 @@
         "윤회 가속 레벨·잔여시간",
         "영혼·차원 에너지 투입 상태"
       ],
-      "scopeNote": "수급·진행형 콘텐츠. 총 자원 통계와 별도 상태 필요."
+      "scopeNote": "수급·진행형 콘텐츠. 총 자원 통계와 별도 상태 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "dimension_progress",
@@ -978,7 +1068,9 @@
         "이동 보상",
         "초기화 보존 상태"
       ],
-      "scopeNote": "랭크 기록만으로 현재 이동 효율을 계산하지 않음."
+      "scopeNote": "랭크 기록만으로 현재 이동 효율을 계산하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "dimension_tech",
@@ -993,13 +1085,15 @@
         "DimensionTechSetting",
         "DimensionMilestone"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "활성 기술 노드 ID·등급",
         "보유 기술 포인트",
         "프리셋"
       ],
-      "scopeNote": "별도 차원기술 계산기는 존재하지만 성장 추천에 연결되지 않음. 노드 수 기록은 배치가 아님."
+      "scopeNote": "현재 선택 노드 목록을 보충하여 다음 연결 가능한 직접 능력치 노드와 이정표의 효과·기술 포인트 비용을 계산. 연결·24개 선행 조건을 확인하고 순차 선택을 반영한다. 연구·제단 등 대상 강화 노드 및 전체 재배치 최적화는 제외. 메인에서는 확장 노드 직접 효과를 적용하지 않는다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "alliance",
@@ -1019,13 +1113,15 @@
         "DimensionAllianceSetting",
         "DimensionAllianceAmplifier"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "동맹 격자·연결 배치",
         "증폭기 진행 상태",
         "스캔 빈도"
       ],
-      "scopeNote": "누적 동맹 보너스와 미래 스캔 보상은 구분."
+      "scopeNote": "공통 Upgrade 표의 연합 관련 강화 비용·효과를 계산. 스캐너 미래 보상 및 연합 진행 전체를 즉시 파워로 환산하지 않는다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "scanner",
@@ -1046,7 +1142,9 @@
         "스캐너 배치·연결",
         "스캔 빈도·등급"
       ],
-      "scopeNote": "동일 스킬 향후 보상 증가와 1회 강화 비용만 비교. 현재 누적 파워에는 소급 적용하지 않음."
+      "scopeNote": "동일 스킬 향후 보상 증가와 1회 강화 비용만 비교. 현재 누적 파워에는 소급 적용하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "collapse_protocol",
@@ -1064,7 +1162,9 @@
         "프로토콜 레벨·게이지·속도",
         "활성 상태"
       ],
-      "scopeNote": "단계 기록만으로 진행 비용·시간 완전 복원 불가."
+      "scopeNote": "단계 기록만으로 진행 비용·시간 완전 복원 불가.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "collapse",
@@ -1086,7 +1186,9 @@
         "가속·증폭 상태",
         "붕괴 랭크"
       ],
-      "scopeNote": "일부 통계는 최고 기록. 현재 재설정된 레벨과 분리 필요."
+      "scopeNote": "일부 통계는 최고 기록. 현재 재설정된 레벨과 분리 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "black_hole",
@@ -1099,12 +1201,14 @@
       "tables": [
         "DimensionBlackHole"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "블랙홀별 해금·레벨·자동화",
         "투입 재화"
       ],
-      "scopeNote": "자동화·시간 조건까지 포함한 효과 미검증."
+      "scopeNote": "해금된 블랙홀 8종의 누적 투자량에 따른 다음 한계 효과와 차원 비용을 계산. 다음 투자 수량은 사용자가 정한다. 해금·자동 투자 시간 모델은 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "collapse_drive",
@@ -1119,12 +1223,14 @@
         "CollapseDriveSetting",
         "CollapseAutomationSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "드라이브 상태·보너스 레벨",
         "생성·붕괴·가속·증폭 자동화 레벨"
       ],
-      "scopeNote": "drive_levels만으로 자동화 4축 상태 전체를 알 수 없음."
+      "scopeNote": "공통 드라이브 강화 3종의 비용·효과 계산. 일반 드라이브 저장 용량 레벨을 발동 횟수로 오인해 파워에 더하지 않는다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "dimensional_gear",
@@ -1145,7 +1251,9 @@
         "교체 등급·조회에 없는 장착 구성",
         "현재 대상 강화 배율"
       ],
-      "scopeNote": "차원 장비 9종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급을 자동 반영하며 미장착 재고는 별도 입력. 전체 업그레이드·장비 획득 경로는 미반영."
+      "scopeNote": "차원 장비 9종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급을 자동 반영하며 미장착 재고는 별도 입력. 전체 업그레이드·장비 획득 경로는 미반영. 장착·교체 및 잠긴 슬롯 해금도 통합 추천에 포함하며, 교체한 기존 장비는 재고에 반환한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "oracle",
@@ -1163,13 +1271,15 @@
         "Upgrade",
         "Revelation"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "축복 시간·가속 레벨",
         "기적 변환 진행도",
         "계시 레벨"
       ],
-      "scopeNote": "자동 수급 시간과 다음 보상 효과의 연결 미구현."
+      "scopeNote": "오라클 공통 강화와 계시 169종의 비용·효과 계산. 공개 상한·단계 우선, 최초 활성 조건은 미제공 시 보충한다. 시간 기반 축복 주기는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "destiny",
@@ -1185,12 +1295,14 @@
         "Destiny",
         "OracleSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "운명 랭크·개별 레벨",
         "현재 생산량"
       ],
-      "scopeNote": "운명 저장고 통계와 자원 생산식 확인 필요."
+      "scopeNote": "현재 운명 랭크와 저장고 누적 효과로 다음 축복의 비용·효과 계산. 운명 랭크 진척 자체는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "quantum",
@@ -1207,13 +1319,15 @@
         "QuantumUpgrade",
         "NexusSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "양자 랭크·경험치",
         "양자·과학 생산 강화 레벨",
         "현재 생산량"
       ],
-      "scopeNote": "생산 강화와 양자 업그레이드를 별도 행동으로 구분."
+      "scopeNote": "양자 연구 24종 및 양자/과학 생산 강화 2종의 비용·효과 계산. 프로필 단계 우선, 미제공 보정과 수급량 보충.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "network_hub",
@@ -1227,12 +1341,14 @@
         "NetworkHub",
         "NexusSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "허브별 레벨",
         "오라클·넥서스·워프레임·라그나로크 연결 상태"
       ],
-      "scopeNote": "연결 여부가 효과 활성 조건일 수 있음."
+      "scopeNote": "네트워크 허브 16종 비용·효과 계산. 공개 단계와 별도로 필요한 활성 조건·대상 배율을 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "stellar",
@@ -1256,7 +1372,9 @@
         "신성·초신성 보너스",
         "자동화·스펙트럼 큐"
       ],
-      "scopeNote": "랭크·원소 레벨 요약만으로 시간 진행 및 초기화 효율을 계산하기 어려움."
+      "scopeNote": "랭크·원소 레벨 요약만으로 시간 진행 및 초기화 효율을 계산하기 어려움.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "overmind",
@@ -1272,12 +1390,14 @@
         "OvermindStellar",
         "OvermindDepthsSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "개별 강화 레벨",
         "활성화 충전 게이지"
       ],
-      "scopeNote": "일반 양자 강화와 오버마인드 강화는 별도 표."
+      "scopeNote": "오버마인드 항성 18종·양자 24종 강화의 비용·효과 계산. 항성 생성·시간 경과·초기화 전체 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "overmind_depths",
@@ -1299,13 +1419,15 @@
         "OvermindHyper",
         "OvermindDepthsSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "관측자별 단계·자동화",
         "양자화 속도·정지",
         "하이퍼 카테고리 해금"
       ],
-      "scopeNote": "누적 관측 보너스와 다음 관측 보상은 구분."
+      "scopeNote": "오버마인드 하이퍼 16종 강화 비용·효과 계산. 미제공 대상 단계와 추가 배율은 보충한다.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "ragnarok",
@@ -1328,7 +1450,9 @@
         "해금 여부",
         "필요 시 현재 합계·후속 보정"
       ],
-      "scopeNote": "종말의 불 강화 비용·목표 효과만 계산. 라그나로크 전체 진행·종말 보상·제단 초기화 경로는 미반영."
+      "scopeNote": "종말의 불 강화 비용·목표 효과만 계산. 라그나로크 전체 진행·종말 보상·제단 초기화 경로는 미반영.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "ash",
@@ -1349,7 +1473,9 @@
         "현재 대상 강화 배율",
         "무기 강화 효과 적용 비중"
       ],
-      "scopeNote": "재의 대장간 24개 강화: 종말의 재 비용과 장착 중 아티팩트·차원 장비의 전후 효과. 미장착 대상은 현재 스펙 상승으로 계산하지 않음."
+      "scopeNote": "재의 대장간 24개 강화: 종말의 재 비용과 장착 중 아티팩트·차원 장비의 전후 효과. 미장착 대상은 현재 스펙 상승으로 계산하지 않음.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "singularity",
@@ -1367,12 +1493,14 @@
         "SingularityDepth",
         "SingularityUpgrade"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "현재 패널 가속·잔여시간",
         "심층·연구 레벨"
       ],
-      "scopeNote": "개별 단계와 생산 상태 구분."
+      "scopeNote": "특이 연구 주/보조 27축 및 심도 일회 강화 14종 비용·효과. 주·보조 공유 단계와 비용 감소 보너스를 순차 갱신한다. 특이 생성 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "singular_enhance",
@@ -1394,7 +1522,9 @@
         "대상별 실제 강화 ID·횟수",
         "현재 비용"
       ],
-      "scopeNote": "부위별 합계만으로 대상별 효과를 복원할 수 없을 수 있음."
+      "scopeNote": "부위별 합계만으로 대상별 효과를 복원할 수 없을 수 있음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "singular_space",
@@ -1409,12 +1539,14 @@
         "SingularSpaceSetting",
         "SingularSpace"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "축별 각도·속도·진행도",
         "지평선 레벨"
       ],
-      "scopeNote": "기록·도달 수준과 현재 각도/시간 상태 구분."
+      "scopeNote": "축 지평선 일회 강화와 가능성 반복 강화 비용·효과 계산. 미제공 해금 조건과 상한은 보충한다. 공간 탐색·임무 전체 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "reality",
@@ -1434,7 +1566,9 @@
         "현실 임무 수령 상태",
         "가능성 지평선 상한·레벨"
       ],
-      "scopeNote": "임무 보상과 구매 강화는 다른 행동."
+      "scopeNote": "임무 보상과 구매 강화는 다른 행동.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "challenge_wall",
@@ -1452,7 +1586,9 @@
         "현재 도전 단계·보상",
         "전투 가능 여부"
       ],
-      "scopeNote": "ChellengeWallSetting은 원본의 실제 철자. 거리 기록은 즉시 투자 가능한 강화 레벨이 아님."
+      "scopeNote": "ChellengeWallSetting은 원본의 실제 철자. 거리 기록은 즉시 투자 가능한 강화 레벨이 아님.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "challenge_licence",
@@ -1472,7 +1608,9 @@
         "현재 도전 상태",
         "라이선스 골드·조건"
       ],
-      "scopeNote": "통계 기록과 소비 가능한 재화 구분."
+      "scopeNote": "통계 기록과 소비 가능한 재화 구분.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "challenge_chaos",
@@ -1489,7 +1627,9 @@
       "missingInputs": [
         "현재 스테이지·티켓·클리어 가능 시간"
       ],
-      "scopeNote": "최고 스테이지와 반복 파밍 보상 효율 구분."
+      "scopeNote": "최고 스테이지와 반복 파밍 보상 효율 구분.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "challenge_lagrange",
@@ -1510,7 +1650,9 @@
         "현재 추가 드랍 강화 레벨",
         "해금 여부"
       ],
-      "scopeNote": "라그랑주 추가 드랍 강화 3개의 비용·수급 효과. 도전 클리어 시간·보상 주기·성공 확률은 미반영."
+      "scopeNote": "라그랑주 추가 드랍 강화 3개의 비용·수급 효과. 도전 클리어 시간·보상 주기·성공 확률은 미반영.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "challenge_dive",
@@ -1533,7 +1675,9 @@
         "능력 레벨·포인트",
         "미수령 보상"
       ],
-      "scopeNote": "일반·심층·하드 모드 구분. 목표 완료와 능력 투자 상태 별개."
+      "scopeNote": "일반·심층·하드 모드 구분. 목표 완료와 능력 투자 상태 별개.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "new_world_rank",
@@ -1555,7 +1699,9 @@
         "현재 월드 내 스펙",
         "진행 시간"
       ],
-      "scopeNote": "최고 랭크만 제공되면 이벤트 진행 상태나 실제 성장 경로는 자동 복원 불가."
+      "scopeNote": "최고 랭크만 제공되면 이벤트 진행 상태나 실제 성장 경로는 자동 복원 불가.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "new_world_research",
@@ -1569,13 +1715,15 @@
         "ModeContentScienceSetting",
         "ModeContentDimensionSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "모드별 강화 레벨",
         "생산 강화 4축 레벨",
         "현재 월드 재화"
       ],
-      "scopeNote": "본편 연구와 별개 모드용 투자."
+      "scopeNote": "신세계 일반 연구 139종의 다음 비용·효과를 원본 연구 실행 함수로 계산. 현재 연구 전체 단계·티어·특수 티어·비용/대상 보정은 미제공 입력으로 받는다. 티어 승급에 따른 기본 연구 자동 구매 비용과 효과도 포함. 메인 최고 기록은 사용하지 않으며 특수 효과 환산 미검증 항목은 보류.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "new_world_cards",
@@ -1590,13 +1738,15 @@
         "GoldenCube",
         "GoldenCubeSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "월드 카드별 등급·레벨·프레임",
         "전환 강화",
         "티켓·프레임 재고"
       ],
-      "scopeNote": "Card의 NewWorldTypeList와 전환 효과가 별도. 본편 card_levels로 전체 커버된다고 볼 수 없음."
+      "scopeNote": "신세계 모드 카드의 다음 강화 비용·효과 계산. 메인 세계 프로필을 대신 사용하지 않고 신세계 현재 카드 상태를 보충한다. 전체 교환 경로는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "world_stone",
@@ -1609,12 +1759,14 @@
         "WorldStoneUpgrade",
         "WorldStoneSpecializationBonus"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "세계석 시드·노드·연결·등급",
         "사용 가능 포인트"
       ],
-      "scopeNote": "절차 생성 지도와 노드 상태 필요. 마스터 23개 강화만으로 전체 노드 배치를 알 수 없음."
+      "scopeNote": "세계석 23종 다음 강화 비용·효과 계산. 현재 신세계 단계·활성 상태를 보충한다. 노드 전체 배치 최적화는 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "world_tree",
@@ -1631,7 +1783,9 @@
         "세계수 파워·영혼·마나 보너스",
         "대기 성장·완료 시각"
       ],
-      "scopeNote": "개별 설정표와 런타임 누적 성장 상태 필요."
+      "scopeNote": "개별 설정표와 런타임 누적 성장 상태 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "clock_tower",
@@ -1648,7 +1802,9 @@
         "폭주 잔여·사용 횟수",
         "현재 월드 재화"
       ],
-      "scopeNote": "시간 수급 콘텐츠로 파워 고정 배율과 직접 합산하지 않음."
+      "scopeNote": "시간 수급 콘텐츠로 파워 고정 배율과 직접 합산하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "ark",
@@ -1662,13 +1818,15 @@
         "ArkLinkUpgrade",
         "ArkSetting"
       ],
-      "calculation": "unverified",
+      "calculation": "conditional",
       "missingInputs": [
         "활성 노드·링크·회로",
         "연결 강화 레벨",
         "장치 보너스"
       ],
-      "scopeNote": "네이티브에서는 Arc 표기도 사용. 본편 차원기술과 별개 트리."
+      "scopeNote": "신세계 방주 12노드의 해금 또는 다음 투자·완성 시간·파워 변화 계산. 미제공 전체 노드 단계·투자량·진행도·연결 상태를 보충한다. 다른 노드의 동시 진행은 제외.",
+      "unifiedRoute": "formula",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "pioneers",
@@ -1690,7 +1848,9 @@
         "연구·강화 레벨",
         "재고·작업 큐·날씨"
       ],
-      "scopeNote": "맵과 시간 진행을 포함한 생산 모델 필요. 별도 신세계 엔진 존재와 성장 추천 연결 여부는 구분."
+      "scopeNote": "맵과 시간 진행을 포함한 생산 모델 필요. 별도 신세계 엔진 존재와 성장 추천 연결 여부는 구분.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "faith_orders",
@@ -1708,7 +1868,9 @@
         "계정에서 해당 기능 활성 여부",
         "신앙·신도·교단별 상태"
       ],
-      "scopeNote": "마스터·UserData 토테미즘 상태는 존재. 현재 서비스 노출/접근 가능 여부는 미검증이므로 활성 콘텐츠로 단정하지 않음."
+      "scopeNote": "마스터·UserData 토테미즘 상태는 존재. 현재 서비스 노출/접근 가능 여부는 미검증이므로 활성 콘텐츠로 단정하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "membership",
@@ -1730,7 +1892,9 @@
         "패스 상태",
         "실제 구매 가격"
       ],
-      "scopeNote": "기간·결제 혜택과 영구 성장 투자 구분. 마스터 가격을 현재 판매가로 단정하지 않음."
+      "scopeNote": "기간·결제 혜택과 영구 성장 투자 구분. 마스터 가격을 현재 판매가로 단정하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "boosters",
@@ -1754,7 +1918,9 @@
         "아이템 재고",
         "부스터 레벨"
       ],
-      "scopeNote": "공개 보너스 총계는 임시 효과를 제외하는 경로이므로 별도 보정 필요."
+      "scopeNote": "공개 보너스 총계는 임시 효과를 제외하는 경로이므로 별도 보정 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "shops_rewards",
@@ -1784,7 +1950,9 @@
         "임무 진행·미수령 보상",
         "뽑기 후보·확률"
       ],
-      "scopeNote": "재화 획득 경로와 영구 스펙 효과를 분리. 이벤트/미니게임 보상도 포함하되 현재 활성 여부 필요."
+      "scopeNote": "재화 획득 경로와 영구 스펙 효과를 분리. 이벤트/미니게임 보상도 포함하되 현재 활성 여부 필요.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "content_expansion",
@@ -1802,7 +1970,9 @@
         "확장 진행시간",
         "해금 비용"
       ],
-      "scopeNote": "해금 지도는 구현됨. 랭크 조건을 만족했다고 확장 완료를 가정하지 않음."
+      "scopeNote": "해금 지도는 구현됨. 랭크 조건을 만족했다고 확장 완료를 가정하지 않음.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     },
     {
       "id": "system_assist",
@@ -1819,7 +1989,9 @@
         "보조 기능 구매·활성 상태",
         "자동 구매 설정"
       ],
-      "scopeNote": "편의 효과를 고정 파워 배율로 계산하지 않으며 장기 성장 시간 효과가 별도."
+      "scopeNote": "편의 효과를 고정 파워 배율로 계산하지 않으며 장기 성장 시간 효과가 별도.",
+      "unifiedRoute": "measured-scenario",
+      "scenarioScope": "현재 스펙/생산량의 실제 비용·효과 확인값은 통합 추천에 1회 포함 가능. 미래 보상·초기화·기간 효과는 별도 시간 모델 필요."
     }
   ],
   "tableSources": {
@@ -2964,6 +3136,8 @@
     "contentFamilies": 86,
     "sourceTables": 189,
     "sourceRecords": 13994,
-    "familiesWithoutSnapshotGroup": 31
+    "familiesWithoutSnapshotGroup": 31,
+    "unifiedFormulaFamilies": 48,
+    "measuredScenarioFamilies": 38
   }
 }

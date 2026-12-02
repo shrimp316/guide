@@ -1,0 +1,6104 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2.7.3",
+  "source": {
+    "sha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "records": "data/json/records.jsonl",
+    "evidence": [
+      "advanced-growth.js: native addresses in module header"
+    ]
+  },
+  "resources": {
+    "1:0": {
+      "name": "보석",
+      "snapshotKey": "Gem"
+    },
+    "14:0": {
+      "name": "룬",
+      "snapshotKey": "Rune"
+    },
+    "21:0": {
+      "name": "지도",
+      "snapshotKey": "Map"
+    },
+    "22:0": {
+      "name": "유적 파편",
+      "snapshotKey": "RuinShard"
+    },
+    "23:0": {
+      "name": "유적석",
+      "snapshotKey": "RuinStone"
+    },
+    "26:0": {
+      "name": "차원 파편",
+      "snapshotKey": "DShard"
+    },
+    "27:0": {
+      "name": "차원 큐브",
+      "snapshotKey": "DCube"
+    },
+    "100:0": {
+      "name": "골드",
+      "snapshotKey": "Gold"
+    },
+    "102:0": {
+      "name": "영혼",
+      "snapshotKey": "Soul"
+    },
+    "105:0": {
+      "name": "과학 포인트",
+      "snapshotKey": "SciencePoint"
+    },
+    "107:0": {
+      "name": "에테르",
+      "snapshotKey": "Ether"
+    },
+    "109:0": {
+      "name": "프리즘 결정",
+      "snapshotKey": "PrismCrystal"
+    },
+    "110:0": {
+      "name": "차원 에너지",
+      "snapshotKey": "DStone"
+    },
+    "112:0": {
+      "name": "타키온",
+      "snapshotKey": "Tachyon"
+    },
+    "114:0": {
+      "name": "프리즘 스톤",
+      "snapshotKey": "PrismStone"
+    },
+    "116:0": {
+      "name": "신화 토큰",
+      "snapshotKey": "MysticToken"
+    },
+    "120:0": {
+      "name": "차원 연료",
+      "snapshotKey": "DFuel"
+    },
+    "127:0": {
+      "name": "종말의 재",
+      "snapshotKey": "Ash"
+    },
+    "21:1": {
+      "name": "황금 지도",
+      "snapshotKey": null
+    },
+    "30:0": {
+      "name": "DStar",
+      "snapshotKey": "DStar"
+    },
+    "artifact:15001:4": {
+      "name": "미장착 황금 오리 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15002:4": {
+      "name": "미장착 공허 코어 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15004:4": {
+      "name": "미장착 솔라 리액터 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15007:4": {
+      "name": "미장착 양자 주사위 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15010:4": {
+      "name": "미장착 비전 망치 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15012:6": {
+      "name": "미장착 죽음의 서 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15011:4": {
+      "name": "미장착 인퍼널 드라이브 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15015:6": {
+      "name": "미장착 파멸의 꽃 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15003:6": {
+      "name": "미장착 영원의 불꽃 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15011:6": {
+      "name": "미장착 인퍼널 드라이브 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15007:6": {
+      "name": "미장착 양자 주사위 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15006:4": {
+      "name": "미장착 셀레스티얼 서클 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15013:4": {
+      "name": "미장착 통치자의 왕관 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15004:6": {
+      "name": "미장착 솔라 리액터 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15010:6": {
+      "name": "미장착 비전 망치 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15005:4": {
+      "name": "미장착 초월의 구 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15015:4": {
+      "name": "미장착 파멸의 꽃 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15002:6": {
+      "name": "미장착 공허 코어 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15008:6": {
+      "name": "미장착 오메가 렌즈 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15013:6": {
+      "name": "미장착 통치자의 왕관 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15001:6": {
+      "name": "미장착 황금 오리 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15005:6": {
+      "name": "미장착 초월의 구 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15009:6": {
+      "name": "미장착 창조의 열쇠 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15014:6": {
+      "name": "미장착 생명의 가지 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15011:8": {
+      "name": "미장착 인퍼널 드라이브 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15008:4": {
+      "name": "미장착 오메가 렌즈 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15001:8": {
+      "name": "미장착 황금 오리 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15006:6": {
+      "name": "미장착 셀레스티얼 서클 (등급 6)",
+      "snapshotKey": null
+    },
+    "artifact:15009:4": {
+      "name": "미장착 창조의 열쇠 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15007:8": {
+      "name": "미장착 양자 주사위 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15012:8": {
+      "name": "미장착 죽음의 서 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15010:8": {
+      "name": "미장착 비전 망치 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15014:8": {
+      "name": "미장착 생명의 가지 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15006:8": {
+      "name": "미장착 셀레스티얼 서클 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15004:8": {
+      "name": "미장착 솔라 리액터 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15005:8": {
+      "name": "미장착 초월의 구 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15015:8": {
+      "name": "미장착 파멸의 꽃 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15003:8": {
+      "name": "미장착 영원의 불꽃 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15013:8": {
+      "name": "미장착 통치자의 왕관 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15002:8": {
+      "name": "미장착 공허 코어 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15008:8": {
+      "name": "미장착 오메가 렌즈 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15009:8": {
+      "name": "미장착 창조의 열쇠 (등급 8)",
+      "snapshotKey": null
+    },
+    "artifact:15001:11": {
+      "name": "미장착 황금 오리 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15012:11": {
+      "name": "미장착 죽음의 서 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15005:11": {
+      "name": "미장착 초월의 구 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15014:11": {
+      "name": "미장착 생명의 가지 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15007:11": {
+      "name": "미장착 양자 주사위 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15009:11": {
+      "name": "미장착 창조의 열쇠 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15004:11": {
+      "name": "미장착 솔라 리액터 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15013:11": {
+      "name": "미장착 통치자의 왕관 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15003:11": {
+      "name": "미장착 영원의 불꽃 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15011:11": {
+      "name": "미장착 인퍼널 드라이브 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15002:11": {
+      "name": "미장착 공허 코어 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15006:11": {
+      "name": "미장착 셀레스티얼 서클 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15010:11": {
+      "name": "미장착 비전 망치 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15015:11": {
+      "name": "미장착 파멸의 꽃 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15008:11": {
+      "name": "미장착 오메가 렌즈 (등급 11)",
+      "snapshotKey": null
+    },
+    "artifact:15010:10": {
+      "name": "미장착 비전 망치 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15003:10": {
+      "name": "미장착 영원의 불꽃 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15013:10": {
+      "name": "미장착 통치자의 왕관 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15006:10": {
+      "name": "미장착 셀레스티얼 서클 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15001:1": {
+      "name": "미장착 황금 오리 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15001:2": {
+      "name": "미장착 황금 오리 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15001:3": {
+      "name": "미장착 황금 오리 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15001:5": {
+      "name": "미장착 황금 오리 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15001:7": {
+      "name": "미장착 황금 오리 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15001:9": {
+      "name": "미장착 황금 오리 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15001:10": {
+      "name": "미장착 황금 오리 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15001:12": {
+      "name": "미장착 황금 오리 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15001:13": {
+      "name": "미장착 황금 오리 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15002:1": {
+      "name": "미장착 공허 코어 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15002:2": {
+      "name": "미장착 공허 코어 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15002:3": {
+      "name": "미장착 공허 코어 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15002:5": {
+      "name": "미장착 공허 코어 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15002:7": {
+      "name": "미장착 공허 코어 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15002:9": {
+      "name": "미장착 공허 코어 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15002:10": {
+      "name": "미장착 공허 코어 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15002:12": {
+      "name": "미장착 공허 코어 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15002:13": {
+      "name": "미장착 공허 코어 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15003:1": {
+      "name": "미장착 영원의 불꽃 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15003:2": {
+      "name": "미장착 영원의 불꽃 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15003:3": {
+      "name": "미장착 영원의 불꽃 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15003:4": {
+      "name": "미장착 영원의 불꽃 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15003:5": {
+      "name": "미장착 영원의 불꽃 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15003:7": {
+      "name": "미장착 영원의 불꽃 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15003:9": {
+      "name": "미장착 영원의 불꽃 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15003:12": {
+      "name": "미장착 영원의 불꽃 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15003:13": {
+      "name": "미장착 영원의 불꽃 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15004:1": {
+      "name": "미장착 솔라 리액터 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15004:2": {
+      "name": "미장착 솔라 리액터 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15004:3": {
+      "name": "미장착 솔라 리액터 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15004:5": {
+      "name": "미장착 솔라 리액터 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15004:7": {
+      "name": "미장착 솔라 리액터 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15004:9": {
+      "name": "미장착 솔라 리액터 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15004:10": {
+      "name": "미장착 솔라 리액터 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15004:12": {
+      "name": "미장착 솔라 리액터 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15004:13": {
+      "name": "미장착 솔라 리액터 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15005:1": {
+      "name": "미장착 초월의 구 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15005:2": {
+      "name": "미장착 초월의 구 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15005:3": {
+      "name": "미장착 초월의 구 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15005:5": {
+      "name": "미장착 초월의 구 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15005:7": {
+      "name": "미장착 초월의 구 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15005:9": {
+      "name": "미장착 초월의 구 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15005:10": {
+      "name": "미장착 초월의 구 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15005:12": {
+      "name": "미장착 초월의 구 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15005:13": {
+      "name": "미장착 초월의 구 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15006:1": {
+      "name": "미장착 셀레스티얼 서클 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15006:2": {
+      "name": "미장착 셀레스티얼 서클 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15006:3": {
+      "name": "미장착 셀레스티얼 서클 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15006:5": {
+      "name": "미장착 셀레스티얼 서클 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15006:7": {
+      "name": "미장착 셀레스티얼 서클 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15006:9": {
+      "name": "미장착 셀레스티얼 서클 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15006:12": {
+      "name": "미장착 셀레스티얼 서클 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15006:13": {
+      "name": "미장착 셀레스티얼 서클 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15007:1": {
+      "name": "미장착 양자 주사위 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15007:2": {
+      "name": "미장착 양자 주사위 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15007:3": {
+      "name": "미장착 양자 주사위 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15007:5": {
+      "name": "미장착 양자 주사위 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15007:7": {
+      "name": "미장착 양자 주사위 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15007:9": {
+      "name": "미장착 양자 주사위 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15007:10": {
+      "name": "미장착 양자 주사위 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15007:12": {
+      "name": "미장착 양자 주사위 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15007:13": {
+      "name": "미장착 양자 주사위 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15008:1": {
+      "name": "미장착 오메가 렌즈 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15008:2": {
+      "name": "미장착 오메가 렌즈 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15008:3": {
+      "name": "미장착 오메가 렌즈 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15008:5": {
+      "name": "미장착 오메가 렌즈 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15008:7": {
+      "name": "미장착 오메가 렌즈 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15008:9": {
+      "name": "미장착 오메가 렌즈 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15008:10": {
+      "name": "미장착 오메가 렌즈 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15008:12": {
+      "name": "미장착 오메가 렌즈 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15008:13": {
+      "name": "미장착 오메가 렌즈 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15009:1": {
+      "name": "미장착 창조의 열쇠 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15009:2": {
+      "name": "미장착 창조의 열쇠 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15009:3": {
+      "name": "미장착 창조의 열쇠 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15009:5": {
+      "name": "미장착 창조의 열쇠 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15009:7": {
+      "name": "미장착 창조의 열쇠 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15009:9": {
+      "name": "미장착 창조의 열쇠 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15009:10": {
+      "name": "미장착 창조의 열쇠 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15009:12": {
+      "name": "미장착 창조의 열쇠 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15009:13": {
+      "name": "미장착 창조의 열쇠 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15010:1": {
+      "name": "미장착 비전 망치 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15010:2": {
+      "name": "미장착 비전 망치 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15010:3": {
+      "name": "미장착 비전 망치 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15010:5": {
+      "name": "미장착 비전 망치 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15010:7": {
+      "name": "미장착 비전 망치 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15010:9": {
+      "name": "미장착 비전 망치 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15010:12": {
+      "name": "미장착 비전 망치 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15010:13": {
+      "name": "미장착 비전 망치 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15011:1": {
+      "name": "미장착 인퍼널 드라이브 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15011:2": {
+      "name": "미장착 인퍼널 드라이브 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15011:3": {
+      "name": "미장착 인퍼널 드라이브 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15011:5": {
+      "name": "미장착 인퍼널 드라이브 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15011:7": {
+      "name": "미장착 인퍼널 드라이브 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15011:9": {
+      "name": "미장착 인퍼널 드라이브 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15011:10": {
+      "name": "미장착 인퍼널 드라이브 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15011:12": {
+      "name": "미장착 인퍼널 드라이브 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15011:13": {
+      "name": "미장착 인퍼널 드라이브 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15012:1": {
+      "name": "미장착 죽음의 서 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15012:2": {
+      "name": "미장착 죽음의 서 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15012:3": {
+      "name": "미장착 죽음의 서 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15012:4": {
+      "name": "미장착 죽음의 서 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15012:5": {
+      "name": "미장착 죽음의 서 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15012:7": {
+      "name": "미장착 죽음의 서 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15012:9": {
+      "name": "미장착 죽음의 서 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15012:10": {
+      "name": "미장착 죽음의 서 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15012:12": {
+      "name": "미장착 죽음의 서 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15012:13": {
+      "name": "미장착 죽음의 서 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15013:1": {
+      "name": "미장착 통치자의 왕관 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15013:2": {
+      "name": "미장착 통치자의 왕관 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15013:3": {
+      "name": "미장착 통치자의 왕관 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15013:5": {
+      "name": "미장착 통치자의 왕관 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15013:7": {
+      "name": "미장착 통치자의 왕관 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15013:9": {
+      "name": "미장착 통치자의 왕관 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15013:12": {
+      "name": "미장착 통치자의 왕관 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15013:13": {
+      "name": "미장착 통치자의 왕관 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15014:1": {
+      "name": "미장착 생명의 가지 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15014:2": {
+      "name": "미장착 생명의 가지 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15014:3": {
+      "name": "미장착 생명의 가지 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15014:4": {
+      "name": "미장착 생명의 가지 (등급 4)",
+      "snapshotKey": null
+    },
+    "artifact:15014:5": {
+      "name": "미장착 생명의 가지 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15014:7": {
+      "name": "미장착 생명의 가지 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15014:9": {
+      "name": "미장착 생명의 가지 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15014:10": {
+      "name": "미장착 생명의 가지 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15014:12": {
+      "name": "미장착 생명의 가지 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15014:13": {
+      "name": "미장착 생명의 가지 (등급 13)",
+      "snapshotKey": null
+    },
+    "artifact:15015:1": {
+      "name": "미장착 파멸의 꽃 (등급 1)",
+      "snapshotKey": null
+    },
+    "artifact:15015:2": {
+      "name": "미장착 파멸의 꽃 (등급 2)",
+      "snapshotKey": null
+    },
+    "artifact:15015:3": {
+      "name": "미장착 파멸의 꽃 (등급 3)",
+      "snapshotKey": null
+    },
+    "artifact:15015:5": {
+      "name": "미장착 파멸의 꽃 (등급 5)",
+      "snapshotKey": null
+    },
+    "artifact:15015:7": {
+      "name": "미장착 파멸의 꽃 (등급 7)",
+      "snapshotKey": null
+    },
+    "artifact:15015:9": {
+      "name": "미장착 파멸의 꽃 (등급 9)",
+      "snapshotKey": null
+    },
+    "artifact:15015:10": {
+      "name": "미장착 파멸의 꽃 (등급 10)",
+      "snapshotKey": null
+    },
+    "artifact:15015:12": {
+      "name": "미장착 파멸의 꽃 (등급 12)",
+      "snapshotKey": null
+    },
+    "artifact:15015:13": {
+      "name": "미장착 파멸의 꽃 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21001:3": {
+      "name": "미장착 프렉탈 코어 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21001:4": {
+      "name": "미장착 프렉탈 코어 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21001:5": {
+      "name": "미장착 프렉탈 코어 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21001:6": {
+      "name": "미장착 프렉탈 코어 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21001:7": {
+      "name": "미장착 프렉탈 코어 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21001:8": {
+      "name": "미장착 프렉탈 코어 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21001:9": {
+      "name": "미장착 프렉탈 코어 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21001:10": {
+      "name": "미장착 프렉탈 코어 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21001:11": {
+      "name": "미장착 프렉탈 코어 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21001:12": {
+      "name": "미장착 프렉탈 코어 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21001:13": {
+      "name": "미장착 프렉탈 코어 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21002:3": {
+      "name": "미장착 현실 수정펜 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21002:4": {
+      "name": "미장착 현실 수정펜 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21002:5": {
+      "name": "미장착 현실 수정펜 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21002:6": {
+      "name": "미장착 현실 수정펜 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21002:7": {
+      "name": "미장착 현실 수정펜 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21002:8": {
+      "name": "미장착 현실 수정펜 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21002:9": {
+      "name": "미장착 현실 수정펜 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21002:10": {
+      "name": "미장착 현실 수정펜 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21002:11": {
+      "name": "미장착 현실 수정펜 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21002:12": {
+      "name": "미장착 현실 수정펜 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21002:13": {
+      "name": "미장착 현실 수정펜 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21003:3": {
+      "name": "미장착 황금 콜라 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21003:4": {
+      "name": "미장착 황금 콜라 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21003:5": {
+      "name": "미장착 황금 콜라 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21003:6": {
+      "name": "미장착 황금 콜라 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21003:7": {
+      "name": "미장착 황금 콜라 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21003:8": {
+      "name": "미장착 황금 콜라 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21003:9": {
+      "name": "미장착 황금 콜라 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21003:10": {
+      "name": "미장착 황금 콜라 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21003:11": {
+      "name": "미장착 황금 콜라 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21003:12": {
+      "name": "미장착 황금 콜라 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21003:13": {
+      "name": "미장착 황금 콜라 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21004:3": {
+      "name": "미장착 차원 실타래 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21004:4": {
+      "name": "미장착 차원 실타래 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21004:5": {
+      "name": "미장착 차원 실타래 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21004:6": {
+      "name": "미장착 차원 실타래 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21004:7": {
+      "name": "미장착 차원 실타래 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21004:8": {
+      "name": "미장착 차원 실타래 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21004:9": {
+      "name": "미장착 차원 실타래 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21004:10": {
+      "name": "미장착 차원 실타래 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21004:11": {
+      "name": "미장착 차원 실타래 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21004:12": {
+      "name": "미장착 차원 실타래 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21004:13": {
+      "name": "미장착 차원 실타래 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21005:3": {
+      "name": "미장착 시공의 건틀릿 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21005:4": {
+      "name": "미장착 시공의 건틀릿 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21005:5": {
+      "name": "미장착 시공의 건틀릿 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21005:6": {
+      "name": "미장착 시공의 건틀릿 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21005:7": {
+      "name": "미장착 시공의 건틀릿 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21005:8": {
+      "name": "미장착 시공의 건틀릿 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21005:9": {
+      "name": "미장착 시공의 건틀릿 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21005:10": {
+      "name": "미장착 시공의 건틀릿 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21005:11": {
+      "name": "미장착 시공의 건틀릿 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21005:12": {
+      "name": "미장착 시공의 건틀릿 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21005:13": {
+      "name": "미장착 시공의 건틀릿 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21006:3": {
+      "name": "미장착 조화의 반지 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21006:4": {
+      "name": "미장착 조화의 반지 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21006:5": {
+      "name": "미장착 조화의 반지 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21006:6": {
+      "name": "미장착 조화의 반지 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21006:7": {
+      "name": "미장착 조화의 반지 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21006:8": {
+      "name": "미장착 조화의 반지 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21006:9": {
+      "name": "미장착 조화의 반지 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21006:10": {
+      "name": "미장착 조화의 반지 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21006:11": {
+      "name": "미장착 조화의 반지 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21006:12": {
+      "name": "미장착 조화의 반지 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21006:13": {
+      "name": "미장착 조화의 반지 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21007:3": {
+      "name": "미장착 멀티버스 폭탄 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21007:4": {
+      "name": "미장착 멀티버스 폭탄 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21007:5": {
+      "name": "미장착 멀티버스 폭탄 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21007:6": {
+      "name": "미장착 멀티버스 폭탄 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21007:7": {
+      "name": "미장착 멀티버스 폭탄 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21007:8": {
+      "name": "미장착 멀티버스 폭탄 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21007:9": {
+      "name": "미장착 멀티버스 폭탄 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21007:10": {
+      "name": "미장착 멀티버스 폭탄 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21007:11": {
+      "name": "미장착 멀티버스 폭탄 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21007:12": {
+      "name": "미장착 멀티버스 폭탄 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21007:13": {
+      "name": "미장착 멀티버스 폭탄 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21008:3": {
+      "name": "미장착 코스모 스타 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21008:4": {
+      "name": "미장착 코스모 스타 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21008:5": {
+      "name": "미장착 코스모 스타 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21008:6": {
+      "name": "미장착 코스모 스타 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21008:7": {
+      "name": "미장착 코스모 스타 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21008:8": {
+      "name": "미장착 코스모 스타 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21008:9": {
+      "name": "미장착 코스모 스타 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21008:10": {
+      "name": "미장착 코스모 스타 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21008:11": {
+      "name": "미장착 코스모 스타 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21008:12": {
+      "name": "미장착 코스모 스타 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21008:13": {
+      "name": "미장착 코스모 스타 (등급 13)",
+      "snapshotKey": null
+    },
+    "gear:21009:3": {
+      "name": "미장착 차원 가위 (등급 3)",
+      "snapshotKey": null
+    },
+    "gear:21009:4": {
+      "name": "미장착 차원 가위 (등급 4)",
+      "snapshotKey": null
+    },
+    "gear:21009:5": {
+      "name": "미장착 차원 가위 (등급 5)",
+      "snapshotKey": null
+    },
+    "gear:21009:6": {
+      "name": "미장착 차원 가위 (등급 6)",
+      "snapshotKey": null
+    },
+    "gear:21009:7": {
+      "name": "미장착 차원 가위 (등급 7)",
+      "snapshotKey": null
+    },
+    "gear:21009:8": {
+      "name": "미장착 차원 가위 (등급 8)",
+      "snapshotKey": null
+    },
+    "gear:21009:9": {
+      "name": "미장착 차원 가위 (등급 9)",
+      "snapshotKey": null
+    },
+    "gear:21009:10": {
+      "name": "미장착 차원 가위 (등급 10)",
+      "snapshotKey": null
+    },
+    "gear:21009:11": {
+      "name": "미장착 차원 가위 (등급 11)",
+      "snapshotKey": null
+    },
+    "gear:21009:12": {
+      "name": "미장착 차원 가위 (등급 12)",
+      "snapshotKey": null
+    },
+    "gear:21009:13": {
+      "name": "미장착 차원 가위 (등급 13)",
+      "snapshotKey": null
+    },
+    "0:0": {
+      "name": "None",
+      "snapshotKey": "None"
+    },
+    "2:0": {
+      "name": "Mileage",
+      "snapshotKey": "Mileage"
+    },
+    "3:0": {
+      "name": "MileageRank",
+      "snapshotKey": "MileageRank"
+    },
+    "4:0": {
+      "name": "MileageExp",
+      "snapshotKey": "MileageExp"
+    },
+    "5:0": {
+      "name": "PrismPoint",
+      "snapshotKey": "PrismPoint"
+    },
+    "6:0": {
+      "name": "HackingProgram",
+      "snapshotKey": "HackingProgram"
+    },
+    "8:0": {
+      "name": "NewPrismPass",
+      "snapshotKey": "NewPrismPass"
+    },
+    "9:0": {
+      "name": "PrismPass",
+      "snapshotKey": "PrismPass"
+    },
+    "10:0": {
+      "name": "BoosterPoint",
+      "snapshotKey": "BoosterPoint"
+    },
+    "11:0": {
+      "name": "MissionPoint",
+      "snapshotKey": "MissionPoint"
+    },
+    "12:0": {
+      "name": "ChallengeTicket",
+      "snapshotKey": "ChallengeTicket"
+    },
+    "13:0": {
+      "name": "EventPoint",
+      "snapshotKey": "EventPoint"
+    },
+    "15:0": {
+      "name": "TracePiece",
+      "snapshotKey": "TracePiece"
+    },
+    "16:0": {
+      "name": "Blessing",
+      "snapshotKey": "Blessing"
+    },
+    "17:0": {
+      "name": "ExStar",
+      "snapshotKey": "ExStar"
+    },
+    "18:0": {
+      "name": "ExPoint",
+      "snapshotKey": "ExPoint"
+    },
+    "19:0": {
+      "name": "EventCoin",
+      "snapshotKey": "EventCoin"
+    },
+    "20:0": {
+      "name": "MagicClock",
+      "snapshotKey": "MagicClock"
+    },
+    "24:0": {
+      "name": "PrismKey",
+      "snapshotKey": "PrismKey"
+    },
+    "25:0": {
+      "name": "PrismCard",
+      "snapshotKey": "PrismCard"
+    },
+    "28:0": {
+      "name": "PrismTicket",
+      "snapshotKey": "PrismTicket"
+    },
+    "29:0": {
+      "name": "ChallengeExTicket",
+      "snapshotKey": "ChallengeExTicket"
+    },
+    "31:0": {
+      "name": "Scroll",
+      "snapshotKey": "Scroll"
+    },
+    "32:0": {
+      "name": "Book",
+      "snapshotKey": "Book"
+    },
+    "33:0": {
+      "name": "Follower",
+      "snapshotKey": "Follower"
+    },
+    "80:0": {
+      "name": "NicknameTicket",
+      "snapshotKey": "NicknameTicket"
+    },
+    "101:0": {
+      "name": "Power",
+      "snapshotKey": "Power"
+    },
+    "103:0": {
+      "name": "SpellBook",
+      "snapshotKey": "SpellBook"
+    },
+    "104:0": {
+      "name": "CardTicket",
+      "snapshotKey": "CardTicket"
+    },
+    "106:0": {
+      "name": "PrestigeBonusPoint",
+      "snapshotKey": "PrestigeBonusPoint"
+    },
+    "108:0": {
+      "name": "TruthSeed",
+      "snapshotKey": "TruthSeed"
+    },
+    "111:0": {
+      "name": "DTechPoint",
+      "snapshotKey": "DTechPoint"
+    },
+    "113:0": {
+      "name": "WheelOfLifeAccel",
+      "snapshotKey": "WheelOfLifeAccel"
+    },
+    "115:0": {
+      "name": "진리의 결정",
+      "snapshotKey": null
+    },
+    "117:0": {
+      "name": "EternalToken",
+      "snapshotKey": "EternalToken"
+    },
+    "118:0": {
+      "name": "CardMold",
+      "snapshotKey": "CardMold"
+    },
+    "119:0": {
+      "name": "TruthStone",
+      "snapshotKey": "TruthStone"
+    },
+    "121:0": {
+      "name": "BlessEnergy",
+      "snapshotKey": "BlessEnergy"
+    },
+    "122:0": {
+      "name": "MiracleCrystal",
+      "snapshotKey": "MiracleCrystal"
+    },
+    "123:0": {
+      "name": "RevelationLight",
+      "snapshotKey": "RevelationLight"
+    },
+    "124:0": {
+      "name": "DestinyEnergy",
+      "snapshotKey": "DestinyEnergy"
+    },
+    "125:0": {
+      "name": "양자 포인트",
+      "snapshotKey": "QuantumPoint"
+    },
+    "128:0": {
+      "name": "AbilityPoint",
+      "snapshotKey": "AbilityPoint"
+    },
+    "129:0": {
+      "name": "PrismCube",
+      "snapshotKey": "PrismCube"
+    },
+    "130:0": {
+      "name": "TimeCrystal",
+      "snapshotKey": "TimeCrystal"
+    },
+    "131:0": {
+      "name": "TimeStone",
+      "snapshotKey": "TimeStone"
+    },
+    "132:0": {
+      "name": "WorldCrystal",
+      "snapshotKey": "WorldCrystal"
+    },
+    "133:0": {
+      "name": "CollapseStone",
+      "snapshotKey": "CollapseStone"
+    },
+    "134:0": {
+      "name": "DAlliancePoint",
+      "snapshotKey": "DAlliancePoint"
+    },
+    "135:0": {
+      "name": "Dimension",
+      "snapshotKey": "Dimension"
+    },
+    "136:0": {
+      "name": "CollapsePoint",
+      "snapshotKey": "CollapsePoint"
+    },
+    "137:0": {
+      "name": "CollapseShard",
+      "snapshotKey": "CollapseShard"
+    },
+    "138:0": {
+      "name": "SEnergy",
+      "snapshotKey": "SEnergy"
+    },
+    "139:0": {
+      "name": "SingularityPanelAccel",
+      "snapshotKey": "SingularityPanelAccel"
+    },
+    "140:0": {
+      "name": "DimensionData",
+      "snapshotKey": "DimensionData"
+    },
+    "141:0": {
+      "name": "NewWorldPass",
+      "snapshotKey": "NewWorldPass"
+    },
+    "142:0": {
+      "name": "NewWorldPassActivation",
+      "snapshotKey": "NewWorldPassActivation"
+    },
+    "143:0": {
+      "name": "TimeLeap",
+      "snapshotKey": "TimeLeap"
+    },
+    "144:0": {
+      "name": "AxisCrystal",
+      "snapshotKey": "AxisCrystal"
+    },
+    "145:0": {
+      "name": "RealityCrystal",
+      "snapshotKey": "RealityCrystal"
+    },
+    "146:0": {
+      "name": "Faith",
+      "snapshotKey": "Faith"
+    },
+    "147:0": {
+      "name": "StellarElement",
+      "snapshotKey": "StellarElement"
+    },
+    "148:0": {
+      "name": "StellarEnergy",
+      "snapshotKey": "StellarEnergy"
+    },
+    "149:0": {
+      "name": "StellarStone",
+      "snapshotKey": "StellarStone"
+    },
+    "150:0": {
+      "name": "StellarCrystal",
+      "snapshotKey": "StellarCrystal"
+    },
+    "151:0": {
+      "name": "QuantumParticle",
+      "snapshotKey": "QuantumParticle"
+    },
+    "152:0": {
+      "name": "Qubit",
+      "snapshotKey": "Qubit"
+    },
+    "153:0": {
+      "name": "Mana",
+      "snapshotKey": "Mana"
+    },
+    "154:0": {
+      "name": "WorldCrystalPoint",
+      "snapshotKey": "WorldCrystalPoint"
+    },
+    "155:0": {
+      "name": "NormalCardFrame",
+      "snapshotKey": "NormalCardFrame"
+    },
+    "156:0": {
+      "name": "EpicCardFrame",
+      "snapshotKey": "EpicCardFrame"
+    },
+    "157:0": {
+      "name": "LegendaryCardFrame",
+      "snapshotKey": "LegendaryCardFrame"
+    },
+    "158:0": {
+      "name": "GoldenCardFrame",
+      "snapshotKey": "GoldenCardFrame"
+    },
+    "159:0": {
+      "name": "GoldIngot",
+      "snapshotKey": "GoldIngot"
+    },
+    "160:0": {
+      "name": "ManaStone",
+      "snapshotKey": "ManaStone"
+    },
+    "161:0": {
+      "name": "TimeEnergy",
+      "snapshotKey": "TimeEnergy"
+    },
+    "200:0": {
+      "name": "Research",
+      "snapshotKey": "Research"
+    },
+    "210:0": {
+      "name": "Weapon",
+      "snapshotKey": "Weapon"
+    },
+    "220:0": {
+      "name": "Card",
+      "snapshotKey": "Card"
+    },
+    "230:0": {
+      "name": "SoulUpgrade",
+      "snapshotKey": "SoulUpgrade"
+    },
+    "231:0": {
+      "name": "SoulEnhance",
+      "snapshotKey": "SoulEnhance"
+    },
+    "232:0": {
+      "name": "SoulAltar",
+      "snapshotKey": "SoulAltar"
+    },
+    "240:0": {
+      "name": "Innovation",
+      "snapshotKey": "Innovation"
+    },
+    "241:0": {
+      "name": "DevilOrderUpgrade",
+      "snapshotKey": "DevilOrderUpgrade"
+    },
+    "242:0": {
+      "name": "WarAIUpgrade",
+      "snapshotKey": "WarAIUpgrade"
+    },
+    "243:0": {
+      "name": "GoldenCubeUpgrade",
+      "snapshotKey": "GoldenCubeUpgrade"
+    },
+    "250:0": {
+      "name": "TruthTreeUpgrade",
+      "snapshotKey": "TruthTreeUpgrade"
+    },
+    "251:0": {
+      "name": "MeditationUpgrade",
+      "snapshotKey": "MeditationUpgrade"
+    },
+    "252:0": {
+      "name": "MysticCube",
+      "snapshotKey": "MysticCube"
+    },
+    "253:0": {
+      "name": "EternityCube",
+      "snapshotKey": "EternityCube"
+    },
+    "254:0": {
+      "name": "Enlighten",
+      "snapshotKey": "Enlighten"
+    },
+    "255:0": {
+      "name": "TruthPath",
+      "snapshotKey": "TruthPath"
+    },
+    "256:0": {
+      "name": "ChaosChamber",
+      "snapshotKey": "ChaosChamber"
+    },
+    "257:0": {
+      "name": "Exploration",
+      "snapshotKey": "Exploration"
+    },
+    "258:0": {
+      "name": "SimulationRoom",
+      "snapshotKey": "SimulationRoom"
+    },
+    "259:0": {
+      "name": "KardashevDevice",
+      "snapshotKey": "KardashevDevice"
+    },
+    "260:0": {
+      "name": "Artifact",
+      "snapshotKey": "Artifact"
+    },
+    "261:0": {
+      "name": "Ascension",
+      "snapshotKey": "Ascension"
+    },
+    "262:0": {
+      "name": "TruthPathUpgrade",
+      "snapshotKey": "TruthPathUpgrade"
+    },
+    "263:0": {
+      "name": "TruthUpgrade",
+      "snapshotKey": "TruthUpgrade"
+    },
+    "264:0": {
+      "name": "DimensionAlliance",
+      "snapshotKey": "DimensionAlliance"
+    },
+    "265:0": {
+      "name": "DimensionCollapseProtocol",
+      "snapshotKey": "DimensionCollapseProtocol"
+    },
+    "266:0": {
+      "name": "DimensionBlackHole",
+      "snapshotKey": "DimensionBlackHole"
+    },
+    "267:0": {
+      "name": "CollapseDrive",
+      "snapshotKey": "CollapseDrive"
+    },
+    "270:0": {
+      "name": "DimensionUpgrade",
+      "snapshotKey": "DimensionUpgrade"
+    },
+    "271:0": {
+      "name": "DimensionalGear",
+      "snapshotKey": "DimensionalGear"
+    },
+    "272:0": {
+      "name": "Oracle",
+      "snapshotKey": "Oracle"
+    },
+    "273:0": {
+      "name": "OracleBlessing",
+      "snapshotKey": "OracleBlessing"
+    },
+    "274:0": {
+      "name": "OracleMiracle",
+      "snapshotKey": "OracleMiracle"
+    },
+    "275:0": {
+      "name": "OracleRevelation",
+      "snapshotKey": "OracleRevelation"
+    },
+    "276:0": {
+      "name": "OracleDestiny",
+      "snapshotKey": "OracleDestiny"
+    },
+    "277:0": {
+      "name": "Nexus",
+      "snapshotKey": "Nexus"
+    },
+    "278:0": {
+      "name": "QuantumCore",
+      "snapshotKey": "QuantumCore"
+    },
+    "279:0": {
+      "name": "QuantumUpgrade",
+      "snapshotKey": "QuantumUpgrade"
+    },
+    "280:0": {
+      "name": "NetworkHub",
+      "snapshotKey": "NetworkHub"
+    },
+    "284:0": {
+      "name": "Ragnarok",
+      "snapshotKey": "Ragnarok"
+    },
+    "285:0": {
+      "name": "Doomfire",
+      "snapshotKey": "Doomfire"
+    },
+    "286:0": {
+      "name": "AshUpgrade",
+      "snapshotKey": "AshUpgrade"
+    },
+    "287:0": {
+      "name": "DimensionalAccel",
+      "snapshotKey": "DimensionalAccel"
+    },
+    "288:0": {
+      "name": "DimensionalOverlap",
+      "snapshotKey": "DimensionalOverlap"
+    },
+    "289:0": {
+      "name": "DimensionalSystem",
+      "snapshotKey": "DimensionalSystem"
+    },
+    "290:0": {
+      "name": "LibraryHall",
+      "snapshotKey": "LibraryHall"
+    },
+    "291:0": {
+      "name": "ProhibitedCodex",
+      "snapshotKey": "ProhibitedCodex"
+    },
+    "292:0": {
+      "name": "ForbiddenBook",
+      "snapshotKey": "ForbiddenBook"
+    },
+    "293:0": {
+      "name": "EngineRoom",
+      "snapshotKey": "EngineRoom"
+    },
+    "294:0": {
+      "name": "StarSign",
+      "snapshotKey": "StarSign"
+    },
+    "295:0": {
+      "name": "RoyalCarriage",
+      "snapshotKey": "RoyalCarriage"
+    },
+    "296:0": {
+      "name": "ShipsLog",
+      "snapshotKey": "ShipsLog"
+    },
+    "297:0": {
+      "name": "CosmicDial",
+      "snapshotKey": "CosmicDial"
+    },
+    "298:0": {
+      "name": "CosmicLab",
+      "snapshotKey": "CosmicLab"
+    },
+    "299:0": {
+      "name": "Sentence",
+      "snapshotKey": "Sentence"
+    },
+    "300:0": {
+      "name": "MainGrade",
+      "snapshotKey": "MainGrade"
+    },
+    "301:0": {
+      "name": "ExtendedGrade",
+      "snapshotKey": "ExtendedGrade"
+    },
+    "302:0": {
+      "name": "GameMode",
+      "snapshotKey": "GameMode"
+    },
+    "303:0": {
+      "name": "Leaderboard",
+      "snapshotKey": "Leaderboard"
+    },
+    "304:0": {
+      "name": "LeaderboardTier",
+      "snapshotKey": "LeaderboardTier"
+    },
+    "310:0": {
+      "name": "Tier",
+      "snapshotKey": "Tier"
+    },
+    "311:0": {
+      "name": "Rank",
+      "snapshotKey": "Rank"
+    },
+    "312:0": {
+      "name": "RankIcon",
+      "snapshotKey": "RankIcon"
+    },
+    "313:0": {
+      "name": "RankFrame",
+      "snapshotKey": "RankFrame"
+    },
+    "314:0": {
+      "name": "Field",
+      "snapshotKey": "Field"
+    },
+    "315:0": {
+      "name": "ScienceRank",
+      "snapshotKey": "ScienceRank"
+    },
+    "316:0": {
+      "name": "DevilOrderRank",
+      "snapshotKey": "DevilOrderRank"
+    },
+    "317:0": {
+      "name": "WarAIRank",
+      "snapshotKey": "WarAIRank"
+    },
+    "318:0": {
+      "name": "GoldenCubeRank",
+      "snapshotKey": "GoldenCubeRank"
+    },
+    "319:0": {
+      "name": "DimensionRank",
+      "snapshotKey": "DimensionRank"
+    },
+    "320:0": {
+      "name": "EpicUpgrade",
+      "snapshotKey": "EpicUpgrade"
+    },
+    "321:0": {
+      "name": "EpicWeaponUpgrade",
+      "snapshotKey": "EpicWeaponUpgrade"
+    },
+    "322:0": {
+      "name": "CommonUpgrade",
+      "snapshotKey": "CommonUpgrade"
+    },
+    "323:0": {
+      "name": "DestinyRank",
+      "snapshotKey": "DestinyRank"
+    },
+    "324:0": {
+      "name": "QuantumRank",
+      "snapshotKey": "QuantumRank"
+    },
+    "325:0": {
+      "name": "DoomRank",
+      "snapshotKey": "DoomRank"
+    },
+    "326:0": {
+      "name": "DimensionalDiveRank",
+      "snapshotKey": "DimensionalDiveRank"
+    },
+    "327:0": {
+      "name": "RankSpecialBonus",
+      "snapshotKey": "RankSpecialBonus"
+    },
+    "328:0": {
+      "name": "DimensionalDiveAbility",
+      "snapshotKey": "DimensionalDiveAbility"
+    },
+    "329:0": {
+      "name": "CollapseRank",
+      "snapshotKey": "CollapseRank"
+    },
+    "330:0": {
+      "name": "Brick",
+      "snapshotKey": "Brick"
+    },
+    "340:0": {
+      "name": "Character",
+      "snapshotKey": "Character"
+    },
+    "341:0": {
+      "name": "ProfileFrame",
+      "snapshotKey": "ProfileFrame"
+    },
+    "342:0": {
+      "name": "ProfileIcon",
+      "snapshotKey": "ProfileIcon"
+    },
+    "343:0": {
+      "name": "ProfileBanner",
+      "snapshotKey": "ProfileBanner"
+    },
+    "344:0": {
+      "name": "ProfileBricks",
+      "snapshotKey": "ProfileBricks"
+    },
+    "350:0": {
+      "name": "Booster",
+      "snapshotKey": "Booster"
+    },
+    "360:0": {
+      "name": "Challenge",
+      "snapshotKey": "Challenge"
+    },
+    "361:0": {
+      "name": "SpecialMission",
+      "snapshotKey": "SpecialMission"
+    },
+    "362:0": {
+      "name": "NewWorld",
+      "snapshotKey": "NewWorld"
+    },
+    "363:0": {
+      "name": "NewWorldRankFrame",
+      "snapshotKey": "NewWorldRankFrame"
+    },
+    "370:0": {
+      "name": "Event",
+      "snapshotKey": "Event"
+    },
+    "371:0": {
+      "name": "EventElement",
+      "snapshotKey": "EventElement"
+    },
+    "380:0": {
+      "name": "Mission",
+      "snapshotKey": "Mission"
+    },
+    "390:0": {
+      "name": "ConsumableItem",
+      "snapshotKey": "ConsumableItem"
+    },
+    "400:0": {
+      "name": "RewardBox",
+      "snapshotKey": "RewardBox"
+    },
+    "401:0": {
+      "name": "Gacha",
+      "snapshotKey": "Gacha"
+    },
+    "402:0": {
+      "name": "Membership",
+      "snapshotKey": "Membership"
+    },
+    "403:0": {
+      "name": "SurpriseReward",
+      "snapshotKey": "SurpriseReward"
+    },
+    "404:0": {
+      "name": "SurpriseBuff",
+      "snapshotKey": "SurpriseBuff"
+    },
+    "405:0": {
+      "name": "EventBuff",
+      "snapshotKey": "EventBuff"
+    },
+    "406:0": {
+      "name": "SpecialBuff",
+      "snapshotKey": "SpecialBuff"
+    },
+    "410:0": {
+      "name": "DivineBeast",
+      "snapshotKey": "DivineBeast"
+    },
+    "420:0": {
+      "name": "SystemAssist",
+      "snapshotKey": "SystemAssist"
+    },
+    "430:0": {
+      "name": "ForgeLevel",
+      "snapshotKey": "ForgeLevel"
+    },
+    "431:0": {
+      "name": "_deleted_431",
+      "snapshotKey": "_deleted_431"
+    },
+    "432:0": {
+      "name": "ProhibitedCodexLevel",
+      "snapshotKey": "ProhibitedCodexLevel"
+    },
+    "500:0": {
+      "name": "Bullet",
+      "snapshotKey": "Bullet"
+    },
+    "501:0": {
+      "name": "Status",
+      "snapshotKey": "Status"
+    },
+    "502:0": {
+      "name": "Bonus",
+      "snapshotKey": "Bonus"
+    },
+    "600:0": {
+      "name": "Shop",
+      "snapshotKey": "Shop"
+    },
+    "601:0": {
+      "name": "ShopRefresh",
+      "snapshotKey": "ShopRefresh"
+    },
+    "700:0": {
+      "name": "PiggyBankPoint",
+      "snapshotKey": "PiggyBankPoint"
+    },
+    "800:0": {
+      "name": "BuffEvent",
+      "snapshotKey": "BuffEvent"
+    },
+    "900:0": {
+      "name": "URL",
+      "snapshotKey": "URL"
+    },
+    "999:0": {
+      "name": "DefaultValue",
+      "snapshotKey": "DefaultValue"
+    },
+    "1000:0": {
+      "name": "SingularityUpgrade",
+      "snapshotKey": "SingularityUpgrade"
+    },
+    "1001:0": {
+      "name": "SingularityDepth",
+      "snapshotKey": "SingularityDepth"
+    },
+    "1002:0": {
+      "name": "SingularityEnhance",
+      "snapshotKey": "SingularityEnhance"
+    },
+    "1010:0": {
+      "name": "SingularSpace",
+      "snapshotKey": "SingularSpace"
+    },
+    "1011:0": {
+      "name": "TheCompass",
+      "snapshotKey": "TheCompass"
+    },
+    "1012:0": {
+      "name": "AxisHorizon",
+      "snapshotKey": "AxisHorizon"
+    },
+    "1020:0": {
+      "name": "SuperSingularSpace",
+      "snapshotKey": "SuperSingularSpace"
+    },
+    "1021:0": {
+      "name": "TheReality",
+      "snapshotKey": "TheReality"
+    },
+    "1022:0": {
+      "name": "PossibilityHorizon",
+      "snapshotKey": "PossibilityHorizon"
+    },
+    "1100:0": {
+      "name": "StellarReactor",
+      "snapshotKey": "StellarReactor"
+    },
+    "1110:0": {
+      "name": "Overmind",
+      "snapshotKey": "Overmind"
+    },
+    "1111:0": {
+      "name": "OvermindSurface",
+      "snapshotKey": "OvermindSurface"
+    },
+    "1112:0": {
+      "name": "OvermindDepths",
+      "snapshotKey": "OvermindDepths"
+    },
+    "1113:0": {
+      "name": "OvermindQuantumEnhance",
+      "snapshotKey": "OvermindQuantumEnhance"
+    },
+    "1114:0": {
+      "name": "OvermindStellarEnhance",
+      "snapshotKey": "OvermindStellarEnhance"
+    },
+    "1115:0": {
+      "name": "OvermindQuantization",
+      "snapshotKey": "OvermindQuantization"
+    },
+    "1116:0": {
+      "name": "OvermindTheObserver",
+      "snapshotKey": "OvermindTheObserver"
+    },
+    "1117:0": {
+      "name": "OvermindHyperInnovation",
+      "snapshotKey": "OvermindHyperInnovation"
+    },
+    "1201:0": {
+      "name": "NewWorldTree",
+      "snapshotKey": "NewWorldTree"
+    },
+    "1210:0": {
+      "name": "WorldStoneUpgrade",
+      "snapshotKey": "WorldStoneUpgrade"
+    },
+    "1211:0": {
+      "name": "WorldStoneSpecialization",
+      "snapshotKey": "WorldStoneSpecialization"
+    },
+    "1220:0": {
+      "name": "Pioneers",
+      "snapshotKey": "Pioneers"
+    },
+    "1221:0": {
+      "name": "PioneersMapWeather",
+      "snapshotKey": "PioneersMapWeather"
+    },
+    "1222:0": {
+      "name": "PioneersTradingPost",
+      "snapshotKey": "PioneersTradingPost"
+    },
+    "1223:0": {
+      "name": "PioneersMagicLaboratory",
+      "snapshotKey": "PioneersMagicLaboratory"
+    },
+    "1230:0": {
+      "name": "Arcane",
+      "snapshotKey": "Arcane"
+    },
+    "1231:0": {
+      "name": "Ark",
+      "snapshotKey": "Ark"
+    },
+    "1300:0": {
+      "name": "CosmicBox",
+      "snapshotKey": "CosmicBox"
+    },
+    "1301:0": {
+      "name": "CosmicBoxBonus",
+      "snapshotKey": "CosmicBoxBonus"
+    },
+    "1302:0": {
+      "name": "CosmicBoxUpgrade",
+      "snapshotKey": "CosmicBoxUpgrade"
+    },
+    "1310:0": {
+      "name": "Execution",
+      "snapshotKey": "Execution"
+    }
+  },
+  "statNames": {
+    "0": "None",
+    "1": "Gold",
+    "2": "Power",
+    "10": "DefaultBulletRegen",
+    "11": "DefaultBulletMax",
+    "20": "DefaultWeaponDmg",
+    "21": "DefaultWeaponSpd",
+    "22": "DefaultWeaponUpgrade",
+    "23": "DefaultWeaponBounce",
+    "24": "DefaultWeaponEnhance",
+    "30": "AllWeaponDmg",
+    "31": "AllWeaponSpd",
+    "32": "AllWeaponLevel",
+    "40": "BulletSpd",
+    "41": "BulletDuration",
+    "42": "BulletSize",
+    "50": "CriChance",
+    "51": "CriDmg",
+    "52": "SuperCriChance",
+    "53": "SuperCriDmg",
+    "60": "DoubleShotChance",
+    "70": "WeaponEnhanceBonus",
+    "71": "WeaponEnhanceCostDown",
+    "100": "TapBuff",
+    "101": "TapBuffBonus",
+    "102": "TapBuffMax",
+    "103": "AutoTap",
+    "110": "GoldBrickChance",
+    "111": "DiamondBrickChance",
+    "112": "RuneChance",
+    "113": "Rune",
+    "120": "DailyFreeGem",
+    "121": "DailyFreeMileage",
+    "130": "BoostItemEffect",
+    "200": "BlockHpDown",
+    "201": "ResearchCostDown",
+    "202": "RankPowerDown",
+    "203": "SoulEnhanceMaxLevelUp",
+    "204": "DivineBeastHpDown",
+    "300": "PrestigeBonus",
+    "310": "MiningSpeed",
+    "311": "MiningTimeLimit",
+    "312": "FastMining",
+    "320": "SciencePoint",
+    "321": "ScienceRank",
+    "322": "FastSciencePoint",
+    "323": "MeditationBonus",
+    "330": "ForgeSpeed",
+    "331": "MeditationCostExpansion",
+    "332": "TruthPathCostExpansion",
+    "333": "TruthPathAutoPlay",
+    "334": "TruthPathBonus",
+    "340": "Ether",
+    "341": "MeditationTime",
+    "342": "MeditationSkillLevel",
+    "343": "Tachyon",
+    "344": "FastEther",
+    "345": "DFuel",
+    "346": "TruthPathCellLevel",
+    "347": "MeditationMysticGrade",
+    "348": "TruthPathMysticGrade",
+    "350": "DStone",
+    "351": "DimensionAllianceSkillLevel",
+    "352": "DimensionAlliancePoint",
+    "353": "DimensionCreation",
+    "354": "DimensionCollapse",
+    "355": "DimensionCollapseSystemAccel",
+    "356": "CollapsePoint",
+    "357": "DimensionCreationSpeed",
+    "358": "DimensionCollapseSpeed",
+    "359": "DimensionAllianceBonus",
+    "360": "ArtifactDrop",
+    "361": "MapDrop",
+    "362": "RuinDrop",
+    "363": "LagrangeDrop",
+    "364": "ScrollDrop",
+    "369": "DropControl",
+    "370": "BattleHp",
+    "371": "BattleAtk",
+    "372": "BattleStat",
+    "380": "EnhanceResearch",
+    "381": "EnhanceSoulAltar",
+    "382": "EnhanceDivineBeast",
+    "383": "EnhanceEternityCube",
+    "390": "DimensionCollapseAccelBonus",
+    "391": "DimensionCollapseAmplificationBonus",
+    "392": "CollapseDriveLevel",
+    "393": "CollapseDriveDataTransferSpeed",
+    "394": "CollapseDriveDataTransferEfficiency",
+    "400": "KeepResearch",
+    "401": "KeepField",
+    "402": "KeepRank",
+    "403": "KeepWeapon",
+    "410": "_deleted_410",
+    "411": "_deleted_411",
+    "500": "ChallengeWallBlockHpDown",
+    "510": "ChallengeLicenceGold",
+    "520": "BlessEnergy",
+    "521": "BlessingAccelLevel",
+    "522": "MiracleCrystal",
+    "523": "MiracleCrystalConversionCapacity",
+    "524": "MiracleCrystalConversionTime",
+    "525": "MiracleChance",
+    "526": "MiracleValue",
+    "527": "RevelationLight",
+    "528": "DestinyEnergy",
+    "529": "DestinyRankMax",
+    "530": "QuantumPoint",
+    "531": "QuantumRank",
+    "532": "QuantumPointSpeed",
+    "540": "RuneIncinerationSpeed",
+    "541": "RuneIncinerationCapacity",
+    "542": "Ash",
+    "550": "FuseCostDown",
+    "551": "FirstFuseSpeed",
+    "552": "UpgradeValueAdd",
+    "553": "StellarEnergy",
+    "554": "NovaValue",
+    "555": "SupernovaValue",
+    "556": "MilestoneMul",
+    "557": "HydrogenEnergyExp",
+    "558": "FusionEnergyExp",
+    "559": "OverdriveStoneAdd",
+    "560": "ScienceRankMax",
+    "561": "InnovationLevelMax",
+    "562": "InnovationWeaponLevelMax",
+    "563": "InnovationBrickLevelMax",
+    "564": "DevilOrderRankMax",
+    "565": "DevilOrderCorruptionLevelMax",
+    "566": "DevilOrderDecayLevelMax",
+    "567": "DevilOrderCurseLevelMax",
+    "568": "WarAIRankMax",
+    "569": "WarAISelfLearningMulti",
+    "570": "WarAIResearchLevelMax",
+    "571": "WarAISoulAltarLevelMax",
+    "572": "GoldenCubeRankMax",
+    "573": "GoldenPowerLevelMax",
+    "574": "GoldenCubeBeastLevelMax",
+    "575": "GoldenCubeInnovationLevelMax",
+    "576": "Qubit",
+    "577": "WarAISelfLearningSpeed",
+    "582": "ResearchTierWeaponCostDownPow",
+    "583": "ResearchTierResearchCostDownPow",
+    "600": "RankSpecialBonusUp",
+    "601": "RankSpecialBonusTime",
+    "700": "TrainThrust",
+    "701": "TrainFrictionDown",
+    "702": "TrainCount",
+    "703": "TrainUpgrade",
+    "704": "StarSignCourseExpand",
+    "705": "StarSignBonus",
+    "706": "RoyalCarriageUpgradeLevel",
+    "710": "CosmicDial",
+    "711": "CosmicDialTick",
+    "712": "LibraryBonus",
+    "713": "LibraryBookBonus",
+    "714": "StarSignBonusPow",
+    "715": "CosmicBoxScore",
+    "716": "ExecutionAll",
+    "720": "CosmicBoxGradeOpen",
+    "721": "CosmicBoxGradeLuck",
+    "722": "CosmicBoxLeapChance",
+    "723": "CosmicBoxLeapPower",
+    "724": "CosmicBoxExtinctionDown",
+    "725": "CosmicBoxTickSpeed",
+    "726": "CosmicBoxGrowth",
+    "727": "CosmicBoxMinGrowth",
+    "728": "CosmicBoxGrace",
+    "729": "CosmicBoxBonusChance",
+    "730": "CosmicBoxLegacy",
+    "731": "CosmicBoxGradeFloor",
+    "732": "CosmicBoxBonusPow",
+    "733": "SentencePow",
+    "734": "CosmicBoxAutoCreate",
+    "735": "CosmicBoxAutoClear",
+    "800": "SEnergy",
+    "900": "ArkDeviceLevel",
+    "901": "ArkLinkCreation",
+    "902": "ArkLinkEfficiency",
+    "903": "ArkDeviceBonus",
+    "907": "NovaResetOff",
+    "908": "SupernovaResetOff",
+    "909": "OverdriveResetOff",
+    "910": "ManaProduction",
+    "911": "WorldTreeEfficiency",
+    "912": "EpicCardBonus",
+    "913": "LegendaryCardBonus",
+    "920": "PioneersBuildTime",
+    "921": "PioneersClearTime",
+    "922": "PioneersExploreTime",
+    "923": "PioneersDockTime",
+    "924": "PioneersBurnTime",
+    "925": "PioneersExtraction",
+    "926": "PioneersCartCapacity",
+    "927": "PioneersBurnAmount",
+    "928": "PioneersMagic",
+    "929": "PioneersShrine",
+    "930": "PioneersCartSpeed",
+    "931": "PioneersPoint",
+    "940": "SpecializationAmplify",
+    "941": "SpecializationResonance",
+    "942": "SpecializationPerfect",
+    "943": "SpecializationGrowth",
+    "944": "SpecializationPoint",
+    "950": "CriDmgToGold",
+    "951": "WeaponEnhanceBonusToGold",
+    "952": "AllWeaponDmgToGold",
+    "953": "RankPowerDownToPower",
+    "954": "ManaProductionToGold",
+    "955": "BlockHpDownToWeaponDmg",
+    "956": "WorldTreeEfficiencyToSciencePoint",
+    "1000": "UnlockMainContentTier",
+    "2000": "Refer_BrickGold",
+    "2001": "Refer_BrickHp",
+    "2002": "Refer_WeaponCost",
+    "2003": "Refer_DivineBeastHp",
+    "2004": "Refer_DivineBeastBattleStat"
+  },
+  "sheets": {
+    "ExplorationSetting": [
+      {
+        "DimensionCount": 5,
+        "SimulationUpgradeBonus": 1.0,
+        "SimulationUpgradeLevelMax": 100,
+        "SimulationCoreUpgradeBonus": 2.0,
+        "CivilChargeSpeedUp": 1.07,
+        "label": "s039:r000000"
+      }
+    ],
+    "OracleSetting": [
+      {
+        "MagicClockTimeYear": 3,
+        "MagicClockGoldTimeYear": 75,
+        "RuneBonus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "Accel": [
+          1,
+          10,
+          100,
+          1000,
+          10000
+        ],
+        "MiracleCrystalConversion": 0.001,
+        "MiracleCrystalCreationTime": 60.0,
+        "MiracleChance": 10.0,
+        "MiracleValue": 10.0,
+        "RevelationMiracleCrystalCost": 1.0,
+        "RevelationMiracleCrystalCostUp": 2.0,
+        "RevelationMiracleCrystalCostUpCircle": 1000.0,
+        "RevelationCost": 100000.0,
+        "RevelationCostUp": 2.0,
+        "RevelationCostUpCircle": 1000.0,
+        "MaxDestinyRank": 250,
+        "DestinyRankExp": "1.00E+12",
+        "DestinyRankExpUp": 3.0,
+        "label": "s056:r000000"
+      }
+    ],
+    "SuperSingularSpaceSetting": [
+      {
+        "PossibilityHorizonUpgradeLevelMax": 12,
+        "label": "s071:r000000"
+      }
+    ],
+    "Exploration": [
+      {
+        "Id": 1,
+        "Name": "ar_alpha",
+        "Type": 1,
+        "UnlockRank": 0,
+        "UnlockCost": 50000,
+        "GridSize": 9,
+        "ValueType": 2,
+        "Value": 5.0,
+        "MapCost": 1,
+        "MapGoldCost": 1,
+        "Search": "5000",
+        "SearchUp": "5000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "10",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 2,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 2,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 2,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 4,
+        "SimulationCoreCost": 4,
+        "CivilTarget": "10000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+22",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 4,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 10,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 100.0,
+        "label": "알파(α) 구역"
+      },
+      {
+        "Id": 2,
+        "Name": "ar_beta",
+        "Type": 2,
+        "UnlockRank": 0,
+        "UnlockCost": 50000,
+        "GridSize": 9,
+        "ValueType": 2,
+        "Value": 5.0,
+        "MapCost": 1,
+        "MapGoldCost": 1,
+        "Search": "5000",
+        "SearchUp": "5000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "10",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 2,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 2,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 2,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 4,
+        "SimulationCoreCost": 8,
+        "CivilTarget": "10000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+22",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 4,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 10,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 100.0,
+        "label": "베타(β) 구역"
+      },
+      {
+        "Id": 3,
+        "Name": "ar_gamma",
+        "Type": 372,
+        "UnlockRank": 39,
+        "UnlockCost": 75000,
+        "GridSize": 11,
+        "ValueType": 2,
+        "Value": 1.0,
+        "MapCost": 1,
+        "MapGoldCost": 1,
+        "Search": "5000",
+        "SearchUp": "5000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "25",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 3,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 3,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 3,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 6,
+        "SimulationCoreCost": 12,
+        "CivilTarget": "10000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+40",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 4,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 10,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 10.0,
+        "label": "감마(γ) 구역"
+      },
+      {
+        "Id": 4,
+        "Name": "ar_delta",
+        "Type": 300,
+        "UnlockRank": 42,
+        "UnlockCost": 150000,
+        "GridSize": 13,
+        "ValueType": 2,
+        "Value": 5.0,
+        "MapCost": 2,
+        "MapGoldCost": 2,
+        "Search": "5000",
+        "SearchUp": "5000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "100",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 4,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 4,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 4,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 8,
+        "SimulationCoreCost": 16,
+        "CivilTarget": "12500000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+57",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 5,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 15,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 100.0,
+        "label": "델타(δ) 구역"
+      },
+      {
+        "Id": 5,
+        "Name": "ar_zeta",
+        "Type": 30,
+        "UnlockRank": 48,
+        "UnlockCost": 250000,
+        "GridSize": 15,
+        "ValueType": 2,
+        "Value": 3.0,
+        "MapCost": 2,
+        "MapGoldCost": 2,
+        "Search": "10000",
+        "SearchUp": "10000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "500",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 5,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 5,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 5,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 10,
+        "SimulationCoreCost": 20,
+        "CivilTarget": "12500000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+87",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 5,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 15,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 100.0,
+        "label": "제타(ζ) 구역"
+      },
+      {
+        "Id": 6,
+        "Name": "ar_theta",
+        "Type": 320,
+        "UnlockRank": 51,
+        "UnlockCost": 500000,
+        "GridSize": 17,
+        "ValueType": 2,
+        "Value": 0.5,
+        "MapCost": 3,
+        "MapGoldCost": 3,
+        "Search": "10000",
+        "SearchUp": "10000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "3500",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 6,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 6,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 6,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 12,
+        "SimulationCoreCost": 24,
+        "CivilTarget": "15000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+97",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 8,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 20,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 10.0,
+        "label": "세타(θ) 구역"
+      },
+      {
+        "Id": 7,
+        "Name": "ar_lamda",
+        "Type": 350,
+        "UnlockRank": 54,
+        "UnlockCost": 1000000,
+        "GridSize": 19,
+        "ValueType": 2,
+        "Value": 0.1,
+        "MapCost": 3,
+        "MapGoldCost": 3,
+        "Search": "12500",
+        "SearchUp": "12500",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "50000",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 8,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 8,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 8,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 16,
+        "SimulationCoreCost": 28,
+        "CivilTarget": "20000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+105",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 10,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 25,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 3.0,
+        "label": "람다(λ) 구역"
+      },
+      {
+        "Id": 8,
+        "Name": "ar_omikron",
+        "Type": 530,
+        "UnlockRank": 60,
+        "UnlockCost": 5000000,
+        "GridSize": 21,
+        "ValueType": 2,
+        "Value": 0.2,
+        "MapCost": 3,
+        "MapGoldCost": 3,
+        "Search": "25000",
+        "SearchUp": "25000",
+        "SearchDimensionUp": 10.0,
+        "SpeedUpgradeLevelMax": 999,
+        "SpeedUpgradeCost": "1250000",
+        "SpeedUpgradeCostUp": 1.1,
+        "SpeedUpgradeValue": 1.05,
+        "SpeedUpgradeMapLevelMax": 99,
+        "SpeedUpgradeMapCost": 8,
+        "SpeedUpgradeMapValue": 2,
+        "SpeedUpgradeMapValueUp": 2,
+        "MultiUpgradeLevelMax": 3,
+        "MultiUpgradeCost": 8,
+        "CompressUpgradeLevelMax": 8,
+        "CompressUpgradeCost": 8,
+        "CompressUpgradeValue": 2.0,
+        "SimulationCost": 20,
+        "SimulationCoreCost": 32,
+        "CivilTarget": "30000000",
+        "CivilTargetUp": "2",
+        "CivilScienceCost": "1.00E+135",
+        "CivilScienceCostUp": 2.0,
+        "CivilScienceCostUpLevel": 1000000.0,
+        "CivilRuinShardCost": 10,
+        "CivilRuinShardCostUp": 0,
+        "CivilRuinShardCostUpLevel": 0,
+        "CivilUpgradeCost": 25,
+        "CivilUpgradeCostUp": 5,
+        "CivilLevelBonus": 10.0,
+        "label": "오미크론(ό) 구역"
+      }
+    ],
+    "DimensionBlackHole": [
+      {
+        "Id": 29001,
+        "Type": 1,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.7,
+        "DivideValue": 2.0,
+        "label": "s127:r000000"
+      },
+      {
+        "Id": 29002,
+        "Type": 30,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.7,
+        "DivideValue": 2.0,
+        "label": "s127:r000001"
+      },
+      {
+        "Id": 29003,
+        "Type": 31,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.15,
+        "DivideValue": 5.0,
+        "label": "s127:r000002"
+      },
+      {
+        "Id": 29004,
+        "Type": 340,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.4,
+        "DivideValue": 3.5,
+        "label": "s127:r000003"
+      },
+      {
+        "Id": 29005,
+        "Type": 320,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.55,
+        "DivideValue": 2.5,
+        "label": "s127:r000004"
+      },
+      {
+        "Id": 29006,
+        "Type": 530,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.55,
+        "DivideValue": 2.5,
+        "label": "s127:r000005"
+      },
+      {
+        "Id": 29007,
+        "Type": 350,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.5,
+        "DivideValue": 3.0,
+        "label": "s127:r000006"
+      },
+      {
+        "Id": 29010,
+        "Type": 576,
+        "UnlockCost": 5,
+        "ValueType": 2,
+        "PowValue": 0.4,
+        "DivideValue": 3.5,
+        "label": "s127:r000007"
+      }
+    ],
+    "CollapseDrive": [
+      {
+        "Id": 1,
+        "Mark": "D",
+        "IsCommonUpgrade": false,
+        "Type": [
+          353
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+03",
+        "StorageSizeUp": 10.0,
+        "StorageSizeCostCollapsePoint": "1.00E+03",
+        "StorageSizeCostUpCollapsePoint": 10.0,
+        "StorageSizeCostCollapseShard": 4,
+        "StorageSizeCostUpCollapseShard": 4,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000000"
+      },
+      {
+        "Id": 2,
+        "Mark": "E",
+        "IsCommonUpgrade": false,
+        "Type": [
+          354
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+05",
+        "StorageSizeUp": 10.0,
+        "StorageSizeCostCollapsePoint": "1.00E+05",
+        "StorageSizeCostUpCollapsePoint": 10.0,
+        "StorageSizeCostCollapseShard": 4,
+        "StorageSizeCostUpCollapseShard": 4,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000001"
+      },
+      {
+        "Id": 3,
+        "Mark": "F",
+        "IsCommonUpgrade": false,
+        "Type": [
+          353,
+          354
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+09",
+        "StorageSizeUp": 100.0,
+        "StorageSizeCostCollapsePoint": "1.00E+09",
+        "StorageSizeCostUpCollapsePoint": 100.0,
+        "StorageSizeCostCollapseShard": 10,
+        "StorageSizeCostUpCollapseShard": 10,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000002"
+      },
+      {
+        "Id": 4,
+        "Mark": "G",
+        "IsCommonUpgrade": false,
+        "Type": [
+          357
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+15",
+        "StorageSizeUp": 1000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+15",
+        "StorageSizeCostUpCollapsePoint": 1000.0,
+        "StorageSizeCostCollapseShard": 6,
+        "StorageSizeCostUpCollapseShard": 6,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000003"
+      },
+      {
+        "Id": 5,
+        "Mark": "H",
+        "IsCommonUpgrade": false,
+        "Type": [
+          358
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+18",
+        "StorageSizeUp": 1000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+18",
+        "StorageSizeCostUpCollapsePoint": 1000.0,
+        "StorageSizeCostCollapseShard": 6,
+        "StorageSizeCostUpCollapseShard": 6,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000004"
+      },
+      {
+        "Id": 6,
+        "Mark": "I",
+        "IsCommonUpgrade": false,
+        "Type": [
+          357,
+          358
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+24",
+        "StorageSizeUp": 100000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+24",
+        "StorageSizeCostUpCollapsePoint": 100000.0,
+        "StorageSizeCostCollapseShard": 15,
+        "StorageSizeCostUpCollapseShard": 15,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000005"
+      },
+      {
+        "Id": 7,
+        "Mark": "J",
+        "IsCommonUpgrade": false,
+        "Type": [
+          390
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+36",
+        "StorageSizeUp": 1000000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+36",
+        "StorageSizeCostUpCollapsePoint": 1000000.0,
+        "StorageSizeCostCollapseShard": 10,
+        "StorageSizeCostUpCollapseShard": 10,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000006"
+      },
+      {
+        "Id": 8,
+        "Mark": "K",
+        "IsCommonUpgrade": false,
+        "Type": [
+          391
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+42",
+        "StorageSizeUp": 1000000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+42",
+        "StorageSizeCostUpCollapsePoint": 1000000.0,
+        "StorageSizeCostCollapseShard": 10,
+        "StorageSizeCostUpCollapseShard": 10,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000007"
+      },
+      {
+        "Id": 9,
+        "Mark": "L",
+        "IsCommonUpgrade": false,
+        "Type": [
+          390,
+          391
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+54",
+        "StorageSizeUp": 1000000000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+54",
+        "StorageSizeCostUpCollapsePoint": 1000000000.0,
+        "StorageSizeCostCollapseShard": 25,
+        "StorageSizeCostUpCollapseShard": 25,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000008"
+      },
+      {
+        "Id": 10,
+        "Mark": "M",
+        "IsCommonUpgrade": false,
+        "Type": [
+          356
+        ],
+        "MaxLevel": 10,
+        "StorageSize": "1.00E+78",
+        "StorageSizeUp": 1000000000000.0,
+        "StorageSizeCostCollapsePoint": "1.00E+78",
+        "StorageSizeCostUpCollapsePoint": 1000000000000.0,
+        "StorageSizeCostCollapseShard": 30,
+        "StorageSizeCostUpCollapseShard": 30,
+        "CommonCost": 0,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000009"
+      },
+      {
+        "Id": 101,
+        "Mark": "C",
+        "IsCommonUpgrade": true,
+        "Type": [
+          392
+        ],
+        "MaxLevel": 0,
+        "StorageSize": null,
+        "StorageSizeUp": 0.0,
+        "StorageSizeCostCollapsePoint": null,
+        "StorageSizeCostUpCollapsePoint": 0.0,
+        "StorageSizeCostCollapseShard": 0,
+        "StorageSizeCostUpCollapseShard": 0,
+        "CommonCost": 5,
+        "CommonCostUp": 0,
+        "ValueType": 1,
+        "Value": 0.0,
+        "ValueUp": 1.0,
+        "label": "s128:r000010"
+      },
+      {
+        "Id": 102,
+        "Mark": "C",
+        "IsCommonUpgrade": true,
+        "Type": [
+          393
+        ],
+        "MaxLevel": 0,
+        "StorageSize": null,
+        "StorageSizeUp": 0.0,
+        "StorageSizeCostCollapsePoint": null,
+        "StorageSizeCostUpCollapsePoint": 0.0,
+        "StorageSizeCostCollapseShard": 0,
+        "StorageSizeCostUpCollapseShard": 0,
+        "CommonCost": 1,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 8.0,
+        "label": "s128:r000011"
+      },
+      {
+        "Id": 103,
+        "Mark": "C",
+        "IsCommonUpgrade": true,
+        "Type": [
+          394
+        ],
+        "MaxLevel": 0,
+        "StorageSize": null,
+        "StorageSizeUp": 0.0,
+        "StorageSizeCostCollapsePoint": null,
+        "StorageSizeCostUpCollapsePoint": 0.0,
+        "StorageSizeCostCollapseShard": 0,
+        "StorageSizeCostUpCollapseShard": 0,
+        "CommonCost": 2,
+        "CommonCostUp": 0,
+        "ValueType": 3,
+        "Value": 1.0,
+        "ValueUp": 2.0,
+        "label": "s128:r000012"
+      }
+    ],
+    "Revelation": [
+      {
+        "Id": 22643,
+        "X": 0,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 43,
+        "Level": -1,
+        "Type": 356,
+        "ValueType": 2,
+        "Value": 500.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e10",
+        "label": "s129:r000000"
+      },
+      {
+        "Id": 22644,
+        "X": 1,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 44,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 100000000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000001"
+      },
+      {
+        "Id": 22645,
+        "X": 2,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 45,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 10000000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000002"
+      },
+      {
+        "Id": 22646,
+        "X": 3,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 46,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 1000000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000003"
+      },
+      {
+        "Id": 22647,
+        "X": 4,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 47,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 100000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000004"
+      },
+      {
+        "Id": 22648,
+        "X": 5,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 48,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000005"
+      },
+      {
+        "Id": 22601,
+        "X": 6,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 1,
+        "Level": 0,
+        "Type": 520,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000006"
+      },
+      {
+        "Id": 22602,
+        "X": 7,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 2,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000007"
+      },
+      {
+        "Id": 22603,
+        "X": 8,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 3,
+        "Level": -1,
+        "Type": 542,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e2",
+        "label": "s129:r000008"
+      },
+      {
+        "Id": 22604,
+        "X": 9,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 4,
+        "Level": -1,
+        "Type": 542,
+        "ValueType": 2,
+        "Value": 200.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000009"
+      },
+      {
+        "Id": 22605,
+        "X": 10,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 5,
+        "Level": -1,
+        "Type": 542,
+        "ValueType": 2,
+        "Value": 300.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000010"
+      },
+      {
+        "Id": 22606,
+        "X": 11,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 6,
+        "Level": -1,
+        "Type": 542,
+        "ValueType": 2,
+        "Value": 400.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000011"
+      },
+      {
+        "Id": 22607,
+        "X": 12,
+        "Y": 0,
+        "Circle": 6,
+        "Number": 7,
+        "Level": -1,
+        "Type": 800,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e10",
+        "label": "s129:r000012"
+      },
+      {
+        "Id": 22642,
+        "X": 0,
+        "Y": 1,
+        "Circle": 6,
+        "Number": 42,
+        "Level": -1,
+        "Type": 203,
+        "ValueType": 1,
+        "Value": 2.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000013"
+      },
+      {
+        "Id": 22536,
+        "X": 1,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 36,
+        "Level": -1,
+        "Type": 113,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000014"
+      },
+      {
+        "Id": 22537,
+        "X": 2,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 37,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 10000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000015"
+      },
+      {
+        "Id": 22538,
+        "X": 3,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 38,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 1000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000016"
+      },
+      {
+        "Id": 22539,
+        "X": 4,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 39,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000017"
+      },
+      {
+        "Id": 22540,
+        "X": 5,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 40,
+        "Level": -1,
+        "Type": 202,
+        "ValueType": 4,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000018"
+      },
+      {
+        "Id": 22501,
+        "X": 6,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 1,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000019"
+      },
+      {
+        "Id": 22502,
+        "X": 7,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 2,
+        "Level": -1,
+        "Type": 531,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000020"
+      },
+      {
+        "Id": 22503,
+        "X": 8,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 3,
+        "Level": -1,
+        "Type": 531,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000021"
+      },
+      {
+        "Id": 22504,
+        "X": 9,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 4,
+        "Level": -1,
+        "Type": 531,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000022"
+      },
+      {
+        "Id": 22505,
+        "X": 10,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 5,
+        "Level": -1,
+        "Type": 531,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000023"
+      },
+      {
+        "Id": 22506,
+        "X": 11,
+        "Y": 1,
+        "Circle": 5,
+        "Number": 6,
+        "Level": -1,
+        "Type": 311,
+        "ValueType": 1,
+        "Value": 5400.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000024"
+      },
+      {
+        "Id": 22608,
+        "X": 12,
+        "Y": 1,
+        "Circle": 6,
+        "Number": 8,
+        "Level": -1,
+        "Type": 530,
+        "ValueType": 2,
+        "Value": 400.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000025"
+      },
+      {
+        "Id": 22641,
+        "X": 0,
+        "Y": 2,
+        "Circle": 6,
+        "Number": 41,
+        "Level": -1,
+        "Type": 203,
+        "ValueType": 1,
+        "Value": 2.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000026"
+      },
+      {
+        "Id": 22535,
+        "X": 1,
+        "Y": 2,
+        "Circle": 5,
+        "Number": 35,
+        "Level": -1,
+        "Type": 200,
+        "ValueType": 4,
+        "Value": 10000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000027"
+      },
+      {
+        "Id": 22429,
+        "X": 2,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 29,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 40.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000028"
+      },
+      {
+        "Id": 22430,
+        "X": 3,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 30,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000029"
+      },
+      {
+        "Id": 22431,
+        "X": 4,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 31,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000030"
+      },
+      {
+        "Id": 22432,
+        "X": 5,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 32,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000031"
+      },
+      {
+        "Id": 22401,
+        "X": 6,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 1,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000032"
+      },
+      {
+        "Id": 22402,
+        "X": 7,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 2,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000033"
+      },
+      {
+        "Id": 22403,
+        "X": 8,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 3,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000034"
+      },
+      {
+        "Id": 22404,
+        "X": 9,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 4,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000035"
+      },
+      {
+        "Id": 22405,
+        "X": 10,
+        "Y": 2,
+        "Circle": 4,
+        "Number": 5,
+        "Level": -1,
+        "Type": 521,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000036"
+      },
+      {
+        "Id": 22507,
+        "X": 11,
+        "Y": 2,
+        "Circle": 5,
+        "Number": 7,
+        "Level": -1,
+        "Type": 321,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000037"
+      },
+      {
+        "Id": 22609,
+        "X": 12,
+        "Y": 2,
+        "Circle": 6,
+        "Number": 9,
+        "Level": -1,
+        "Type": 530,
+        "ValueType": 2,
+        "Value": 300.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000038"
+      },
+      {
+        "Id": 22640,
+        "X": 0,
+        "Y": 3,
+        "Circle": 6,
+        "Number": 40,
+        "Level": -1,
+        "Type": 203,
+        "ValueType": 1,
+        "Value": 2.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000039"
+      },
+      {
+        "Id": 22534,
+        "X": 1,
+        "Y": 3,
+        "Circle": 5,
+        "Number": 34,
+        "Level": -1,
+        "Type": 200,
+        "ValueType": 4,
+        "Value": 1000.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000040"
+      },
+      {
+        "Id": 22428,
+        "X": 2,
+        "Y": 3,
+        "Circle": 4,
+        "Number": 28,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000041"
+      },
+      {
+        "Id": 22322,
+        "X": 3,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 22,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000042"
+      },
+      {
+        "Id": 22323,
+        "X": 4,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 23,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000043"
+      },
+      {
+        "Id": 22324,
+        "X": 5,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 24,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000044"
+      },
+      {
+        "Id": 22301,
+        "X": 6,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 1,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 75.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000045"
+      },
+      {
+        "Id": 22302,
+        "X": 7,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 2,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 6.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000046"
+      },
+      {
+        "Id": 22303,
+        "X": 8,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 3,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 6.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000047"
+      },
+      {
+        "Id": 22304,
+        "X": 9,
+        "Y": 3,
+        "Circle": 3,
+        "Number": 4,
+        "Level": -1,
+        "Type": 521,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000048"
+      },
+      {
+        "Id": 22406,
+        "X": 10,
+        "Y": 3,
+        "Circle": 4,
+        "Number": 6,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000049"
+      },
+      {
+        "Id": 22508,
+        "X": 11,
+        "Y": 3,
+        "Circle": 5,
+        "Number": 8,
+        "Level": -1,
+        "Type": 321,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000050"
+      },
+      {
+        "Id": 22610,
+        "X": 12,
+        "Y": 3,
+        "Circle": 6,
+        "Number": 10,
+        "Level": -1,
+        "Type": 530,
+        "ValueType": 2,
+        "Value": 200.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000051"
+      },
+      {
+        "Id": 22639,
+        "X": 0,
+        "Y": 4,
+        "Circle": 6,
+        "Number": 39,
+        "Level": -1,
+        "Type": 203,
+        "ValueType": 1,
+        "Value": 2.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000052"
+      },
+      {
+        "Id": 22533,
+        "X": 1,
+        "Y": 4,
+        "Circle": 5,
+        "Number": 33,
+        "Level": -1,
+        "Type": 200,
+        "ValueType": 4,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000053"
+      },
+      {
+        "Id": 22427,
+        "X": 2,
+        "Y": 4,
+        "Circle": 4,
+        "Number": 27,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000054"
+      },
+      {
+        "Id": 22321,
+        "X": 3,
+        "Y": 4,
+        "Circle": 3,
+        "Number": 21,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000055"
+      },
+      {
+        "Id": 22215,
+        "X": 4,
+        "Y": 4,
+        "Circle": 2,
+        "Number": 15,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000056"
+      },
+      {
+        "Id": 22216,
+        "X": 5,
+        "Y": 4,
+        "Circle": 2,
+        "Number": 16,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000057"
+      },
+      {
+        "Id": 22201,
+        "X": 6,
+        "Y": 4,
+        "Circle": 2,
+        "Number": 1,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000058"
+      },
+      {
+        "Id": 22202,
+        "X": 7,
+        "Y": 4,
+        "Circle": 2,
+        "Number": 2,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 3.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000059"
+      },
+      {
+        "Id": 22203,
+        "X": 8,
+        "Y": 4,
+        "Circle": 2,
+        "Number": 3,
+        "Level": -1,
+        "Type": 521,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000060"
+      },
+      {
+        "Id": 22305,
+        "X": 9,
+        "Y": 4,
+        "Circle": 3,
+        "Number": 5,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 6.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000061"
+      },
+      {
+        "Id": 22407,
+        "X": 10,
+        "Y": 4,
+        "Circle": 4,
+        "Number": 7,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000062"
+      },
+      {
+        "Id": 22509,
+        "X": 11,
+        "Y": 4,
+        "Circle": 5,
+        "Number": 9,
+        "Level": -1,
+        "Type": 321,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000063"
+      },
+      {
+        "Id": 22611,
+        "X": 12,
+        "Y": 4,
+        "Circle": 6,
+        "Number": 11,
+        "Level": -1,
+        "Type": 530,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e2",
+        "label": "s129:r000064"
+      },
+      {
+        "Id": 22638,
+        "X": 0,
+        "Y": 5,
+        "Circle": 6,
+        "Number": 38,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000065"
+      },
+      {
+        "Id": 22532,
+        "X": 1,
+        "Y": 5,
+        "Circle": 5,
+        "Number": 32,
+        "Level": -1,
+        "Type": 200,
+        "ValueType": 4,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000066"
+      },
+      {
+        "Id": 22426,
+        "X": 2,
+        "Y": 5,
+        "Circle": 4,
+        "Number": 26,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000067"
+      },
+      {
+        "Id": 22320,
+        "X": 3,
+        "Y": 5,
+        "Circle": 3,
+        "Number": 20,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000068"
+      },
+      {
+        "Id": 22214,
+        "X": 4,
+        "Y": 5,
+        "Circle": 2,
+        "Number": 14,
+        "Level": 10,
+        "Type": 30,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000069"
+      },
+      {
+        "Id": 22108,
+        "X": 5,
+        "Y": 5,
+        "Circle": 1,
+        "Number": 8,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000070"
+      },
+      {
+        "Id": 22101,
+        "X": 6,
+        "Y": 5,
+        "Circle": 1,
+        "Number": 1,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000071"
+      },
+      {
+        "Id": 22102,
+        "X": 7,
+        "Y": 5,
+        "Circle": 1,
+        "Number": 2,
+        "Level": -1,
+        "Type": 521,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000072"
+      },
+      {
+        "Id": 22204,
+        "X": 8,
+        "Y": 5,
+        "Circle": 2,
+        "Number": 4,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 3.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000073"
+      },
+      {
+        "Id": 22306,
+        "X": 9,
+        "Y": 5,
+        "Circle": 3,
+        "Number": 6,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 6.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000074"
+      },
+      {
+        "Id": 22408,
+        "X": 10,
+        "Y": 5,
+        "Circle": 4,
+        "Number": 8,
+        "Level": 10,
+        "Type": 320,
+        "ValueType": 2,
+        "Value": 9.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000075"
+      },
+      {
+        "Id": 22510,
+        "X": 11,
+        "Y": 5,
+        "Circle": 5,
+        "Number": 10,
+        "Level": -1,
+        "Type": 321,
+        "ValueType": 1,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000076"
+      },
+      {
+        "Id": 22612,
+        "X": 12,
+        "Y": 5,
+        "Circle": 6,
+        "Number": 12,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000077"
+      },
+      {
+        "Id": 22637,
+        "X": 0,
+        "Y": 6,
+        "Circle": 6,
+        "Number": 37,
+        "Level": 0,
+        "Type": 520,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000078"
+      },
+      {
+        "Id": 22531,
+        "X": 1,
+        "Y": 6,
+        "Circle": 5,
+        "Number": 31,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000079"
+      },
+      {
+        "Id": 22425,
+        "X": 2,
+        "Y": 6,
+        "Circle": 4,
+        "Number": 25,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000080"
+      },
+      {
+        "Id": 22319,
+        "X": 3,
+        "Y": 6,
+        "Circle": 3,
+        "Number": 19,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 75.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000081"
+      },
+      {
+        "Id": 22213,
+        "X": 4,
+        "Y": 6,
+        "Circle": 2,
+        "Number": 13,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000082"
+      },
+      {
+        "Id": 22107,
+        "X": 5,
+        "Y": 6,
+        "Circle": 1,
+        "Number": 7,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000083"
+      },
+      {
+        "Id": 22001,
+        "X": 6,
+        "Y": 6,
+        "Circle": 0,
+        "Number": 1,
+        "Level": 0,
+        "Type": 0,
+        "ValueType": 0,
+        "Value": 0.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000084"
+      },
+      {
+        "Id": 22103,
+        "X": 7,
+        "Y": 6,
+        "Circle": 1,
+        "Number": 3,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000085"
+      },
+      {
+        "Id": 22205,
+        "X": 8,
+        "Y": 6,
+        "Circle": 2,
+        "Number": 5,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000086"
+      },
+      {
+        "Id": 22307,
+        "X": 9,
+        "Y": 6,
+        "Circle": 3,
+        "Number": 7,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 75.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000087"
+      },
+      {
+        "Id": 22409,
+        "X": 10,
+        "Y": 6,
+        "Circle": 4,
+        "Number": 9,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000088"
+      },
+      {
+        "Id": 22511,
+        "X": 11,
+        "Y": 6,
+        "Circle": 5,
+        "Number": 11,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000089"
+      },
+      {
+        "Id": 22613,
+        "X": 12,
+        "Y": 6,
+        "Circle": 6,
+        "Number": 13,
+        "Level": 0,
+        "Type": 520,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000090"
+      },
+      {
+        "Id": 22636,
+        "X": 0,
+        "Y": 7,
+        "Circle": 6,
+        "Number": 36,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000091"
+      },
+      {
+        "Id": 22530,
+        "X": 1,
+        "Y": 7,
+        "Circle": 5,
+        "Number": 30,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000092"
+      },
+      {
+        "Id": 22424,
+        "X": 2,
+        "Y": 7,
+        "Circle": 4,
+        "Number": 24,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000093"
+      },
+      {
+        "Id": 22318,
+        "X": 3,
+        "Y": 7,
+        "Circle": 3,
+        "Number": 18,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000094"
+      },
+      {
+        "Id": 22212,
+        "X": 4,
+        "Y": 7,
+        "Circle": 2,
+        "Number": 12,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000095"
+      },
+      {
+        "Id": 22106,
+        "X": 5,
+        "Y": 7,
+        "Circle": 1,
+        "Number": 6,
+        "Level": 10,
+        "Type": 527,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000096"
+      },
+      {
+        "Id": 22105,
+        "X": 6,
+        "Y": 7,
+        "Circle": 1,
+        "Number": 5,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 25.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000097"
+      },
+      {
+        "Id": 22104,
+        "X": 7,
+        "Y": 7,
+        "Circle": 1,
+        "Number": 4,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000098"
+      },
+      {
+        "Id": 22206,
+        "X": 8,
+        "Y": 7,
+        "Circle": 2,
+        "Number": 6,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000099"
+      },
+      {
+        "Id": 22308,
+        "X": 9,
+        "Y": 7,
+        "Circle": 3,
+        "Number": 8,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000100"
+      },
+      {
+        "Id": 22410,
+        "X": 10,
+        "Y": 7,
+        "Circle": 4,
+        "Number": 10,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000101"
+      },
+      {
+        "Id": 22512,
+        "X": 11,
+        "Y": 7,
+        "Circle": 5,
+        "Number": 12,
+        "Level": -1,
+        "Type": 360,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000102"
+      },
+      {
+        "Id": 22614,
+        "X": 12,
+        "Y": 7,
+        "Circle": 6,
+        "Number": 14,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000103"
+      },
+      {
+        "Id": 22635,
+        "X": 0,
+        "Y": 8,
+        "Circle": 6,
+        "Number": 35,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000104"
+      },
+      {
+        "Id": 22529,
+        "X": 1,
+        "Y": 8,
+        "Circle": 5,
+        "Number": 29,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000105"
+      },
+      {
+        "Id": 22423,
+        "X": 2,
+        "Y": 8,
+        "Circle": 4,
+        "Number": 23,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000106"
+      },
+      {
+        "Id": 22317,
+        "X": 3,
+        "Y": 8,
+        "Circle": 3,
+        "Number": 17,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000107"
+      },
+      {
+        "Id": 22211,
+        "X": 4,
+        "Y": 8,
+        "Circle": 2,
+        "Number": 11,
+        "Level": 10,
+        "Type": 527,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000108"
+      },
+      {
+        "Id": 22210,
+        "X": 5,
+        "Y": 8,
+        "Circle": 2,
+        "Number": 10,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000109"
+      },
+      {
+        "Id": 22209,
+        "X": 6,
+        "Y": 8,
+        "Circle": 2,
+        "Number": 9,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000110"
+      },
+      {
+        "Id": 22208,
+        "X": 7,
+        "Y": 8,
+        "Circle": 2,
+        "Number": 8,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000111"
+      },
+      {
+        "Id": 22207,
+        "X": 8,
+        "Y": 8,
+        "Circle": 2,
+        "Number": 7,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000112"
+      },
+      {
+        "Id": 22309,
+        "X": 9,
+        "Y": 8,
+        "Circle": 3,
+        "Number": 9,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000113"
+      },
+      {
+        "Id": 22411,
+        "X": 10,
+        "Y": 8,
+        "Circle": 4,
+        "Number": 11,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000114"
+      },
+      {
+        "Id": 22513,
+        "X": 11,
+        "Y": 8,
+        "Circle": 5,
+        "Number": 13,
+        "Level": -1,
+        "Type": 360,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000115"
+      },
+      {
+        "Id": 22615,
+        "X": 12,
+        "Y": 8,
+        "Circle": 6,
+        "Number": 15,
+        "Level": -1,
+        "Type": 323,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000116"
+      },
+      {
+        "Id": 22634,
+        "X": 0,
+        "Y": 9,
+        "Circle": 6,
+        "Number": 34,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000117"
+      },
+      {
+        "Id": 22528,
+        "X": 1,
+        "Y": 9,
+        "Circle": 5,
+        "Number": 28,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000118"
+      },
+      {
+        "Id": 22422,
+        "X": 2,
+        "Y": 9,
+        "Circle": 4,
+        "Number": 22,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000119"
+      },
+      {
+        "Id": 22316,
+        "X": 3,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 16,
+        "Level": 10,
+        "Type": 527,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000120"
+      },
+      {
+        "Id": 22315,
+        "X": 4,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 15,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000121"
+      },
+      {
+        "Id": 22314,
+        "X": 5,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 14,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000122"
+      },
+      {
+        "Id": 22313,
+        "X": 6,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 13,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 75.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000123"
+      },
+      {
+        "Id": 22312,
+        "X": 7,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 12,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000124"
+      },
+      {
+        "Id": 22311,
+        "X": 8,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 11,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000125"
+      },
+      {
+        "Id": 22310,
+        "X": 9,
+        "Y": 9,
+        "Circle": 3,
+        "Number": 10,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000126"
+      },
+      {
+        "Id": 22412,
+        "X": 10,
+        "Y": 9,
+        "Circle": 4,
+        "Number": 12,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000127"
+      },
+      {
+        "Id": 22514,
+        "X": 11,
+        "Y": 9,
+        "Circle": 5,
+        "Number": 14,
+        "Level": -1,
+        "Type": 360,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000128"
+      },
+      {
+        "Id": 22616,
+        "X": 12,
+        "Y": 9,
+        "Circle": 6,
+        "Number": 16,
+        "Level": -1,
+        "Type": 323,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000129"
+      },
+      {
+        "Id": 22633,
+        "X": 0,
+        "Y": 10,
+        "Circle": 6,
+        "Number": 33,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000130"
+      },
+      {
+        "Id": 22527,
+        "X": 1,
+        "Y": 10,
+        "Circle": 5,
+        "Number": 27,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000131"
+      },
+      {
+        "Id": 22421,
+        "X": 2,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 21,
+        "Level": 10,
+        "Type": 527,
+        "ValueType": 2,
+        "Value": 40.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000132"
+      },
+      {
+        "Id": 22420,
+        "X": 3,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 20,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000133"
+      },
+      {
+        "Id": 22419,
+        "X": 4,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 19,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000134"
+      },
+      {
+        "Id": 22418,
+        "X": 5,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 18,
+        "Level": 10,
+        "Type": 1,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000135"
+      },
+      {
+        "Id": 22417,
+        "X": 6,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 17,
+        "Level": 25,
+        "Type": 350,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": true,
+        "CostMultiplier": "1",
+        "label": "s129:r000136"
+      },
+      {
+        "Id": 22416,
+        "X": 7,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 16,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000137"
+      },
+      {
+        "Id": 22415,
+        "X": 8,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 15,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000138"
+      },
+      {
+        "Id": 22414,
+        "X": 9,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 14,
+        "Level": 10,
+        "Type": 372,
+        "ValueType": 2,
+        "Value": 15.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000139"
+      },
+      {
+        "Id": 22413,
+        "X": 10,
+        "Y": 10,
+        "Circle": 4,
+        "Number": 13,
+        "Level": 10,
+        "Type": 522,
+        "ValueType": 2,
+        "Value": 40.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000140"
+      },
+      {
+        "Id": 22515,
+        "X": 11,
+        "Y": 10,
+        "Circle": 5,
+        "Number": 15,
+        "Level": -1,
+        "Type": 360,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000141"
+      },
+      {
+        "Id": 22617,
+        "X": 12,
+        "Y": 10,
+        "Circle": 6,
+        "Number": 17,
+        "Level": -1,
+        "Type": 323,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000142"
+      },
+      {
+        "Id": 22632,
+        "X": 0,
+        "Y": 11,
+        "Circle": 6,
+        "Number": 32,
+        "Level": -1,
+        "Type": 330,
+        "ValueType": 2,
+        "Value": 2.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000143"
+      },
+      {
+        "Id": 22526,
+        "X": 1,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 26,
+        "Level": -1,
+        "Type": 113,
+        "ValueType": 1,
+        "Value": 1.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000144"
+      },
+      {
+        "Id": 22525,
+        "X": 2,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 25,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000145"
+      },
+      {
+        "Id": 22524,
+        "X": 3,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 24,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000146"
+      },
+      {
+        "Id": 22523,
+        "X": 4,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 23,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000147"
+      },
+      {
+        "Id": 22522,
+        "X": 5,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 22,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000148"
+      },
+      {
+        "Id": 22521,
+        "X": 6,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 21,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1",
+        "label": "s129:r000149"
+      },
+      {
+        "Id": 22520,
+        "X": 7,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 20,
+        "Level": -1,
+        "Type": 363,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100",
+        "label": "s129:r000150"
+      },
+      {
+        "Id": 22519,
+        "X": 8,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 19,
+        "Level": -1,
+        "Type": 363,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1000",
+        "label": "s129:r000151"
+      },
+      {
+        "Id": 22518,
+        "X": 9,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 18,
+        "Level": -1,
+        "Type": 363,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "10000",
+        "label": "s129:r000152"
+      },
+      {
+        "Id": 22517,
+        "X": 10,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 17,
+        "Level": -1,
+        "Type": 363,
+        "ValueType": 1,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "100000",
+        "label": "s129:r000153"
+      },
+      {
+        "Id": 22516,
+        "X": 11,
+        "Y": 11,
+        "Circle": 5,
+        "Number": 16,
+        "Level": -1,
+        "Type": 311,
+        "ValueType": 1,
+        "Value": 5400.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000154"
+      },
+      {
+        "Id": 22618,
+        "X": 12,
+        "Y": 11,
+        "Circle": 6,
+        "Number": 18,
+        "Level": -1,
+        "Type": 323,
+        "ValueType": 2,
+        "Value": 40.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000155"
+      },
+      {
+        "Id": 22631,
+        "X": 0,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 31,
+        "Level": -1,
+        "Type": 356,
+        "ValueType": 2,
+        "Value": 500.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e10",
+        "label": "s129:r000156"
+      },
+      {
+        "Id": 22630,
+        "X": 1,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 30,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 7.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000157"
+      },
+      {
+        "Id": 22629,
+        "X": 2,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 29,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 7.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000158"
+      },
+      {
+        "Id": 22628,
+        "X": 3,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 28,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 7.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000159"
+      },
+      {
+        "Id": 22627,
+        "X": 4,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 27,
+        "Level": -1,
+        "Type": 310,
+        "ValueType": 2,
+        "Value": 7.5,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000160"
+      },
+      {
+        "Id": 22626,
+        "X": 5,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 26,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000161"
+      },
+      {
+        "Id": 22625,
+        "X": 6,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 25,
+        "Level": 0,
+        "Type": 520,
+        "ValueType": 2,
+        "Value": 5.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e3",
+        "label": "s129:r000162"
+      },
+      {
+        "Id": 22624,
+        "X": 7,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 24,
+        "Level": 0,
+        "Type": 528,
+        "ValueType": 2,
+        "Value": 100.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e4",
+        "label": "s129:r000163"
+      },
+      {
+        "Id": 22623,
+        "X": 8,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 23,
+        "Level": -1,
+        "Type": 359,
+        "ValueType": 2,
+        "Value": 10.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e5",
+        "label": "s129:r000164"
+      },
+      {
+        "Id": 22622,
+        "X": 9,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 22,
+        "Level": -1,
+        "Type": 359,
+        "ValueType": 2,
+        "Value": 20.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e6",
+        "label": "s129:r000165"
+      },
+      {
+        "Id": 22621,
+        "X": 10,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 21,
+        "Level": -1,
+        "Type": 359,
+        "ValueType": 2,
+        "Value": 30.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e7",
+        "label": "s129:r000166"
+      },
+      {
+        "Id": 22620,
+        "X": 11,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 20,
+        "Level": -1,
+        "Type": 359,
+        "ValueType": 2,
+        "Value": 40.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e8",
+        "label": "s129:r000167"
+      },
+      {
+        "Id": 22619,
+        "X": 12,
+        "Y": 12,
+        "Circle": 6,
+        "Number": 19,
+        "Level": -1,
+        "Type": 800,
+        "ValueType": 2,
+        "Value": 50.0,
+        "IsMiracleCrystalCost": false,
+        "CostMultiplier": "1e10",
+        "label": "s129:r000168"
+      }
+    ],
+    "Destiny": [
+      {
+        "Id": 1,
+        "Type": 1,
+        "ValueType": 2,
+        "Pow": 1.0,
+        "Cost": 1,
+        "label": "s130:r000000"
+      },
+      {
+        "Id": 2,
+        "Type": 2,
+        "ValueType": 2,
+        "Pow": 1.0,
+        "Cost": 1,
+        "label": "s130:r000001"
+      },
+      {
+        "Id": 3,
+        "Type": 300,
+        "ValueType": 2,
+        "Pow": 0.75,
+        "Cost": 1,
+        "label": "s130:r000002"
+      },
+      {
+        "Id": 4,
+        "Type": 30,
+        "ValueType": 2,
+        "Pow": 0.75,
+        "Cost": 1,
+        "label": "s130:r000003"
+      },
+      {
+        "Id": 5,
+        "Type": 372,
+        "ValueType": 2,
+        "Pow": 0.666,
+        "Cost": 1,
+        "label": "s130:r000004"
+      },
+      {
+        "Id": 6,
+        "Type": 350,
+        "ValueType": 2,
+        "Pow": 0.333,
+        "Cost": 1,
+        "label": "s130:r000005"
+      },
+      {
+        "Id": 7,
+        "Type": 320,
+        "ValueType": 2,
+        "Pow": 0.5,
+        "Cost": 1,
+        "label": "s130:r000006"
+      },
+      {
+        "Id": 8,
+        "Type": 530,
+        "ValueType": 2,
+        "Pow": 0.5,
+        "Cost": 1,
+        "label": "s130:r000007"
+      },
+      {
+        "Id": 9,
+        "Type": 528,
+        "ValueType": 2,
+        "Pow": 1.0,
+        "Cost": 1,
+        "label": "s130:r000008"
+      }
+    ],
+    "SingularityUpgrade": [
+      {
+        "Id": 30001,
+        "Name": "qe_stabilization",
+        "Sort": 3,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 800,
+        "MainValueType": 3,
+        "MainValueUp": 1.1,
+        "SubType1": 1,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.2,
+        "SubType2": 2,
+        "SubType2ValueType": 3,
+        "SubType2ValueUp": 1.2,
+        "MainCost": "1e1746",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이점 안정화"
+      },
+      {
+        "Id": 30002,
+        "Name": "qe_database",
+        "Sort": 4,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 320,
+        "MainValueType": 3,
+        "MainValueUp": 2.0,
+        "SubType1": 71,
+        "SubType1ValueType": 4,
+        "SubType1ValueUp": 2.0,
+        "SubType2": 201,
+        "SubType2ValueType": 4,
+        "SubType2ValueUp": 2.0,
+        "MainCost": "7e1844",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이점 데이터베이스"
+      },
+      {
+        "Id": 30003,
+        "Name": "qe_universe",
+        "Sort": 5,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 300,
+        "MainValueType": 3,
+        "MainValueUp": 6.0,
+        "SubType1": 340,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.02,
+        "SubType2": 520,
+        "SubType2ValueType": 3,
+        "SubType2ValueUp": 1.05,
+        "MainCost": "5e1876",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이 우주"
+      },
+      {
+        "Id": 30004,
+        "Name": "qe_collapse",
+        "Sort": 6,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 356,
+        "MainValueType": 3,
+        "MainValueUp": 2.0,
+        "SubType1": 553,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.04,
+        "SubType2": 576,
+        "SubType2ValueType": 3,
+        "SubType2ValueUp": 1.08,
+        "MainCost": "1.5e1906",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "붕괴 특이점"
+      },
+      {
+        "Id": 30005,
+        "Name": "qe_dynamics",
+        "Sort": 7,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 30,
+        "MainValueType": 3,
+        "MainValueUp": 3.0,
+        "SubType1": 51,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.15,
+        "SubType2": 200,
+        "SubType2ValueType": 4,
+        "SubType2ValueUp": 1.15,
+        "MainCost": "3.5e1942",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이 역학"
+      },
+      {
+        "Id": 30006,
+        "Name": "qe_time_control",
+        "Sort": 8,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 530,
+        "MainValueType": 3,
+        "MainValueUp": 2.0,
+        "SubType1": 711,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.01,
+        "SubType2": 542,
+        "SubType2ValueType": 3,
+        "SubType2ValueUp": 1.04,
+        "MainCost": "5e2088",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이 시간 제어"
+      },
+      {
+        "Id": 30009,
+        "Name": "qe_unified_field",
+        "Sort": 11,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 350,
+        "MainValueType": 3,
+        "MainValueUp": 1.5,
+        "SubType1": 321,
+        "SubType1ValueType": 1,
+        "SubType1ValueUp": 1.0,
+        "SubType2": 531,
+        "SubType2ValueType": 1,
+        "SubType2ValueUp": 1.0,
+        "MainCost": "1.5e2192",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "양자-차원 통일장"
+      },
+      {
+        "Id": 30010,
+        "Name": "qe_super_stabilization",
+        "Sort": 12,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 800,
+        "MainValueType": 3,
+        "MainValueUp": 1.05,
+        "SubType1": 1,
+        "SubType1ValueType": 3,
+        "SubType1ValueUp": 1.25,
+        "SubType2": 2,
+        "SubType2ValueType": 3,
+        "SubType2ValueUp": 1.25,
+        "MainCost": "4e2252",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "초특이점 안정화"
+      },
+      {
+        "Id": 30012,
+        "Name": "qe_intelligence",
+        "Sort": 14,
+        "MaxLevel": 10,
+        "SubLevel": 5,
+        "MainType": 200,
+        "MainValueType": 4,
+        "MainValueUp": 10.0,
+        "SubType1": 71,
+        "SubType1ValueType": 4,
+        "SubType1ValueUp": 2.0,
+        "SubType2": 201,
+        "SubType2ValueType": 4,
+        "SubType2ValueUp": 2.0,
+        "MainCost": "6e2391",
+        "MainCostUp": "1.00E+20",
+        "SubCostMultiplier": 100.0,
+        "label": "특이 지능"
+      }
+    ],
+    "SingularityDepth": [
+      {
+        "Id": 31001,
+        "Number": 1,
+        "Rank": 73,
+        "Weapon": 18,
+        "ResearchTier": 8,
+        "Field": 20,
+        "Upgrade1Type": 321,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000000"
+      },
+      {
+        "Id": 31002,
+        "Number": 2,
+        "Rank": 74,
+        "Weapon": 28,
+        "ResearchTier": 12,
+        "Field": 35,
+        "Upgrade1Type": 531,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000001"
+      },
+      {
+        "Id": 31003,
+        "Number": 3,
+        "Rank": 75,
+        "Weapon": 38,
+        "ResearchTier": 16,
+        "Field": 50,
+        "Upgrade1Type": 321,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000002"
+      },
+      {
+        "Id": 31004,
+        "Number": 4,
+        "Rank": 76,
+        "Weapon": 48,
+        "ResearchTier": 20,
+        "Field": 65,
+        "Upgrade1Type": 531,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000003"
+      },
+      {
+        "Id": 31005,
+        "Number": 5,
+        "Rank": 77,
+        "Weapon": 58,
+        "ResearchTier": 24,
+        "Field": 80,
+        "Upgrade1Type": 321,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000004"
+      },
+      {
+        "Id": 31006,
+        "Number": 6,
+        "Rank": 78,
+        "Weapon": 68,
+        "ResearchTier": 27,
+        "Field": 90,
+        "Upgrade1Type": 531,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000005"
+      },
+      {
+        "Id": 31007,
+        "Number": 7,
+        "Rank": 79,
+        "Weapon": 78,
+        "ResearchTier": 30,
+        "Field": 100,
+        "Upgrade1Type": 321,
+        "Upgrade1ValueType": 1,
+        "Upgrade1Value": 25.0,
+        "Upgrade1Cost": 3,
+        "Upgrade2Type": 529,
+        "Upgrade2ValueType": 1,
+        "Upgrade2Value": 5.0,
+        "Upgrade2Cost": 7,
+        "label": "s142:r000006"
+      }
+    ],
+    "SingularSpace": [
+      {
+        "Id": 32001,
+        "CostType": 144,
+        "Cost": 1,
+        "Cost2Type": 133,
+        "Cost2": 3,
+        "UpgradeType": 1,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 1000000.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000000"
+      },
+      {
+        "Id": 32002,
+        "CostType": 144,
+        "Cost": 2,
+        "Cost2Type": 133,
+        "Cost2": 6,
+        "UpgradeType": 528,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 1000.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000001"
+      },
+      {
+        "Id": 32003,
+        "CostType": 144,
+        "Cost": 2,
+        "Cost2Type": 133,
+        "Cost2": 6,
+        "UpgradeType": 711,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 25.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000002"
+      },
+      {
+        "Id": 32004,
+        "CostType": 144,
+        "Cost": 3,
+        "Cost2Type": 133,
+        "Cost2": 9,
+        "UpgradeType": 113,
+        "UpgradeValueType": 1,
+        "UpgradeValue": 3.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000003"
+      },
+      {
+        "Id": 32011,
+        "CostType": 144,
+        "Cost": 1,
+        "Cost2Type": 133,
+        "Cost2": 3,
+        "UpgradeType": 2,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 1000000.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000004"
+      },
+      {
+        "Id": 32012,
+        "CostType": 144,
+        "Cost": 2,
+        "Cost2Type": 133,
+        "Cost2": 6,
+        "UpgradeType": 576,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 10.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000005"
+      },
+      {
+        "Id": 32014,
+        "CostType": 144,
+        "Cost": 3,
+        "Cost2Type": 133,
+        "Cost2": 9,
+        "UpgradeType": 310,
+        "UpgradeValueType": 2,
+        "UpgradeValue": 25.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000006"
+      },
+      {
+        "Id": 32021,
+        "CostType": 144,
+        "Cost": 1,
+        "Cost2Type": 133,
+        "Cost2": 3,
+        "UpgradeType": 356,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 10.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000007"
+      },
+      {
+        "Id": 32022,
+        "CostType": 144,
+        "Cost": 2,
+        "Cost2Type": 133,
+        "Cost2": 6,
+        "UpgradeType": 542,
+        "UpgradeValueType": 3,
+        "UpgradeValue": 25.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000008"
+      },
+      {
+        "Id": 32024,
+        "CostType": 144,
+        "Cost": 3,
+        "Cost2Type": 133,
+        "Cost2": 9,
+        "UpgradeType": 330,
+        "UpgradeValueType": 2,
+        "UpgradeValue": 10.0,
+        "UpgradeValueUp": 0.0,
+        "label": "s143:r000009"
+      },
+      {
+        "Id": 34001,
+        "CostType": 129,
+        "Cost": 1,
+        "Cost2Type": 0,
+        "Cost2": 0,
+        "UpgradeType": 800,
+        "UpgradeValueType": 2,
+        "UpgradeValue": 0.0,
+        "UpgradeValueUp": 15.0,
+        "label": "s143:r000010"
+      },
+      {
+        "Id": 34002,
+        "CostType": 129,
+        "Cost": 1,
+        "Cost2Type": 0,
+        "Cost2": 0,
+        "UpgradeType": 529,
+        "UpgradeValueType": 1,
+        "UpgradeValue": 0.0,
+        "UpgradeValueUp": 1.0,
+        "label": "s143:r000011"
+      },
+      {
+        "Id": 34003,
+        "CostType": 129,
+        "Cost": 1,
+        "Cost2Type": 0,
+        "Cost2": 0,
+        "UpgradeType": 203,
+        "UpgradeValueType": 1,
+        "UpgradeValue": 0.0,
+        "UpgradeValueUp": 1.0,
+        "label": "s143:r000012"
+      },
+      {
+        "Id": 34004,
+        "CostType": 129,
+        "Cost": 1,
+        "Cost2Type": 0,
+        "Cost2": 0,
+        "UpgradeType": 360,
+        "UpgradeValueType": 1,
+        "UpgradeValue": 0.0,
+        "UpgradeValueUp": 0.5,
+        "label": "s143:r000013"
+      },
+      {
+        "Id": 34005,
+        "CostType": 129,
+        "Cost": 1,
+        "Cost2Type": 0,
+        "Cost2": 0,
+        "UpgradeType": 363,
+        "UpgradeValueType": 1,
+        "UpgradeValue": 0.0,
+        "UpgradeValueUp": 0.5,
+        "label": "s143:r000014"
+      }
+    ],
+    "RealityUpgrade": [
+      {
+        "Id": 33001,
+        "Name": "re_evolution_zero",
+        "PrevId": 0,
+        "Cost": "1.00E+13",
+        "UpgradeType": 1000,
+        "UpgradeValue": 1,
+        "DescValue": "ZERO",
+        "Refer1": 5080,
+        "Refer2": 3311,
+        "Refer3": 101,
+        "Refer4": 2101,
+        "Refer5": 9101,
+        "Refer6": 0,
+        "Refer7": 0,
+        "Refer8": 0,
+        "label": "에볼루션 : ZERO"
+      },
+      {
+        "Id": 33002,
+        "Name": "re_evolution_null",
+        "PrevId": 33001,
+        "Cost": "1.50E+15",
+        "UpgradeType": 1000,
+        "UpgradeValue": 1,
+        "DescValue": "NULL",
+        "Refer1": 5081,
+        "Refer2": 3321,
+        "Refer3": 102,
+        "Refer4": 2102,
+        "Refer5": 9102,
+        "Refer6": 0,
+        "Refer7": 0,
+        "Refer8": 0,
+        "label": "에볼루션 : NULL"
+      },
+      {
+        "Id": 33003,
+        "Name": "re_evolution_void",
+        "PrevId": 33002,
+        "Cost": "2.00E+17",
+        "UpgradeType": 1000,
+        "UpgradeValue": 1,
+        "DescValue": "VOID",
+        "Refer1": 5082,
+        "Refer2": 3331,
+        "Refer3": 103,
+        "Refer4": 2103,
+        "Refer5": 9103,
+        "Refer6": 0,
+        "Refer7": 0,
+        "Refer8": 0,
+        "label": "에볼루션 : VOID"
+      }
+    ]
+  }
+}

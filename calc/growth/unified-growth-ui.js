@@ -1,0 +1,318 @@
+import { getArchivePreparationRecipes } from './archive-upgrades.js';
+import { formatGain, formatLog, logValue } from './engine.js';
+import { renderRoadmap } from './upgrade-roadmap.js';
+import { getManualUnifiedScenario } from './content-ui.js';
+import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
+
+const $ = id => document.getElementById(id);
+const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
+let account = null, inputs = {}, resourceInputs = {}, datasets, initial, result, version = 0;
+let calculator = null, pendingCalculation = null, calculationId = 0;
+const ready = Promise.all(['spec-efficiency-data', 'full-growth-data', 'supplementary-growth-data', 'advanced-growth-data', 'content-registry', 'forge-data', 'upgrade-data', 'additional-data', 'unlock-data', 'direct-data', 'archive-data', 'training-data', '../new-world/data'].map(async name => {
+  const response = await fetch(new URL(`${name}.json`, import.meta.url));
+  if (!response.ok) throw new Error('통합 추천 데이터를 불러오지 못했습니다. 새로고침 후 다시 시도하세요.');
+  return response.json();
+})).then(([spec, full, supplementary, advanced, registry, forge, upgrades, additional, unlocks, direct, archive, training, newWorld]) => {
+  datasets = { spec, full, supplementary, advanced, registry, newWorld, sources: {
+    forge: { ...forge, recipes: [...forge.recipes, ...getArchivePreparationRecipes(archive)], materials: { ...forge.materials, ...additional.materials, ...direct.materials, ...archive.materials, ...training.materials } },
+    upgrades, additional, unlocks, direct, archive, training,
+  } };
+});
+ready.catch(() => {});
+
+function cancelCalculation() {
+  if (pendingCalculation) { clearTimeout(pendingCalculation.timer); pendingCalculation.reject(new DOMException('이전 추천 계산이 취소되었습니다.', 'AbortError')); pendingCalculation = null; }
+  calculator?.terminate(); calculator = null;
+}
+function calculate(request) {
+  if (pendingCalculation) cancelCalculation();
+  if (!calculator) {
+    const worker = new Worker(new URL('unified-growth-worker.js', import.meta.url), { type: 'module' });
+    calculator = worker;
+    worker.onmessage = ({ data }) => {
+      if (calculator !== worker || data.requestId !== pendingCalculation?.id) return;
+      const current = pendingCalculation; pendingCalculation = null; clearTimeout(current.timer);
+      if (data.error) current.reject(new Error(data.error)); else current.resolve(data);
+    };
+    worker.onerror = event => {
+      if (calculator !== worker) return;
+      const current = pendingCalculation; pendingCalculation = null;
+      if (current) { clearTimeout(current.timer); current.reject(new Error(event.message || '통합 추천 계산 중 오류가 발생했습니다.')); }
+      worker.terminate(); calculator = null;
+    };
+    worker.postMessage({ type: 'init', datasets });
+  }
+  const id = ++calculationId;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      if (pendingCalculation?.id !== id) return;
+      pendingCalculation = null; calculator?.terminate(); calculator = null;
+      reject(new Error('계산이 120초를 넘었습니다. 추천 단계 수를 줄여 다시 시도하세요.'));
+    }, 120000);
+    pendingCalculation = { id, resolve, reject, timer };
+    calculator.postMessage({ type: 'calculate', requestId: id, ...request });
+  });
+}
+
+function automaticResource(key, field, definitions) {
+  return automaticResourceValue(account, $('unified-context').value, key, field, definitions);
+}
+function resourceValues(definitions) {
+  return unifiedResourceValues(account, definitions, {context: $('unified-context').value, objective: $('unified-objective').value || 'power', inputs: resourceInputs, manual: getManualUnifiedScenario()});
+}
+function resourceName(key) { return initial?.resources?.[key]?.name || key; }
+function matches(row) {
+  const query = $('unified-search').value.trim().toLocaleLowerCase('ko-KR');
+  return !query || `${row.name || ''} ${row.family || ''} ${row.category || ''}`.toLocaleLowerCase('ko-KR').includes(query);
+}
+function knownField(label, value, source = '프로필·원본 데이터로 자동 적용') {
+  const output = node('div', '', 'unified-known');
+  output.append(node('span', label, 'unified-known-label'), node('strong', typeof value === 'boolean' ? value ? '예' : '아니오' : String(value)), node('small', source));
+  return output;
+}
+function missingDefinitions() {
+  return (initial?.inputDefinitions || []).filter(row => row.fields?.some(field => field.source !== '공개통계') && matches(row));
+}
+function selectInput(id) {
+  $('unified-missing').open = true;
+  $('unified-search').value = '';
+  drawDefinitions(id);
+  $('unified-missing').scrollIntoView({ block: 'center', behavior: 'smooth' });
+  $('unified-state-fields').querySelector('input,select')?.focus({ preventScroll: true });
+}
+function drawFields() {
+  const definition = initial?.inputDefinitions.find(row => row.id === $('unified-input-select').value);
+  const target = $('unified-state-fields'); target.replaceChildren();
+  if (!definition) { $('unified-input-note').textContent = '현재 선택한 목표에서 보충할 상태가 없습니다.'; return; }
+  for (const field of definition.fields || []) {
+    if (field.source === '공개통계') { target.append(knownField(field.label, field.value)); continue; }
+    const label = node('label', field.label);
+    let input;
+    if (field.options || field.type === 'boolean') {
+      input = document.createElement('select'); input.append(new Option('확인 필요', ''));
+      for (const option of field.options || [{ value: true, label: '예' }, { value: false, label: '아니오' }]) input.append(new Option(option.label, String(option.value)));
+    } else {
+      input = document.createElement('input'); input.type = 'text'; input.inputMode = ['number', 'decimal'].includes(field.type) ? 'decimal' : 'text'; input.maxLength = field.maxLength ?? (field.type === 'text' ? 4000 : 100);
+      input.placeholder = field.placeholder || '게임에서 확인한 현재 값';
+    }
+    input.dataset.key = field.key; input.dataset.type = field.type || 'number';
+    input.dataset.shared = field.shared ? 'true' : 'false';
+    input.value = String((field.shared ? inputs.__shared?.[field.key] : inputs[definition.id]?.[field.key]) ?? field.value ?? '');
+    label.append(input, node('small', field.shared ? '공통 상태 · 한 번 입력하면 관련 투자에 함께 적용' : field.source === '사용자입력' ? '직접 보충한 값' : '프로필에서 확인되지 않는 값'));
+    target.append(label);
+  }
+  $('unified-input-note').textContent = initial.blocked.filter(row => row.id === definition.id).map(row => row.reason).join(' · ') || '입력한 상태로 비용·효과와 추천 순서를 다시 계산합니다.';
+}
+function drawDefinitions(selected = $('unified-input-select').value) {
+  const rows = missingDefinitions();
+  $('unified-input-select').replaceChildren(...rows.map(row => new Option(`${row.family ? `${row.family} · ` : ''}${row.name}`, row.id)));
+  if (rows.some(row => row.id === selected)) $('unified-input-select').value = selected;
+  $('unified-missing-count').textContent = `${rows.length}개 투자`;
+  drawFields();
+}
+function drawResources() {
+  const definitions = initial.resources, values = resourceValues(definitions);
+  const used = new Set([...initial.candidates, ...(initial.supportCandidates || [])].flatMap(row => row.costs || []).map(cost => cost.resource));
+  for (const entry of result?.missingResources || []) used.add(typeof entry === 'string' ? entry : entry.resource || entry.key);
+  used.delete(undefined);
+  const target = $('unified-resources'); target.replaceChildren();
+  let missing = 0;
+  for (const key of [...used].sort((a, b) => resourceName(a).localeCompare(resourceName(b), 'ko-KR'))) {
+    const row = node('div', '', 'spec-resource-row'); row.dataset.resource = key;
+    row.append(node('strong', resourceName(key)));
+    for (const [field, title] of [['balance', '현재 보유량'], ['incomePerHour', '시간당 수급량']]) {
+      const automatic = automaticResource(key, field, definitions);
+      if (automatic !== '') { row.append(knownField(title, automatic, '공개 프로필 · 자동 적용')); continue; }
+      const label = node('label', `${resourceName(key)} ${title}`);
+      const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'decimal'; input.maxLength = 100; input.dataset.field = field;
+      input.placeholder = field === 'incomePerHour' ? '통합 순서 비교에 필요' : '미입력 시 준비 대기 미산정';
+      input.value = values[key]?.[field] ?? '';
+      label.append(input); row.append(label);
+      if (field === 'incomePerHour' && !input.value) missing++;
+    }
+    target.append(row);
+  }
+  if (!used.size) target.append(node('p', '현재 상태를 보충해 투자 후보가 생기면 필요한 재화를 표시합니다.', 'fine'));
+  $('unified-resource-count').textContent = `수급량 미입력 ${missing}종`;
+}
+function effectText(gain) {
+  if (!Number.isFinite(gain)) return '효과 확인 필요';
+  const objective = $('unified-objective').value;
+  return ['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective)
+    ? `${(-Math.expm1(-gain * Math.LN10) * 100).toLocaleString('ko-KR', { maximumSignificantDigits: 5 })}% 감소`
+    : formatGain(gain);
+}
+function drawRoute() {
+  const route = result?.route || [], target = $('unified-route'); target.replaceChildren();
+  const tiles = [];
+  route.forEach((step, index) => {
+    const card = node('li', '', 'route-card'); card.id = `unified-route-detail-${index}`; card.tabIndex = -1;
+    const heading = node('div', '', 'route-head');
+    heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${step.from ?? '현재'} → ${step.to ?? '다음'}`));
+    card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
+    const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
+    detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
+    if (step.effortHoursText !== undefined) detail.append(node('p', `전체 비용의 수급 작업량 ${formatLog(logValue(step.effortHoursText), '시간')}`, 'fine'));
+    if (step.waitHoursText !== null && step.waitHoursText !== undefined) detail.append(node('p', `보유량 반영 준비 대기 ${formatLog(logValue(step.waitHoursText), '시간')}`, 'fine'));
+    else detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
+    if (step.note) detail.append(node('p', step.note, 'fine'));
+    const actions = step.actions?.length ? step.actions : [step];
+    if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
+    card.append(detail); target.append(card);
+    for (const [actionIndex, action] of actions.entries()) tiles.push({ ...step, ...action, number: tiles.length + 1, detailId: card.id, phase: action.phase || (action.id === step.id || action.id === step.targetId || actionIndex === actions.length - 1 ? '목표 강화' : '선행 준비') });
+  });
+  renderRoadmap($('unified-roadmap'), tiles);
+  $('unified-roadmap-section').hidden = !tiles.length;
+  $('unified-route-count').textContent = `${route.length}개 투자 · 선행 포함 ${tiles.length}단계`;
+  $('unified-empty').hidden = route.length > 0;
+  $('unified-empty').textContent = result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
+  $('unified-summary').replaceChildren(...[
+    [String(route.length), '계산된 추천 단계'],
+    [route.length ? effectText(result.totalGainLog10) : '—', '선택한 목표의 누적 효과'],
+    [result.supportTruncated ? '생산 선행 일부 탐색' : result.completeComparison ? '확인한 후보 전체' : '입력 완료 후보만', '현재 비교 범위'],
+  ].map(([value, label]) => { const box = node('div', '', 'stat-card'); box.append(node('span', label), node('strong', value)); return box; }));
+}
+function drawCoverage() {
+  const contentRows = datasets.registry.contents.filter(matches), target = $('unified-contents'); target.replaceChildren();
+  const blocked = [...new Map([...initial.blocked, ...(result.blocked || [])].map(row => [`${row.id}:${row.reason}`, row])).values()];
+  for (const content of contentRows) {
+    const candidates = initial.candidates.filter(row => row.contentId === content.id);
+    const pending = blocked.filter(row => row.contentId === content.id);
+    const completed = initial.completed.filter(row => row.contentId === content.id);
+    const card = node('article', '', 'content-card');
+    card.append(node('h4', content.name), node('p', content.category, 'fine'));
+    const status = candidates.length ? `비용·효과 계산 ${candidates.length}개` : completed.length ? `완료 확인 ${completed.length}개` : pending.length ? '상태·조건 확인 필요' : '현재 목표의 계산 후보 없음';
+    card.append(node('p', status, 'unified-content-status'));
+    if (pending.length) card.append(node('p', pending[0].reason, 'fine'));
+    const definition = initial.inputDefinitions.find(row => row.contentId === content.id && row.fields?.some(field => field.source !== '공개통계'));
+    if (definition) { const button = node('button', '부족한 상태 입력', 'secondary'); button.type = 'button'; button.addEventListener('click', () => selectInput(definition.id)); card.append(button); }
+    const fallback = node('button', '다른 투자의 게임 표시값으로 비교', 'secondary'); fallback.type = 'button';
+    fallback.addEventListener('click', () => {
+      $('manual-panel').open = true; $('manual-content').value = content.id; $('manual-name').value = '';
+      $('manual-name').placeholder = `${content.name} · 실제 투자 이름`;
+      const objective = $('unified-objective').value;
+      if (![...$('manual-objective').options].some(option => option.value === objective)) $('manual-objective').append(new Option($('unified-objective').selectedOptions[0].textContent, objective));
+      if ($('manual-objective').value !== objective) { $('manual-objective').value = objective; $('manual-objective').dispatchEvent(new Event('change')); }
+      $('manual-unified').checked = true;
+      $('manual-panel').scrollIntoView({ block: 'start', behavior: 'smooth' }); $('manual-name').focus({ preventScroll: true });
+    });
+    card.append(fallback);
+    target.append(card);
+  }
+  $('unified-content-count').textContent = `${contentRows.length} / ${datasets.registry.contents.length}개 분야`;
+  const shown = blocked.filter(matches);
+  $('unified-blocked-count').textContent = String(shown.length);
+  $('unified-blocked').replaceChildren(...shown.map(row => {
+    const card = node('article', '', 'spec-blocked-row'); card.append(node('h4', row.name || row.id), node('p', row.reason || '현재 상태를 확인하세요.', 'fine'));
+    if (initial.inputDefinitions.some(definition => definition.id === row.id && definition.fields?.some(field => field.source !== '공개통계'))) {
+      const button = node('button', '부족한 상태 입력', 'secondary'); button.type = 'button'; button.addEventListener('click', () => selectInput(row.id)); card.append(button);
+    }
+    return card;
+  }));
+  $('unified-coverage').textContent = `전체 ${datasets.registry.contents.length}개 분야 · 현재 목표 비용·효과 후보 ${initial.candidates.length}개 · 완료 확인 ${initial.completed.length}개 · 상태·조건 확인 ${blocked.length}개`;
+}
+function clearResults() {
+  result = null;
+  for (const id of ['unified-roadmap', 'unified-route', 'unified-summary', 'unified-blocked']) $(id).replaceChildren();
+  $('unified-roadmap-section').hidden = true;
+}
+function fail(error) {
+  if (error.name === 'AbortError') return;
+  $('unified-panel').removeAttribute('aria-busy');
+  clearResults(); $('unified-status').className = 'fine error'; $('unified-status').textContent = `통합 추천 계산을 완료하지 못했습니다: ${error.message}`;
+}
+async function rebuild({ focusContent = null } = {}) {
+  if (!account || !datasets) return;
+  const token = version, objective = $('unified-objective').value || 'power';
+  clearResults();
+  $('unified-empty').hidden = true;
+  $('unified-panel').setAttribute('aria-busy', 'true');
+  $('unified-status').className = 'fine';
+  $('unified-status').textContent = '투자 후 상태와 다음 순서를 계산하고 있습니다… 화면을 이동하거나 조건을 바꿀 수 있습니다.';
+  const response = await calculate({ profile: account, inputs, resourceInputs, steps: Number($('unified-steps').value), objective, context: $('unified-context').value, manual: getManualUnifiedScenario(), focusContent });
+  if (token !== version || response.requestId !== calculationId) return;
+  initial = response.initial; result = response.result;
+  $('unified-objective').replaceChildren(...initial.objectives.map(row => new Option(row.label, row.id)));
+  const calculatedObjective = response.objective || objective;
+  $('unified-objective').value = initial.objectives.some(row => row.id === calculatedObjective) ? calculatedObjective : 'power';
+  if ($('unified-objective').value !== calculatedObjective) { await rebuild(); return; }
+  drawRoute(); drawDefinitions(); drawResources(); drawCoverage();
+  $('unified-panel').removeAttribute('aria-busy');
+  $('unified-status').className = 'fine';
+  $('unified-status').textContent = result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
+  $('unified-model-note').textContent = '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
+}
+export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {
+  cancelCalculation();
+  const token = ++version; account = value;
+  if (!preserveInputs) { inputs = {}; resourceInputs = {}; }
+  initial = null; clearResults();
+  for (const id of ['unified-state-fields', 'unified-input-select', 'unified-resources', 'unified-contents']) $(id).replaceChildren();
+  $('unified-panel').hidden = !value;
+  $('unified-panel').removeAttribute('aria-busy');
+  if (!value) return;
+  $('unified-status').textContent = '전체 콘텐츠의 비용·효과와 프로필 상태를 확인하고 있습니다…';
+  try {
+    await ready; if (token !== version) return;
+    await rebuild();
+  } catch (error) { if (token === version) fail(error); }
+}
+export function initUnifiedGrowth() {
+  document.addEventListener('growth-focus-content', async event => {
+    const id = event.detail?.contentId;
+    if (!account || !id) { $('community-id').focus(); return; }
+    try {
+      await ready;
+      const context = datasets.registry.contents.find(row => row.id === id)?.category === '신세계' ? 'new-world' : 'main';
+      if ($('unified-context').value !== context) {
+        $('unified-context').value = context;
+        inputs = {}; resourceInputs = {}; $('unified-objective').value = 'power';
+        document.dispatchEvent(new CustomEvent('growth-context-change'));
+        await setUnifiedAccount(account);
+      }
+      if (!initial?.inputDefinitions.some(row => row.contentId === id)) await rebuild({ focusContent: id });
+      const definition = initial?.inputDefinitions.find(row => row.contentId === id && row.fields?.some(field => field.source !== '공개통계'));
+      if (definition) selectInput(definition.id);
+      else {
+        $('unified-content-details').open = true; $('unified-search').value = datasets.registry.contents.find(row => row.id === id)?.name || '';
+        if (initial && result) drawCoverage();
+        $('unified-content-details').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      }
+    } catch (error) { fail(error); }
+  });
+  for (const id of ['unified-objective', 'unified-steps']) $(id).addEventListener('change', () => { void rebuild().catch(fail); });
+  $('unified-context').addEventListener('change', () => { inputs = {}; resourceInputs = {}; $('unified-objective').value = 'power'; document.dispatchEvent(new CustomEvent('growth-context-change')); if (account) void setUnifiedAccount(account); });
+  document.addEventListener('growth-manual-change', () => { if (account && datasets) void rebuild().catch(fail); });
+  $('unified-search').addEventListener('input', () => { if (initial && result) { drawDefinitions(); drawCoverage(); } });
+  $('unified-input-select').addEventListener('change', drawFields);
+  $('unified-refresh').addEventListener('click', () => $('lookup-form').requestSubmit());
+  $('unified-state-form').addEventListener('submit', async event => {
+    event.preventDefault(); const id = $('unified-input-select').value; if (!id) return;
+    const previous = inputs, values = { ...inputs[id] }, shared = { ...inputs.__shared }, sharedKeys = [];
+    for (const control of $('unified-state-fields').querySelectorAll('input,select')) {
+      const target = control.dataset.shared === 'true' ? shared : values;
+      if (control.dataset.shared === 'true') sharedKeys.push(control.dataset.key);
+      if (!control.value.trim()) delete target[control.dataset.key];
+      else target[control.dataset.key] = control.dataset.type === 'boolean' ? control.value === 'true' : control.value.trim();
+    }
+    inputs = { ...inputs, [id]: values };
+    if (sharedKeys.length) {
+      inputs = Object.fromEntries(Object.entries(inputs).map(([actionId, actionInputs]) => [actionId, Object.fromEntries(Object.entries(actionInputs).filter(([key]) => !sharedKeys.includes(key)))]));
+      inputs.__shared = shared;
+    }
+    try { await rebuild(); } catch (error) { if (error.name !== 'AbortError') inputs = previous; fail(error); }
+  });
+  $('unified-resource-form').addEventListener('submit', async event => {
+    event.preventDefault(); const previous = resourceInputs, next = {};
+    try {
+      for (const row of $('unified-resources').children) {
+        if (!row.dataset.resource) continue;
+        const values = {};
+        for (const input of row.querySelectorAll('input')) { logValue(input.value, `${resourceName(row.dataset.resource)} ${input.dataset.field === 'balance' ? '보유량' : '수급량'}`); values[input.dataset.field] = input.value.trim(); }
+        next[row.dataset.resource] = values;
+      }
+      resourceInputs = { ...resourceInputs, ...next }; await rebuild();
+    } catch (error) { if (error.name !== 'AbortError') resourceInputs = previous; fail(error); }
+  });
+  $('unified-reset').addEventListener('click', () => { inputs = {}; resourceInputs = {}; void rebuild().catch(fail); });
+}

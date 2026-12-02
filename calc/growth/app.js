@@ -4,6 +4,7 @@ import { showGrowth, clearGrowth, refreshCostEfficiency } from './growth-ui.js';
 import { initContentUI, setContentAccount } from './content-ui.js';
 import { initStateInputs, setStateAccount } from './state-inputs.js';
 import { initSpecEfficiency, setSpecAccount } from './spec-efficiency-ui.js';
+import { initUnifiedGrowth, setUnifiedAccount } from './unified-growth-ui.js';
 
 const $ = id => document.getElementById(id);
 let account = null;
@@ -20,6 +21,7 @@ function clearAccount() {
   setContentAccount(null);
   void setStateAccount(null);
   void setSpecAccount(null);
+  void setUnifiedAccount(null);
   account = null;
   $('account').hidden = true;
   $('snapshot-view').hidden = true;
@@ -54,6 +56,7 @@ function renderAccount(data) {
   setContentAccount(data);
   void setStateAccount(data);
   void setSpecAccount(data);
+  void setUnifiedAccount(data);
   const snapshot = data.snapshot;
   const counts = snapshotCounts(snapshot);
   $('account-name').textContent = data.nickname || data.communityId;
@@ -138,6 +141,7 @@ $('export-snapshot').addEventListener('click', () => {
 initContentUI();
 initStateInputs(data => { void showGrowth(data); void setSpecAccount(data, { preserveInputs: true }); });
 initSpecEfficiency(refreshCostEfficiency);
+initUnifiedGrowth();
 const initialId = new URLSearchParams(location.search).get('id');
 if (initialId && /^[A-Za-z0-9]{6}$/.test(initialId)) {
   $('community-id').value = initialId.toUpperCase();

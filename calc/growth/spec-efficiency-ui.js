@@ -183,6 +183,7 @@ export function setLegacyEfficiency(candidates, materialDefinitions = {}) {
 }
 export function getSpecObjective() { return $('spec-objective')?.value || 'power'; }
 export function focusSpecContent(contentId) {
+  $('spec-panel').open = true;
   if (!profile || !built) { document.querySelector('#community-id')?.focus(); return; }
   const actions = data.actions.filter(row => row.contentId === contentId);
   if (!actions.some(row => built.inputDefinitions.some(definition => definition.id === row.id))) {

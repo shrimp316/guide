@@ -37,7 +37,8 @@ test('account lifecycle clears scenarios and full-content section is outside hid
   assert.match(app, /function clearAccount\(\)\s*\{[\s\S]*?setContentAccount\(null\)/);
   assert.match(app, /function renderAccount\(data\)\s*\{[\s\S]*?setContentAccount\(data\)/);
   assert.ok(html.indexOf('id="all-content"') < html.indexOf('id="snapshot-view"'));
-  assert.match(html, /공식이 자동 계산되는 기능은 아니며/);
+  assert.match(html, /직접 확인한 값에 근거한 시나리오이며, 게임 공식의 자동 계산과 구분합니다/);
+  assert.match(html, /직접 확인한 투자를 통합 추천에도 포함/);
 });
 
 test('published inventory covers every imported growth group with explicit calculation scope', async () => {
