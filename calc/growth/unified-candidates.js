@@ -123,6 +123,17 @@ function supplementLegacyState(state, context) {
   return { snapshot, inputDefinitions, blocked };
 }
 
+// In gem mode, fixed-rank Destiny blessings change only multiplicative global
+// bonus totals. Other admitted adapters keep their gem cost and their marginal
+// gain stays constant or decreases as these totals grow. This lets the engine
+// use the current competing score as a conservative bound, then rebuild all
+// candidates at each boundary. Time-mode production benefits are not covered.
+if (context === 'main' && forgePrices) buildCandidates.blessingBatch = (state, id, count) => {
+  const options = { objective, inputs: state.inputs, context, blessingCounts: { [id]: count } };
+  const built = buildAdvancedGrowth(state.snapshot, datasets.advanced, options);
+  const converted = withGemForging(built.candidates.filter(row => row.id === id), datasets.sources.forge, state, forgePrices);
+  return converted.candidates[0] || null;
+};
 return buildCandidates;
 }
 

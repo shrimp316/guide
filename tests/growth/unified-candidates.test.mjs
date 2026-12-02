@@ -123,3 +123,24 @@ test('the real unified builder admits forge upgrades and keeps unpriced paths ex
   const otherWorld = createUnifiedCandidateBuilder({ datasets, profile: account, context: 'new-world', forgePrices: GEM_PURCHASE_PRICES })(state(account), { includeSupport: false });
   assert.ok(otherWorld.candidates.every(row => !row.gemConversion));
 });
+
+test('real purchased spellbook blessings jump to later upgrades and fill six merged groups', () => {
+  const account=profile();
+  account.snapshot.g={ destiny_vault:{2:{w:{c:100.6895286957,m:8}},4:{w:{c:57.154572350458,m:6}}},
+    epic_levels:{4004:{n:80,c:100},4010:{n:80,c:100}} };
+  account.snapshot.r={forge_level:{n:25},destiny_rank:{n:250}};
+  const before=structuredClone(account);
+  const build=createUnifiedCandidateBuilder({datasets,profile:account,forgePrices:GEM_PURCHASE_PRICES});
+  const result=recommendUnifiedGrowth({snapshot:account.snapshot,comparisonMode:'currency',stepBasis:'group',steps:6,maxPurchases:150,buildCandidates:build});
+  assert.equal(result.displayGroupCount,6,`${result.stopReason}: ${result.route.map(row=>row.id).join(',')}`);
+  assert.equal(result.stopReason,'group-count');
+  assert.ok(result.route.some(row=>row.sequenceBatch));
+  assert.ok(result.route.some(row=>row.id.startsWith('epic:')));
+  assert.ok(result.purchaseCount>100, result.purchaseCount);
+  const sequential=recommendUnifiedGrowth({snapshot:account.snapshot,comparisonMode:'currency',stepBasis:'group',steps:6,buildCandidates:(...args)=>build(...args)});
+  assert.equal(result.purchaseCount,sequential.purchaseCount);
+  assert.ok(Math.abs(Number(result.totalCurrencyCost)-Number(sequential.totalCurrencyCost))<1e-6);
+  assert.ok(Math.abs(result.totalGainLog10-sequential.totalGainLog10)<1e-9);
+  assert.deepEqual(result.state.snapshot.g.epic_levels,sequential.state.snapshot.g.epic_levels);
+  assert.deepEqual(account,before);
+});

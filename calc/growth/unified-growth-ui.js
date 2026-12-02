@@ -1,7 +1,7 @@
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { renderRoadmap } from './upgrade-roadmap.js';
-import { groupConsecutiveRoute, routePresentation, blessingBreakdown } from './route-display.js';
+import { groupConsecutiveRoute, routePresentation, blessingBreakdown, blessingOrderPreview } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
 
@@ -176,8 +176,9 @@ function drawRoute() {
     const presentation = routePresentation(step);
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
     card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
+    const investmentCount = step.purchaseCount || step.displaySteps.length;
     if (step.table === 'Destiny') {
-      if (step.displaySteps.length > 1) card.append(node('p', blessingBreakdown(step).map(row => `${row.name} ${row.count}회`).join(' · '), 'fine'));
+      if (investmentCount > 1) card.append(node('p', blessingBreakdown(step).map(row => `${row.name} ${row.count}회`).join(' · '), 'fine'));
       if (index === displayRoute.length - 1 && result.stopReason === 'calculation-limit') card.append(node('p', '계산 한도 내 축복만 표시했습니다. 다음 스펙업으로 넘어가는 시점은 아직 확인되지 않았습니다.', 'fine'));
     } else if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
@@ -202,10 +203,12 @@ function drawRoute() {
     else if (!currencyMode()) detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
     if (step.note) detail.append(node('p', step.note, 'fine'));
     const actions = step.actions?.length ? step.actions : [step];
-    if (step.table === 'Destiny' && step.displaySteps.length > 1) {
-      const sequence = document.createElement('details'); sequence.append(node('summary', `실제 축복 순서 ${step.displaySteps.length}회`));
+    if (step.table === 'Destiny' && investmentCount > 1) {
+      const sequence = document.createElement('details'); sequence.append(node('summary', `실제 축복 순서 ${investmentCount.toLocaleString('ko-KR')}회`));
       const list = node('ol', '', 'blessing-sequence');
-      for (const action of step.displaySteps) list.append(node('li', action.name));
+      const preview = blessingOrderPreview(step);
+      for (const name of preview) list.append(node('li', name));
+      if (investmentCount > preview.length) sequence.append(node('p', `앞 ${preview.length}회 순서를 표시합니다. 전체 횟수와 비용·효과는 위의 합계에 반영되어 있습니다.`, 'fine'));
       sequence.append(list); detail.append(sequence);
     } else if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
     card.append(detail); target.append(card);
@@ -215,7 +218,7 @@ function drawRoute() {
   });
   renderRoadmap($('unified-roadmap'), tiles);
   $('unified-roadmap-section').hidden = !tiles.length;
-  const actionCount = route.reduce((count, step) => count + (step.actions?.length || 1), 0);
+  const actionCount = route.reduce((count, step) => count + (step.purchaseCount || step.actions?.length || 1), 0);
   $('unified-route-count').textContent = `${tiles.length}개 구간 · 선행 포함 ${actionCount}회 투자`;
   $('unified-empty').hidden = route.length > 0;
   $('unified-empty').textContent = currencyMode() ? '현재 목표에서 선택한 재화만 쓰는 투자 후보가 없습니다. 비교 재화·목표를 바꾸거나 아래의 필요한 상태와 보류 사유를 확인하세요.' : result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
@@ -295,6 +298,7 @@ async function rebuild({ focusContent = null } = {}) {
   $('unified-status').className = 'fine';
   $('unified-status').textContent = gemForgeMode() ? '보석 기준으로 직접 강화와 마법서 구매·제련 경로를 함께 비교했습니다. 단가·제작식·현재 상태가 확인되지 않는 투자는 아래에 따로 표시합니다.' : currencyMode() ? `${resourceName(result.currency)} 기준으로 확인 가능한 투자를 비교했습니다. 다른 재화 비용이 포함되거나 상태가 미확인인 투자는 아래에 따로 표시합니다.` : result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
   if (result.stopReason === 'calculation-limit') $('unified-status').textContent += ` 계산 한도에 도달해 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다. 마지막 구간은 일부만 계산되었을 수 있습니다.`;
+  else if (result.stopReason === 'blessing-only') $('unified-status').textContent += ' 현재 비교 가능한 다른 스펙업이 없어 축복 다음 구간을 만들 수 없습니다. 아래의 보류 사유와 부족한 상태를 확인하세요.';
   else if (result.displayGroupCount < result.requestedSteps) $('unified-status').textContent += ` 추가로 계산 가능한 투자가 없어 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다.`;
   $('unified-model-note').textContent = gemForgeMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 필요한 보석 구매비. 보유 마법서·완제품을 차감하지 않는 신규 구매 기준이며, 추천 중 남은 제작품은 다음 투자에 재사용합니다. 해금된 확정 제작식의 배치·혼합 조합에서 보석 비용을 비교합니다. 부스터 포인트는 자동 소모하지 않으며 축복 추가 생산은 미반영입니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
 }

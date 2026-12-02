@@ -4,6 +4,7 @@ import { quoteGrowthGoal } from './forge-model.js';
 import { bigNumberLog10 } from './snapshot-view.js';
 import { PROFILE_BONUS_KEYS as profileBonusKeys } from './profile-bonuses.js';
 import { profileRecordNumber } from './profile-growth-state.js';
+import { blessingBatchCounts } from './blessing-batch.js';
 import { canCombineRouteSteps } from './route-display.js';
 
 const clone = value => structuredClone(value);
@@ -222,12 +223,13 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
   let initialRanking = [], initial = {}, totalEffortLog = -Infinity, totalWaitLog = -Infinity, totalGainLog10 = 0;
   let comparisonIncomplete = false;
   let supportEvaluated = 0, supportTruncated = false;
+  let purchaseCount = 0;
   let displayGroupCount = 0, stopReason = stepBasis === 'group' ? 'calculation-limit' : 'purchase-count';
   const calculationStarted = Date.now();
   const budgetLog = maxHours === Infinity ? Infinity : maxHours === 0 ? -Infinity : Math.log10(maxHours);
   for (let step = 0; step < (stepBasis === 'group' ? maxPurchases : steps); step++) {
     if (Date.now() - calculationStarted >= maxCalculationMs) { stopReason = 'calculation-limit'; break; }
-    state.step = step;
+    state.step = purchaseCount;
     const built = buildCandidates(state, { includeSupport: comparisonMode === 'time' });
     if (!built || !Array.isArray(built.candidates)) throw new Error('통합 후보 형식이 올바르지 않습니다.');
     registerTargetBindings(state,built);
@@ -330,6 +332,52 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     ranked.sort((a, b) => (a.scoreLog === b.scoreLog ? 0 : a.scoreLog > b.scoreLog ? -1 : 1)
       || b.gainLog10 - a.gainLog10 || a.id.localeCompare(b.id) || (a.to || 0) - (b.to || 0));
     if (!step) initialRanking = ranked;
+    const best = ranked[0];
+    if (stepBasis === 'group' && comparisonMode === 'currency' && currency === '1:0' && !applyCandidate
+      && typeof buildCandidates.blessingBatch === 'function' && best?.table === 'Destiny' && best.blessing) {
+      const startsGroup = !route.length || !canCombineRouteSteps(route.at(-1), best);
+      if (startsGroup && displayGroupCount >= steps) { stopReason = 'group-count'; break; }
+      const competitor = ranked.find(row => row.table !== 'Destiny');
+      // No finite next alternative exists in the confirmed candidate set. Do
+      // not invent thousands of purchases merely to fill a requested count.
+      if (!competitor && route.at(-1)?.table === 'Destiny') { stopReason = 'blessing-only'; break; }
+      const counts = blessingBatchCounts(ranked.filter(row => row.table === 'Destiny'), competitor);
+      if (counts.length) try {
+        let next = clone(state);
+        const purchases = [];
+        for (const { row, count } of counts) {
+          const bulk = buildCandidates.blessingBatch(next, row.id, count);
+          if (!bulk) throw Error('축복 묶음 재계산 불가');
+          const item = quote(bulk, next.resources, objective, comparisonMode, currency);
+          const expectedGain = Math.log1p(count / row.blessing.q) / Math.LN10;
+          if (Math.abs(item.costLog - row.costLog - Math.log10(count)) > 1e-8
+            || Math.abs(item.gainLog10 - expectedGain) > Math.max(1e-10, expectedGain * 1e-9)) throw Error('축복 묶음 비용·효과 불일치');
+          next = commitCandidate(next, item);
+          purchases.push({ ...item, purchaseCount: count, sequenceSkip: true });
+        }
+        // Verify the builder's non-increasing bound against the resulting
+        // state. A new candidate or cheaper/stronger alternative disables this
+        // jump and falls back to the ordinary one-purchase path.
+        next.step = purchaseCount + counts.reduce((sum, entry) => sum + entry.count, 0);
+        const afterBatch = buildCandidates(next, { includeSupport: false });
+        for (const row of afterBatch.candidates || []) {
+          if (row.table === 'Destiny') continue;
+          let quoted;
+          try { quoted = quote(row, next.resources, objective, comparisonMode, currency); } catch { continue; }
+          const previous = ranked.find(candidate => candidate.id === row.id && candidate.from === row.from && candidate.to === row.to);
+          if (!previous || quoted.scoreLog > previous.scoreLog + 1e-10) throw Error('축복 후 다른 후보의 효율이 증가했습니다.');
+        }
+        purchases[0].sequenceBatch = counts.map(({ row, count }) => ({ id: row.id, name: row.name, q: row.blessing.q, costLog: row.costLog, count }));
+        if (startsGroup) displayGroupCount++;
+        for (const item of purchases) {
+          purchaseCount += item.purchaseCount;
+          totalGainLog10 += item.gainLog10;
+          route.push({ ...item, order: route.length + 1, totalGainLog10, totalEffortHours: null, totalWaitHours: null });
+        }
+        state = next;
+        continue;
+      } catch { /* A changing recipe/unsupported effect uses ordinary simulation. */ }
+    }
     let selected = null, groupBoundary = false;
     for (const candidate of ranked) {
       try {
@@ -347,6 +395,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
       }
     }
     if (!selected) { stopReason = groupBoundary ? 'group-count' : 'exhausted'; break; }
+    purchaseCount += selected.purchaseCount || 1;
     visited.add(selected.signature);
     totalEffortLog = addLog(totalEffortLog, selected.effortLog);
     totalWaitLog = totalWaitLog === null || selected.waitLog === null ? null : addLog(totalWaitLog, selected.waitLog);
@@ -355,7 +404,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
       totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
       totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog) });
   }
-  return { route, initialRanking, comparisonMode, currency, stepBasis, displayGroupCount, requestedSteps: steps, stopReason,
+  return { route, initialRanking, comparisonMode, currency, stepBasis, purchaseCount, displayGroupCount, requestedSteps: steps, stopReason,
     totalCurrencyCost: comparisonMode === 'currency' ? decimal(route.reduce((sum, row) => addLog(sum, row.costLog), -Infinity)) : null,
     blocked: [...blocked.values()], missingResources: [...missing.values()],
     inputDefinitions: initial.inputDefinitions || [], resources: initial.resources || {}, coverage: initial.coverage || '',

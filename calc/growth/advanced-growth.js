@@ -23,7 +23,7 @@ export function destinyIntensity(rank){const r=rank%10;return 10**Math.floor(ran
 export function blackHoleBonusLog(investedLog,row){return investedLog===-Infinity?-Infinity:investedLog>=0?investedLog**row.PowValue-Math.log10(row.DivideValue):NaN;}
 export function advancedObjectives(data){return [...GROWTH_OBJECTIVES,...Object.entries(data.statNames).map(([id,label])=>({id:`stat:${id}`,label,types:[Number(id)]}))];}
 
-export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},context='main'}={}){
+export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},context='main',blessingCounts={}}={}){
   const types=GROWTH_OBJECTIVES.find(o=>o.id===objective)?.types||(/^stat:\d+$/.test(objective)?[Number(objective.slice(5))]:[]);
   const out={candidates:[],blocked:[],completed:[],inputDefinitions:[],resources:{...data.resources},objectives:advancedObjectives(data)};
   if(context==='new-world')return out;
@@ -129,9 +129,11 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
     run(act('Destiny',r,'destiny',`${(BONUS_LABELS[data.statNames[r.Type]] || data.statNames[r.Type] || '운명').replace(/ 보너스$/, '')} 축복`),({field,effect,patches,updates})=>{
       const rank=field('rank','현재 운명 랭크',record(snapshot,'destiny_rank'),{whole:true});
       const raw=field('vault','현재 저장고 누적 효과',numberDecimal(snapshot.g?.destiny_vault?.[r.Id]?.w));
-      const after=raw+destinyIntensity(rank)**r.Pow;
+      const increment=destinyIntensity(rank)**r.Pow, count=blessingCounts[`advanced:Destiny:${r.Id}`] ?? 1;
+      if(!Number.isSafeInteger(count)||count<1)throw Error('축복 횟수를 확인하세요.');
+      const after=raw+increment*count;
       patches.push({path:['g','destiny_vault',String(r.Id),'w'],value:packet(Math.log10(after))});updates.vault=after;
-      return {from:raw,to:after,costs:[cost('16:0',Math.log10(r.Cost))],gainLog10:effect(r.Type,raw,after,r.ValueType),note:'현재 운명 랭크의 축복 강도와 저장고 누적값으로 다음 축복 1회 계산'};
+      return {from:raw,to:after,purchaseCount:count,blessing:{type:r.Type,q:(100+raw)/increment,increment},costs:[cost('16:0',Math.log10(r.Cost*count))],gainLog10:effect(r.Type,raw,after,r.ValueType),note:`현재 운명 랭크의 축복 강도와 저장고 누적값으로 축복 ${count}회 계산`};
     });
   }
   for(const r of s.Exploration||[]){if(!types.includes(r.Type))continue;
