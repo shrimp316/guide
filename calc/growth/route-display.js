@@ -50,11 +50,21 @@ export function groupConsecutiveRoute(route = []) {
       costs.set(cost.resource, { resource: cost.resource, amountLog10: total });
     }
     const action = singleAction(first);
+    const gemMaterials = new Map(), forgeCrafts = {}, forgeRequirements = {};
+    for (const step of steps) {
+      for (const material of step.gemMaterials || []) {
+        const previous = gemMaterials.get(material.resource);
+        gemMaterials.set(material.resource, { ...material, amountLog10: addLogs(previous?.amountLog10 ?? -Infinity, material.amountLog10) });
+      }
+      for (const [id, count] of Object.entries(step.forgeCrafts || {})) forgeCrafts[id] = (forgeCrafts[id] || 0) + count;
+      for (const [key, count] of Object.entries(step.forgeRequirements || {})) forgeRequirements[key] = (forgeRequirements[key] || 0) + count;
+    }
     const merged = { ...first, from: first.from, to: last.to, displaySteps: steps,
       gainLog10: steps.reduce((sum, step) => sum + (step.gainLog10 ?? step.logGain), 0),
       costs: [...costs.values()],
       effortHoursText: sumTimes(steps, 'effortHoursText'), waitHoursText: sumTimes(steps, 'waitHoursText'),
       actions: [{ ...action, from: first.from, to: last.to }],
+      gemMaterials: [...gemMaterials.values()], forgeCrafts, forgeRequirements,
     };
     // A single merged action must show the whole interval's effect as well.
     merged.actions[0].gainLog10 = merged.gainLog10;

@@ -8,6 +8,7 @@ import { withSpecTransitions, withExistingTransitions } from './unified-growth.j
 import { applyStateInputs, knownStateValue, stateInputDefinitions } from './state-input-model.js';
 import { logValue } from './engine.js';
 import { PROFILE_RESOURCE_KEYS } from './profile-bonuses.js';
+import { withGemForging } from './gem-forging.js';
 
 function snapshotAmount(value) {
   if (value && typeof value === 'object' && Number.isFinite(value.c) && value.c >= 0 && Number.isSafeInteger(value.m ?? 0)) return `${value.c}e${3 * (value.m ?? 0)}`;
@@ -28,7 +29,7 @@ export function mergeResourceDefinitions(...maps) {
   return merged;
 }
 
-export function createUnifiedCandidateBuilder({datasets, profile: account, objective = 'power', context = 'main', manual = null}) {
+export function createUnifiedCandidateBuilder({datasets, profile: account, objective = 'power', context = 'main', manual = null, forgePrices = null}) {
 function buildCandidates(state, { includeSupport = true, objectiveOverride = null } = {}) {
   const options = { objective: objectiveOverride || objective, inputs: state.inputs, context };
   const legacyState = supplementLegacyState(state, options.context);
@@ -38,7 +39,8 @@ function buildCandidates(state, { includeSupport = true, objectiveOverride = nul
   const supplementary = buildSupplementaryGrowth(state.snapshot, datasets.supplementary, options);
   const specGoals = specObjectives(datasets.spec);
   const spec = options.context === 'main' && specGoals.some(goal => goal.id === options.objective) ? buildSpecEfficiency(state.snapshot, datasets.spec, options) : { ...empty, objectives: options.context === 'main' ? specGoals : [] };
-  const legacy = options.context === 'main' ? buildExistingEfficiency(state.snapshot, datasets.sources, options.objective, { inputs: state.inputs, sharedBonusModel: true }) : empty;
+  const prices = options.context === 'main' ? forgePrices : null;
+  const legacy = options.context === 'main' ? buildExistingEfficiency(state.snapshot, datasets.sources, options.objective, { inputs: state.inputs, sharedBonusModel: true, forgePrices: prices, craftedStock: state.craftedStock }) : empty;
   const advanced = options.context === 'main' ? buildAdvancedGrowth(state.snapshot, datasets.advanced, options) : empty;
   const newWorld = options.context === 'new-world' ? buildNewWorldGrowth(state.snapshot, datasets.newWorld, options) : empty;
   const all = [full, supplementary, advanced, newWorld, spec, legacy];
@@ -66,7 +68,7 @@ function buildCandidates(state, { includeSupport = true, objectiveOverride = nul
     }
   }
   const built = {
-    candidates: unique([...full.candidates, ...supplementary.candidates, ...advanced.candidates, ...newWorld.candidates, ...withSpecTransitions(spec.candidates, datasets.spec, state), ...withExistingTransitions(legacy.candidates, datasets.sources, state), ...manualCandidates]),
+    candidates: unique([...full.candidates, ...supplementary.candidates, ...advanced.candidates, ...newWorld.candidates, ...withSpecTransitions(spec.candidates, datasets.spec, state), ...withExistingTransitions(legacy.candidates, datasets.sources, state, { forgePrices: prices }), ...manualCandidates]),
     blocked: unique([...all.flatMap(built => built.blocked || []), ...manualBlocked, ...legacyState.blocked]),
     completed: unique(all.flatMap(built => built.completed || [])),
     inputDefinitions: unique([...all.flatMap(built => built.inputDefinitions || []), ...legacyState.inputDefinitions]),
@@ -75,6 +77,12 @@ function buildCandidates(state, { includeSupport = true, objectiveOverride = nul
     coverage: all.map(built => built.coverage).filter(Boolean).join(' / '),
     contentCoverage: full.contentCoverage || full.families || [],
   };
+  built.availableCurrencies = [...new Set(built.candidates.flatMap(row => (row.costs || []).map(cost => cost.resource)))];
+  if (prices) {
+    const converted = withGemForging(built.candidates, { ...datasets.sources.forge, materials: { ...datasets.sources.forge.materials, ...definitions } }, state, prices);
+    built.candidates = converted.candidates;
+    built.blocked = unique([...built.blocked, ...converted.blocked]);
+  }
   if (includeSupport && options.context === 'main') {
     const goals = { '100:0': 'gold', '102:0': 'soul', '105:0': 'science', '107:0': 'ether', '110:0': 'dimension', '112:0': 'stat:343', '124:0': 'destiny', '125:0': 'quantum', '127:0': 'ash' };
     const used = new Set(built.candidates.flatMap(row => row.costs || []).map(cost => cost.resource));

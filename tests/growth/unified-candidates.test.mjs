@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { mergeResourceDefinitions, unifiedResourceValues, createUnifiedCandidateBuilder } from '../../calc/growth/unified-candidates.js';
 import { getArchivePreparationRecipes } from '../../calc/growth/archive-upgrades.js';
 import { recommendUnifiedGrowth } from '../../calc/growth/unified-growth.js';
+import { GEM_PURCHASE_PRICES } from '../../calc/growth/gem-forging.js';
 
 const names = ['spec-efficiency-data', 'full-growth-data', 'supplementary-growth-data', 'advanced-growth-data', 'content-registry', 'forge-data', 'upgrade-data', 'additional-data', 'unlock-data', 'direct-data', 'archive-data', 'training-data'];
 const [spec, full, supplementary, advanced, registry, forge, upgrades, additional, unlocks, direct, archive, training] = await Promise.all(names.map(async name => JSON.parse(await readFile(new URL(`../../calc/growth/${name}.json`, import.meta.url), 'utf8'))));
@@ -92,4 +93,33 @@ test('explicit game-value scenario shares resource units and enters the route on
   } });
   assert.equal(result.route.length, 1);
   assert.equal(result.state.resources['1:0'].balance, '990');
+});
+
+test('the real unified builder admits forge upgrades and keeps unpriced paths explicit', () => {
+  const account = profile();
+  account.snapshot.x = ['time_bureau'];
+  account.snapshot.r = { codex_level: { n: 1 }, rank_max: { n: 200 }, forge_level: { n: 25 } };
+  account.snapshot.g = {
+    beast_list: { 9009: { n: 5, a: 0, b: 0 } },
+    forbidden_books: Object.fromEntries(archive.forbiddenBookIds.slice(0, 4).map(id => [id, { d: true }])),
+    book_levels: Object.fromEntries(additional.libraries.map(row => [row.Id, { n: 1000, c: 1000 }])),
+    cosmic_lab_levels: Object.fromEntries(direct.cosmicLab.map(row => [row.Id, { n: row.UpgradeLevel, c: row.UpgradeLevel }])),
+  };
+  const before = structuredClone(account);
+  const build = createUnifiedCandidateBuilder({ datasets, profile: account, forgePrices: GEM_PURCHASE_PRICES });
+  const inputs = { __shared: { 'target:DivineBeast:9009:2': 100 } };
+  const initial = build({ ...state(account), inputs }, { includeSupport: false });
+  const forged = initial.candidates.filter(row => Object.keys(row.forgeCrafts || {}).length);
+  assert.ok(forged.some(row => row.id.startsWith('existing:beast:9009:')), initial.blocked.filter(row => row.id.includes('9009')).slice(0, 3).map(row => row.reason).join('\n'));
+  assert.ok(initial.blocked.some(row => row.id.includes('forbidden:') && row.reason.includes('환산')));
+  assert.ok(forged.every(row => row.costs.every(cost => cost.resource === '1:0') && row.executionHours === '0'));
+  const target = forged.find(row => row.id.startsWith('existing:beast:9009:'));
+  const result = recommendUnifiedGrowth({ snapshot: account.snapshot, inputs, comparisonMode: 'currency', steps: 1,
+    buildCandidates: current => { const built = build(current, { includeSupport: false }); return { ...built, candidates: built.candidates.filter(row => row.id === target.id) }; } });
+  assert.equal(result.route.length, 1);
+  assert.ok(Number(result.totalCurrencyCost) > 0);
+  assert.ok(result.route[0].gemMaterials.some(row => row.resource === '103:0'));
+  assert.deepEqual(account, before);
+  const otherWorld = createUnifiedCandidateBuilder({ datasets, profile: account, context: 'new-world', forgePrices: GEM_PURCHASE_PRICES })(state(account), { includeSupport: false });
+  assert.ok(otherWorld.candidates.every(row => !row.gemConversion));
 });

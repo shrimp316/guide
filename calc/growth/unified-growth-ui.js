@@ -63,14 +63,16 @@ function resourceValues(definitions) {
 }
 function resourceName(key) { return initial?.resources?.[key]?.name || key; }
 function currencyMode() { return $('unified-mode').value === 'currency'; }
+function gemForgeMode() { return currencyMode() && $('unified-currency').value === '1:0' && $('unified-context').value === 'main'; }
 function drawComparisonControls() {
   const currency = $('unified-currency').value || '1:0';
-  const used = new Set(['1:0', currency, ...initial.candidates.flatMap(row => (row.costs || []).map(cost => cost.resource))]);
+  const used = new Set(['1:0', currency, ...(initial.availableCurrencies || initial.candidates.flatMap(row => (row.costs || []).map(cost => cost.resource)))]);
   $('unified-currency').replaceChildren(...[...used].sort((a, b) => a === '1:0' ? -1 : b === '1:0' ? 1 : resourceName(a).localeCompare(resourceName(b), 'ko-KR')).map(key => new Option(resourceName(key), key)));
   $('unified-currency').value = currency;
   $('unified-currency-label').hidden = !currencyMode();
   $('unified-acquisition').hidden = currencyMode();
-  $('unified-basis-note').textContent = currencyMode()
+  $('unified-basis-note').textContent = gemForgeMode()
+    ? '보석 직접 강화와 마법서 구매 → 제련 → 스펙업을 함께 비교합니다. 마법서 1권 = 보석 0.4개, 룬·에테르·파멸의 조각·차원 파편 = 추가 보석 비용 0으로 계산합니다. 제련 시간과 시간당 수급량은 순위에 쓰지 않습니다.' : currencyMode()
     ? `${resourceName(currency)}만 소모하는 투자를 비용 대비 효과로 비교합니다. 수급량 입력은 필요 없습니다. 보유량을 넘는 다음 단계도 추천에 포함됩니다.`
     : '서로 다른 재화의 비용을 수급 시간으로 환산합니다. 이 기준을 사용할 때만 아래의 평균 수급량을 입력하세요.';
 }
@@ -176,6 +178,20 @@ function drawRoute() {
     if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
+    if (step.gemConversion) {
+      const books = step.gemMaterials?.find(row => row.resource === '103:0');
+      if (books) detail.append(node('p', `마법서 구매: ${formatLog(books.amountLog10)}권 × 보석 ${books.gemUnitPrice} = 보석 ${formatLog(books.amountLog10 + Math.log10(books.gemUnitPrice))}`, 'fine'));
+      const free = (step.gemMaterials || []).filter(row => row.gemUnitPrice === 0);
+      if (free.length) detail.append(node('p', `함께 소모하는 재료 (추가 보석 비용 0 가정): ${free.map(row => `${resourceName(row.resource)} ${formatLog(row.amountLog10)}`).join(' · ')}`, 'fine'));
+      const crafted = new Map();
+      for (const [id, batches] of Object.entries(step.forgeCrafts || {})) {
+        const recipe = datasets.sources.forge.recipes.find(row => String(row.id) === id);
+        const key = recipe?.output.key || id, previous = crafted.get(key);
+        crafted.set(key, { name: recipe ? resourceName(key) : id, count: (previous?.count || 0) + (recipe ? recipe.output.count * batches : batches) });
+      }
+      const crafts = [...crafted.values()].map(row => `${row.name} ${formatLog(logValue(String(row.count)))}개`);
+      if (crafts.length) detail.append(node('p', `제작 내역: ${crafts.join(' · ')}`, 'fine'));
+    }
     if (step.effortHoursText != null) detail.append(node('p', `전체 비용의 수급 작업량 ${formatLog(logValue(step.effortHoursText), '시간')}`, 'fine'));
     if (step.waitHoursText !== null && step.waitHoursText !== undefined) detail.append(node('p', `보유량 반영 준비 대기 ${formatLog(logValue(step.waitHoursText), '시간')}`, 'fine'));
     else if (!currencyMode()) detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
@@ -267,10 +283,10 @@ async function rebuild({ focusContent = null } = {}) {
   drawComparisonControls(); drawRoute(); drawDefinitions(); drawResources(); drawCoverage();
   $('unified-panel').removeAttribute('aria-busy');
   $('unified-status').className = 'fine';
-  $('unified-status').textContent = currencyMode() ? `${resourceName(result.currency)} 기준으로 확인 가능한 투자를 비교했습니다. 다른 재화 비용이 포함되거나 상태가 미확인인 투자는 아래에 따로 표시합니다.` : result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
+  $('unified-status').textContent = gemForgeMode() ? '보석 기준으로 직접 강화와 마법서 구매·제련 경로를 함께 비교했습니다. 단가·제작식·현재 상태가 확인되지 않는 투자는 아래에 따로 표시합니다.' : currencyMode() ? `${resourceName(result.currency)} 기준으로 확인 가능한 투자를 비교했습니다. 다른 재화 비용이 포함되거나 상태가 미확인인 투자는 아래에 따로 표시합니다.` : result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
   if (result.stopReason === 'calculation-limit') $('unified-status').textContent += ` 계산 한도에 도달해 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다. 마지막 구간은 일부만 계산되었을 수 있습니다.`;
   else if (result.displayGroupCount < result.requestedSteps) $('unified-status').textContent += ` 추가로 계산 가능한 투자가 없어 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다.`;
-  $('unified-model-note').textContent = currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
+  $('unified-model-note').textContent = gemForgeMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 필요한 보석 구매비. 보유 마법서·완제품을 차감하지 않는 신규 구매 기준이며, 추천 중 남은 제작품은 다음 투자에 재사용합니다. 해금된 확정 제작식의 배치·혼합 조합에서 보석 비용을 비교합니다. 부스터 포인트는 자동 소모하지 않으며 축복 추가 생산은 미반영입니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
 }
 export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {
   cancelCalculation();

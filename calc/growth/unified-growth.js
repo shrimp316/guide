@@ -364,7 +364,9 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
     totalWaitHours: comparisonMode === 'currency' || totalWaitLog === null ? null : finiteHours(totalWaitLog), completeComparison: !comparisonIncomplete,
     supportEvaluated, supportTruncated,
-    assumptions: comparisonMode === 'currency' ? ['같은 목표의 로그 상승량을 선택한 재화의 전체 비용으로 나누어 비교합니다.',
+    assumptions: initial.candidates?.some(row => row.gemConversion) ? ['보석 직접 강화와 마법서 구매·제련 경로를 목표의 로그 상승량 ÷ 보석 비용으로 비교합니다.',
+      '마법서 1권은 보석 0.4개, 룬·에테르·파멸의 조각·차원 파편은 추가 보석 비용 0으로 가정합니다. 다른 미확인 재료는 제외합니다.',
+      '제작 시간은 순위에서 제외하며, 추천 경로 안의 제작 잔여물을 재사용합니다. 초기 보유 마법서·완제품은 차감하지 않습니다.'] : comparisonMode === 'currency' ? ['같은 목표의 로그 상승량을 선택한 재화의 전체 비용으로 나누어 비교합니다.',
       '다른 재화 비용이나 별도 제작 시간이 있는 투자는 제외하며, 수급량과 대기 시간은 사용하지 않습니다.',
       '보유량으로 제한한 구매 목록이 아니라 매 투자 후 다음 비용과 효과를 다시 계산한 추천 순서입니다.'] : ['같은 목표의 로그 상승량을 전체 재료 비용의 수급 작업량과 비교합니다.',
       '수급량은 입력한 속도로 독립·동시에 생산된다고 가정합니다. 확인된 생산 효과는 이후 수급량에 반영합니다.',
@@ -468,7 +470,7 @@ export function withSpecTransitions(candidates, data, state) {
   });
 }
 
-export function withExistingTransitions(candidates, sources, state) {
+export function withExistingTransitions(candidates, sources, state, { forgePrices = null } = {}) {
   // Carry intermediate leftovers across purchases rather than buying the same
   // forge batch again when a later goal can consume the previous surplus.
   const catalogs = new Map();
@@ -484,10 +486,11 @@ export function withExistingTransitions(candidates, sources, state) {
       const levels = Object.fromEntries(built.tracks.map(track => [track.id, track.current]));
       const id = candidate.id.slice('existing:'.length, candidate.id.lastIndexOf(':'));
       const quote = quoteGrowthGoal(built.tracks, sources.forge, { id, to: candidate.to, levels,
-        stock: state.craftedStock || {}, forgeLevel: profileRecordNumber(state.snapshot, 'forge_level') });
+        stock: state.craftedStock || {}, forgeLevel: profileRecordNumber(state.snapshot, 'forge_level'), resourcePrices: forgePrices });
       if (quote.ok) {
         transition.craftedStock = quote.quote.stock;
         candidate = { ...candidate, gainLog10: candidate.bonusEffects ? candidate.gainLog10 : quote.logGain,
+          ...(forgePrices ? { forgeQuote: quote.quote } : {}),
           costs: Object.entries(quote.quote.leaves).map(([resource, amount]) => ({ resource, amount: String(amount) })),
           executionHours: String((quote.quote.seconds + quote.quote.productionSeconds) / 3600),
           actions: quote.actions.map(action => ({ id: action.id, name: action.name, from: action.from, to: action.to })) };
@@ -544,6 +547,6 @@ export function withExistingTransitions(candidates, sources, state) {
       }
     }
     return { ...candidate, targetId, contentId, comparisonBasis: 'shared-bonus-model', transition,
-      note: `${candidate.note || ''} ${candidate.bonusEffects?'현재 대상 효과·공유 보너스와 제련 작업량을 반영한 비교입니다.':'기존 신수 보정과 제련 작업량의 가정이 적용된 공통 목표 배율 비교입니다.'}` };
+      note: `${candidate.note || ''} ${forgePrices ? '현재 대상 효과·공유 보너스와 제작 재료 비용을 반영한 비교입니다.' : candidate.bonusEffects?'현재 대상 효과·공유 보너스와 제련 작업량을 반영한 비교입니다.':'기존 신수 보정과 제련 작업량의 가정이 적용된 공통 목표 배율 비교입니다.'}` };
   });
 }

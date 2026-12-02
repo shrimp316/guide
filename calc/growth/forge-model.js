@@ -3,9 +3,10 @@
 const clone = value => ({ ...value });
 const add = (map, key, value) => { map[key] = (map[key] || 0) + value; };
 
-export function quoteForge(requirements, catalog, { forgeLevel, stock = {} } = {}) {
+export function quoteForge(requirements, catalog, { forgeLevel, stock = {}, resourcePrices = null } = {}) {
   if (!Number.isSafeInteger(forgeLevel) || forgeLevel < 0) return { ok: false, reason: '제련 레벨을 확인할 수 없습니다.' };
   const byOutput = new Map();
+  const price = state => resourcePrices ? Object.entries(state.leaves).reduce((sum, [key, amount]) => sum + amount * resourcePrices[key], 0) : state.seconds;
   for (const recipe of catalog.recipes) {
     const key = recipe.output.key;
     if (!byOutput.has(key)) byOutput.set(key, []);
@@ -19,11 +20,20 @@ export function quoteForge(requirements, catalog, { forgeLevel, stock = {} } = {
     state.stock[key] = (state.stock[key] || 0) - used;
     quantity -= used;
     if (quantity <= 1e-9) return state;
+    // Explicit purchase/owned-resource assumptions are terminal inputs. In
+    // particular, purchased spellbooks must not become free rune-forged books.
+    if (resourcePrices && Object.hasOwn(resourcePrices, key)) {
+      if (!(resourcePrices[key] >= 0) || !Number.isFinite(resourcePrices[key])) throw new Error('재료의 보석 환산 단가를 확인하세요.');
+      add(state.leaves, key, quantity); return state;
+    }
     const recipes = byOutput.get(key);
-    if (!recipes) { add(state.leaves, key, quantity); return state; }
+    if (!recipes) {
+      if (resourcePrices) throw new Error(`${catalog.materials[key]?.name || key}: 보석 환산 단가가 없습니다.`);
+      add(state.leaves, key, quantity); return state;
+    }
     if (path.has(key)) throw new Error('제련 제작식에 순환 참조가 있습니다.');
     const nextPath = new Set(path); nextPath.add(key);
-    let best = null;
+    let best = null, lastFailure = null;
     // Reserve booster points for discretionary in-game spending, even if owned.
     const eligible = recipes.filter(recipe => !(recipe.inputs['10:0'] > 0) && recipe.deterministic !== false && !recipe.unique && recipe.unlockLevel <= forgeLevel && recipe.output.count > 0 && Number.isFinite(recipe.output.count) && recipe.seconds >= 0 && Number.isFinite(recipe.seconds));
     const plans = eligible.map(recipe => [[recipe, Math.ceil(quantity / recipe.output.count - 1e-12)]]);
@@ -47,11 +57,13 @@ export function quoteForge(requirements, catalog, { forgeLevel, stock = {} } = {
       }
       try {
         for (const [input, amount] of Object.entries(inputs)) trial = consume(input, amount, trial, nextPath);
-      } catch { continue; }
+      } catch (error) { lastFailure = error; continue; }
       add(trial.stock, key, produced - quantity);
-      if (Number.isFinite(trial.seconds) && (!best || trial.seconds < best.seconds)) best = trial;
+      const score = price(trial);
+      if (Number.isFinite(trial.seconds) && Number.isFinite(score)
+        && (!best || score < price(best) || score === price(best) && trial.seconds < best.seconds)) best = trial;
     }
-    if (!best) throw new Error(`${catalog.materials[key]?.name || key}: 사용 가능한 제작식이 없습니다.`);
+    if (!best) throw new Error(lastFailure?.message || `${catalog.materials[key]?.name || key}: 사용 가능한 제작식이 없습니다.`);
     return best;
   }
   try {
@@ -63,7 +75,7 @@ export function quoteForge(requirements, catalog, { forgeLevel, stock = {} } = {
 
 // Evaluate a goal together with its known prerequisites. Preparatory actions
 // may have no immediate gain; their cost still belongs to the eventual reward.
-export function quoteGrowthGoal(tracks, catalog, { id, to, levels, stock = {}, forgeLevel }) {
+export function quoteGrowthGoal(tracks, catalog, { id, to, levels, stock = {}, forgeLevel, resourcePrices = null }) {
   const index = new Map(tracks.map(track => [track.id, track]));
   const simulated = { ...levels }; let workingStock = { ...stock };
   const actions = []; const visiting = new Set();
@@ -82,7 +94,7 @@ export function quoteGrowthGoal(tracks, catalog, { id, to, levels, stock = {}, f
     if (available === false || typeof available === 'string') throw new Error(typeof available === 'string' ? available : '선행 조건이 충족되지 않았습니다.');
     const logGain = track.gain(from, target, simulated);
     if (!Number.isFinite(logGain)) throw new Error('상승 배율을 계산할 수 없습니다.');
-    const quote = quoteForge(track.cost(from, target), catalog, { forgeLevel, stock: workingStock });
+    const quote = quoteForge(track.cost(from, target), catalog, { forgeLevel, stock: workingStock, resourcePrices });
     if (!quote.ok) throw new Error(quote.reason);
     const rewards = (track.rewardMilestones || []).filter(reward => reward.level > from && reward.level <= target).map(reward => reward.label);
     const unlocks = track.unlocks?.(from, target, simulated) || [];

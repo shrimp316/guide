@@ -8,19 +8,20 @@ import { profileRecordNumber } from './profile-growth-state.js';
 // Bridge existing prerequisite-aware routes into resource-cost comparison.
 // quote.requirements includes internal intermediate goods; only leaves are
 // acquired externally. Base serial work is kept separate from resource farming.
-export function buildExistingEfficiency(snapshot, sources, objective = 'power', { inputs = {}, sharedBonusModel = false } = {}) {
+export function buildExistingEfficiency(snapshot, sources, objective = 'power', { inputs = {}, sharedBonusModel = false, forgePrices = null, craftedStock = {} } = {}) {
   if (!GROWTH_OBJECTIVES.some(row => row.id === objective)) return { candidates: [], resources: {} };
   const built = buildGrowthCatalog(snapshot, sources, objective);
   const forge = sources.forge;
   const levels = Object.fromEntries(built.tracks.map(track => [track.id, track.current]));
   const outputs = new Set(forge.recipes.map(recipe => recipe.output.key));
-  const candidates = [];
+  const candidates = [], pricingBlocked = [];
   const scope = ['gold', 'science', 'quantum', 'dimension', 'ether', 'soul', 'destiny', 'ash'].includes(objective) ? 'production' : 'current';
   for (const track of built.tracks) {
     if (track.prerequisiteOnly || !(track.current < track.cap)) continue;
     const targets = [...new Set([track.current + 1, ...(track.milestones || []).filter(level => level > track.current && level <= track.cap)])];
     for (const to of targets) {
-      const quote = quoteGrowthGoal(built.tracks, forge, { id: track.id, to, levels, forgeLevel: profileRecordNumber(snapshot, 'forge_level') });
+      const quote = quoteGrowthGoal(built.tracks, forge, { id: track.id, to, levels, forgeLevel: profileRecordNumber(snapshot, 'forge_level'), resourcePrices: forgePrices, stock: craftedStock });
+      if (forgePrices && !quote.ok) pricingBlocked.push({ id: `existing:${track.id}:${to}`, name: track.name, family: track.family, contentId: track.id.split(':')[0], reason: quote.reason });
       let costs, gainLog10, workSeconds = 0, actions;
       if (quote.ok) {
         costs = quote.quote.leaves;
@@ -52,7 +53,7 @@ export function buildExistingEfficiency(snapshot, sources, objective = 'power', 
         executionHours: String(workSeconds / 3600),
         source: '기존 성장 경로의 검증된 비용·효과 어댑터',
         stateProvenance: '조회 상태 및 기존 현재 상태 보충', actions,
-        note: [track.note, workSeconds ? '원재료 수급 + 속도 보정 전의 기본 직렬 제련·서적 작업량으로 비교합니다. 완제품 재고 0 기준이며 실제 완료 시간은 아닙니다.' : '', actions.length > 1 ? `선행 투자 포함: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}` : ''].filter(Boolean).join(' '),
+        note: [track.note, forgePrices ? '마법서 구매 후 제작하는 경로이며 제련 시간은 효율 순위에서 제외합니다.' : workSeconds ? '원재료 수급 + 속도 보정 전의 기본 직렬 제련·서적 작업량으로 비교합니다. 완제품 재고 0 기준이며 실제 완료 시간은 아닙니다.' : '', actions.length > 1 ? `선행 투자 포함: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}` : ''].filter(Boolean).join(' '),
       });
     }
   }
@@ -60,9 +61,10 @@ export function buildExistingEfficiency(snapshot, sources, objective = 'power', 
     name: material.name,
     snapshotKey: Object.entries(CURRENCY_LABELS).find(([, name]) => name === material.name)?.[0] || null,
   }]));
-  if (!sharedBonusModel) return { candidates, resources };
-  const ready = [], blocked = [], definitions = new Map();
+  const costBlocked = pricingBlocked.filter(row => !candidates.some(candidate => candidate.id === row.id));
+  if (!sharedBonusModel) return { candidates, resources, blocked: costBlocked };
   const contentIds = { beast:'beast_stages', forbidden:'forbidden_books', 'library-fill':'library_bonus', 'cosmic-library':'time_bureau_library', archive:'codex' };
+  const ready = [], blocked = costBlocked.map(row => ({ ...row, contentId: contentIds[row.contentId] || row.contentId })), definitions = new Map();
   for (const row of candidates) {
     const candidate = { ...row, contentId: contentIds[row.contentId] || row.contentId };
     const resolved = resolveLegacyBonuses(candidate, snapshot, sources, inputs);
