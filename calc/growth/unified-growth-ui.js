@@ -1,6 +1,7 @@
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { renderRoadmap } from './upgrade-roadmap.js';
+import { groupConsecutiveRoute } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
 
@@ -165,15 +166,17 @@ function effectText(gain) {
 }
 function drawRoute() {
   const route = result?.route || [], target = $('unified-route'); target.replaceChildren();
+  const displayRoute = groupConsecutiveRoute(route);
   const tiles = [];
-  route.forEach((step, index) => {
+  displayRoute.forEach((step, index) => {
     const card = node('li', '', 'route-card'); card.id = `unified-route-detail-${index}`; card.tabIndex = -1;
     const heading = node('div', '', 'route-head');
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${step.from ?? '현재'} → ${step.to ?? '다음'}`));
     card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
+    if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
-    if (step.effortHoursText !== undefined) detail.append(node('p', `전체 비용의 수급 작업량 ${formatLog(logValue(step.effortHoursText), '시간')}`, 'fine'));
+    if (step.effortHoursText != null) detail.append(node('p', `전체 비용의 수급 작업량 ${formatLog(logValue(step.effortHoursText), '시간')}`, 'fine'));
     if (step.waitHoursText !== null && step.waitHoursText !== undefined) detail.append(node('p', `보유량 반영 준비 대기 ${formatLog(logValue(step.waitHoursText), '시간')}`, 'fine'));
     else if (!currencyMode()) detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
     if (step.note) detail.append(node('p', step.note, 'fine'));
@@ -184,7 +187,8 @@ function drawRoute() {
   });
   renderRoadmap($('unified-roadmap'), tiles);
   $('unified-roadmap-section').hidden = !tiles.length;
-  $('unified-route-count').textContent = `${route.length}개 투자 · 선행 포함 ${tiles.length}단계`;
+  const actionCount = route.reduce((count, step) => count + (step.actions?.length || 1), 0);
+  $('unified-route-count').textContent = `${tiles.length}개 구간 · 선행 포함 ${actionCount}회 투자`;
   $('unified-empty').hidden = route.length > 0;
   $('unified-empty').textContent = currencyMode() ? '현재 목표에서 선택한 재화만 쓰는 투자 후보가 없습니다. 비교 재화·목표를 바꾸거나 아래의 필요한 상태와 보류 사유를 확인하세요.' : result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
   $('unified-summary').replaceChildren(...[
