@@ -14,7 +14,7 @@
 </head>
 <body>
 <main>
-  <header><div><p class="eyebrow">BRICK INC. / GROWTH LAB</p><h1>성장 효율 계산기</h1><p>커뮤니티 ID로 스펙을 불러와, 제련 시간 대비 파워 배율과 다음 투자 순서를 비교하세요.</p></div><span class="badge">임시 · 스펙 자동 조회</span></header>
+  <header><div><p class="eyebrow">BRICK INC. / GROWTH LAB</p><h1>성장 효율 계산기</h1><p>커뮤니티 ID로 스펙을 불러와, 재화 비용·수급 시간 대비 효과와 다음 투자 순서를 비교하세요.</p></div><span class="badge">임시 · 스펙 자동 조회</span></header>
   <section class="panel lookup-panel" aria-labelledby="lookup-title">
     <h2 id="lookup-title">커뮤니티 ID로 불러오기</h2>
     <form id="lookup-form" class="lookup-form">
@@ -24,11 +24,66 @@
     <p class="fine">게임 프로필의 커뮤니티 ID를 입력하세요. 비공개 통계는 불러올 수 없습니다.</p>
     <p id="lookup-status" role="status" aria-live="polite">ID를 입력하면 서버에서 통계를 가져옵니다.</p>
   </section>
+  <section id="all-content" class="panel" aria-labelledby="all-content-title">
+    <div class="section-head"><div><p class="eyebrow">ALL GROWTH CONTENT</p><h2 id="all-content-title">전체 성장 콘텐츠와 계산 범위</h2></div><span id="content-count" class="small-label"></span></div>
+    <p>스펙과 생산량에 영향을 주는 콘텐츠를 한곳에서 확인하세요. 자동 계산이 연결된 범위와 추가 확인이 필요한 범위를 구분합니다.</p>
+    <p id="content-summary" class="fine" role="status">콘텐츠 목록을 불러오는 중입니다…</p>
+    <p class="fine">계산은 각 카드에 표시된 세부 범위에 한정됩니다. ‘상태 보충’ 항목은 조회에 빠진 현재 상태를 입력하면 비용·효과를 계산합니다. 미지원 항목은 자동 추천되지 않습니다.</p>
+    <div class="grid two"><label>콘텐츠 검색<input id="content-search" type="search" placeholder="콘텐츠 이름·분야" autocomplete="off"></label><label>계산 범위<select id="content-filter"></select></label></div>
+    <details class="content-list"><summary>콘텐츠별 범위 펼치기</summary><div id="content-cards" class="content-cards"></div></details>
+  </section>
+  <details id="manual-panel" class="panel manual-panel">
+    <summary>부족한 값을 직접 입력해서 투자 비교</summary>
+    <p>게임에서 확인한 <strong>현재 값·투자 후 값과 비용</strong>으로 비교하는 별도 시나리오입니다. 미지원 콘텐츠의 공식이 자동 계산되는 기능은 아니며, 아래 결과는 자동 추천 경로에 합산하지 않습니다.</p>
+    <p id="manual-context" class="fine"></p>
+    <div class="grid two"><label>비교 목표<select id="manual-objective"></select></label><label>공통 현재 기준값<input id="manual-baseline" value="1" type="text" maxlength="100" aria-describedby="manual-baseline-note"></label></div>
+    <p id="manual-baseline-note" class="fine">상대 배율은 현재를 1로 두고 투자 후 값을 입력하세요. 예: 파워 20% 상승은 1.2, 랭크 요구량 10% 감소는 0.9. 자동 조회 보너스에서 계산한 값이 아닙니다. 목표 변경 시 비교 목록이 초기화됩니다.</p>
+    <form id="manual-form">
+      <div class="grid two"><label>콘텐츠<select id="manual-content"><option value="">직접 입력한 콘텐츠</option></select></label><label>투자 이름<input id="manual-name" type="text" required maxlength="120" placeholder="예: 무기 강화 1단계"></label></div>
+      <div class="grid three"><label>효과 범위<select id="manual-scope"></select></label><label>투자 후 기준값<input id="manual-after" type="text" required maxlength="100" placeholder="예: 1.2 또는 1.5e500"></label><label>별도 실행 시간 (시간)<input id="manual-execution" type="text" maxlength="100" placeholder="선택 · 비우면 미반영"></label></div>
+      <h3>재화·재료 비용</h3><p class="fine">자동 조회한 재화 이름을 선택하면 보유량을 채웁니다. 직접 수정할 수 있으며 원본 통계는 바뀌지 않습니다. 모르는 값은 비워 두고, 실제로 0인 경우에만 0을 입력하세요.</p>
+      <datalist id="manual-currency-list"></datalist><div id="manual-costs"></div>
+      <div class="manual-actions"><button id="manual-add-cost" type="button" class="secondary">재료 추가</button><button type="submit" class="primary">입력값으로 비교에 추가</button><button id="manual-clear" type="button" class="secondary">비교 목록 초기화</button></div>
+    </form>
+    <p id="manual-status" class="fine" role="status" aria-live="polite"></p>
+    <p class="fine">시간 효율은 각 재화를 순서대로 모으는 작업량(전체 비용 ÷ 시간당 수급량의 합) 기준입니다. 예상 대기는 모든 재화가 입력한 속도로 독립·동시에 쌓인다는 가정의 최대 부족분 수급 시간입니다. 실제 생산 공유·소모·속도 변화는 반영하지 않습니다.</p>
+    <p class="fine">시간당 수급량이 없으면 같은 단일 재화끼리만 비교합니다. 여러 재화 비용이 미확정이거나 향후 보상·환생·기간 한정 효과인 경우에는 비용과 효과만 표시합니다. 현재 스펙과 생산량 순위도 각각 나눕니다.</p>
+    <div id="manual-results" aria-live="polite"></div>
+  </details>
   <section id="account" class="panel account-panel" aria-labelledby="account-name" hidden>
     <div class="section-head"><div><p class="eyebrow">CONNECTED PROFILE</p><h2 id="account-name"></h2><p id="account-id" class="fine"></p></div><button id="export-snapshot" class="secondary" type="button">통계 JSON 저장</button></div>
     <div class="freshness"><p id="snapshot-time"></p><p id="retrieved-time" class="fine"></p></div>
     <div id="coverage" class="coverage"></div>
     <p class="fine">아래 값은 표시된 갱신 시각의 공개 통계입니다. 최고 기록이 포함되며, 현재 장착·프리셋·시간당 수급량을 모두 나타내지는 않습니다.</p>
+  </section>
+  <section id="spec-panel" class="panel spec-panel" aria-labelledby="spec-title" hidden>
+    <div class="section-head"><div><p class="eyebrow">COST &amp; GAIN</p><h2 id="spec-title">다음 스펙업의 비용 대비 효율</h2></div><button id="spec-export" type="button" class="secondary" disabled>비교 결과 저장</button></div>
+    <p>조회한 강화 단계와 게임 공식으로 다음 투자의 비용·효과를 계산합니다. 빠진 현재 상태만 보충하세요.</p>
+    <div class="grid four">
+      <label>비교 목표<select id="spec-objective" aria-label="비용 효율 비교 목표"></select></label>
+      <label>비교 기준<select id="spec-mode"><option value="currency">같은 재화의 비용 대비</option><option value="time">시간당 수급량으로 환산</option></select></label>
+      <label>콘텐츠<select id="spec-family"><option value="">전체 콘텐츠</option></select></label>
+      <label>투자 검색<input id="spec-search" type="search" placeholder="에픽·라그나로크·아티팩트…"></label>
+    </div>
+    <p id="spec-status" class="fine" role="status" aria-live="polite"></p>
+    <p id="spec-coverage" class="fine"></p>
+    <details id="spec-inputs" class="spec-inputs"><summary>조회에 없는 현재 상태 보충</summary>
+      <form id="spec-state-form">
+        <label>투자 항목<select id="spec-input-select"></select></label>
+        <label class="spec-check"><input id="spec-allow-override" type="checkbox">조회된 값도 직접 변경하기</label>
+        <p id="spec-input-note" class="fine"></p><div id="spec-state-fields" class="grid three"></div>
+        <div class="manual-actions"><button type="submit" class="primary">현재 상태로 다시 계산</button><button id="spec-reset" type="button" class="secondary">보충 입력 초기화</button></div>
+      </form>
+      <p class="fine">입력은 현재 계정의 비교에만 사용합니다. 원본 통계는 바뀌지 않으며, 계정 변경·재조회 시 초기화됩니다.</p>
+    </details>
+    <details id="spec-acquisition" class="spec-inputs"><summary>보유 재화·시간당 수급량</summary>
+      <p class="fine">보유량은 공개 통계가 있으면 채웁니다. 모르는 값은 비워 두세요. 시간당 수급량에는 평소 획득하는 평균 수량을 입력할 수 있습니다. 큰 수는 1.5e500 형식도 지원합니다.</p>
+      <form id="spec-resource-form"><div id="spec-resources"></div><button type="submit" class="primary">보유량·수급량 반영</button></form>
+    </details>
+    <p class="fine">같은 목표·효과 범위끼리 비교합니다. 시간 효율은 전체 비용을 순서대로 모으는 작업량의 합이며, 준비 대기는 각 재화가 독립적으로 동시에 쌓인다는 가정입니다. 실제 생산 공유·수급 변동은 반영하지 않습니다.</p>
+    <div class="section-head spec-result-controls"><span id="spec-count" class="small-label"></span><label>표시 개수<select id="spec-limit"><option value="30">30개</option><option value="100">100개</option><option value="all">전체</option></select></label></div>
+    <div id="spec-results" aria-live="polite"></div>
+    <details><summary>조건·공식 확인이 필요한 투자 <span id="spec-blocked-count"></span></summary><div id="spec-blocked"></div></details>
   </section>
   <div id="snapshot-view" hidden>
     <section id="content-progress" class="panel" aria-labelledby="unlock-title" hidden>

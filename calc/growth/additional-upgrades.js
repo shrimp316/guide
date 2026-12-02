@@ -2,9 +2,10 @@
 // Required books are expanded through archive preparation recipes by the caller.
 // Their separate librarian production queue is outside forge workload.
 import { getObjectiveTypes } from './objectives.js';
+import { enableLibraryFillTracks } from './library-upgrades.js';
 const nonnegativeInt = n => Number.isSafeInteger(n) && n >= 0;
 
-export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { codexTrack } = {}) {
+export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { codexTrack, directData } = {}) {
   const types = getObjectiveTypes(objectiveId);
   const tracks = [], excluded = [], blockedTargets = [];
   const owned = snapshot?.g?.forbidden_books;
@@ -51,6 +52,8 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
       note: `서적 1권당 1칸을 채우며, 수용량 ${step}칸 확장마다 프리즘 스톤 1개가 필요합니다. 서재 자체 보너스와 서적 제작 시간은 상승치·제련 시간에서 제외합니다.`,
     });
   }
+  const libraryEffects = enableLibraryFillTracks(snapshot, data.libraries || [], directData, objectiveId, libraryTracks);
+  excluded.push(...libraryEffects.excluded);
   const filled = (id, state) => state[`library-fill:${id}`] ?? levels[id].n;
   // All current master libraries add 25 slots per stone. Use already purchased
   // slots first, then largest equal-cost capacity steps, preserving simulated fills.
@@ -128,12 +131,12 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
         return { '32:0': row.CostBook, '31:1': row.CostScroll };
       },
       gain(from, to) { return from === 0 && to === 1 ? gain : 0; },
-      note: `관련 서재 ${count} / ${row.NeedLibrary}권${count >= row.NeedLibrary ? ' 충족' : ' → 부족한 서재를 채운 뒤 제작'}. 제작에 서적 ${row.CostBook}권과 황금 두루마리 ${row.CostScroll}개가 필요하며 선행 서재 비용은 별도 합산합니다. 서재 자체 보너스와 서적 제작 시간은 제외합니다.`,
+      note: `관련 서재 ${count} / ${row.NeedLibrary}권${count >= row.NeedLibrary ? ' 충족' : ' → 부족한 서재를 채운 뒤 제작'}. 제작에 서적 ${row.CostBook}권과 황금 두루마리 ${row.CostScroll}개가 필요하며 선행 서재 비용은 별도 합산합니다. 확인된 기존 서재의 상승 효과만 함께 반영하며 서적 제작 시간은 별도 표시합니다.`,
     });
   }
   const bookCount = tracks.length;
   const usedLibraries = new Set(acceptedBooks.flatMap(row => row.requiredLibraryIds));
-  tracks.push(...[...libraryTracks].filter(([id]) => usedLibraries.has(id)).map(([, track]) => track));
-  return { tracks, excluded, blockedTargets, coverage: `금서 ${ownedCount} / ${books.length}권 보유 · 미보유 목표 관련 ${relevant}권 · 선행 경로 계산 가능 ${bookCount}권`,
-    assumptions: ['금서는 공개 통계의 보유 목록과 서재에 채워진 서적 수로 제작 조건을 확인합니다. 서적 재고는 차감하지 않습니다. 서적 제작 재료는 사서 제작식으로 환산하며 제작 대기열 작업량은 제련 시간과 별도로 표시합니다.', '서재 선행 경로는 서적 1권당 1칸, 수용량 확장 1회당 프리즘 스톤 1개를 합산하고 이미 채운 서재와 확장한 공간은 다음 목표에 재사용합니다.', '금서 효과는 선택한 보너스의 고정 배율만 계산합니다. 선행 서재 자체 보너스는 상승치에서 제외하며 검증한 코덱스 강화는 선행 경로에 연결하며 랭크 강화 경로는 계산하지 않습니다.'] };
+  tracks.push(...[...libraryTracks].filter(([id, track]) => usedLibraries.has(id) || !track.prerequisiteOnly).map(([, track]) => track));
+  return { tracks, excluded, blockedTargets, coverage: `금서 ${ownedCount} / ${books.length}권 보유 · 미보유 목표 관련 ${relevant}권 · 선행 경로 계산 가능 ${bookCount}권 · 기존 서재 직접 강화 ${libraryEffects.count}개`,
+    assumptions: ['금서는 공개 통계의 보유 목록과 서재에 채워진 서적 수로 제작 조건을 확인합니다. 서적 재고는 차감하지 않습니다. 서적 제작 재료는 사서 제작식으로 환산하며 제작 대기열 작업량은 제련 시간과 별도로 표시합니다.', '서재 선행 경로는 서적 1권당 1칸, 수용량 확장 1회당 프리즘 스톤 1개를 합산하고 이미 채운 서재와 확장한 공간은 다음 목표에 재사용합니다.', '금서 효과는 선택한 보너스의 고정 배율만 계산합니다. 이미 채워졌고 고급 연구 현재 레벨이 확인된 서재만 자체 상승량을 반영합니다. 빈 서재의 첫 권 활성화와 확인되지 않은 서재 효과는 제외합니다. 검증한 코덱스 강화는 선행 경로에 연결하며 랭크 강화 경로는 계산하지 않습니다.'] };
 }

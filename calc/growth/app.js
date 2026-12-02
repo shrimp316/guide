@@ -1,6 +1,9 @@
 import { getStatLabel, getItemLabel } from './stat-labels.js';
-import { formatSnapshotValue, itemValue, snapshotCounts } from './snapshot-view.js';
-import { showGrowth, clearGrowth } from './growth-ui.js';
+import { formatSnapshotValue, itemValue, extraItemValues, snapshotCounts } from './snapshot-view.js';
+import { showGrowth, clearGrowth, refreshCostEfficiency } from './growth-ui.js';
+import { initContentUI, setContentAccount } from './content-ui.js';
+import { initStateInputs, setStateAccount } from './state-inputs.js';
+import { initSpecEfficiency, setSpecAccount } from './spec-efficiency-ui.js';
 
 const $ = id => document.getElementById(id);
 let account = null;
@@ -14,6 +17,9 @@ function element(tag, text, className = '') {
 }
 function clearAccount() {
   clearGrowth();
+  setContentAccount(null);
+  void setStateAccount(null);
+  void setSpecAccount(null);
   account = null;
   $('account').hidden = true;
   $('snapshot-view').hidden = true;
@@ -38,13 +44,16 @@ function showGroup() {
   const rows = entries.map(([id, item]) => ({ id, item, name: getItemLabel(key, id, master) }))
     .filter(row => `${row.id} ${row.name}`.toLowerCase().includes(search));
   $('group-count').textContent = `${rows.length} / ${entries.length}개`;
-  $('group-note').textContent = '일부 항목은 현재 레벨이 아닌 최고 기록입니다. 표시된 상한은 서버 통계 기준이며, 생략된 값은 미제공으로 표시합니다.';
-  table('group-table', ['항목', '항목 ID', '통계 값', '상한'], rows.map(({ id, item, name }) => [
-    name, id, itemValue(item), formatSnapshotValue(item.c),
+  $('group-note').textContent = '일부 항목은 현재 레벨이 아닌 최고 기록입니다. 표시된 상한은 서버 통계 기준이며, 생략된 값은 미제공으로 표시합니다. 추가 값은 원본 키와 함께 표시하며 필드 의미를 임의로 해석하지 않습니다.';
+  table('group-table', ['항목', '항목 ID', '기본 수치·완료 상태', '상한', '추가 값 (원본 키)'], rows.map(({ id, item, name }) => [
+    name, id, itemValue(item), formatSnapshotValue(item.c), extraItemValues(item),
   ]));
 }
 function renderAccount(data) {
   account = data;
+  setContentAccount(data);
+  void setStateAccount(data);
+  void setSpecAccount(data);
   const snapshot = data.snapshot;
   const counts = snapshotCounts(snapshot);
   $('account-name').textContent = data.nickname || data.communityId;
@@ -65,7 +74,7 @@ function renderAccount(data) {
   }));
   table('currency-table', ['재화', '보유량', '원본 키'], Object.entries(snapshot.c).map(([key, value]) => [getStatLabel('c', key), formatSnapshotValue(value), key]));
   table('bonus-table', ['보너스', '서버 값', '원본 키'], Object.entries(snapshot.b).map(([key, value]) => [getStatLabel('b', key), formatSnapshotValue(value), key]));
-  table('record-table', ['진행 기록', '통계 값', '원본 키'], Object.entries(snapshot.r).map(([key, value]) => [getStatLabel('r', key), itemValue(value), key]));
+  table('record-table', ['진행 기록', '기본 수치·완료 상태', '추가 값 (원본 키)', '원본 키'], Object.entries(snapshot.r).map(([key, value]) => [getStatLabel('r', key), itemValue(value), extraItemValues(value, ['n', 'w', 'd']), key]));
   $('record-count').textContent = `${counts.records}개`;
   $('bonus-count').textContent = `${counts.bonuses}개`;
   $('group-select').replaceChildren(...Object.keys(snapshot.g).map(key => new Option(`${getStatLabel('g', key)} (${Object.keys(snapshot.g[key]).length})`, key)));
@@ -126,6 +135,9 @@ $('export-snapshot').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
+initContentUI();
+initStateInputs(data => { void showGrowth(data); void setSpecAccount(data, { preserveInputs: true }); });
+initSpecEfficiency(refreshCostEfficiency);
 const initialId = new URLSearchParams(location.search).get('id');
 if (initialId && /^[A-Za-z0-9]{6}$/.test(initialId)) {
   $('community-id').value = initialId.toUpperCase();

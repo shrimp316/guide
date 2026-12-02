@@ -1,0 +1,2969 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2.7.3",
+  "source": {
+    "kind": "APK embedded master + native method/field inventory + local growth source",
+    "sourceSha256": "5fbec485cd33d562b7bdc3270fa465546efdb2a0c5582003dcc8ad4d3b2be8c8",
+    "databaseRoot": "brick_inc_database",
+    "recordSource": "data/json/records.jsonl",
+    "methodSource": "native/game-method-map.json",
+    "fieldSource": "metadata/game_fields.tsv",
+    "snapshotGroupSource": "calc/growth/stat-labels.js",
+    "scope": "Source-backed inventory; registry inclusion does not prove a live feature is unlocked or its formula is verified."
+  },
+  "contents": [
+    {
+      "id": "weapons",
+      "name": "무기 구입·강화·배치",
+      "category": "기본 성장",
+      "groups": [
+        "weapon_levels"
+      ],
+      "records": [
+        "weapon_unlocked"
+      ],
+      "tables": [
+        "Weapon",
+        "WeaponSetting",
+        "Parameter"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 무기별 레벨",
+        "장착 무기·슬롯",
+        "현재 강화 비용"
+      ],
+      "scopeNote": "최고 기록과 현재 레벨을 구별해야 하며 공격 패턴·속도까지 반영한 전투 효율은 미검증."
+    },
+    {
+      "id": "research",
+      "name": "일반 연구·연구 티어",
+      "category": "기본 성장",
+      "groups": [
+        "research_levels"
+      ],
+      "records": [
+        "research_tier"
+      ],
+      "tables": [
+        "Upgrade",
+        "Tier"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 연구별 레벨",
+        "현재 티어",
+        "현재 비용"
+      ],
+      "scopeNote": "연구 레벨 통계의 최고 기록 여부와 개별 효과 합산을 확인해야 함."
+    },
+    {
+      "id": "rank_field",
+      "name": "랭크·필드 진척",
+      "category": "기본 성장",
+      "groups": [],
+      "records": [
+        "rank_max",
+        "field_max"
+      ],
+      "tables": [
+        "Rank",
+        "Field",
+        "Block",
+        "BlockBattle",
+        "Tier"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 랭크·필드",
+        "랭크업 요구 파워",
+        "랭크 보너스 상태"
+      ],
+      "scopeNote": "랭크 해금 조건 표시만 구현. 랭크업 경로·필드 보상 효율은 미계산."
+    },
+    {
+      "id": "prestige",
+      "name": "환생·환생 보너스 포인트",
+      "category": "기본 성장",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "PrestigeSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "환생 보너스 포인트",
+        "환생 예상 영혼",
+        "현재 환생 진행도"
+      ],
+      "scopeNote": "별도 콘텐츠이며 총 영혼 보너스 통계만으로 환생 투자 효과를 복원할 수 없음."
+    },
+    {
+      "id": "mining",
+      "name": "광산·행성 채광",
+      "category": "기본 성장",
+      "groups": [
+        "planet_levels"
+      ],
+      "records": [],
+      "tables": [
+        "MiningSetting",
+        "ModeContentPlanetMiningSetting",
+        "PlanetMining",
+        "PlanetMiningPlanet"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 채광 행성·단계",
+        "채굴 속도·시간",
+        "재료 수급량"
+      ],
+      "scopeNote": "채광은 재료 생산 경로로 다뤄야 하며 제련 기초 재료 무제한 가정과 구분."
+    },
+    {
+      "id": "forge",
+      "name": "제련소 강화·제작·슬롯",
+      "category": "생산·제작",
+      "groups": [],
+      "records": [
+        "forge_level",
+        "forge_count"
+      ],
+      "tables": [
+        "ForgeSetting",
+        "Forge",
+        "ForgeRecipe",
+        "ForgeRecipeSource"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "제련 슬롯·진행 큐",
+        "제련 속도·축복",
+        "재료 재고"
+      ],
+      "scopeNote": "반복 확정 제작식의 기본 직렬 작업량은 연결됨. 제련소 자체 투자와 확률 제작·병렬 완성시간 최적화는 미구현."
+    },
+    {
+      "id": "beast_base",
+      "name": "신수 획득·기본 레벨",
+      "category": "신수",
+      "groups": [
+        "beast_list"
+      ],
+      "records": [
+        "beast_count"
+      ],
+      "tables": [
+        "DivineBeast",
+        "DivineBeastLevel",
+        "DivineBeastSetting",
+        "BattleSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "보유 신수·기본 레벨",
+        "포획·전투 비용",
+        "전투 능력치"
+      ],
+      "scopeNote": "기본 레벨은 각성 계산의 입력이지만 획득·기본 레벨업 추천은 없음."
+    },
+    {
+      "id": "beast_stages",
+      "name": "신수 각성·폭주",
+      "category": "신수",
+      "groups": [
+        "beast_list"
+      ],
+      "records": [
+        "beast_count"
+      ],
+      "tables": [
+        "DivineBeast",
+        "DivineBeastSetting"
+      ],
+      "calculation": "automatic",
+      "missingInputs": [
+        "각성·폭주 현재 게이지",
+        "황금 큐브·특이 강화 보정"
+      ],
+      "scopeNote": "각성·폭주 1~5단계와 추가 보너스·선행 각성 계산. 게이지 0 최대 소모 예산이며 큐브·특이 강화 보정은 1."
+    },
+    {
+      "id": "epic",
+      "name": "에픽 강화",
+      "category": "에픽·카드",
+      "groups": [
+        "epic_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Upgrade",
+        "EpicMenuSetting"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "현재 레벨·해금 조건",
+        "가산형 현재 합계·후속 배율",
+        "무기 강화 효과 적용 비중"
+      ],
+      "scopeNote": "에픽 종합 강화 99개: 다음 레벨 보석 비용·목표 효과. 가산형은 현재 합계와 후속 배율, 무기 강화 효과는 적용 비중을 보충해야 함."
+    },
+    {
+      "id": "epic_weapon",
+      "name": "에픽 무기 강화",
+      "category": "에픽·카드",
+      "groups": [
+        "epic_weapon_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Weapon",
+        "EpicMenuSetting"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "현재 에픽 강화 레벨",
+        "해금 여부"
+      ],
+      "scopeNote": "에픽 무기 81개: 다음 레벨 보석 비용과 전체 무기 0.5% 배율만 비교. 해당 무기 자체 10% 증가는 설명에 표시하며 통합 순위에는 미합산."
+    },
+    {
+      "id": "epic_shop",
+      "name": "에픽 상점",
+      "category": "에픽·카드",
+      "groups": [
+        "epic_shop_list"
+      ],
+      "records": [],
+      "tables": [
+        "Shop",
+        "Product",
+        "EpicMenuSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "상품 구매 상태",
+        "상품별 현재 가격·잔여 한도"
+      ],
+      "scopeNote": "상점 재고·서버 상품을 마스터 목록만으로 확정하지 않음."
+    },
+    {
+      "id": "cards",
+      "name": "카드·궁극 카드·신화 카드",
+      "category": "에픽·카드",
+      "groups": [
+        "card_levels",
+        "mythic_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Card",
+        "CardLevel",
+        "UltimateCardLevel",
+        "Gacha",
+        "GachaReward"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "카드별 레벨·등급·수량",
+        "장착 상태",
+        "획득·합성 비용"
+      ],
+      "scopeNote": "일반 card_levels는 GetCardData의 레벨을 제공하며 Max는 상한의 0 하한 보정이다. 장착·등급·모드·뽑기 비용 모델은 별도 검증 필요."
+    },
+    {
+      "id": "soul_altar",
+      "name": "영혼 제단",
+      "category": "영혼",
+      "groups": [],
+      "records": [
+        "soul_altar_level"
+      ],
+      "tables": [
+        "SoulAltar",
+        "SoulMenuSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 제단 레벨",
+        "제단 비용"
+      ],
+      "scopeNote": "기록 레벨과 현재 제단 상태를 구분."
+    },
+    {
+      "id": "soul_weapon",
+      "name": "무기 영혼 업그레이드·영혼 강화",
+      "category": "영혼",
+      "groups": [
+        "soul_upgrade_levels",
+        "soul_enhance_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Weapon",
+        "SoulMenuSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "무기별 대미지·비용 강화 레벨",
+        "현재 비용"
+      ],
+      "scopeNote": "각 그룹은 복수 축 값을 가질 수 있으므로 n 하나로 축소하면 안 됨."
+    },
+    {
+      "id": "science",
+      "name": "과학 랭크·과학 생산 강화",
+      "category": "과학 재단",
+      "groups": [
+        "science_production"
+      ],
+      "records": [
+        "science_rank"
+      ],
+      "tables": [
+        "ScienceSetting",
+        "ModeContentScienceSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "과학 랭크 경험치",
+        "생산 강화별 레벨",
+        "현재 과학 포인트 생산량"
+      ],
+      "scopeNote": "혁신·악마·전쟁AI·황금큐브 생산 투자 분리 필요."
+    },
+    {
+      "id": "innovation",
+      "name": "혁신·무기 혁신·벽돌 혁신",
+      "category": "과학 재단",
+      "groups": [
+        "innovation_levels",
+        "innovation_weapon_levels",
+        "innovation_brick_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Innovation",
+        "InnovationSetting",
+        "Weapon",
+        "Block"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 혁신별 레벨",
+        "대상 무기·벽돌 상태",
+        "현재 비용"
+      ],
+      "scopeNote": "세 그룹의 효과 대상과 선행 조건을 구분."
+    },
+    {
+      "id": "devil",
+      "name": "악마 랭크·타락·부패·저주",
+      "category": "과학 재단",
+      "groups": [
+        "corruption_levels",
+        "decay_levels",
+        "curse_levels"
+      ],
+      "records": [
+        "devil_rank"
+      ],
+      "tables": [
+        "DevilOrder",
+        "DevilOrderSetting",
+        "Block",
+        "DivineBeast"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "악마 랭크별 경험치",
+        "개별 강화 레벨",
+        "대상별 보정"
+      ],
+      "scopeNote": "과학·영혼 랭크축과 대상 보정 포함 여부 미검증."
+    },
+    {
+      "id": "war_ai",
+      "name": "전쟁 AI 랭크·학습·연구·제단",
+      "category": "과학 재단",
+      "groups": [
+        "learning_bonus",
+        "war_research_levels",
+        "war_altar_levels"
+      ],
+      "records": [
+        "war_rank",
+        "learning_count"
+      ],
+      "tables": [
+        "WarAI",
+        "WarAILearning",
+        "WarAISetting",
+        "Upgrade"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "학습 목표·진행시간",
+        "전쟁 랭크·경험치",
+        "연구·제단 레벨"
+      ],
+      "scopeNote": "누적 학습 보너스와 다음 학습 보상은 별개."
+    },
+    {
+      "id": "golden_cube",
+      "name": "황금 큐브·황금 파워·신수·혁신 강화",
+      "category": "과학 재단",
+      "groups": [
+        "golden_power_levels",
+        "golden_cube_beast_levels",
+        "golden_cube_innovation_levels"
+      ],
+      "records": [
+        "cube_rank"
+      ],
+      "tables": [
+        "GoldenCube",
+        "GoldenCubePower",
+        "GoldenCubeSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "황금 파워 진행 게이지",
+        "큐브 랭크·경험치",
+        "개별 강화 비용"
+      ],
+      "scopeNote": "신수 각성 효율에 영향을 주는 황금 큐브 보정도 현재 추천 모델에는 연결되지 않음."
+    },
+    {
+      "id": "truth_tree",
+      "name": "진리의 나무 I·II 배치",
+      "category": "진리의 정원",
+      "groups": [],
+      "records": [
+        "tree1_nodes",
+        "tree2_nodes"
+      ],
+      "tables": [
+        "TruthTree",
+        "TruthTreeSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "활성 노드 ID 목록",
+        "사용 가능 진리 씨앗",
+        "현재 프리셋"
+      ],
+      "scopeNote": "활성 노드 개수 기록만으로 노드 배치·연결·효과를 알 수 없음."
+    },
+    {
+      "id": "meditation",
+      "name": "명상 스킬·상한 강화",
+      "category": "진리의 정원",
+      "groups": [
+        "meditation_skills",
+        "meditation_max",
+        "meditation_bonus"
+      ],
+      "records": [
+        "meditation_count"
+      ],
+      "tables": [
+        "Meditation",
+        "MeditationSetting",
+        "Upgrade"
+      ],
+      "calculation": "future",
+      "missingInputs": [
+        "보상 빈도·등급",
+        "현재 진행 게이지"
+      ],
+      "scopeNote": "검증 범위의 다음 스킬 1회와 필요 상한 1회 비용·향후 동일 스킬 보상 증가만 별도 비교. 누적 보너스 소급 적용 아님."
+    },
+    {
+      "id": "enlighten",
+      "name": "득도·영혼·정신·진리 수련",
+      "category": "진리의 정원",
+      "groups": [],
+      "records": [
+        "enlighten_step"
+      ],
+      "tables": [
+        "Enlighten",
+        "EnlightenSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "수련별 레벨·진행도·시작시각",
+        "득도 단계"
+      ],
+      "scopeNote": "단계 기록 외에 수련별 투자 상태 필요."
+    },
+    {
+      "id": "truth_path",
+      "name": "진리의 길 스킬·상한 강화",
+      "category": "진리의 정원",
+      "groups": [
+        "truth_path_cells",
+        "truth_path_max",
+        "truth_path_bonus"
+      ],
+      "records": [],
+      "tables": [
+        "TruthPath",
+        "TruthPathSetting",
+        "Upgrade"
+      ],
+      "calculation": "future",
+      "missingInputs": [
+        "현재 격자·연결·등급",
+        "진행 시간·보상 빈도"
+      ],
+      "scopeNote": "동일 스킬 향후 보상 1회 비교만 구현. 경로 배치·누적 보상·시간당 효율은 별도."
+    },
+    {
+      "id": "truth_research",
+      "name": "진리 연구",
+      "category": "진리의 정원",
+      "groups": [
+        "truth_research_levels"
+      ],
+      "records": [],
+      "tables": [
+        "TruthUpgrade"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 연구 레벨",
+        "진리 재화·비용"
+      ],
+      "scopeNote": "명상·진리의 길과 별개 강화."
+    },
+    {
+      "id": "ascension",
+      "name": "승천·정신·시간·진리 수련",
+      "category": "진리의 정원",
+      "groups": [],
+      "records": [
+        "ascension_step"
+      ],
+      "tables": [
+        "Ascension",
+        "AscensionSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "수련별 레벨·진행도",
+        "현재 승천 단계"
+      ],
+      "scopeNote": "별도 승천 계산기가 있어도 성장 추천으로 자동 연결되지는 않음."
+    },
+    {
+      "id": "artifacts",
+      "name": "아티팩트 획득·합성·장착",
+      "category": "성소",
+      "groups": [
+        "mystic_items"
+      ],
+      "records": [],
+      "tables": [
+        "Artifact",
+        "ArtifactSetting",
+        "Gacha",
+        "GachaReward"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "합성할 등급·미장착 재고",
+        "교체 등급·조회에 없는 장착 구성",
+        "현재 대상 강화 배율"
+      ],
+      "scopeNote": "아티팩트 15종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급을 자동 반영하며 미장착 재고는 별도 입력. 뽑기 기대 비용·다른 종류 교체·슬롯 해금은 미반영."
+    },
+    {
+      "id": "mystic_cube",
+      "name": "신비 큐브 슬롯·아이템",
+      "category": "성소",
+      "groups": [
+        "mystic_items"
+      ],
+      "records": [],
+      "tables": [
+        "MysticCubeSetting",
+        "Artifact"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "슬롯 수·장착 유물",
+        "아이템 등급·재고",
+        "슬롯 비용"
+      ],
+      "scopeNote": "공개 슬롯 요약을 전체 미장착 재고로 간주하지 않음."
+    },
+    {
+      "id": "eternity",
+      "name": "영원의 함 제작",
+      "category": "성소",
+      "groups": [
+        "eternity_list"
+      ],
+      "records": [],
+      "tables": [
+        "EternityCube",
+        "Artifact"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "제작 완료·해금 여부",
+        "필요 등급별 미장착 아티팩트 재고",
+        "현재 대상 강화 배율"
+      ],
+      "scopeNote": "영원의 함 46개 제작식의 등급별 아티팩트 비용. 검증된 배율형 효과만 비교하며 가산형 효과는 보류. 아티팩트 획득 시간은 수급량 입력 시만 환산."
+    },
+    {
+      "id": "tachyon",
+      "name": "타키온 생산·강화",
+      "category": "비밀구역",
+      "groups": [
+        "tachyon_production"
+      ],
+      "records": [],
+      "tables": [
+        "TachyonSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "에테르 투입량·단위",
+        "현재 생산 레벨",
+        "생산 상태"
+      ],
+      "scopeNote": "생산 강화와 자원 전환의 기회비용 필요."
+    },
+    {
+      "id": "chaos_chamber",
+      "name": "혼돈 통제실·추가 드랍 강화",
+      "category": "비밀구역",
+      "groups": [
+        "chaos_levels"
+      ],
+      "records": [],
+      "tables": [
+        "DropControl",
+        "Upgrade"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "현재 강화 레벨",
+        "해금 여부"
+      ],
+      "scopeNote": "추가 드랍 강화의 다음 비용·목표 효과를 계산. 혼돈 통제실의 전체 성장 경로를 의미하지 않음."
+    },
+    {
+      "id": "exploration",
+      "name": "탐사·속도·압축·다중 탐사",
+      "category": "비밀구역",
+      "groups": [
+        "zone_dims"
+      ],
+      "records": [],
+      "tables": [
+        "Exploration",
+        "ExplorationSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "구역별 해금·속도·압축·다중 레벨",
+        "활성 탐사 큐"
+      ],
+      "scopeNote": "zone_dims만으로 모든 탐사 강화 상태를 복원할 수 없음."
+    },
+    {
+      "id": "simulation",
+      "name": "시뮬레이션·코어·문명",
+      "category": "비밀구역",
+      "groups": [
+        "simulation_levels",
+        "civil_levels"
+      ],
+      "records": [
+        "simulation_core"
+      ],
+      "tables": [
+        "Exploration",
+        "ExplorationSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 코어·문명 충전 상태",
+        "구역별 현재 레벨"
+      ],
+      "scopeNote": "일부 문명 레벨은 최고 기록일 수 있음."
+    },
+    {
+      "id": "library_prerequisites",
+      "name": "서재 채우기·수용량 확장 선행 경로",
+      "category": "차원의 서고",
+      "groups": [
+        "book_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Library",
+        "LibrarianSetting"
+      ],
+      "calculation": "prerequisite",
+      "missingInputs": [
+        "서적 재고",
+        "서적 제작 큐"
+      ],
+      "scopeNote": "금서·코덱스 선행 비용 연결. 기존 비어있지 않고 고급 연구가 확인된 서재의 상승량은 library_bonus에서 함께 계산. 빈 서재 활성화 효과는 제외."
+    },
+    {
+      "id": "library_bonus",
+      "name": "기존 서재 채우기·자체 성장",
+      "category": "차원의 서고",
+      "groups": [
+        "book_levels",
+        "cosmic_lab_levels"
+      ],
+      "records": [
+        "rank_max",
+        "codex_level"
+      ],
+      "tables": [
+        "Library",
+        "LibrarianSetting",
+        "CosmicLab"
+      ],
+      "calculation": "automatic",
+      "missingInputs": [
+        "고급 연구의 현재 레벨·상한",
+        "서적 재고·제작 큐"
+      ],
+      "scopeNote": "이미 비어있지 않고 고급 연구 레벨·해금 랭크가 확인된 서재만 권당 배율 계산. 빈 서재 첫 권 활성화와 미제공 효과는 제외. 사서 대기열은 별도."
+    },
+    {
+      "id": "forbidden_books",
+      "name": "금서 제작",
+      "category": "차원의 서고",
+      "groups": [
+        "forbidden_books",
+        "book_levels"
+      ],
+      "records": [
+        "rank_max",
+        "codex_level"
+      ],
+      "tables": [
+        "Library"
+      ],
+      "calculation": "automatic",
+      "missingInputs": [
+        "서적 재고",
+        "기초 재료 수급량"
+      ],
+      "scopeNote": "목표 고정 배율·서재 선행 비용·랭크 조건 계산. 검증 조건을 충족한 기존 서재 증가 효과도 1회 합산. 랭크 상승 경로는 미계산."
+    },
+    {
+      "id": "codex",
+      "name": "금지된 코덱스 강화",
+      "category": "차원의 서고",
+      "groups": [
+        "forbidden_books",
+        "book_levels"
+      ],
+      "records": [
+        "codex_level"
+      ],
+      "tables": [
+        "ProhibitedCodex",
+        "Library"
+      ],
+      "calculation": "automatic",
+      "missingInputs": [
+        "관련 서재별 수량",
+        "프리즘 큐브 재고"
+      ],
+      "scopeNote": "금서 보유 조건과 채워진 서재별 코덱스 배율·비용 계산. 미제공 서재 효과 제외."
+    },
+    {
+      "id": "engine_room",
+      "name": "기관실·차원 연료·엔진·항법 강화",
+      "category": "차원의 서고",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "EngineRoomSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "연료 생산·발전기·엔진·항법 레벨",
+        "타키온 투입량",
+        "열차 운행 상태"
+      ],
+      "scopeNote": "훈련/서재 그룹에 포함되지 않는 별도 생산·항해 투자."
+    },
+    {
+      "id": "star_sign",
+      "name": "별자리 해금·항해 보너스",
+      "category": "차원의 서고",
+      "groups": [
+        "star_sign_distances"
+      ],
+      "records": [
+        "voyage_distance"
+      ],
+      "tables": [
+        "StarSign",
+        "StarSignSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "활성 항로",
+        "별자리별 거리·진행도",
+        "연료 소비율"
+      ],
+      "scopeNote": "기록 거리와 다음 항해 보상 효율 구분."
+    },
+    {
+      "id": "carriage",
+      "name": "왕실 마차·우주 열차 객차 강화",
+      "category": "차원의 서고",
+      "groups": [
+        "carriage_levels"
+      ],
+      "records": [],
+      "tables": [
+        "RoyalCarriage"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "객차별 해금·레벨",
+        "현재 확장·진행 조건"
+      ],
+      "scopeNote": "자료명 RoyalCarriage와 공개 그룹 carriage_levels는 같은 후보이나 개별 표시명은 현지화 확인 필요."
+    },
+    {
+      "id": "cosmic_dial",
+      "name": "우주 다이얼·틱 강화",
+      "category": "차원의 서고",
+      "groups": [],
+      "records": [
+        "dial_count"
+      ],
+      "tables": [
+        "CosmicLab",
+        "CosmicLabSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "다이얼 틱·강화별 레벨",
+        "다음 완료 시간"
+      ],
+      "scopeNote": "다이얼 횟수만으로 마법시계·룬·타임 크리스탈별 강화 상태를 알 수 없음."
+    },
+    {
+      "id": "time_bureau_library",
+      "name": "시간 관리국 서재 연구",
+      "category": "차원의 서고",
+      "groups": [
+        "cosmic_lab_levels",
+        "book_levels"
+      ],
+      "records": [
+        "rank_max"
+      ],
+      "tables": [
+        "CosmicLab",
+        "CosmicLabSetting",
+        "Library"
+      ],
+      "calculation": "automatic",
+      "missingInputs": [
+        "대상 서재 수량",
+        "시간 관리국 재료 수급량"
+      ],
+      "scopeNote": "현재 검증한 서재 대상 타임 크리스탈·타임 스톤 연구만 계산. 전체 CosmicLab 71행 지원 아님."
+    },
+    {
+      "id": "cosmic_lab_other",
+      "name": "우주 연구소 기타 연구",
+      "category": "차원의 서고",
+      "groups": [
+        "cosmic_lab_levels"
+      ],
+      "records": [],
+      "tables": [
+        "CosmicLab",
+        "CosmicLabSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "연구별 현재 레벨",
+        "해금 조건",
+        "대상 시스템 상태"
+      ],
+      "scopeNote": "다이얼·집행 등 서재 대상 이외 연구는 현재 직접 추천 어댑터에서 제외됨."
+    },
+    {
+      "id": "cosmic_box",
+      "name": "우주 상자·슬롯·보너스·강화",
+      "category": "차원의 서고",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "CosmicBoxSetting",
+        "CosmicBoxBonus",
+        "CosmicBoxUpgrade"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "슬롯·문명·투자·보너스 레벨",
+        "시간 에너지",
+        "자동화 상태"
+      ],
+      "scopeNote": "별도 런타임 상태가 존재하지만 현재 78그룹에는 전용 그룹 없음."
+    },
+    {
+      "id": "tribunal",
+      "name": "재판소·선고·집행",
+      "category": "차원의 서고",
+      "groups": [
+        "sentence_levels"
+      ],
+      "records": [],
+      "tables": [
+        "Sentence",
+        "Execution",
+        "ExecutionSetting",
+        "CosmicLab"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "집행 해금 수·파워·확률 레벨",
+        "선고 진행 상태"
+      ],
+      "scopeNote": "sentence_levels만으로 집행 상태와 시간 비용 전체를 복원하지 못함."
+    },
+    {
+      "id": "wheel_of_life",
+      "name": "윤회·가속",
+      "category": "차원",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "WheelOfLifeSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "윤회 가속 레벨·잔여시간",
+        "영혼·차원 에너지 투입 상태"
+      ],
+      "scopeNote": "수급·진행형 콘텐츠. 총 자원 통계와 별도 상태 필요."
+    },
+    {
+      "id": "dimension_progress",
+      "name": "차원 이동·차원 랭크",
+      "category": "차원",
+      "groups": [],
+      "records": [
+        "dimension_rank"
+      ],
+      "tables": [
+        "DimensionWarpSetting",
+        "ModeContentDimensionSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 차원·랭크",
+        "이동 보상",
+        "초기화 보존 상태"
+      ],
+      "scopeNote": "랭크 기록만으로 현재 이동 효율을 계산하지 않음."
+    },
+    {
+      "id": "dimension_tech",
+      "name": "차원 기술·이정표·배치",
+      "category": "차원",
+      "groups": [],
+      "records": [
+        "tech_nodes"
+      ],
+      "tables": [
+        "DimensionTech",
+        "DimensionTechSetting",
+        "DimensionMilestone"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "활성 기술 노드 ID·등급",
+        "보유 기술 포인트",
+        "프리셋"
+      ],
+      "scopeNote": "별도 차원기술 계산기는 존재하지만 성장 추천에 연결되지 않음. 노드 수 기록은 배치가 아님."
+    },
+    {
+      "id": "alliance",
+      "name": "차원 동맹·연결기·증폭기",
+      "category": "차원",
+      "groups": [
+        "alliance_bonus"
+      ],
+      "records": [
+        "alliance_scan",
+        "connector_count",
+        "connector_max",
+        "amplifier_step"
+      ],
+      "tables": [
+        "DimensionAlliance",
+        "DimensionAllianceSetting",
+        "DimensionAllianceAmplifier"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "동맹 격자·연결 배치",
+        "증폭기 진행 상태",
+        "스캔 빈도"
+      ],
+      "scopeNote": "누적 동맹 보너스와 미래 스캔 보상은 구분."
+    },
+    {
+      "id": "scanner",
+      "name": "차원 동맹 스캐너 스킬·상한",
+      "category": "차원",
+      "groups": [
+        "scanner_skills",
+        "scanner_levels"
+      ],
+      "records": [],
+      "tables": [
+        "DimensionAlliance",
+        "DimensionAllianceSetting",
+        "Upgrade"
+      ],
+      "calculation": "future",
+      "missingInputs": [
+        "스캐너 배치·연결",
+        "스캔 빈도·등급"
+      ],
+      "scopeNote": "동일 스킬 향후 보상 증가와 1회 강화 비용만 비교. 현재 누적 파워에는 소급 적용하지 않음."
+    },
+    {
+      "id": "collapse_protocol",
+      "name": "차원 붕괴 프로토콜",
+      "category": "차원",
+      "groups": [],
+      "records": [
+        "protocol_step"
+      ],
+      "tables": [
+        "DimensionCollapseProtocolSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "프로토콜 레벨·게이지·속도",
+        "활성 상태"
+      ],
+      "scopeNote": "단계 기록만으로 진행 비용·시간 완전 복원 불가."
+    },
+    {
+      "id": "collapse",
+      "name": "차원 생성·붕괴·가속·증폭",
+      "category": "차원",
+      "groups": [],
+      "records": [
+        "creation_level",
+        "collapse_level",
+        "accel_bonus",
+        "amplify_bonus"
+      ],
+      "tables": [
+        "DimensionCollapseSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 생성·붕괴 레벨·진행시간",
+        "가속·증폭 상태",
+        "붕괴 랭크"
+      ],
+      "scopeNote": "일부 통계는 최고 기록. 현재 재설정된 레벨과 분리 필요."
+    },
+    {
+      "id": "black_hole",
+      "name": "차원 블랙홀",
+      "category": "차원",
+      "groups": [
+        "blackhole_list"
+      ],
+      "records": [],
+      "tables": [
+        "DimensionBlackHole"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "블랙홀별 해금·레벨·자동화",
+        "투입 재화"
+      ],
+      "scopeNote": "자동화·시간 조건까지 포함한 효과 미검증."
+    },
+    {
+      "id": "collapse_drive",
+      "name": "붕괴 드라이브·자동화",
+      "category": "차원",
+      "groups": [
+        "drive_levels"
+      ],
+      "records": [],
+      "tables": [
+        "CollapseDrive",
+        "CollapseDriveSetting",
+        "CollapseAutomationSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "드라이브 상태·보너스 레벨",
+        "생성·붕괴·가속·증폭 자동화 레벨"
+      ],
+      "scopeNote": "drive_levels만으로 자동화 4축 상태 전체를 알 수 없음."
+    },
+    {
+      "id": "dimensional_gear",
+      "name": "차원 장비·시스템 슬롯",
+      "category": "차원",
+      "groups": [
+        "system_items"
+      ],
+      "records": [],
+      "tables": [
+        "DimensionalGear",
+        "DimensionalGearSetting",
+        "DimensionalSystemSetting"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "합성할 등급·미장착 재고",
+        "교체 등급·조회에 없는 장착 구성",
+        "현재 대상 강화 배율"
+      ],
+      "scopeNote": "차원 장비 9종의 다음 등급 합성 비용과 동종 교체/빈 슬롯 장착 효과. 공개 슬롯 등급을 자동 반영하며 미장착 재고는 별도 입력. 전체 업그레이드·장비 획득 경로는 미반영."
+    },
+    {
+      "id": "oracle",
+      "name": "오라클 축복·기적·계시",
+      "category": "오라클·넥서스",
+      "groups": [
+        "miracle_levels",
+        "revelation_levels"
+      ],
+      "records": [
+        "miracle_count"
+      ],
+      "tables": [
+        "OracleSetting",
+        "Upgrade",
+        "Revelation"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "축복 시간·가속 레벨",
+        "기적 변환 진행도",
+        "계시 레벨"
+      ],
+      "scopeNote": "자동 수급 시간과 다음 보상 효과의 연결 미구현."
+    },
+    {
+      "id": "destiny",
+      "name": "운명 랭크·저장고",
+      "category": "오라클·넥서스",
+      "groups": [
+        "destiny_vault"
+      ],
+      "records": [
+        "destiny_rank"
+      ],
+      "tables": [
+        "Destiny",
+        "OracleSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "운명 랭크·개별 레벨",
+        "현재 생산량"
+      ],
+      "scopeNote": "운명 저장고 통계와 자원 생산식 확인 필요."
+    },
+    {
+      "id": "quantum",
+      "name": "양자 랭크·생산·업그레이드",
+      "category": "오라클·넥서스",
+      "groups": [
+        "quantum_production",
+        "quantum_upgrades"
+      ],
+      "records": [
+        "quantum_rank"
+      ],
+      "tables": [
+        "QuantumUpgrade",
+        "NexusSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "양자 랭크·경험치",
+        "양자·과학 생산 강화 레벨",
+        "현재 생산량"
+      ],
+      "scopeNote": "생산 강화와 양자 업그레이드를 별도 행동으로 구분."
+    },
+    {
+      "id": "network_hub",
+      "name": "네트워크 허브·연결",
+      "category": "오라클·넥서스",
+      "groups": [
+        "hub_levels"
+      ],
+      "records": [],
+      "tables": [
+        "NetworkHub",
+        "NexusSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "허브별 레벨",
+        "오라클·넥서스·워프레임·라그나로크 연결 상태"
+      ],
+      "scopeNote": "연결 여부가 효과 활성 조건일 수 있음."
+    },
+    {
+      "id": "stellar",
+      "name": "항성 반응로·원소·신성·초신성·오버드라이브",
+      "category": "항성·오버마인드",
+      "groups": [
+        "element_levels",
+        "spectro_counts"
+      ],
+      "records": [
+        "overdrive_count",
+        "spectro_total"
+      ],
+      "tables": [
+        "StellarTier",
+        "StellarReactorSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "원소별 강화 상태",
+        "신성·초신성 보너스",
+        "자동화·스펙트럼 큐"
+      ],
+      "scopeNote": "랭크·원소 레벨 요약만으로 시간 진행 및 초기화 효율을 계산하기 어려움."
+    },
+    {
+      "id": "overmind",
+      "name": "오버마인드 양자·항성 강화",
+      "category": "항성·오버마인드",
+      "groups": [
+        "quantum_enhance_levels",
+        "stellar_enhance_levels"
+      ],
+      "records": [],
+      "tables": [
+        "OvermindQuantum",
+        "OvermindStellar",
+        "OvermindDepthsSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "개별 강화 레벨",
+        "활성화 충전 게이지"
+      ],
+      "scopeNote": "일반 양자 강화와 오버마인드 강화는 별도 표."
+    },
+    {
+      "id": "overmind_depths",
+      "name": "오버마인드 심층·양자화·관측·하이퍼",
+      "category": "항성·오버마인드",
+      "groups": [
+        "quantization_levels",
+        "observer_bonus",
+        "hyper_levels"
+      ],
+      "records": [
+        "quantization_cycle",
+        "observer_cycle"
+      ],
+      "tables": [
+        "OvermindQuantization",
+        "OvermindObserver",
+        "OvermindHyperCategory",
+        "OvermindHyper",
+        "OvermindDepthsSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "관측자별 단계·자동화",
+        "양자화 속도·정지",
+        "하이퍼 카테고리 해금"
+      ],
+      "scopeNote": "누적 관측 보너스와 다음 관측 보상은 구분."
+    },
+    {
+      "id": "ragnarok",
+      "name": "라그나로크·종말 랭크·룬 소각",
+      "category": "라그나로크",
+      "groups": [
+        "doomfire_levels"
+      ],
+      "records": [
+        "doom_rank",
+        "rune_burned"
+      ],
+      "tables": [
+        "RagnarokSetting",
+        "Upgrade"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "현재 강화 레벨",
+        "해금 여부",
+        "필요 시 현재 합계·후속 보정"
+      ],
+      "scopeNote": "종말의 불 강화 비용·목표 효과만 계산. 라그나로크 전체 진행·종말 보상·제단 초기화 경로는 미반영."
+    },
+    {
+      "id": "ash",
+      "name": "재 강화·신비·시스템 강화",
+      "category": "라그나로크",
+      "groups": [
+        "ash_mystic_levels",
+        "ash_system_levels"
+      ],
+      "records": [],
+      "tables": [
+        "AshUpgrade"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "조회에 없는 현재 강화 레벨·상한",
+        "조회에 없는 장착 구성",
+        "현재 대상 강화 배율",
+        "무기 강화 효과 적용 비중"
+      ],
+      "scopeNote": "재의 대장간 24개 강화: 종말의 재 비용과 장착 중 아티팩트·차원 장비의 전후 효과. 미장착 대상은 현재 스펙 상승으로 계산하지 않음."
+    },
+    {
+      "id": "singularity",
+      "name": "특이 패널·심층·특이 연구",
+      "category": "특이 차원",
+      "groups": [
+        "depth_levels",
+        "singular_research_levels"
+      ],
+      "records": [
+        "depth_step"
+      ],
+      "tables": [
+        "SingularitySetting",
+        "SingularityDepth",
+        "SingularityUpgrade"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 패널 가속·잔여시간",
+        "심층·연구 레벨"
+      ],
+      "scopeNote": "개별 단계와 생산 상태 구분."
+    },
+    {
+      "id": "singular_enhance",
+      "name": "특이 강화·무기·연구·벽돌·신수",
+      "category": "특이 차원",
+      "groups": [
+        "singular_enhance_parts"
+      ],
+      "records": [],
+      "tables": [
+        "SingularityEnhanceSetting",
+        "Weapon",
+        "Upgrade",
+        "Block",
+        "DivineBeast"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "대상별 실제 강화 ID·횟수",
+        "현재 비용"
+      ],
+      "scopeNote": "부위별 합계만으로 대상별 효과를 복원할 수 없을 수 있음."
+    },
+    {
+      "id": "singular_space",
+      "name": "특이 공간·나침반·축 지평선",
+      "category": "특이 차원",
+      "groups": [
+        "compass_axes",
+        "axis_horizon_list"
+      ],
+      "records": [],
+      "tables": [
+        "SingularSpaceSetting",
+        "SingularSpace"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "축별 각도·속도·진행도",
+        "지평선 레벨"
+      ],
+      "scopeNote": "기록·도달 수준과 현재 각도/시간 상태 구분."
+    },
+    {
+      "id": "reality",
+      "name": "초특이 공간·현실·가능성",
+      "category": "특이 차원",
+      "groups": [
+        "reality_list",
+        "possibility_list"
+      ],
+      "records": [],
+      "tables": [
+        "RealityUpgrade",
+        "SuperSingularSpaceSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현실 임무 수령 상태",
+        "가능성 지평선 상한·레벨"
+      ],
+      "scopeNote": "임무 보상과 구매 강화는 다른 행동."
+    },
+    {
+      "id": "challenge_wall",
+      "name": "벽 돌파·영겁의 벽",
+      "category": "도전",
+      "groups": [],
+      "records": [
+        "wall_distance"
+      ],
+      "tables": [
+        "ChellengeWallSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 도전 단계·보상",
+        "전투 가능 여부"
+      ],
+      "scopeNote": "ChellengeWallSetting은 원본의 실제 철자. 거리 기록은 즉시 투자 가능한 강화 레벨이 아님."
+    },
+    {
+      "id": "challenge_licence",
+      "name": "라이선스 도전·랭크",
+      "category": "도전",
+      "groups": [],
+      "records": [
+        "licence_rank",
+        "licence_gold"
+      ],
+      "tables": [
+        "Licence",
+        "ChallengeLicenceSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 도전 상태",
+        "라이선스 골드·조건"
+      ],
+      "scopeNote": "통계 기록과 소비 가능한 재화 구분."
+    },
+    {
+      "id": "challenge_chaos",
+      "name": "혼돈의 사원",
+      "category": "도전",
+      "groups": [],
+      "records": [
+        "chaos_stage"
+      ],
+      "tables": [
+        "ChallengeChaosSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 스테이지·티켓·클리어 가능 시간"
+      ],
+      "scopeNote": "최고 스테이지와 반복 파밍 보상 효율 구분."
+    },
+    {
+      "id": "challenge_lagrange",
+      "name": "라그랑주 포인트",
+      "category": "도전",
+      "groups": [
+        "chaos_levels"
+      ],
+      "records": [
+        "lagrange_stage"
+      ],
+      "tables": [
+        "ChallengeLagrangeSetting",
+        "Upgrade"
+      ],
+      "calculation": "conditional",
+      "missingInputs": [
+        "현재 추가 드랍 강화 레벨",
+        "해금 여부"
+      ],
+      "scopeNote": "라그랑주 추가 드랍 강화 3개의 비용·수급 효과. 도전 클리어 시간·보상 주기·성공 확률은 미반영."
+    },
+    {
+      "id": "challenge_dive",
+      "name": "차원 다이브·목표·특별 임무·능력",
+      "category": "도전",
+      "groups": [
+        "dive_objectives",
+        "dive_missions"
+      ],
+      "records": [],
+      "tables": [
+        "ChallengeDiveSetting",
+        "DimensionDiveObjective",
+        "DimensionDiveSpecialMission",
+        "Ability"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "진행 중 난이도·깊이",
+        "능력 레벨·포인트",
+        "미수령 보상"
+      ],
+      "scopeNote": "일반·심층·하드 모드 구분. 목표 완료와 능력 투자 상태 별개."
+    },
+    {
+      "id": "new_world_rank",
+      "name": "신세계 테마·랭크·보상",
+      "category": "신세계",
+      "groups": [
+        "nw_ranks"
+      ],
+      "records": [],
+      "tables": [
+        "NewWorld",
+        "NewWorldSetting",
+        "NewWorldRank",
+        "NewWorldBrick"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 이벤트·테마·랭크",
+        "현재 월드 내 스펙",
+        "진행 시간"
+      ],
+      "scopeNote": "최고 랭크만 제공되면 이벤트 진행 상태나 실제 성장 경로는 자동 복원 불가."
+    },
+    {
+      "id": "new_world_research",
+      "name": "신세계 과학·차원 모드 강화",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "ModeScience",
+        "ModeDimension",
+        "ModeContentScienceSetting",
+        "ModeContentDimensionSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "모드별 강화 레벨",
+        "생산 강화 4축 레벨",
+        "현재 월드 재화"
+      ],
+      "scopeNote": "본편 연구와 별개 모드용 투자."
+    },
+    {
+      "id": "new_world_cards",
+      "name": "신세계 카드·프레임·황금 큐브 전환",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "Card",
+        "CardLevel",
+        "NewWorldCardSetting",
+        "GoldenCube",
+        "GoldenCubeSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "월드 카드별 등급·레벨·프레임",
+        "전환 강화",
+        "티켓·프레임 재고"
+      ],
+      "scopeNote": "Card의 NewWorldTypeList와 전환 효과가 별도. 본편 card_levels로 전체 커버된다고 볼 수 없음."
+    },
+    {
+      "id": "world_stone",
+      "name": "세계석 강화·노드·특화",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "WorldStoneSetting",
+        "WorldStoneUpgrade",
+        "WorldStoneSpecializationBonus"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "세계석 시드·노드·연결·등급",
+        "사용 가능 포인트"
+      ],
+      "scopeNote": "절차 생성 지도와 노드 상태 필요. 마스터 23개 강화만으로 전체 노드 배치를 알 수 없음."
+    },
+    {
+      "id": "world_tree",
+      "name": "세계수 성장·카드 전환",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "WorldTreeSetting",
+        "Card"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "세계수 파워·영혼·마나 보너스",
+        "대기 성장·완료 시각"
+      ],
+      "scopeNote": "개별 설정표와 런타임 누적 성장 상태 필요."
+    },
+    {
+      "id": "clock_tower",
+      "name": "시계탑·시간 폭주",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "ClockTowerSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "3종 충전·생산량",
+        "폭주 잔여·사용 횟수",
+        "현재 월드 재화"
+      ],
+      "scopeNote": "시간 수급 콘텐츠로 파워 고정 배율과 직접 합산하지 않음."
+    },
+    {
+      "id": "ark",
+      "name": "방주 노드·회로·연결 강화",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "Ark",
+        "ArkCircuit",
+        "ArkLinkUpgrade",
+        "ArkSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "활성 노드·링크·회로",
+        "연결 강화 레벨",
+        "장치 보너스"
+      ],
+      "scopeNote": "네이티브에서는 Arc 표기도 사용. 본편 차원기술과 별개 트리."
+    },
+    {
+      "id": "pioneers",
+      "name": "개척단 시설·연구·강화·변환",
+      "category": "신세계",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "PioneersSetting",
+        "PioneersConversion",
+        "PioneersFacility",
+        "PioneersUpgrade",
+        "PioneersResearch",
+        "PioneersWeather"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "맵·시설·도로·운송 경로",
+        "연구·강화 레벨",
+        "재고·작업 큐·날씨"
+      ],
+      "scopeNote": "맵과 시간 진행을 포함한 생산 모델 필요. 별도 신세계 엔진 존재와 성장 추천 연결 여부는 구분."
+    },
+    {
+      "id": "faith_orders",
+      "name": "신앙 랭크·신도·교단",
+      "category": "원본 내 별도 시스템",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "TotemismSetting",
+        "FaithRank",
+        "OrderHouse"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "계정에서 해당 기능 활성 여부",
+        "신앙·신도·교단별 상태"
+      ],
+      "scopeNote": "마스터·UserData 토테미즘 상태는 존재. 현재 서비스 노출/접근 가능 여부는 미검증이므로 활성 콘텐츠로 단정하지 않음."
+    },
+    {
+      "id": "membership",
+      "name": "멤버십·프리즘 패스·신세계 패스",
+      "category": "계정·기간 효과",
+      "groups": [
+        "membership_list"
+      ],
+      "records": [],
+      "tables": [
+        "Membership",
+        "MembershipStat",
+        "PrismPassSetting",
+        "NewWorldCardSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 적용 혜택·만료시간",
+        "패스 상태",
+        "실제 구매 가격"
+      ],
+      "scopeNote": "기간·결제 혜택과 영구 성장 투자 구분. 마스터 가격을 현재 판매가로 단정하지 않음."
+    },
+    {
+      "id": "boosters",
+      "name": "부스터·기간 버프·소비 아이템",
+      "category": "계정·기간 효과",
+      "groups": [
+        "booster_levels"
+      ],
+      "records": [
+        "booster_time"
+      ],
+      "tables": [
+        "BoosterSetting",
+        "Item",
+        "ItemStat",
+        "SpecialBuff"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 활성 버프·남은 시간",
+        "아이템 재고",
+        "부스터 레벨"
+      ],
+      "scopeNote": "공개 보너스 총계는 임시 효과를 제외하는 경로이므로 별도 보정 필요."
+    },
+    {
+      "id": "shops_rewards",
+      "name": "상점·이벤트·임무·업적·마일리지",
+      "category": "계정·기간 효과",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "Shop",
+        "Product",
+        "SpecialShop",
+        "SpecialShopSetting",
+        "MainEvent",
+        "Mission",
+        "MissionStage",
+        "BeginnerMissionDay",
+        "BeginnerMissionSetting",
+        "Reward",
+        "Mileage",
+        "Gacha",
+        "GachaReward",
+        "AuctionMindGameRewards"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "현재 이벤트·상품·재고·가격",
+        "임무 진행·미수령 보상",
+        "뽑기 후보·확률"
+      ],
+      "scopeNote": "재화 획득 경로와 영구 스펙 효과를 분리. 이벤트/미니게임 보상도 포함하되 현재 활성 여부 필요."
+    },
+    {
+      "id": "content_expansion",
+      "name": "콘텐츠 해금·확장",
+      "category": "해금·자동화",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "ContentExpansionSetting",
+        "Rank"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "실제 해금·확장 완료",
+        "확장 진행시간",
+        "해금 비용"
+      ],
+      "scopeNote": "해금 지도는 구현됨. 랭크 조건을 만족했다고 확장 완료를 가정하지 않음."
+    },
+    {
+      "id": "system_assist",
+      "name": "시스템 보조·자동화",
+      "category": "해금·자동화",
+      "groups": [],
+      "records": [],
+      "tables": [
+        "SystemAssist",
+        "CollapseAutomationSetting"
+      ],
+      "calculation": "unverified",
+      "missingInputs": [
+        "보조 기능 구매·활성 상태",
+        "자동 구매 설정"
+      ],
+      "scopeNote": "편의 효과를 고정 파워 배율로 계산하지 않으며 장기 성장 시간 효과가 별도."
+    }
+  ],
+  "tableSources": {
+    "DefaultValues": {
+      "tableId": "s000",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s000_DefaultValues.csv",
+      "wiki": "wiki/content/s000_DefaultValues.md"
+    },
+    "ProfileSetting": {
+      "tableId": "s001",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s001_ProfileSetting.csv",
+      "wiki": "wiki/content/s001_ProfileSetting.md"
+    },
+    "PrismPassSetting": {
+      "tableId": "s002",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s002_PrismPassSetting.csv",
+      "wiki": "wiki/content/s002_PrismPassSetting.md"
+    },
+    "BoosterSetting": {
+      "tableId": "s003",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s003_BoosterSetting.csv",
+      "wiki": "wiki/content/s003_BoosterSetting.md"
+    },
+    "GameSetting": {
+      "tableId": "s004",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s004_GameSetting.csv",
+      "wiki": "wiki/content/s004_GameSetting.md"
+    },
+    "WeaponSetting": {
+      "tableId": "s005",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s005_WeaponSetting.csv",
+      "wiki": "wiki/content/s005_WeaponSetting.md"
+    },
+    "SoulMenuSetting": {
+      "tableId": "s006",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s006_SoulMenuSetting.csv",
+      "wiki": "wiki/content/s006_SoulMenuSetting.md"
+    },
+    "EpicMenuSetting": {
+      "tableId": "s007",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s007_EpicMenuSetting.csv",
+      "wiki": "wiki/content/s007_EpicMenuSetting.md"
+    },
+    "PrestigeSetting": {
+      "tableId": "s008",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s008_PrestigeSetting.csv",
+      "wiki": "wiki/content/s008_PrestigeSetting.md"
+    },
+    "MiningSetting": {
+      "tableId": "s009",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s009_MiningSetting.csv",
+      "wiki": "wiki/content/s009_MiningSetting.md"
+    },
+    "SurpriseSetting": {
+      "tableId": "s010",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s010_SurpriseSetting.csv",
+      "wiki": "wiki/content/s010_SurpriseSetting.md"
+    },
+    "PiggyBankSetting": {
+      "tableId": "s011",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s011_PiggyBankSetting.csv",
+      "wiki": "wiki/content/s011_PiggyBankSetting.md"
+    },
+    "DivineBeastSetting": {
+      "tableId": "s012",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s012_DivineBeastSetting.csv",
+      "wiki": "wiki/content/s012_DivineBeastSetting.md"
+    },
+    "TotemismSetting": {
+      "tableId": "s013",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s013_TotemismSetting.csv",
+      "wiki": "wiki/content/s013_TotemismSetting.md"
+    },
+    "ForgeSetting": {
+      "tableId": "s014",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s014_ForgeSetting.csv",
+      "wiki": "wiki/content/s014_ForgeSetting.md"
+    },
+    "ContentExpansionSetting": {
+      "tableId": "s015",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s015_ContentExpansionSetting.csv",
+      "wiki": "wiki/content/s015_ContentExpansionSetting.md"
+    },
+    "SpecialShopSetting": {
+      "tableId": "s016",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s016_SpecialShopSetting.csv",
+      "wiki": "wiki/content/s016_SpecialShopSetting.md"
+    },
+    "BattleSetting": {
+      "tableId": "s017",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s017_BattleSetting.csv",
+      "wiki": "wiki/content/s017_BattleSetting.md"
+    },
+    "ChellengeWallSetting": {
+      "tableId": "s018",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s018_ChellengeWallSetting.csv",
+      "wiki": "wiki/content/s018_ChellengeWallSetting.md"
+    },
+    "ChallengeLicenceSetting": {
+      "tableId": "s019",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s019_ChallengeLicenceSetting.csv",
+      "wiki": "wiki/content/s019_ChallengeLicenceSetting.md"
+    },
+    "ChallengeChaosSetting": {
+      "tableId": "s020",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s020_ChallengeChaosSetting.csv",
+      "wiki": "wiki/content/s020_ChallengeChaosSetting.md"
+    },
+    "ChallengeLagrangeSetting": {
+      "tableId": "s021",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s021_ChallengeLagrangeSetting.csv",
+      "wiki": "wiki/content/s021_ChallengeLagrangeSetting.md"
+    },
+    "ChallengeDiveSetting": {
+      "tableId": "s022",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s022_ChallengeDiveSetting.csv",
+      "wiki": "wiki/content/s022_ChallengeDiveSetting.md"
+    },
+    "ModeContentScienceSetting": {
+      "tableId": "s023",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s023_ModeContentScienceSetting.csv",
+      "wiki": "wiki/content/s023_ModeContentScienceSetting.md"
+    },
+    "ModeContentDimensionSetting": {
+      "tableId": "s024",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s024_ModeContentDimensionSetting.csv",
+      "wiki": "wiki/content/s024_ModeContentDimensionSetting.md"
+    },
+    "ModeContentPlanetMiningSetting": {
+      "tableId": "s025",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s025_ModeContentPlanetMiningSetting.csv",
+      "wiki": "wiki/content/s025_ModeContentPlanetMiningSetting.md"
+    },
+    "ScienceSetting": {
+      "tableId": "s026",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s026_ScienceSetting.csv",
+      "wiki": "wiki/content/s026_ScienceSetting.md"
+    },
+    "InnovationSetting": {
+      "tableId": "s027",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s027_InnovationSetting.csv",
+      "wiki": "wiki/content/s027_InnovationSetting.md"
+    },
+    "DevilOrderSetting": {
+      "tableId": "s028",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s028_DevilOrderSetting.csv",
+      "wiki": "wiki/content/s028_DevilOrderSetting.md"
+    },
+    "WarAISetting": {
+      "tableId": "s029",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s029_WarAISetting.csv",
+      "wiki": "wiki/content/s029_WarAISetting.md"
+    },
+    "GoldenCubeSetting": {
+      "tableId": "s030",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s030_GoldenCubeSetting.csv",
+      "wiki": "wiki/content/s030_GoldenCubeSetting.md"
+    },
+    "TruthTreeSetting": {
+      "tableId": "s031",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s031_TruthTreeSetting.csv",
+      "wiki": "wiki/content/s031_TruthTreeSetting.md"
+    },
+    "MeditationSetting": {
+      "tableId": "s032",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s032_MeditationSetting.csv",
+      "wiki": "wiki/content/s032_MeditationSetting.md"
+    },
+    "EnlightenSetting": {
+      "tableId": "s033",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s033_EnlightenSetting.csv",
+      "wiki": "wiki/content/s033_EnlightenSetting.md"
+    },
+    "TruthPathSetting": {
+      "tableId": "s034",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s034_TruthPathSetting.csv",
+      "wiki": "wiki/content/s034_TruthPathSetting.md"
+    },
+    "AscensionSetting": {
+      "tableId": "s035",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s035_AscensionSetting.csv",
+      "wiki": "wiki/content/s035_AscensionSetting.md"
+    },
+    "ArtifactSetting": {
+      "tableId": "s036",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s036_ArtifactSetting.csv",
+      "wiki": "wiki/content/s036_ArtifactSetting.md"
+    },
+    "MysticCubeSetting": {
+      "tableId": "s037",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s037_MysticCubeSetting.csv",
+      "wiki": "wiki/content/s037_MysticCubeSetting.md"
+    },
+    "TachyonSetting": {
+      "tableId": "s038",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s038_TachyonSetting.csv",
+      "wiki": "wiki/content/s038_TachyonSetting.md"
+    },
+    "ExplorationSetting": {
+      "tableId": "s039",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s039_ExplorationSetting.csv",
+      "wiki": "wiki/content/s039_ExplorationSetting.md"
+    },
+    "LibrarianSetting": {
+      "tableId": "s040",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s040_LibrarianSetting.csv",
+      "wiki": "wiki/content/s040_LibrarianSetting.md"
+    },
+    "EngineRoomSetting": {
+      "tableId": "s041",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s041_EngineRoomSetting.csv",
+      "wiki": "wiki/content/s041_EngineRoomSetting.md"
+    },
+    "StarSignSetting": {
+      "tableId": "s042",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s042_StarSignSetting.csv",
+      "wiki": "wiki/content/s042_StarSignSetting.md"
+    },
+    "CosmicLabSetting": {
+      "tableId": "s043",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s043_CosmicLabSetting.csv",
+      "wiki": "wiki/content/s043_CosmicLabSetting.md"
+    },
+    "CosmicBoxSetting": {
+      "tableId": "s044",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s044_CosmicBoxSetting.csv",
+      "wiki": "wiki/content/s044_CosmicBoxSetting.md"
+    },
+    "ExecutionSetting": {
+      "tableId": "s045",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s045_ExecutionSetting.csv",
+      "wiki": "wiki/content/s045_ExecutionSetting.md"
+    },
+    "WheelOfLifeSetting": {
+      "tableId": "s046",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s046_WheelOfLifeSetting.csv",
+      "wiki": "wiki/content/s046_WheelOfLifeSetting.md"
+    },
+    "DimensionWarpSetting": {
+      "tableId": "s047",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s047_DimensionWarpSetting.csv",
+      "wiki": "wiki/content/s047_DimensionWarpSetting.md"
+    },
+    "DimensionTechSetting": {
+      "tableId": "s048",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s048_DimensionTechSetting.csv",
+      "wiki": "wiki/content/s048_DimensionTechSetting.md"
+    },
+    "DimensionAllianceSetting": {
+      "tableId": "s049",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s049_DimensionAllianceSetting.csv",
+      "wiki": "wiki/content/s049_DimensionAllianceSetting.md"
+    },
+    "DimensionCollapseProtocolSetting": {
+      "tableId": "s050",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s050_DimensionCollapseProtocolSetting.csv",
+      "wiki": "wiki/content/s050_DimensionCollapseProtocolSetting.md"
+    },
+    "DimensionCollapseSetting": {
+      "tableId": "s051",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s051_DimensionCollapseSetting.csv",
+      "wiki": "wiki/content/s051_DimensionCollapseSetting.md"
+    },
+    "CollapseDriveSetting": {
+      "tableId": "s052",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s052_CollapseDriveSetting.csv",
+      "wiki": "wiki/content/s052_CollapseDriveSetting.md"
+    },
+    "CollapseAutomationSetting": {
+      "tableId": "s053",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s053_CollapseAutomationSetting.csv",
+      "wiki": "wiki/content/s053_CollapseAutomationSetting.md"
+    },
+    "DimensionalGearSetting": {
+      "tableId": "s054",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s054_DimensionalGearSetting.csv",
+      "wiki": "wiki/content/s054_DimensionalGearSetting.md"
+    },
+    "DimensionalSystemSetting": {
+      "tableId": "s055",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s055_DimensionalSystemSetting.csv",
+      "wiki": "wiki/content/s055_DimensionalSystemSetting.md"
+    },
+    "OracleSetting": {
+      "tableId": "s056",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s056_OracleSetting.csv",
+      "wiki": "wiki/content/s056_OracleSetting.md"
+    },
+    "NexusSetting": {
+      "tableId": "s057",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s057_NexusSetting.csv",
+      "wiki": "wiki/content/s057_NexusSetting.md"
+    },
+    "StellarReactorSetting": {
+      "tableId": "s058",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s058_StellarReactorSetting.csv",
+      "wiki": "wiki/content/s058_StellarReactorSetting.md"
+    },
+    "OvermindDepthsSetting": {
+      "tableId": "s059",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s059_OvermindDepthsSetting.csv",
+      "wiki": "wiki/content/s059_OvermindDepthsSetting.md"
+    },
+    "RagnarokSetting": {
+      "tableId": "s060",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s060_RagnarokSetting.csv",
+      "wiki": "wiki/content/s060_RagnarokSetting.md"
+    },
+    "NewWorldSetting": {
+      "tableId": "s061",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s061_NewWorldSetting.csv",
+      "wiki": "wiki/content/s061_NewWorldSetting.md"
+    },
+    "ClockTowerSetting": {
+      "tableId": "s062",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s062_ClockTowerSetting.csv",
+      "wiki": "wiki/content/s062_ClockTowerSetting.md"
+    },
+    "NewWorldCardSetting": {
+      "tableId": "s063",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s063_NewWorldCardSetting.csv",
+      "wiki": "wiki/content/s063_NewWorldCardSetting.md"
+    },
+    "WorldStoneSetting": {
+      "tableId": "s064",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s064_WorldStoneSetting.csv",
+      "wiki": "wiki/content/s064_WorldStoneSetting.md"
+    },
+    "WorldTreeSetting": {
+      "tableId": "s065",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s065_WorldTreeSetting.csv",
+      "wiki": "wiki/content/s065_WorldTreeSetting.md"
+    },
+    "ArkSetting": {
+      "tableId": "s066",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s066_ArkSetting.csv",
+      "wiki": "wiki/content/s066_ArkSetting.md"
+    },
+    "PioneersSetting": {
+      "tableId": "s067",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s067_PioneersSetting.csv",
+      "wiki": "wiki/content/s067_PioneersSetting.md"
+    },
+    "SingularitySetting": {
+      "tableId": "s068",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s068_SingularitySetting.csv",
+      "wiki": "wiki/content/s068_SingularitySetting.md"
+    },
+    "SingularityEnhanceSetting": {
+      "tableId": "s069",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s069_SingularityEnhanceSetting.csv",
+      "wiki": "wiki/content/s069_SingularityEnhanceSetting.md"
+    },
+    "SingularSpaceSetting": {
+      "tableId": "s070",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s070_SingularSpaceSetting.csv",
+      "wiki": "wiki/content/s070_SingularSpaceSetting.md"
+    },
+    "SuperSingularSpaceSetting": {
+      "tableId": "s071",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s071_SuperSingularSpaceSetting.csv",
+      "wiki": "wiki/content/s071_SuperSingularSpaceSetting.md"
+    },
+    "MiniGameSetting": {
+      "tableId": "s072",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s072_MiniGameSetting.csv",
+      "wiki": "wiki/content/s072_MiniGameSetting.md"
+    },
+    "MiniGameMinerSetting": {
+      "tableId": "s073",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s073_MiniGameMinerSetting.csv",
+      "wiki": "wiki/content/s073_MiniGameMinerSetting.md"
+    },
+    "MiniGameRewardSelectGameSetting": {
+      "tableId": "s074",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s074_MiniGameRewardSelectGameSetting.csv",
+      "wiki": "wiki/content/s074_MiniGameRewardSelectGameSetting.md"
+    },
+    "AnniversaryMiniGameSetting": {
+      "tableId": "s075",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s075_AnniversaryMiniGameSetting.csv",
+      "wiki": "wiki/content/s075_AnniversaryMiniGameSetting.md"
+    },
+    "MiniGameSantaGrabberSetting": {
+      "tableId": "s076",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s076_MiniGameSantaGrabberSetting.csv",
+      "wiki": "wiki/content/s076_MiniGameSantaGrabberSetting.md"
+    },
+    "BeginnerMissionSetting": {
+      "tableId": "s077",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s077_BeginnerMissionSetting.csv",
+      "wiki": "wiki/content/s077_BeginnerMissionSetting.md"
+    },
+    "Game": {
+      "tableId": "s078",
+      "recordCount": 1,
+      "csv": "data/csv/tables/s078_Game.csv",
+      "wiki": "wiki/content/s078_Game.md"
+    },
+    "Rank": {
+      "tableId": "s079",
+      "recordCount": 79,
+      "csv": "data/csv/tables/s079_Rank.csv",
+      "wiki": "wiki/content/s079_Rank.md"
+    },
+    "Field": {
+      "tableId": "s080",
+      "recordCount": 103,
+      "csv": "data/csv/tables/s080_Field.csv",
+      "wiki": "wiki/content/s080_Field.md"
+    },
+    "Block": {
+      "tableId": "s081",
+      "recordCount": 186,
+      "csv": "data/csv/tables/s081_Block.csv",
+      "wiki": "wiki/content/s081_Block.md"
+    },
+    "BlockBattle": {
+      "tableId": "s082",
+      "recordCount": 103,
+      "csv": "data/csv/tables/s082_BlockBattle.csv",
+      "wiki": "wiki/content/s082_BlockBattle.md"
+    },
+    "Tier": {
+      "tableId": "s083",
+      "recordCount": 33,
+      "csv": "data/csv/tables/s083_Tier.csv",
+      "wiki": "wiki/content/s083_Tier.md"
+    },
+    "Upgrade": {
+      "tableId": "s084",
+      "recordCount": 329,
+      "csv": "data/csv/tables/s084_Upgrade.csv",
+      "wiki": "wiki/content/s084_Upgrade.md"
+    },
+    "Weapon": {
+      "tableId": "s085",
+      "recordCount": 83,
+      "csv": "data/csv/tables/s085_Weapon.csv",
+      "wiki": "wiki/content/s085_Weapon.md"
+    },
+    "Card": {
+      "tableId": "s086",
+      "recordCount": 111,
+      "csv": "data/csv/tables/s086_Card.csv",
+      "wiki": "wiki/content/s086_Card.md"
+    },
+    "CardLevel": {
+      "tableId": "s087",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s087_CardLevel.csv",
+      "wiki": "wiki/content/s087_CardLevel.md"
+    },
+    "UltimateCardLevel": {
+      "tableId": "s088",
+      "recordCount": 70,
+      "csv": "data/csv/tables/s088_UltimateCardLevel.csv",
+      "wiki": "wiki/content/s088_UltimateCardLevel.md"
+    },
+    "Parameter": {
+      "tableId": "s089",
+      "recordCount": 468,
+      "csv": "data/csv/tables/s089_Parameter.csv",
+      "wiki": "wiki/content/s089_Parameter.md"
+    },
+    "DivineBeast": {
+      "tableId": "s090",
+      "recordCount": 37,
+      "csv": "data/csv/tables/s090_DivineBeast.csv",
+      "wiki": "wiki/content/s090_DivineBeast.md"
+    },
+    "DivineBeastLevel": {
+      "tableId": "s091",
+      "recordCount": 5,
+      "csv": "data/csv/tables/s091_DivineBeastLevel.csv",
+      "wiki": "wiki/content/s091_DivineBeastLevel.md"
+    },
+    "SoulAltar": {
+      "tableId": "s092",
+      "recordCount": 90,
+      "csv": "data/csv/tables/s092_SoulAltar.csv",
+      "wiki": "wiki/content/s092_SoulAltar.md"
+    },
+    "Licence": {
+      "tableId": "s093",
+      "recordCount": 190,
+      "csv": "data/csv/tables/s093_Licence.csv",
+      "wiki": "wiki/content/s093_Licence.md"
+    },
+    "Innovation": {
+      "tableId": "s094",
+      "recordCount": 248,
+      "csv": "data/csv/tables/s094_Innovation.csv",
+      "wiki": "wiki/content/s094_Innovation.md"
+    },
+    "DevilOrder": {
+      "tableId": "s095",
+      "recordCount": 230,
+      "csv": "data/csv/tables/s095_DevilOrder.csv",
+      "wiki": "wiki/content/s095_DevilOrder.md"
+    },
+    "WarAILearning": {
+      "tableId": "s096",
+      "recordCount": 5,
+      "csv": "data/csv/tables/s096_WarAILearning.csv",
+      "wiki": "wiki/content/s096_WarAILearning.md"
+    },
+    "WarAI": {
+      "tableId": "s097",
+      "recordCount": 142,
+      "csv": "data/csv/tables/s097_WarAI.csv",
+      "wiki": "wiki/content/s097_WarAI.md"
+    },
+    "GoldenCubePower": {
+      "tableId": "s098",
+      "recordCount": 12,
+      "csv": "data/csv/tables/s098_GoldenCubePower.csv",
+      "wiki": "wiki/content/s098_GoldenCubePower.md"
+    },
+    "GoldenCube": {
+      "tableId": "s099",
+      "recordCount": 98,
+      "csv": "data/csv/tables/s099_GoldenCube.csv",
+      "wiki": "wiki/content/s099_GoldenCube.md"
+    },
+    "Artifact": {
+      "tableId": "s100",
+      "recordCount": 15,
+      "csv": "data/csv/tables/s100_Artifact.csv",
+      "wiki": "wiki/content/s100_Artifact.md"
+    },
+    "DimensionalGear": {
+      "tableId": "s101",
+      "recordCount": 9,
+      "csv": "data/csv/tables/s101_DimensionalGear.csv",
+      "wiki": "wiki/content/s101_DimensionalGear.md"
+    },
+    "DropControl": {
+      "tableId": "s102",
+      "recordCount": 24,
+      "csv": "data/csv/tables/s102_DropControl.csv",
+      "wiki": "wiki/content/s102_DropControl.md"
+    },
+    "TruthTree": {
+      "tableId": "s103",
+      "recordCount": 338,
+      "csv": "data/csv/tables/s103_TruthTree.csv",
+      "wiki": "wiki/content/s103_TruthTree.md"
+    },
+    "Meditation": {
+      "tableId": "s104",
+      "recordCount": 24,
+      "csv": "data/csv/tables/s104_Meditation.csv",
+      "wiki": "wiki/content/s104_Meditation.md"
+    },
+    "Enlighten": {
+      "tableId": "s105",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s105_Enlighten.csv",
+      "wiki": "wiki/content/s105_Enlighten.md"
+    },
+    "TruthPath": {
+      "tableId": "s106",
+      "recordCount": 13,
+      "csv": "data/csv/tables/s106_TruthPath.csv",
+      "wiki": "wiki/content/s106_TruthPath.md"
+    },
+    "TruthUpgrade": {
+      "tableId": "s107",
+      "recordCount": 18,
+      "csv": "data/csv/tables/s107_TruthUpgrade.csv",
+      "wiki": "wiki/content/s107_TruthUpgrade.md"
+    },
+    "Ascension": {
+      "tableId": "s108",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s108_Ascension.csv",
+      "wiki": "wiki/content/s108_Ascension.md"
+    },
+    "EternityCube": {
+      "tableId": "s109",
+      "recordCount": 46,
+      "csv": "data/csv/tables/s109_EternityCube.csv",
+      "wiki": "wiki/content/s109_EternityCube.md"
+    },
+    "Exploration": {
+      "tableId": "s110",
+      "recordCount": 8,
+      "csv": "data/csv/tables/s110_Exploration.csv",
+      "wiki": "wiki/content/s110_Exploration.md"
+    },
+    "Library": {
+      "tableId": "s111",
+      "recordCount": 47,
+      "csv": "data/csv/tables/s111_Library.csv",
+      "wiki": "wiki/content/s111_Library.md"
+    },
+    "ProhibitedCodex": {
+      "tableId": "s112",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s112_ProhibitedCodex.csv",
+      "wiki": "wiki/content/s112_ProhibitedCodex.md"
+    },
+    "StarSign": {
+      "tableId": "s113",
+      "recordCount": 12,
+      "csv": "data/csv/tables/s113_StarSign.csv",
+      "wiki": "wiki/content/s113_StarSign.md"
+    },
+    "RoyalCarriage": {
+      "tableId": "s114",
+      "recordCount": 49,
+      "csv": "data/csv/tables/s114_RoyalCarriage.csv",
+      "wiki": "wiki/content/s114_RoyalCarriage.md"
+    },
+    "CosmicLab": {
+      "tableId": "s115",
+      "recordCount": 71,
+      "csv": "data/csv/tables/s115_CosmicLab.csv",
+      "wiki": "wiki/content/s115_CosmicLab.md"
+    },
+    "Sentence": {
+      "tableId": "s116",
+      "recordCount": 5,
+      "csv": "data/csv/tables/s116_Sentence.csv",
+      "wiki": "wiki/content/s116_Sentence.md"
+    },
+    "CosmicBoxBonus": {
+      "tableId": "s117",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s117_CosmicBoxBonus.csv",
+      "wiki": "wiki/content/s117_CosmicBoxBonus.md"
+    },
+    "CosmicBoxUpgrade": {
+      "tableId": "s118",
+      "recordCount": 9,
+      "csv": "data/csv/tables/s118_CosmicBoxUpgrade.csv",
+      "wiki": "wiki/content/s118_CosmicBoxUpgrade.md"
+    },
+    "Execution": {
+      "tableId": "s119",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s119_Execution.csv",
+      "wiki": "wiki/content/s119_Execution.md"
+    },
+    "DimensionDiveObjective": {
+      "tableId": "s120",
+      "recordCount": 25,
+      "csv": "data/csv/tables/s120_DimensionDiveObjective.csv",
+      "wiki": "wiki/content/s120_DimensionDiveObjective.md"
+    },
+    "DimensionDiveSpecialMission": {
+      "tableId": "s121",
+      "recordCount": 32,
+      "csv": "data/csv/tables/s121_DimensionDiveSpecialMission.csv",
+      "wiki": "wiki/content/s121_DimensionDiveSpecialMission.md"
+    },
+    "Ability": {
+      "tableId": "s122",
+      "recordCount": 19,
+      "csv": "data/csv/tables/s122_Ability.csv",
+      "wiki": "wiki/content/s122_Ability.md"
+    },
+    "DimensionTech": {
+      "tableId": "s123",
+      "recordCount": 121,
+      "csv": "data/csv/tables/s123_DimensionTech.csv",
+      "wiki": "wiki/content/s123_DimensionTech.md"
+    },
+    "DimensionMilestone": {
+      "tableId": "s124",
+      "recordCount": 60,
+      "csv": "data/csv/tables/s124_DimensionMilestone.csv",
+      "wiki": "wiki/content/s124_DimensionMilestone.md"
+    },
+    "DimensionAlliance": {
+      "tableId": "s125",
+      "recordCount": 16,
+      "csv": "data/csv/tables/s125_DimensionAlliance.csv",
+      "wiki": "wiki/content/s125_DimensionAlliance.md"
+    },
+    "DimensionAllianceAmplifier": {
+      "tableId": "s126",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s126_DimensionAllianceAmplifier.csv",
+      "wiki": "wiki/content/s126_DimensionAllianceAmplifier.md"
+    },
+    "DimensionBlackHole": {
+      "tableId": "s127",
+      "recordCount": 8,
+      "csv": "data/csv/tables/s127_DimensionBlackHole.csv",
+      "wiki": "wiki/content/s127_DimensionBlackHole.md"
+    },
+    "CollapseDrive": {
+      "tableId": "s128",
+      "recordCount": 13,
+      "csv": "data/csv/tables/s128_CollapseDrive.csv",
+      "wiki": "wiki/content/s128_CollapseDrive.md"
+    },
+    "Revelation": {
+      "tableId": "s129",
+      "recordCount": 169,
+      "csv": "data/csv/tables/s129_Revelation.csv",
+      "wiki": "wiki/content/s129_Revelation.md"
+    },
+    "Destiny": {
+      "tableId": "s130",
+      "recordCount": 9,
+      "csv": "data/csv/tables/s130_Destiny.csv",
+      "wiki": "wiki/content/s130_Destiny.md"
+    },
+    "QuantumUpgrade": {
+      "tableId": "s131",
+      "recordCount": 24,
+      "csv": "data/csv/tables/s131_QuantumUpgrade.csv",
+      "wiki": "wiki/content/s131_QuantumUpgrade.md"
+    },
+    "NetworkHub": {
+      "tableId": "s132",
+      "recordCount": 16,
+      "csv": "data/csv/tables/s132_NetworkHub.csv",
+      "wiki": "wiki/content/s132_NetworkHub.md"
+    },
+    "StellarTier": {
+      "tableId": "s133",
+      "recordCount": 8,
+      "csv": "data/csv/tables/s133_StellarTier.csv",
+      "wiki": "wiki/content/s133_StellarTier.md"
+    },
+    "OvermindQuantum": {
+      "tableId": "s134",
+      "recordCount": 24,
+      "csv": "data/csv/tables/s134_OvermindQuantum.csv",
+      "wiki": "wiki/content/s134_OvermindQuantum.md"
+    },
+    "OvermindStellar": {
+      "tableId": "s135",
+      "recordCount": 18,
+      "csv": "data/csv/tables/s135_OvermindStellar.csv",
+      "wiki": "wiki/content/s135_OvermindStellar.md"
+    },
+    "OvermindQuantization": {
+      "tableId": "s136",
+      "recordCount": 2,
+      "csv": "data/csv/tables/s136_OvermindQuantization.csv",
+      "wiki": "wiki/content/s136_OvermindQuantization.md"
+    },
+    "OvermindObserver": {
+      "tableId": "s137",
+      "recordCount": 8,
+      "csv": "data/csv/tables/s137_OvermindObserver.csv",
+      "wiki": "wiki/content/s137_OvermindObserver.md"
+    },
+    "OvermindHyperCategory": {
+      "tableId": "s138",
+      "recordCount": 4,
+      "csv": "data/csv/tables/s138_OvermindHyperCategory.csv",
+      "wiki": "wiki/content/s138_OvermindHyperCategory.md"
+    },
+    "OvermindHyper": {
+      "tableId": "s139",
+      "recordCount": 16,
+      "csv": "data/csv/tables/s139_OvermindHyper.csv",
+      "wiki": "wiki/content/s139_OvermindHyper.md"
+    },
+    "AshUpgrade": {
+      "tableId": "s140",
+      "recordCount": 24,
+      "csv": "data/csv/tables/s140_AshUpgrade.csv",
+      "wiki": "wiki/content/s140_AshUpgrade.md"
+    },
+    "SingularityUpgrade": {
+      "tableId": "s141",
+      "recordCount": 9,
+      "csv": "data/csv/tables/s141_SingularityUpgrade.csv",
+      "wiki": "wiki/content/s141_SingularityUpgrade.md"
+    },
+    "SingularityDepth": {
+      "tableId": "s142",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s142_SingularityDepth.csv",
+      "wiki": "wiki/content/s142_SingularityDepth.md"
+    },
+    "SingularSpace": {
+      "tableId": "s143",
+      "recordCount": 15,
+      "csv": "data/csv/tables/s143_SingularSpace.csv",
+      "wiki": "wiki/content/s143_SingularSpace.md"
+    },
+    "RealityUpgrade": {
+      "tableId": "s144",
+      "recordCount": 3,
+      "csv": "data/csv/tables/s144_RealityUpgrade.csv",
+      "wiki": "wiki/content/s144_RealityUpgrade.md"
+    },
+    "ModeScience": {
+      "tableId": "s145",
+      "recordCount": 20,
+      "csv": "data/csv/tables/s145_ModeScience.csv",
+      "wiki": "wiki/content/s145_ModeScience.md"
+    },
+    "ModeDimension": {
+      "tableId": "s146",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s146_ModeDimension.csv",
+      "wiki": "wiki/content/s146_ModeDimension.md"
+    },
+    "PlanetMining": {
+      "tableId": "s147",
+      "recordCount": 94,
+      "csv": "data/csv/tables/s147_PlanetMining.csv",
+      "wiki": "wiki/content/s147_PlanetMining.md"
+    },
+    "PlanetMiningPlanet": {
+      "tableId": "s148",
+      "recordCount": 4,
+      "csv": "data/csv/tables/s148_PlanetMiningPlanet.csv",
+      "wiki": "wiki/content/s148_PlanetMiningPlanet.md"
+    },
+    "NewWorld": {
+      "tableId": "s149",
+      "recordCount": 3,
+      "csv": "data/csv/tables/s149_NewWorld.csv",
+      "wiki": "wiki/content/s149_NewWorld.md"
+    },
+    "NewWorldRank": {
+      "tableId": "s150",
+      "recordCount": 20,
+      "csv": "data/csv/tables/s150_NewWorldRank.csv",
+      "wiki": "wiki/content/s150_NewWorldRank.md"
+    },
+    "NewWorldBrick": {
+      "tableId": "s151",
+      "recordCount": 30,
+      "csv": "data/csv/tables/s151_NewWorldBrick.csv",
+      "wiki": "wiki/content/s151_NewWorldBrick.md"
+    },
+    "WorldStoneUpgrade": {
+      "tableId": "s152",
+      "recordCount": 23,
+      "csv": "data/csv/tables/s152_WorldStoneUpgrade.csv",
+      "wiki": "wiki/content/s152_WorldStoneUpgrade.md"
+    },
+    "WorldStoneSpecializationBonus": {
+      "tableId": "s153",
+      "recordCount": 21,
+      "csv": "data/csv/tables/s153_WorldStoneSpecializationBonus.csv",
+      "wiki": "wiki/content/s153_WorldStoneSpecializationBonus.md"
+    },
+    "PioneersConversion": {
+      "tableId": "s154",
+      "recordCount": 5,
+      "csv": "data/csv/tables/s154_PioneersConversion.csv",
+      "wiki": "wiki/content/s154_PioneersConversion.md"
+    },
+    "PioneersFacility": {
+      "tableId": "s155",
+      "recordCount": 4,
+      "csv": "data/csv/tables/s155_PioneersFacility.csv",
+      "wiki": "wiki/content/s155_PioneersFacility.md"
+    },
+    "PioneersUpgrade": {
+      "tableId": "s156",
+      "recordCount": 8,
+      "csv": "data/csv/tables/s156_PioneersUpgrade.csv",
+      "wiki": "wiki/content/s156_PioneersUpgrade.md"
+    },
+    "PioneersResearch": {
+      "tableId": "s157",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s157_PioneersResearch.csv",
+      "wiki": "wiki/content/s157_PioneersResearch.md"
+    },
+    "PioneersWeather": {
+      "tableId": "s158",
+      "recordCount": 6,
+      "csv": "data/csv/tables/s158_PioneersWeather.csv",
+      "wiki": "wiki/content/s158_PioneersWeather.md"
+    },
+    "ArkLinkUpgrade": {
+      "tableId": "s159",
+      "recordCount": 3,
+      "csv": "data/csv/tables/s159_ArkLinkUpgrade.csv",
+      "wiki": "wiki/content/s159_ArkLinkUpgrade.md"
+    },
+    "Ark": {
+      "tableId": "s160",
+      "recordCount": 12,
+      "csv": "data/csv/tables/s160_Ark.csv",
+      "wiki": "wiki/content/s160_Ark.md"
+    },
+    "ArkCircuit": {
+      "tableId": "s161",
+      "recordCount": 6,
+      "csv": "data/csv/tables/s161_ArkCircuit.csv",
+      "wiki": "wiki/content/s161_ArkCircuit.md"
+    },
+    "FaithRank": {
+      "tableId": "s162",
+      "recordCount": 12,
+      "csv": "data/csv/tables/s162_FaithRank.csv",
+      "wiki": "wiki/content/s162_FaithRank.md"
+    },
+    "OrderHouse": {
+      "tableId": "s163",
+      "recordCount": 10,
+      "csv": "data/csv/tables/s163_OrderHouse.csv",
+      "wiki": "wiki/content/s163_OrderHouse.md"
+    },
+    "Forge": {
+      "tableId": "s164",
+      "recordCount": 25,
+      "csv": "data/csv/tables/s164_Forge.csv",
+      "wiki": "wiki/content/s164_Forge.md"
+    },
+    "ForgeRecipe": {
+      "tableId": "s165",
+      "recordCount": 108,
+      "csv": "data/csv/tables/s165_ForgeRecipe.csv",
+      "wiki": "wiki/content/s165_ForgeRecipe.md"
+    },
+    "ForgeRecipeSource": {
+      "tableId": "s166",
+      "recordCount": 248,
+      "csv": "data/csv/tables/s166_ForgeRecipeSource.csv",
+      "wiki": "wiki/content/s166_ForgeRecipeSource.md"
+    },
+    "Mission": {
+      "tableId": "s167",
+      "recordCount": 406,
+      "csv": "data/csv/tables/s167_Mission.csv",
+      "wiki": "wiki/content/s167_Mission.md"
+    },
+    "MissionStage": {
+      "tableId": "s168",
+      "recordCount": 2793,
+      "csv": "data/csv/tables/s168_MissionStage.csv",
+      "wiki": "wiki/content/s168_MissionStage.md"
+    },
+    "BeginnerMissionDay": {
+      "tableId": "s169",
+      "recordCount": 7,
+      "csv": "data/csv/tables/s169_BeginnerMissionDay.csv",
+      "wiki": "wiki/content/s169_BeginnerMissionDay.md"
+    },
+    "Item": {
+      "tableId": "s170",
+      "recordCount": 9,
+      "csv": "data/csv/tables/s170_Item.csv",
+      "wiki": "wiki/content/s170_Item.md"
+    },
+    "ItemStat": {
+      "tableId": "s171",
+      "recordCount": 49,
+      "csv": "data/csv/tables/s171_ItemStat.csv",
+      "wiki": "wiki/content/s171_ItemStat.md"
+    },
+    "SpecialBuff": {
+      "tableId": "s172",
+      "recordCount": 22,
+      "csv": "data/csv/tables/s172_SpecialBuff.csv",
+      "wiki": "wiki/content/s172_SpecialBuff.md"
+    },
+    "SystemAssist": {
+      "tableId": "s173",
+      "recordCount": 16,
+      "csv": "data/csv/tables/s173_SystemAssist.csv",
+      "wiki": "wiki/content/s173_SystemAssist.md"
+    },
+    "MainEvent": {
+      "tableId": "s174",
+      "recordCount": 18,
+      "csv": "data/csv/tables/s174_MainEvent.csv",
+      "wiki": "wiki/content/s174_MainEvent.md"
+    },
+    "Shop": {
+      "tableId": "s175",
+      "recordCount": 687,
+      "csv": "data/csv/tables/s175_Shop.csv",
+      "wiki": "wiki/content/s175_Shop.md"
+    },
+    "Product": {
+      "tableId": "s176",
+      "recordCount": 702,
+      "csv": "data/csv/tables/s176_Product.csv",
+      "wiki": "wiki/content/s176_Product.md"
+    },
+    "Reward": {
+      "tableId": "s177",
+      "recordCount": 3293,
+      "csv": "data/csv/tables/s177_Reward.csv",
+      "wiki": "wiki/content/s177_Reward.md"
+    },
+    "SpecialShop": {
+      "tableId": "s178",
+      "recordCount": 35,
+      "csv": "data/csv/tables/s178_SpecialShop.csv",
+      "wiki": "wiki/content/s178_SpecialShop.md"
+    },
+    "AuctionMindGameRewards": {
+      "tableId": "s179",
+      "recordCount": 46,
+      "csv": "data/csv/tables/s179_AuctionMindGameRewards.csv",
+      "wiki": "wiki/content/s179_AuctionMindGameRewards.md"
+    },
+    "Membership": {
+      "tableId": "s180",
+      "recordCount": 51,
+      "csv": "data/csv/tables/s180_Membership.csv",
+      "wiki": "wiki/content/s180_Membership.md"
+    },
+    "MembershipStat": {
+      "tableId": "s181",
+      "recordCount": 78,
+      "csv": "data/csv/tables/s181_MembershipStat.csv",
+      "wiki": "wiki/content/s181_MembershipStat.md"
+    },
+    "Profile": {
+      "tableId": "s182",
+      "recordCount": 132,
+      "csv": "data/csv/tables/s182_Profile.csv",
+      "wiki": "wiki/content/s182_Profile.md"
+    },
+    "ProfileMessage": {
+      "tableId": "s183",
+      "recordCount": 20,
+      "csv": "data/csv/tables/s183_ProfileMessage.csv",
+      "wiki": "wiki/content/s183_ProfileMessage.md"
+    },
+    "ProfileWallBrick": {
+      "tableId": "s184",
+      "recordCount": 133,
+      "csv": "data/csv/tables/s184_ProfileWallBrick.csv",
+      "wiki": "wiki/content/s184_ProfileWallBrick.md"
+    },
+    "Gacha": {
+      "tableId": "s185",
+      "recordCount": 79,
+      "csv": "data/csv/tables/s185_Gacha.csv",
+      "wiki": "wiki/content/s185_Gacha.md"
+    },
+    "GachaReward": {
+      "tableId": "s186",
+      "recordCount": 506,
+      "csv": "data/csv/tables/s186_GachaReward.csv",
+      "wiki": "wiki/content/s186_GachaReward.md"
+    },
+    "Mileage": {
+      "tableId": "s187",
+      "recordCount": 50,
+      "csv": "data/csv/tables/s187_Mileage.csv",
+      "wiki": "wiki/content/s187_Mileage.md"
+    },
+    "Tutorial": {
+      "tableId": "s188",
+      "recordCount": 83,
+      "csv": "data/csv/tables/s188_Tutorial.csv",
+      "wiki": "wiki/content/s188_Tutorial.md"
+    }
+  },
+  "coverage": {
+    "knownSnapshotGroups": 78,
+    "mappedSnapshotGroups": 78,
+    "contentFamilies": 86,
+    "sourceTables": 189,
+    "sourceRecords": 13994,
+    "familiesWithoutSnapshotGroup": 31
+  }
+}

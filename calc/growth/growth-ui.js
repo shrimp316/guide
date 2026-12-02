@@ -5,6 +5,8 @@ import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { evaluateUnlocks } from './unlock-state.js';
 import { buildProgressionBoard, classifyGoal } from './progression.js';
 import { POWER_DESCRIPTION } from './objectives.js';
+import { buildExistingEfficiency } from './spec-existing.js';
+import { getSpecObjective, setLegacyEfficiency } from './spec-efficiency-ui.js';
 
 const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const $ = id => document.getElementById(id);
@@ -102,6 +104,7 @@ function resetResult() {
 function render() {
   resetResult();
   if (!profile || !sources) return;
+  refreshCostEfficiency();
   const objective = $('growth-objective').value;
   const built = buildGrowthCatalog(profile.snapshot, sources, objective);
   unlockRows = evaluateUnlocks(profile.snapshot, sources.unlocks); renderUnlocks(); $('content-progress').hidden = false;
@@ -130,7 +133,7 @@ function render() {
     (goal.conditions || []).forEach(condition => card.append(el('p', typeof condition === 'string' ? condition : condition.label, 'fine'))); return card;
   }));
   $('blocked-targets-section').hidden = !blocked.length;
-  latest = { objective, spikeMultiplier: threshold, unlocks: unlockRows, blockedTargets: blocked, futureOpportunities:future, scope:built.scope, basis: 'base-serial-forge-seconds', assumptions: ['기초 재료 충분', '완제품 초기 재고 0', '공통 제련 속도 보너스 제외', '재료 수급·강화 실행 시간 제외', ...built.assumptions], ...result };
+  latest = { objective, inputProvenance: profile.growthInputProvenance || [], inputContext: profile.growthInputContext || null, spikeMultiplier: threshold, unlocks: unlockRows, blockedTargets: blocked, futureOpportunities:future, scope:built.scope, basis: 'base-serial-forge-seconds', assumptions: ['기초 재료 충분', '완제품 초기 재고 0', '공통 제련 속도 보너스 제외', '재료 수급·강화 실행 시간 제외', ...built.assumptions], ...result };
   $('growth-coverage').textContent = built.coverage;
   $('growth-model-note').textContent = `${objective === 'power' ? `${POWER_DESCRIPTION} ` : ''}신수 배율은 황금 큐브·특이 강화 보정을 1로 둔 기본 모델입니다. 실제 배율과 추천 순위가 달라질 수 있습니다.`;
   $('growth-model-details').replaceChildren(...(built.assumptions || []).map(text => el('p', text, 'fine')));
@@ -175,7 +178,13 @@ function render() {
   $('growth-excluded').replaceChildren(...exclusions.map(row => el('li', `${row.name}: ${row.reason}`)));
   if (!exclusions.length) $('growth-excluded').append(el('li', '추가 제외 사유 없음'));
   $('growth-export').disabled = false;
-  $('growth-status').textContent = '통계 시점의 스펙으로 계산했습니다. 실제 강화 후 다시 조회하면 경로가 갱신됩니다.';
+  $('growth-status').textContent = profile.growthInputProvenance?.length ? `사용자가 보충·변경한 상태 ${profile.growthInputProvenance.length}개를 반영한 추천입니다. 원본 통계와 다를 수 있습니다.` : '통계 시점의 스펙으로 계산했습니다. 실제 강화 후 다시 조회하면 경로가 갱신됩니다.';
+}
+
+export function refreshCostEfficiency() {
+  if (!profile || !sources) return;
+  const compared = buildExistingEfficiency(profile.snapshot, sources, getSpecObjective());
+  setLegacyEfficiency(compared.candidates, compared.resources);
 }
 
 export function clearGrowth() { profile = null; resetResult(); $('growth-panel').hidden = true; }
@@ -187,7 +196,7 @@ export async function showGrowth(data) {
   try {
     await loaded;
     if (profile !== data) return;
-    render(); $('growth-status').textContent = '통계 시점의 스펙으로 계산했습니다. 실제 강화 후 다시 조회하면 경로가 갱신됩니다.';
+    render();
   } catch (error) {
     if (profile !== data) return;
     resetResult();

@@ -1,0 +1,62 @@
+import { buildGrowthCatalog } from './growth-catalog.js';
+import { quoteGrowthGoal } from './forge-model.js';
+import { GROWTH_OBJECTIVES } from './objectives.js';
+import { CURRENCY_LABELS } from './stat-labels.js';
+
+// Bridge existing prerequisite-aware routes into resource-cost comparison.
+// quote.requirements includes internal intermediate goods; only leaves are
+// acquired externally. Base serial work is kept separate from resource farming.
+export function buildExistingEfficiency(snapshot, sources, objective = 'power') {
+  if (!GROWTH_OBJECTIVES.some(row => row.id === objective)) return { candidates: [], resources: {} };
+  const built = buildGrowthCatalog(snapshot, sources, objective);
+  const forge = sources.forge;
+  const levels = Object.fromEntries(built.tracks.map(track => [track.id, track.current]));
+  const outputs = new Set(forge.recipes.map(recipe => recipe.output.key));
+  const candidates = [];
+  const scope = ['gold', 'science', 'quantum', 'dimension', 'ether', 'soul', 'destiny', 'ash'].includes(objective) ? 'production' : 'current';
+  for (const track of built.tracks) {
+    if (track.prerequisiteOnly || !(track.current < track.cap)) continue;
+    const targets = [...new Set([track.current + 1, ...(track.milestones || []).filter(level => level > track.current && level <= track.cap)])];
+    for (const to of targets) {
+      const quote = quoteGrowthGoal(built.tracks, forge, { id: track.id, to, levels, forgeLevel: snapshot.r?.forge_level?.n });
+      let costs, gainLog10, workSeconds = 0, actions;
+      if (quote.ok) {
+        costs = quote.quote.leaves;
+        gainLog10 = quote.logGain;
+        workSeconds = quote.quote.seconds + quote.quote.productionSeconds;
+        actions = quote.actions.map(action => ({ id: action.id, name: action.name, from: action.from, to: action.to }));
+      } else {
+        // A pure currency action needs no forge state. Never bypass unresolved
+        // prerequisites or treat unknown recipes as free inputs.
+        try {
+          const prerequisites = track.prerequisites?.(to, levels) || [];
+          if (prerequisites.some(need => !Number.isSafeInteger(levels[need.id]) || levels[need.id] < need.to)) continue;
+          const available = track.available?.(levels);
+          if (available === false || typeof available === 'string') continue;
+          costs = track.cost(track.current, to);
+          if (Object.keys(costs).some(key => outputs.has(key) || !forge.materials[key])) continue;
+          gainLog10 = track.gain(track.current, to, levels);
+          actions = [{ id: track.id, name: track.name, from: track.current, to }];
+        } catch { continue; }
+      }
+      if (!(gainLog10 > 0) || !Number.isFinite(gainLog10) || !Number.isFinite(workSeconds)) continue;
+      const entries = Object.entries(costs);
+      if (entries.some(([, amount]) => !Number.isFinite(amount) || amount < 0)) continue;
+      candidates.push({
+        id: `existing:${track.id}:${to}`, name: track.name, family: track.family,
+        contentId: track.id.split(':')[0], objective, from: track.current, to, gainLog10, scope,
+        comparisonBasis: objective === 'power' ? 'legacy-power' : 'stat',
+        costs: entries.map(([resource, amount]) => ({ resource, amount: String(amount), amountLog10: amount ? Math.log10(amount) : -Infinity })),
+        executionHours: String(workSeconds / 3600),
+        source: '기존 성장 경로의 검증된 비용·효과 어댑터',
+        stateProvenance: '조회 상태 및 기존 현재 상태 보충', actions,
+        note: [track.note, workSeconds ? '원재료 수급 + 속도 보정 전의 기본 직렬 제련·서적 작업량으로 비교합니다. 완제품 재고 0 기준이며 실제 완료 시간은 아닙니다.' : '', actions.length > 1 ? `선행 투자 포함: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}` : ''].filter(Boolean).join(' '),
+      });
+    }
+  }
+  const resources = Object.fromEntries(Object.entries(forge.materials).map(([key, material]) => [key, {
+    name: material.name,
+    snapshotKey: Object.entries(CURRENCY_LABELS).find(([, name]) => name === material.name)?.[0] || null,
+  }]));
+  return { candidates, resources };
+}

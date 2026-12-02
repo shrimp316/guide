@@ -8,6 +8,7 @@ export function buildGrowthCatalog(snapshot, sources, objective = 'power') {
   const archive = buildArchiveTracks(snapshot,sources.archive,objective);
   const books = buildAdditionalTracks(snapshot,sources.additional,objective,{
     codexTrack:archive.tracks.find(track=>track.id==='archive:codex'),
+    directData:sources.direct,
   });
   const sections = [
     {name:'신수 각성·폭주',...buildGrowthTracks(snapshot,sources.upgrades,objective)},

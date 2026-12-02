@@ -25,11 +25,12 @@ export function itemValue(item) {
   const values = [];
   if (Object.hasOwn(item, 'n')) values.push(formatSnapshotValue(item.n));
   if (Object.hasOwn(item, 'w')) values.push(formatSnapshotValue(item.w));
+  if (Object.hasOwn(item, 'd')) values.push(`완료 상태: ${formatSnapshotValue(item.d)}`);
   return values.length ? values.join(' / ') : '미제공';
 }
 
-export function extraItemValues(item) {
-  return Object.entries(item).filter(([key]) => !['n', 'w', 'c', 'd'].includes(key))
+export function extraItemValues(item, excludedKeys = ['n', 'w', 'c', 'd']) {
+  return Object.entries(item).filter(([key]) => !excludedKeys.includes(key))
     .map(([key, value]) => `${key}: ${formatSnapshotValue(value)}`).join(' · ') || '—';
 }
 
