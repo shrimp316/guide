@@ -7,6 +7,7 @@ import { buildProgressionBoard, classifyGoal } from './progression.js';
 import { POWER_DESCRIPTION } from './objectives.js';
 import { buildExistingEfficiency } from './spec-existing.js';
 import { getSpecObjective, setLegacyEfficiency } from './spec-efficiency-ui.js';
+import { routeTiles, renderRoadmap } from './upgrade-roadmap.js';
 
 const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const $ = id => document.getElementById(id);
@@ -93,6 +94,7 @@ function renderOpportunities(board) {
 }
 function resetResult() {
   latest = null;
+  $('growth-roadmap').replaceChildren(); $('growth-roadmap-section').hidden = true;
   for (const id of ['growth-summary', 'growth-route', 'growth-materials', 'growth-alternatives', 'growth-excluded', 'growth-model-details', 'growth-scope', 'blocked-targets', 'opportunity-ready', 'opportunity-unlock', 'opportunity-spikes', 'opportunity-later', 'opportunity-parallel', 'training-opportunities', 'unlock-cards']) $(id).replaceChildren();
   $('parallel-section').hidden = true; $('training-section').hidden = true;
   unlockRows = []; $('content-progress').hidden = true;
@@ -144,8 +146,9 @@ function render() {
     [duration(result.totalSeconds), '누적 기본 제련 시간'],
     [`${result.route.length}묶음`, '현재 조건의 추천 경로'],
   ].map(([value,label]) => { const box = el('div', '', 'stat-card'); box.append(el('span', label), el('strong', value)); return box; }));
-  $('growth-route').replaceChildren(...result.route.map(step => {
+  $('growth-route').replaceChildren(...result.route.map((step, routeIndex) => {
     const item = el('li', '', 'route-card');
+    item.id = `growth-route-detail-${routeIndex}`; item.tabIndex = -1;
     const heading = el('div', '', 'route-head');
     heading.append(el('span', String(step.order), 'route-order'), el('h3', `${step.name} · ${step.from} → ${step.to}`));
     item.append(badges(step, threshold), heading, el('p', `${multiplier(step.logGain)} · 기본 제련 ${duration(step.quote.seconds)} · 누적 ${duration(step.totalSeconds)}`, 'route-gain'));
@@ -164,6 +167,10 @@ function render() {
     detail.append(el('p', crafts || '앞 단계에서 만든 잔여 재료를 사용합니다.', 'fine'));
     item.append(detail); return item;
   }));
+  const tiles = routeTiles(result.route);
+  renderRoadmap($('growth-roadmap'), tiles);
+  $('growth-roadmap-section').hidden = !tiles.length;
+  $('growth-roadmap-count').textContent = `${result.route.length}묶음 · 선행 준비 포함 ${tiles.length}단계`;
   $('growth-empty').hidden = result.route.length > 0;
   $('growth-empty').textContent = !Number.isSafeInteger(forgeLevel) ? '제련 레벨이 제공되지 않아 추천을 계산할 수 없습니다.' : '이 목표에서 현재 조건으로 계산 가능한 다음 투자가 없습니다. 목표 보너스나 시간 범위를 바꾸거나 아래 제외 사유를 확인하세요.';
   $('growth-materials').replaceChildren(listMaterials('경로 전체 기초 재료', result.leaves), listMaterials('제작 후 잔여 재료', result.stock));

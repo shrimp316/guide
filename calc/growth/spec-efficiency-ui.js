@@ -1,5 +1,6 @@
 import { buildSpecEfficiency, compareSpecEfficiency } from './spec-efficiency.js';
 import { formatGain, formatLog, logValue } from './engine.js';
+import { rankingTileGroups, renderRoadmap } from './upgrade-roadmap.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -35,7 +36,7 @@ function effectText(gain) {
   }
   return formatGain(gain);
 }
-function fail(error) { $('spec-status').className = 'fine error'; $('spec-status').textContent = error.message; }
+function fail(error) { $('spec-status').className = 'fine error'; $('spec-status').textContent = error.message; $('spec-results').replaceChildren(); }
 function matches(row) {
   const query = $('spec-search').value.trim().toLocaleLowerCase('ko-KR');
   return (!$('spec-family').value || row.family === $('spec-family').value)
@@ -112,8 +113,10 @@ function drawResults() {
   const rows = [...comparison.ranked, ...comparison.unranked].filter(matches);
   const target = $('spec-results'); target.replaceChildren();
   const limit = $('spec-limit').value === 'all' ? rows.length : Number($('spec-limit').value);
+  const visibleRows = rows.slice(0, limit);
+  const tileGroups = rankingTileGroups(visibleRows);
   let previous = null, ordinal = 0;
-  for (const row of rows.slice(0, limit)) {
+  for (const [rowIndex, row] of visibleRows.entries()) {
     const group = row.group || 'unranked';
     if (group !== previous) {
       ordinal = 0; previous = group;
@@ -122,8 +125,15 @@ function drawResults() {
         : `${resourceName(row.costs?.filter(cost => cost.amountLog10 !== -Infinity && cost.amountLog !== -Infinity)[0]?.resource || '')} 비용 대비 효율`;
       const basis = row.comparisonBasis === 'legacy-power' ? '기존 5종 기본 보정 모델 (별도 순위)' : row.scope === 'production' ? '생산량' : '현재 스펙';
       target.append(node('h3', `${basis} · ${title}`, 'spec-result-heading'));
+      if (tileGroups.has(group)) {
+        const overview = node('div', '', 'ugr-overview ugr-ranking');
+        overview.append(node('p', '효율 순위 · 각 후보를 현재 상태에서 따로 비교한 순위입니다. 차례대로 구매하는 경로는 아닙니다.', 'ugr-caption'));
+        const tiles = node('div'); renderRoadmap(tiles, tileGroups.get(group), { mode: 'ranking' }); overview.append(tiles);
+        target.append(overview);
+      }
     }
     const card = node('article', '', 'spec-result');
+    card.id = `spec-result-detail-${rowIndex}`; card.tabIndex = -1;
     const head = node('div', '', 'section-head');
     const ranked = row.scoreLog !== null && row.scoreLog !== undefined;
     head.append(node('h4', `${ranked ? `${++ordinal}. ` : ''}${row.name}`), node('span', `${row.from ?? '현재'} → ${row.to ?? '다음'}`, 'goal-tag'));
@@ -192,6 +202,7 @@ export async function setSpecAccount(value, { preserveInputs = false } = {}) {
   const token = ++version; profile = value;
   if (!preserveInputs) { inputs = {}; resourceInputs = {}; legacy = []; legacyResources = {}; $('spec-allow-override').checked = false; }
   built = null; comparison = null;
+  $('spec-results').replaceChildren(); $('spec-blocked').replaceChildren();
   $('spec-panel').hidden = !value; $('spec-export').disabled = true;
   if (!value) { $('spec-results').replaceChildren(); $('spec-blocked').replaceChildren(); return; }
   $('spec-status').textContent = '비용 효율 데이터를 불러오는 중입니다…';

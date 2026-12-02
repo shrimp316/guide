@@ -1,0 +1,4183 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2.7.3",
+  "source": "APK Sprite objects; exact master Name -> ui_Name for item icons. Content fallbacks are labeled explicitly.",
+  "items": {
+    "epic:4001": {
+      "sprite": "ui_ep_d_weapon",
+      "label": "발사대",
+      "kind": "item"
+    },
+    "epic:4002": {
+      "sprite": "ui_ep_bullet_regen",
+      "label": "총알 장전",
+      "kind": "item"
+    },
+    "epic:4003": {
+      "sprite": "ui_ep_bullet_max",
+      "label": "최대 총알",
+      "kind": "item"
+    },
+    "epic:4004": {
+      "sprite": "ui_ep_weapon_dmg_1",
+      "label": "무기 대미지 I",
+      "kind": "item"
+    },
+    "epic:4005": {
+      "sprite": "ui_ep_weapon_dmg_2",
+      "label": "무기 대미지 II",
+      "kind": "item"
+    },
+    "epic:4053": {
+      "sprite": "ui_ep_weapon_dmg_3",
+      "label": "무기 대미지 III",
+      "kind": "item"
+    },
+    "epic:4006": {
+      "sprite": "ui_ep_weapon_spd_1",
+      "label": "무기 발사 I",
+      "kind": "item"
+    },
+    "epic:4007": {
+      "sprite": "ui_ep_weapon_spd_2",
+      "label": "무기 발사 II",
+      "kind": "item"
+    },
+    "epic:4008": {
+      "sprite": "ui_ep_gold_1",
+      "label": "골드 I",
+      "kind": "item"
+    },
+    "epic:4009": {
+      "sprite": "ui_ep_gold_2",
+      "label": "골드 II",
+      "kind": "item"
+    },
+    "epic:4054": {
+      "sprite": "ui_ep_gold_3",
+      "label": "골드 III",
+      "kind": "item"
+    },
+    "epic:4010": {
+      "sprite": "ui_ep_power_1",
+      "label": "파워 I",
+      "kind": "item"
+    },
+    "epic:4011": {
+      "sprite": "ui_ep_power_2",
+      "label": "파워 II",
+      "kind": "item"
+    },
+    "epic:4055": {
+      "sprite": "ui_ep_power_3",
+      "label": "파워 III",
+      "kind": "item"
+    },
+    "epic:4012": {
+      "sprite": "ui_ep_tap_buff_bonus_1",
+      "label": "탭버프 보너스 I",
+      "kind": "item"
+    },
+    "epic:4013": {
+      "sprite": "ui_ep_tap_buff_bonus_2",
+      "label": "탭버프 보너스 II",
+      "kind": "item"
+    },
+    "epic:4014": {
+      "sprite": "ui_ep_tap_buff_max_1",
+      "label": "탭버프 최대치 I",
+      "kind": "item"
+    },
+    "epic:4015": {
+      "sprite": "ui_ep_tap_buff_max_2",
+      "label": "탭버프 최대치 II",
+      "kind": "item"
+    },
+    "epic:4016": {
+      "sprite": "ui_ep_prestige_1",
+      "label": "환생 I",
+      "kind": "item"
+    },
+    "epic:4017": {
+      "sprite": "ui_ep_prestige_2",
+      "label": "환생 II",
+      "kind": "item"
+    },
+    "epic:4056": {
+      "sprite": "ui_ep_prestige_3",
+      "label": "환생 III",
+      "kind": "item"
+    },
+    "epic:4018": {
+      "sprite": "ui_ep_mining_speed",
+      "label": "광산 채굴 보상량",
+      "kind": "item"
+    },
+    "epic:4019": {
+      "sprite": "ui_ep_mining_time_limit_1",
+      "label": "광산 채굴 보상 저장량 I",
+      "kind": "item"
+    },
+    "epic:4075": {
+      "sprite": "ui_ep_mining_time_limit_2",
+      "label": "광산 채굴 보상 저장량 II",
+      "kind": "item"
+    },
+    "epic:4076": {
+      "sprite": "ui_ep_mining_time_limit_3",
+      "label": "광산 채굴 보상 저장량 III",
+      "kind": "item"
+    },
+    "epic:4020": {
+      "sprite": "ui_ep_upgrade_1",
+      "label": "연구 I",
+      "kind": "item"
+    },
+    "epic:4021": {
+      "sprite": "ui_ep_upgrade_2",
+      "label": "연구 II",
+      "kind": "item"
+    },
+    "epic:4057": {
+      "sprite": "ui_ep_upgrade_3",
+      "label": "연구 III",
+      "kind": "item"
+    },
+    "epic:4022": {
+      "sprite": "ui_ep_weapon_lv_effect_1",
+      "label": "무기 강화 효과 I",
+      "kind": "item"
+    },
+    "epic:4023": {
+      "sprite": "ui_ep_weapon_lv_effect_2",
+      "label": "무기 강화 효과 II",
+      "kind": "item"
+    },
+    "epic:4058": {
+      "sprite": "ui_ep_weapon_lv_effect_3",
+      "label": "무기 강화 효과 III",
+      "kind": "item"
+    },
+    "epic:4024": {
+      "sprite": "ui_ep_weapon_lv_cost_1",
+      "label": "무기 비용 I",
+      "kind": "item"
+    },
+    "epic:4025": {
+      "sprite": "ui_ep_weapon_lv_cost_2",
+      "label": "무기 비용 II",
+      "kind": "item"
+    },
+    "epic:4059": {
+      "sprite": "ui_ep_weapon_lv_cost_3",
+      "label": "무기 비용 III",
+      "kind": "item"
+    },
+    "epic:4026": {
+      "sprite": "ui_ep_rank_1",
+      "label": "랭크업 I",
+      "kind": "item"
+    },
+    "epic:4027": {
+      "sprite": "ui_ep_rank_2",
+      "label": "랭크업 II",
+      "kind": "item"
+    },
+    "epic:4060": {
+      "sprite": "ui_ep_rank_3",
+      "label": "랭크업 III",
+      "kind": "item"
+    },
+    "epic:4028": {
+      "sprite": "ui_ep_cri_1",
+      "label": "치명타 확률 I",
+      "kind": "item"
+    },
+    "epic:4029": {
+      "sprite": "ui_ep_cri_2",
+      "label": "치명타 확률 II",
+      "kind": "item"
+    },
+    "epic:4030": {
+      "sprite": "ui_ep_cri_dmg_1",
+      "label": "치명타 대미지 I",
+      "kind": "item"
+    },
+    "epic:4031": {
+      "sprite": "ui_ep_cri_dmg_2",
+      "label": "치명타 대미지 II",
+      "kind": "item"
+    },
+    "epic:4061": {
+      "sprite": "ui_ep_cri_dmg_3",
+      "label": "치명타 대미지 III",
+      "kind": "item"
+    },
+    "epic:4032": {
+      "sprite": "ui_ep_rune",
+      "label": "룬",
+      "kind": "item"
+    },
+    "epic:4033": {
+      "sprite": "ui_ep_gold_brick",
+      "label": "황금 벽돌",
+      "kind": "item"
+    },
+    "epic:4034": {
+      "sprite": "ui_ep_diamond_brick",
+      "label": "다이아몬드 벽돌",
+      "kind": "item"
+    },
+    "epic:4035": {
+      "sprite": "ui_ep_brick_1",
+      "label": "벽돌 I",
+      "kind": "item"
+    },
+    "epic:4036": {
+      "sprite": "ui_ep_brick_2",
+      "label": "벽돌 II",
+      "kind": "item"
+    },
+    "epic:4062": {
+      "sprite": "ui_ep_brick_3",
+      "label": "벽돌 III",
+      "kind": "item"
+    },
+    "epic:4041": {
+      "sprite": "ui_ep_double_shot_new_1",
+      "label": "ep_double_shot_new_1",
+      "kind": "item"
+    },
+    "epic:4042": {
+      "sprite": "ui_ep_double_shot_new_2",
+      "label": "ep_double_shot_new_2",
+      "kind": "item"
+    },
+    "epic:4039": {
+      "sprite": "ui_ep_science_1",
+      "label": "과학 I",
+      "kind": "item"
+    },
+    "epic:4040": {
+      "sprite": "ui_ep_science_2",
+      "label": "과학 II",
+      "kind": "item"
+    },
+    "epic:4063": {
+      "sprite": "ui_ep_science_3",
+      "label": "과학 III",
+      "kind": "item"
+    },
+    "epic:4064": {
+      "sprite": "ui_ep_forge_1",
+      "label": "제련 I",
+      "kind": "item"
+    },
+    "epic:4065": {
+      "sprite": "ui_ep_forge_2",
+      "label": "제련 II",
+      "kind": "item"
+    },
+    "epic:4066": {
+      "sprite": "ui_ep_ether_1",
+      "label": "에테르 I",
+      "kind": "item"
+    },
+    "epic:4067": {
+      "sprite": "ui_ep_ether_2",
+      "label": "에테르 II",
+      "kind": "item"
+    },
+    "epic:4068": {
+      "sprite": "ui_ep_ether_3",
+      "label": "에테르 III",
+      "kind": "item"
+    },
+    "epic:4043": {
+      "sprite": "ui_ep_battle_hp_1",
+      "label": "전투 생명력 I",
+      "kind": "item"
+    },
+    "epic:4044": {
+      "sprite": "ui_ep_battle_hp_2",
+      "label": "전투 생명력 II",
+      "kind": "item"
+    },
+    "epic:4069": {
+      "sprite": "ui_ep_battle_hp_3",
+      "label": "전투 생명력 III",
+      "kind": "item"
+    },
+    "epic:4045": {
+      "sprite": "ui_ep_battle_atk_1",
+      "label": "전투 공격력 I",
+      "kind": "item"
+    },
+    "epic:4046": {
+      "sprite": "ui_ep_battle_atk_2",
+      "label": "전투 공격력 II",
+      "kind": "item"
+    },
+    "epic:4070": {
+      "sprite": "ui_ep_battle_atk_3",
+      "label": "전투 공격력 III",
+      "kind": "item"
+    },
+    "epic:4047": {
+      "sprite": "ui_ep_super_cri_1",
+      "label": "슈퍼 치명타 I",
+      "kind": "item"
+    },
+    "epic:4048": {
+      "sprite": "ui_ep_super_cri_2",
+      "label": "슈퍼 치명타 II",
+      "kind": "item"
+    },
+    "epic:4049": {
+      "sprite": "ui_ep_super_cri_dmg_1",
+      "label": "슈퍼 치명타 대미지 I",
+      "kind": "item"
+    },
+    "epic:4050": {
+      "sprite": "ui_ep_super_cri_dmg_2",
+      "label": "슈퍼 치명타 대미지 II",
+      "kind": "item"
+    },
+    "epic:4071": {
+      "sprite": "ui_ep_super_cri_dmg_3",
+      "label": "슈퍼 치명타 대미지 III",
+      "kind": "item"
+    },
+    "epic:4072": {
+      "sprite": "ui_ep_tachyon_1",
+      "label": "타키온 I",
+      "kind": "item"
+    },
+    "epic:4073": {
+      "sprite": "ui_ep_tachyon_2",
+      "label": "타키온 II",
+      "kind": "item"
+    },
+    "epic:4074": {
+      "sprite": "ui_ep_tachyon_3",
+      "label": "타키온 III",
+      "kind": "item"
+    },
+    "epic:4051": {
+      "sprite": "ui_ep_dstone_1",
+      "label": "차원 에너지 I",
+      "kind": "item"
+    },
+    "epic:4052": {
+      "sprite": "ui_ep_dstone_2",
+      "label": "차원 에너지 II",
+      "kind": "item"
+    },
+    "epic:4077": {
+      "sprite": "ui_ep_dstone_3",
+      "label": "차원 에너지 III",
+      "kind": "item"
+    },
+    "epic:4078": {
+      "sprite": "ui_ep_revelation_1",
+      "label": "계시 I",
+      "kind": "item"
+    },
+    "epic:4079": {
+      "sprite": "ui_ep_revelation_2",
+      "label": "계시 II",
+      "kind": "item"
+    },
+    "epic:4080": {
+      "sprite": "ui_ep_revelation_3",
+      "label": "계시 III",
+      "kind": "item"
+    },
+    "epic:4081": {
+      "sprite": "ui_ep_d_fuel_1",
+      "label": "차원 연료 I",
+      "kind": "item"
+    },
+    "epic:4082": {
+      "sprite": "ui_ep_d_fuel_2",
+      "label": "차원 연료 II",
+      "kind": "item"
+    },
+    "epic:4083": {
+      "sprite": "ui_ep_d_fuel_3",
+      "label": "차원 연료 III",
+      "kind": "item"
+    },
+    "epic:4093": {
+      "sprite": "ui_ep_dial_1",
+      "label": "다이얼 I",
+      "kind": "item"
+    },
+    "epic:4094": {
+      "sprite": "ui_ep_dial_2",
+      "label": "다이얼 II",
+      "kind": "item"
+    },
+    "epic:4095": {
+      "sprite": "ui_ep_dial_3",
+      "label": "다이얼 III",
+      "kind": "item"
+    },
+    "epic:4084": {
+      "sprite": "ui_ep_quantum_1",
+      "label": "양자 I",
+      "kind": "item"
+    },
+    "epic:4085": {
+      "sprite": "ui_ep_quantum_2",
+      "label": "양자 II",
+      "kind": "item"
+    },
+    "epic:4086": {
+      "sprite": "ui_ep_quantum_3",
+      "label": "양자 III",
+      "kind": "item"
+    },
+    "epic:4087": {
+      "sprite": "ui_ep_ash_1",
+      "label": "종말의 재 I",
+      "kind": "item"
+    },
+    "epic:4088": {
+      "sprite": "ui_ep_ash_2",
+      "label": "종말의 재 II",
+      "kind": "item"
+    },
+    "epic:4089": {
+      "sprite": "ui_ep_ash_3",
+      "label": "종말의 재 III",
+      "kind": "item"
+    },
+    "epic:4090": {
+      "sprite": "ui_ep_destiny_1",
+      "label": "운명 I",
+      "kind": "item"
+    },
+    "epic:4091": {
+      "sprite": "ui_ep_destiny_2",
+      "label": "운명 II",
+      "kind": "item"
+    },
+    "epic:4092": {
+      "sprite": "ui_ep_destiny_3",
+      "label": "운명 III",
+      "kind": "item"
+    },
+    "epic:4099": {
+      "sprite": "ui_ep_stellar_energy_1",
+      "label": "스텔라 I",
+      "kind": "item"
+    },
+    "epic:4100": {
+      "sprite": "ui_ep_stellar_energy_2",
+      "label": "스텔라 II",
+      "kind": "item"
+    },
+    "epic:4102": {
+      "sprite": "ui_ep_stellar_energy_3",
+      "label": "스텔라 III",
+      "kind": "item"
+    },
+    "epic:4096": {
+      "sprite": "ui_ep_collapse_1",
+      "label": "붕괴 I",
+      "kind": "item"
+    },
+    "epic:4097": {
+      "sprite": "ui_ep_collapse_2",
+      "label": "붕괴 II",
+      "kind": "item"
+    },
+    "epic:4098": {
+      "sprite": "ui_ep_collapse_3",
+      "label": "붕괴 III",
+      "kind": "item"
+    },
+    "epic-weapon:5002": {
+      "sprite": "ui_we_axe",
+      "label": "양날도끼",
+      "kind": "item"
+    },
+    "epic-weapon:5003": {
+      "sprite": "ui_we_bee_missile",
+      "label": "벌 미사일",
+      "kind": "item"
+    },
+    "epic-weapon:5004": {
+      "sprite": "ui_we_shuriken",
+      "label": "수리검",
+      "kind": "item"
+    },
+    "epic-weapon:5005": {
+      "sprite": "ui_we_gatling",
+      "label": "개틀링",
+      "kind": "item"
+    },
+    "epic-weapon:5006": {
+      "sprite": "ui_we_durian",
+      "label": "두리안",
+      "kind": "item"
+    },
+    "epic-weapon:5007": {
+      "sprite": "ui_we_wheel",
+      "label": "무거운 바퀴",
+      "kind": "item"
+    },
+    "epic-weapon:5008": {
+      "sprite": "ui_we_sniper",
+      "label": "스나이퍼",
+      "kind": "item"
+    },
+    "epic-weapon:5009": {
+      "sprite": "ui_we_rugby_ball",
+      "label": "럭비공",
+      "kind": "item"
+    },
+    "epic-weapon:5010": {
+      "sprite": "ui_we_wheel_saw",
+      "label": "회전톱날",
+      "kind": "item"
+    },
+    "epic-weapon:5011": {
+      "sprite": "ui_we_blaze_flask",
+      "label": "화염 플라스크",
+      "kind": "item"
+    },
+    "epic-weapon:5012": {
+      "sprite": "ui_we_elephant_foot",
+      "label": "코끼리 발",
+      "kind": "item"
+    },
+    "epic-weapon:5013": {
+      "sprite": "ui_we_billiard_ball",
+      "label": "당구공",
+      "kind": "item"
+    },
+    "epic-weapon:5014": {
+      "sprite": "ui_we_fidget_spinner",
+      "label": "피젯 스피너",
+      "kind": "item"
+    },
+    "epic-weapon:5015": {
+      "sprite": "ui_we_moon_flint",
+      "label": "달 부싯돌",
+      "kind": "item"
+    },
+    "epic-weapon:5016": {
+      "sprite": "ui_we_bunker_buster",
+      "label": "벙커버스터",
+      "kind": "item"
+    },
+    "epic-weapon:5017": {
+      "sprite": "ui_we_trump_card",
+      "label": "트럼프 카드",
+      "kind": "item"
+    },
+    "epic-weapon:5018": {
+      "sprite": "ui_we_golden_scissors",
+      "label": "황금 가위",
+      "kind": "item"
+    },
+    "epic-weapon:5019": {
+      "sprite": "ui_we_chandelier",
+      "label": "샹들리에",
+      "kind": "item"
+    },
+    "epic-weapon:5020": {
+      "sprite": "ui_we_monomol_cutter",
+      "label": "단분자 칼날",
+      "kind": "item"
+    },
+    "epic-weapon:5021": {
+      "sprite": "ui_we_magic_wand",
+      "label": "마법 지팡이",
+      "kind": "item"
+    },
+    "epic-weapon:5022": {
+      "sprite": "ui_we_holy_sword",
+      "label": "성검",
+      "kind": "item"
+    },
+    "epic-weapon:5023": {
+      "sprite": "ui_we_snowflake",
+      "label": "눈송이 폭탄",
+      "kind": "item"
+    },
+    "epic-weapon:5024": {
+      "sprite": "ui_we_prism",
+      "label": "P.R.I.S.M.",
+      "kind": "item"
+    },
+    "epic-weapon:5025": {
+      "sprite": "ui_we_mirrorball",
+      "label": "미러볼",
+      "kind": "item"
+    },
+    "epic-weapon:5026": {
+      "sprite": "ui_we_chain_lighting",
+      "label": "연쇄 번개",
+      "kind": "item"
+    },
+    "epic-weapon:5027": {
+      "sprite": "ui_we_tornado",
+      "label": "토네이도",
+      "kind": "item"
+    },
+    "epic-weapon:5028": {
+      "sprite": "ui_we_volcano",
+      "label": "화산",
+      "kind": "item"
+    },
+    "epic-weapon:5029": {
+      "sprite": "ui_we_nano_machine",
+      "label": "나노 머신",
+      "kind": "item"
+    },
+    "epic-weapon:5030": {
+      "sprite": "ui_we_ufo",
+      "label": "UFO",
+      "kind": "item"
+    },
+    "epic-weapon:5031": {
+      "sprite": "ui_we_meteor_shower",
+      "label": "유성우",
+      "kind": "item"
+    },
+    "epic-weapon:5032": {
+      "sprite": "ui_we_nova",
+      "label": "신성 폭발",
+      "kind": "item"
+    },
+    "epic-weapon:5033": {
+      "sprite": "ui_we_laser",
+      "label": "레이저 커팅",
+      "kind": "item"
+    },
+    "epic-weapon:5034": {
+      "sprite": "ui_we_thunder_hammer",
+      "label": "천둥 망치",
+      "kind": "item"
+    },
+    "epic-weapon:5035": {
+      "sprite": "ui_we_blackhole",
+      "label": "블랙홀",
+      "kind": "item"
+    },
+    "epic-weapon:5036": {
+      "sprite": "ui_we_portal",
+      "label": "포탈",
+      "kind": "item"
+    },
+    "epic-weapon:5037": {
+      "sprite": "ui_we_sphere",
+      "label": "싸움판",
+      "kind": "item"
+    },
+    "epic-weapon:5038": {
+      "sprite": "ui_we_starlight_trip",
+      "label": "별빛 여행",
+      "kind": "item"
+    },
+    "epic-weapon:5039": {
+      "sprite": "ui_we_piranha",
+      "label": "피라냐",
+      "kind": "item"
+    },
+    "epic-weapon:5040": {
+      "sprite": "ui_we_umbrella",
+      "label": "우산",
+      "kind": "item"
+    },
+    "epic-weapon:5041": {
+      "sprite": "ui_we_bigbang",
+      "label": "빅뱅",
+      "kind": "item"
+    },
+    "epic-weapon:5042": {
+      "sprite": "ui_we_present",
+      "label": "선물 공세",
+      "kind": "item"
+    },
+    "epic-weapon:5043": {
+      "sprite": "ui_we_egg",
+      "label": "다차원 계란",
+      "kind": "item"
+    },
+    "epic-weapon:5044": {
+      "sprite": "ui_we_gas_barrel",
+      "label": "불타는 가스통",
+      "kind": "item"
+    },
+    "epic-weapon:5045": {
+      "sprite": "ui_we_god_finger",
+      "label": "갓 핑거",
+      "kind": "item"
+    },
+    "epic-weapon:5046": {
+      "sprite": "ui_we_thor_hammer",
+      "label": "토르의 망치",
+      "kind": "item"
+    },
+    "epic-weapon:5047": {
+      "sprite": "ui_we_atom",
+      "label": "원자 모형",
+      "kind": "item"
+    },
+    "epic-weapon:5048": {
+      "sprite": "ui_we_ascension_light",
+      "label": "승천의 빛",
+      "kind": "item"
+    },
+    "epic-weapon:5049": {
+      "sprite": "ui_we_top_toy",
+      "label": "팽이 장난감",
+      "kind": "item"
+    },
+    "epic-weapon:5050": {
+      "sprite": "ui_we_purify_flame",
+      "label": "정화의 불꽃",
+      "kind": "item"
+    },
+    "epic-weapon:5051": {
+      "sprite": "ui_we_star_buster",
+      "label": "스타버스터",
+      "kind": "item"
+    },
+    "epic-weapon:5052": {
+      "sprite": "ui_we_prism_ex",
+      "label": "P.R.I.S.M. -EX-",
+      "kind": "item"
+    },
+    "epic-weapon:5053": {
+      "sprite": "ui_we_q_machine",
+      "label": "퀀텀 머신",
+      "kind": "item"
+    },
+    "epic-weapon:5054": {
+      "sprite": "ui_we_gym_ball",
+      "label": "짐볼",
+      "kind": "item"
+    },
+    "epic-weapon:5055": {
+      "sprite": "ui_we_holy_shield",
+      "label": "신성 방패",
+      "kind": "item"
+    },
+    "epic-weapon:5056": {
+      "sprite": "ui_we_ares",
+      "label": "아레스의 검",
+      "kind": "item"
+    },
+    "epic-weapon:5057": {
+      "sprite": "ui_we_hell_chain",
+      "label": "지옥 사슬",
+      "kind": "item"
+    },
+    "epic-weapon:5058": {
+      "sprite": "ui_we_zeus",
+      "label": "제우스의 삼지창",
+      "kind": "item"
+    },
+    "epic-weapon:5059": {
+      "sprite": "ui_we_god_punch",
+      "label": "갓 펀치",
+      "kind": "item"
+    },
+    "epic-weapon:5060": {
+      "sprite": "ui_we_soul_shuriken",
+      "label": "영혼 수리검",
+      "kind": "item"
+    },
+    "epic-weapon:5061": {
+      "sprite": "ui_we_uranium",
+      "label": "우라늄 플라스크",
+      "kind": "item"
+    },
+    "epic-weapon:5062": {
+      "sprite": "ui_we_odin",
+      "label": "오딘의 천벌",
+      "kind": "item"
+    },
+    "epic-weapon:5063": {
+      "sprite": "ui_we_diamond_scissors",
+      "label": "다이아몬드 가위",
+      "kind": "item"
+    },
+    "epic-weapon:5064": {
+      "sprite": "ui_we_cherry_banana",
+      "label": "체리와 바나나",
+      "kind": "item"
+    },
+    "epic-weapon:5065": {
+      "sprite": "ui_we_osiris",
+      "label": "오시리스의 눈",
+      "kind": "item"
+    },
+    "epic-weapon:5066": {
+      "sprite": "ui_we_sun",
+      "label": "라의 태양",
+      "kind": "item"
+    },
+    "epic-weapon:5067": {
+      "sprite": "ui_we_rat",
+      "label": "방사능 쥐",
+      "kind": "item"
+    },
+    "epic-weapon:5068": {
+      "sprite": "ui_we_tsunami",
+      "label": "해일",
+      "kind": "item"
+    },
+    "epic-weapon:5069": {
+      "sprite": "ui_we_gale",
+      "label": "질풍 칼날",
+      "kind": "item"
+    },
+    "epic-weapon:5070": {
+      "sprite": "ui_we_light_orb",
+      "label": "빛의 구",
+      "kind": "item"
+    },
+    "epic-weapon:5071": {
+      "sprite": "ui_we_chicken",
+      "label": "바삭한 치킨",
+      "kind": "item"
+    },
+    "epic-weapon:5072": {
+      "sprite": "ui_we_chaos_orb",
+      "label": "혼돈 지팡이",
+      "kind": "item"
+    },
+    "epic-weapon:5073": {
+      "sprite": "ui_we_party_missile",
+      "label": "파티 미사일",
+      "kind": "item"
+    },
+    "epic-weapon:5074": {
+      "sprite": "ui_we_mirror",
+      "label": "차원 거울",
+      "kind": "item"
+    },
+    "epic-weapon:5075": {
+      "sprite": "ui_we_coffee",
+      "label": "뜨거운 커피잔",
+      "kind": "item"
+    },
+    "epic-weapon:5076": {
+      "sprite": "ui_we_extinction",
+      "label": "소멸의 빛",
+      "kind": "item"
+    },
+    "epic-weapon:5077": {
+      "sprite": "ui_we_singular_point",
+      "label": "특이 지점",
+      "kind": "item"
+    },
+    "epic-weapon:5078": {
+      "sprite": "ui_we_pencil",
+      "label": "색연필",
+      "kind": "item"
+    },
+    "epic-weapon:5079": {
+      "sprite": "ui_we_dimension_box",
+      "label": "차원 상자",
+      "kind": "item"
+    },
+    "epic-weapon:5080": {
+      "sprite": "ui_we_protocol_zero",
+      "label": "프로토콜 : 제로",
+      "kind": "item"
+    },
+    "epic-weapon:5081": {
+      "sprite": "ui_we_protocol_null",
+      "label": "프로토콜 : 널",
+      "kind": "item"
+    },
+    "epic-weapon:5082": {
+      "sprite": "ui_we_protocol_void",
+      "label": "프로토콜 : 보이드",
+      "kind": "item"
+    },
+    "ash:15001": {
+      "sprite": "ui_af_golden_duck",
+      "label": "황금 오리",
+      "kind": "item"
+    },
+    "ash:15002": {
+      "sprite": "ui_af_void_core",
+      "label": "공허 코어",
+      "kind": "item"
+    },
+    "ash:15003": {
+      "sprite": "ui_af_eternal_flame",
+      "label": "영원의 불꽃",
+      "kind": "item"
+    },
+    "ash:15004": {
+      "sprite": "ui_af_solar_reactor",
+      "label": "솔라 리액터",
+      "kind": "item"
+    },
+    "ash:15005": {
+      "sprite": "ui_af_transcendental_orb",
+      "label": "초월의 구",
+      "kind": "item"
+    },
+    "ash:15006": {
+      "sprite": "ui_af_celestial_circle",
+      "label": "셀레스티얼 서클",
+      "kind": "item"
+    },
+    "ash:15007": {
+      "sprite": "ui_af_quantum_dice",
+      "label": "양자 주사위",
+      "kind": "item"
+    },
+    "ash:15008": {
+      "sprite": "ui_af_omega_lens",
+      "label": "오메가 렌즈",
+      "kind": "item"
+    },
+    "ash:15009": {
+      "sprite": "ui_af_key_of_creation",
+      "label": "창조의 열쇠",
+      "kind": "item"
+    },
+    "ash:15010": {
+      "sprite": "ui_af_arcane_hammer",
+      "label": "비전 망치",
+      "kind": "item"
+    },
+    "ash:15011": {
+      "sprite": "ui_af_infernal_drive",
+      "label": "인퍼널 드라이브",
+      "kind": "item"
+    },
+    "ash:15012": {
+      "sprite": "ui_af_book_of_death",
+      "label": "죽음의 서",
+      "kind": "item"
+    },
+    "ash:15013": {
+      "sprite": "ui_af_dominator_crown",
+      "label": "통치자의 왕관",
+      "kind": "item"
+    },
+    "ash:15014": {
+      "sprite": "ui_af_branch_of_life",
+      "label": "생명의 가지",
+      "kind": "item"
+    },
+    "ash:15015": {
+      "sprite": "ui_af_bloom_of_ruin",
+      "label": "파멸의 꽃",
+      "kind": "item"
+    },
+    "ash:21001": {
+      "sprite": "ui_dg_fractal_core",
+      "label": "프렉탈 코어",
+      "kind": "item"
+    },
+    "ash:21002": {
+      "sprite": "ui_dg_corrector_pen",
+      "label": "현실 수정펜",
+      "kind": "item"
+    },
+    "ash:21003": {
+      "sprite": "ui_dg_golden_cola",
+      "label": "황금 콜라",
+      "kind": "item"
+    },
+    "ash:21004": {
+      "sprite": "ui_dg_skein",
+      "label": "차원 실타래",
+      "kind": "item"
+    },
+    "ash:21005": {
+      "sprite": "ui_dg_spacetime_gauntlet",
+      "label": "시공의 건틀릿",
+      "kind": "item"
+    },
+    "ash:21006": {
+      "sprite": "ui_dg_ring_of_harmony",
+      "label": "조화의 반지",
+      "kind": "item"
+    },
+    "ash:21007": {
+      "sprite": "ui_dg_multiverse_bomb",
+      "label": "멀티버스 폭탄",
+      "kind": "item"
+    },
+    "ash:21008": {
+      "sprite": "ui_dg_cosmo_star",
+      "label": "코스모 스타",
+      "kind": "item"
+    },
+    "ash:21009": {
+      "sprite": "ui_dg_scissors",
+      "label": "차원 가위",
+      "kind": "item"
+    },
+    "merge:15001": {
+      "sprite": "ui_af_golden_duck",
+      "label": "황금 오리",
+      "kind": "item"
+    },
+    "merge:15002": {
+      "sprite": "ui_af_void_core",
+      "label": "공허 코어",
+      "kind": "item"
+    },
+    "merge:15003": {
+      "sprite": "ui_af_eternal_flame",
+      "label": "영원의 불꽃",
+      "kind": "item"
+    },
+    "merge:15004": {
+      "sprite": "ui_af_solar_reactor",
+      "label": "솔라 리액터",
+      "kind": "item"
+    },
+    "merge:15005": {
+      "sprite": "ui_af_transcendental_orb",
+      "label": "초월의 구",
+      "kind": "item"
+    },
+    "merge:15006": {
+      "sprite": "ui_af_celestial_circle",
+      "label": "셀레스티얼 서클",
+      "kind": "item"
+    },
+    "merge:15007": {
+      "sprite": "ui_af_quantum_dice",
+      "label": "양자 주사위",
+      "kind": "item"
+    },
+    "merge:15008": {
+      "sprite": "ui_af_omega_lens",
+      "label": "오메가 렌즈",
+      "kind": "item"
+    },
+    "merge:15009": {
+      "sprite": "ui_af_key_of_creation",
+      "label": "창조의 열쇠",
+      "kind": "item"
+    },
+    "merge:15010": {
+      "sprite": "ui_af_arcane_hammer",
+      "label": "비전 망치",
+      "kind": "item"
+    },
+    "merge:15011": {
+      "sprite": "ui_af_infernal_drive",
+      "label": "인퍼널 드라이브",
+      "kind": "item"
+    },
+    "merge:15012": {
+      "sprite": "ui_af_book_of_death",
+      "label": "죽음의 서",
+      "kind": "item"
+    },
+    "merge:15013": {
+      "sprite": "ui_af_dominator_crown",
+      "label": "통치자의 왕관",
+      "kind": "item"
+    },
+    "merge:15014": {
+      "sprite": "ui_af_branch_of_life",
+      "label": "생명의 가지",
+      "kind": "item"
+    },
+    "merge:15015": {
+      "sprite": "ui_af_bloom_of_ruin",
+      "label": "파멸의 꽃",
+      "kind": "item"
+    },
+    "merge:21001": {
+      "sprite": "ui_dg_fractal_core",
+      "label": "프렉탈 코어",
+      "kind": "item"
+    },
+    "merge:21002": {
+      "sprite": "ui_dg_corrector_pen",
+      "label": "현실 수정펜",
+      "kind": "item"
+    },
+    "merge:21003": {
+      "sprite": "ui_dg_golden_cola",
+      "label": "황금 콜라",
+      "kind": "item"
+    },
+    "merge:21004": {
+      "sprite": "ui_dg_skein",
+      "label": "차원 실타래",
+      "kind": "item"
+    },
+    "merge:21005": {
+      "sprite": "ui_dg_spacetime_gauntlet",
+      "label": "시공의 건틀릿",
+      "kind": "item"
+    },
+    "merge:21006": {
+      "sprite": "ui_dg_ring_of_harmony",
+      "label": "조화의 반지",
+      "kind": "item"
+    },
+    "merge:21007": {
+      "sprite": "ui_dg_multiverse_bomb",
+      "label": "멀티버스 폭탄",
+      "kind": "item"
+    },
+    "merge:21008": {
+      "sprite": "ui_dg_cosmo_star",
+      "label": "코스모 스타",
+      "kind": "item"
+    },
+    "merge:21009": {
+      "sprite": "ui_dg_scissors",
+      "label": "차원 가위",
+      "kind": "item"
+    },
+    "beast:9006:awakening": {
+      "sprite": "ui_dv_noxae",
+      "label": "녹새",
+      "kind": "item"
+    },
+    "beast:9006:surge": {
+      "sprite": "ui_dv_noxae",
+      "label": "녹새",
+      "kind": "item"
+    },
+    "beast:9009:awakening": {
+      "sprite": "ui_dv_dendros",
+      "label": "덴드로스",
+      "kind": "item"
+    },
+    "beast:9009:surge": {
+      "sprite": "ui_dv_dendros",
+      "label": "덴드로스",
+      "kind": "item"
+    },
+    "beast:9012:awakening": {
+      "sprite": "ui_dv_platum",
+      "label": "플라텀",
+      "kind": "item"
+    },
+    "beast:9012:surge": {
+      "sprite": "ui_dv_platum",
+      "label": "플라텀",
+      "kind": "item"
+    },
+    "beast:9015:awakening": {
+      "sprite": "ui_dv_morack",
+      "label": "모라크",
+      "kind": "item"
+    },
+    "beast:9015:surge": {
+      "sprite": "ui_dv_morack",
+      "label": "모라크",
+      "kind": "item"
+    },
+    "beast:9018:awakening": {
+      "sprite": "ui_dv_grandius2",
+      "label": "그란디우스",
+      "kind": "item"
+    },
+    "beast:9018:surge": {
+      "sprite": "ui_dv_grandius2",
+      "label": "그란디우스",
+      "kind": "item"
+    },
+    "beast:9021:awakening": {
+      "sprite": "ui_dv_enochsis",
+      "label": "이노크시스",
+      "kind": "item"
+    },
+    "beast:9021:surge": {
+      "sprite": "ui_dv_enochsis",
+      "label": "이노크시스",
+      "kind": "item"
+    },
+    "beast:9024:awakening": {
+      "sprite": "ui_dv_tekuma",
+      "label": "테쿠마",
+      "kind": "item"
+    },
+    "beast:9024:surge": {
+      "sprite": "ui_dv_tekuma",
+      "label": "테쿠마",
+      "kind": "item"
+    },
+    "beast:9027:awakening": {
+      "sprite": "ui_dv_blue_dragon",
+      "label": "청룡",
+      "kind": "item"
+    },
+    "beast:9027:surge": {
+      "sprite": "ui_dv_blue_dragon",
+      "label": "청룡",
+      "kind": "item"
+    },
+    "beast:9030:awakening": {
+      "sprite": "ui_dv_kirin",
+      "label": "기린",
+      "kind": "item"
+    },
+    "beast:9030:surge": {
+      "sprite": "ui_dv_kirin",
+      "label": "기린",
+      "kind": "item"
+    },
+    "beast:9033:awakening": {
+      "sprite": "ui_dv_chaa",
+      "label": "차",
+      "kind": "item"
+    },
+    "beast:9033:surge": {
+      "sprite": "ui_dv_chaa",
+      "label": "차",
+      "kind": "item"
+    },
+    "beast:9036:awakening": {
+      "sprite": "ui_dv_aio",
+      "label": "아이오",
+      "kind": "item"
+    },
+    "beast:9036:surge": {
+      "sprite": "ui_dv_aio",
+      "label": "아이오",
+      "kind": "item"
+    },
+    "beast:9039:awakening": {
+      "sprite": "ui_dv_pegasus",
+      "label": "페가수스",
+      "kind": "item"
+    },
+    "beast:9039:surge": {
+      "sprite": "ui_dv_pegasus",
+      "label": "페가수스",
+      "kind": "item"
+    },
+    "beast:9042:awakening": {
+      "sprite": "ui_dv_tumtum",
+      "label": "툼툼",
+      "kind": "item"
+    },
+    "beast:9042:surge": {
+      "sprite": "ui_dv_tumtum",
+      "label": "툼툼",
+      "kind": "item"
+    },
+    "beast:9045:awakening": {
+      "sprite": "ui_dv_pheonix",
+      "label": "불사조",
+      "kind": "item"
+    },
+    "beast:9045:surge": {
+      "sprite": "ui_dv_pheonix",
+      "label": "불사조",
+      "kind": "item"
+    },
+    "beast:9048:awakening": {
+      "sprite": "ui_dv_archeros",
+      "label": "아르케로스",
+      "kind": "item"
+    },
+    "beast:9048:surge": {
+      "sprite": "ui_dv_archeros",
+      "label": "아르케로스",
+      "kind": "item"
+    },
+    "beast:9051:awakening": {
+      "sprite": "ui_dv_oriona",
+      "label": "오리오나",
+      "kind": "item"
+    },
+    "beast:9051:surge": {
+      "sprite": "ui_dv_oriona",
+      "label": "오리오나",
+      "kind": "item"
+    },
+    "beast:9054:awakening": {
+      "sprite": "ui_dv_ouroboros",
+      "label": "우로보로스",
+      "kind": "item"
+    },
+    "beast:9054:surge": {
+      "sprite": "ui_dv_ouroboros",
+      "label": "우로보로스",
+      "kind": "item"
+    },
+    "beast:9057:awakening": {
+      "sprite": "ui_dv_kraken",
+      "label": "크라켄",
+      "kind": "item"
+    },
+    "beast:9057:surge": {
+      "sprite": "ui_dv_kraken",
+      "label": "크라켄",
+      "kind": "item"
+    },
+    "beast:9060:awakening": {
+      "sprite": "ui_dv_kerberos",
+      "label": "케르베로스",
+      "kind": "item"
+    },
+    "beast:9060:surge": {
+      "sprite": "ui_dv_kerberos",
+      "label": "케르베로스",
+      "kind": "item"
+    },
+    "beast:9063:awakening": {
+      "sprite": "ui_dv_world_tree",
+      "label": "트리아드",
+      "kind": "item"
+    },
+    "beast:9063:surge": {
+      "sprite": "ui_dv_world_tree",
+      "label": "트리아드",
+      "kind": "item"
+    },
+    "beast:9066:awakening": {
+      "sprite": "ui_dv_chimera",
+      "label": "키메라",
+      "kind": "item"
+    },
+    "beast:9066:surge": {
+      "sprite": "ui_dv_chimera",
+      "label": "키메라",
+      "kind": "item"
+    },
+    "beast:9069:awakening": {
+      "sprite": "ui_dv_quetzalcoatl",
+      "label": "퀘찰코아틀",
+      "kind": "item"
+    },
+    "beast:9069:surge": {
+      "sprite": "ui_dv_quetzalcoatl",
+      "label": "퀘찰코아틀",
+      "kind": "item"
+    },
+    "beast:9072:awakening": {
+      "sprite": "ui_dv_hephaestus",
+      "label": "헤파이스토스",
+      "kind": "item"
+    },
+    "beast:9072:surge": {
+      "sprite": "ui_dv_hephaestus",
+      "label": "헤파이스토스",
+      "kind": "item"
+    },
+    "beast:9075:awakening": {
+      "sprite": "ui_dv_dark_dragon",
+      "label": "흑룡",
+      "kind": "item"
+    },
+    "beast:9075:surge": {
+      "sprite": "ui_dv_dark_dragon",
+      "label": "흑룡",
+      "kind": "item"
+    },
+    "beast:9078:awakening": {
+      "sprite": "ui_dv_jormungand",
+      "label": "요르문간드",
+      "kind": "item"
+    },
+    "beast:9078:surge": {
+      "sprite": "ui_dv_jormungand",
+      "label": "요르문간드",
+      "kind": "item"
+    },
+    "beast:9081:awakening": {
+      "sprite": "ui_dv_yggdrasil",
+      "label": "이그드라실",
+      "kind": "item"
+    },
+    "beast:9081:surge": {
+      "sprite": "ui_dv_yggdrasil",
+      "label": "이그드라실",
+      "kind": "item"
+    },
+    "beast:9084:awakening": {
+      "sprite": "ui_dv_seraph",
+      "label": "세라핌",
+      "kind": "item"
+    },
+    "beast:9084:surge": {
+      "sprite": "ui_dv_seraph",
+      "label": "세라핌",
+      "kind": "item"
+    },
+    "beast:9087:awakening": {
+      "sprite": "ui_dv_echidna",
+      "label": "에키드나",
+      "kind": "item"
+    },
+    "beast:9087:surge": {
+      "sprite": "ui_dv_echidna",
+      "label": "에키드나",
+      "kind": "item"
+    },
+    "beast:9090:awakening": {
+      "sprite": "ui_dv_griffin",
+      "label": "그리핀",
+      "kind": "item"
+    },
+    "beast:9090:surge": {
+      "sprite": "ui_dv_griffin",
+      "label": "그리핀",
+      "kind": "item"
+    },
+    "beast:9093:awakening": {
+      "sprite": "ui_dv_typhon",
+      "label": "티폰",
+      "kind": "item"
+    },
+    "beast:9093:surge": {
+      "sprite": "ui_dv_typhon",
+      "label": "티폰",
+      "kind": "item"
+    },
+    "beast:9096:awakening": {
+      "sprite": "ui_dv_medusa",
+      "label": "메두사",
+      "kind": "item"
+    },
+    "beast:9096:surge": {
+      "sprite": "ui_dv_medusa",
+      "label": "메두사",
+      "kind": "item"
+    },
+    "beast:9097:awakening": {
+      "sprite": "ui_dv_valkyrie",
+      "label": "발키리",
+      "kind": "item"
+    },
+    "beast:9097:surge": {
+      "sprite": "ui_dv_valkyrie",
+      "label": "발키리",
+      "kind": "item"
+    },
+    "beast:9098:awakening": {
+      "sprite": "ui_dv_anubis",
+      "label": "아누비스",
+      "kind": "item"
+    },
+    "beast:9098:surge": {
+      "sprite": "ui_dv_anubis",
+      "label": "아누비스",
+      "kind": "item"
+    },
+    "beast:9100:awakening": {
+      "sprite": "ui_dv_load_of_ruin",
+      "label": "파멸자",
+      "kind": "item"
+    },
+    "beast:9100:surge": {
+      "sprite": "ui_dv_load_of_ruin",
+      "label": "파멸자",
+      "kind": "item"
+    },
+    "beast:9101:awakening": {
+      "sprite": "ui_dv_entity_zero",
+      "label": "엔티티 : 제로",
+      "kind": "item"
+    },
+    "beast:9101:surge": {
+      "sprite": "ui_dv_entity_zero",
+      "label": "엔티티 : 제로",
+      "kind": "item"
+    },
+    "beast:9102:awakening": {
+      "sprite": "ui_dv_entity_null",
+      "label": "엔티티 : 널",
+      "kind": "item"
+    },
+    "beast:9102:surge": {
+      "sprite": "ui_dv_entity_null",
+      "label": "엔티티 : 널",
+      "kind": "item"
+    },
+    "beast:9103:awakening": {
+      "sprite": "ui_dv_entity_void",
+      "label": "엔티티 : 보이드",
+      "kind": "item"
+    },
+    "beast:9103:surge": {
+      "sprite": "ui_dv_entity_void",
+      "label": "엔티티 : 보이드",
+      "kind": "item"
+    },
+    "common:19011": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19012": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19013": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19021": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19022": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19023": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19031": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19032": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19081": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19082": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19071": {
+      "sprite": "ui_icon_content_lagrange_point",
+      "label": "라그랑주 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19072": {
+      "sprite": "ui_icon_content_lagrange_point",
+      "label": "라그랑주 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19073": {
+      "sprite": "ui_icon_content_lagrange_point",
+      "label": "라그랑주 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19051": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19052": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19054": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19055": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19056": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "common:19053": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:1": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:2": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:3": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:4": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:5": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:6": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:7": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:21": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:8": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:43": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:9": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:10": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:11": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:12": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:13": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:14": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:15": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:16": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:17": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:18": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:19": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:22": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:20": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:23": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:24": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:25": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:26": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:27": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:28": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:29": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:30": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:31": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:33": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:34": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:35": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:36": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:37": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:38": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:39": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:40": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:41": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:42": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:44": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:45": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:46": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity:47": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    }
+  },
+  "contentIcons": {
+    "library": {
+      "sprite": "ui_icon_content_library",
+      "label": "서재 공통 아이콘",
+      "kind": "content"
+    },
+    "forbidden": {
+      "sprite": "ui_book",
+      "label": "서적 공통 아이콘",
+      "kind": "content"
+    },
+    "codex": {
+      "sprite": "ui_icon_content_prohibited_codex",
+      "label": "금지된 코덱스 아이콘",
+      "kind": "content"
+    },
+    "research-crystal": {
+      "sprite": "ui_icon_content_cosmic_lab_time_crystal",
+      "label": "타임 크리스탈 연구 공통 아이콘",
+      "kind": "content"
+    },
+    "research-stone": {
+      "sprite": "ui_icon_content_cosmic_lab_time_stone",
+      "label": "타임 스톤 연구 공통 아이콘",
+      "kind": "content"
+    },
+    "epic": {
+      "sprite": "ui_icon_content_epic_upgrade_general",
+      "label": "에픽 종합 강화 공통 아이콘",
+      "kind": "content"
+    },
+    "epic_weapon": {
+      "sprite": "ui_icon_content_epic_upgrade_weapon",
+      "label": "에픽 무기 강화 공통 아이콘",
+      "kind": "content"
+    },
+    "ragnarok": {
+      "sprite": "ui_icon_content_doomfire",
+      "label": "종말의 불 공통 아이콘",
+      "kind": "content"
+    },
+    "chaos_chamber": {
+      "sprite": "ui_icon_content_chaos_chamber",
+      "label": "혼돈 통제실 공통 아이콘",
+      "kind": "content"
+    },
+    "challenge_lagrange": {
+      "sprite": "ui_icon_content_lagrange_point",
+      "label": "라그랑주 공통 아이콘",
+      "kind": "content"
+    },
+    "ash": {
+      "sprite": "ui_icon_content_ash_forge",
+      "label": "재의 대장간 공통 아이콘",
+      "kind": "content"
+    },
+    "eternity": {
+      "sprite": "ui_icon_content_eternity_cube",
+      "label": "영원의 함 공통 아이콘",
+      "kind": "content"
+    }
+  },
+  "sprites": {
+    "ui_af_arcane_hammer": {
+      "file": "./assets/icons/ui_af_arcane_hammer.png",
+      "width": 99,
+      "height": 103,
+      "spriteResourceId": "66110887827a185ddc22",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "de7cabed5c3ebf7150e0d21707d87f8b1aa469ccc5e4ecf0b58dab36de88800e"
+    },
+    "ui_af_bloom_of_ruin": {
+      "file": "./assets/icons/ui_af_bloom_of_ruin.png",
+      "width": 120,
+      "height": 108,
+      "spriteResourceId": "bd228012152a3fb3df49",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "7b2a3dc26b74e11787938e26d51877a10a619a439852fb222c0d552f5512e7c8"
+    },
+    "ui_af_book_of_death": {
+      "file": "./assets/icons/ui_af_book_of_death.png",
+      "width": 96,
+      "height": 97,
+      "spriteResourceId": "cecaefdb25835bb44080",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "2257705b10a459aa8d658e4da4284531f7966d827f41a9307798963972d63e47"
+    },
+    "ui_af_branch_of_life": {
+      "file": "./assets/icons/ui_af_branch_of_life.png",
+      "width": 102,
+      "height": 103,
+      "spriteResourceId": "f00f15823799bd864ab9",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "760fcef7749a41ee40ec0230e29542cb453bf0bd5734f09855d65dfa546c16ec"
+    },
+    "ui_af_celestial_circle": {
+      "file": "./assets/icons/ui_af_celestial_circle.png",
+      "width": 102,
+      "height": 102,
+      "spriteResourceId": "d98b29603bec8776b054",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "743995d1c63a372cdac4f3af4977dbc89af40eb61f070d55482803379f8b898d"
+    },
+    "ui_af_dominator_crown": {
+      "file": "./assets/icons/ui_af_dominator_crown.png",
+      "width": 102,
+      "height": 100,
+      "spriteResourceId": "567724f6e9629fa9ea40",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "b104ef708904ea16c34049a8e29dbe7aa4811fd13b1959b15ae8f8477b6ec9be"
+    },
+    "ui_af_eternal_flame": {
+      "file": "./assets/icons/ui_af_eternal_flame.png",
+      "width": 93,
+      "height": 107,
+      "spriteResourceId": "7737fac0416856da6f39",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "37ed8bde012b3f4543a4ebe0e619ba7a256c1d426057711518a24ea35fb01d64"
+    },
+    "ui_af_golden_duck": {
+      "file": "./assets/icons/ui_af_golden_duck.png",
+      "width": 104,
+      "height": 102,
+      "spriteResourceId": "6cc45031a52da8354e19",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "2fab067dcba5301a5d4b0a1b7b720301323409a782a2dec28d26b305fc595900"
+    },
+    "ui_af_infernal_drive": {
+      "file": "./assets/icons/ui_af_infernal_drive.png",
+      "width": 108,
+      "height": 108,
+      "spriteResourceId": "7535f2b90ef3aa1e714b",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "92df4bbe7b10b588ab0db02bd408849bf017e269f48e79c19a1b3d6f6584ec6b"
+    },
+    "ui_af_key_of_creation": {
+      "file": "./assets/icons/ui_af_key_of_creation.png",
+      "width": 109,
+      "height": 98,
+      "spriteResourceId": "0b6ed436c2fea436c7d1",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "84116529f5e3581814484ccab777578977e5a9087e90456ea23e5d41db36a0d6"
+    },
+    "ui_af_omega_lens": {
+      "file": "./assets/icons/ui_af_omega_lens.png",
+      "width": 105,
+      "height": 114,
+      "spriteResourceId": "13e7891352eb88772415",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "61e4b118e640b456a83a858b8dc96a16fcc8b81b7c2ade537aaa53e9ed20ea72"
+    },
+    "ui_af_quantum_dice": {
+      "file": "./assets/icons/ui_af_quantum_dice.png",
+      "width": 94,
+      "height": 109,
+      "spriteResourceId": "6bf024c758eb06e1618a",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "8a7c1d9ac674e16aaa3fb404d0208c0f57726016cda7c7f9d05e4809cc800dfd"
+    },
+    "ui_af_solar_reactor": {
+      "file": "./assets/icons/ui_af_solar_reactor.png",
+      "width": 116,
+      "height": 95,
+      "spriteResourceId": "f03d818ad3fdaacbe951",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "1a6145943389dbd2aac8712b865f484c65afd27e62d97164f910c483231c672d"
+    },
+    "ui_af_transcendental_orb": {
+      "file": "./assets/icons/ui_af_transcendental_orb.png",
+      "width": 133,
+      "height": 133,
+      "spriteResourceId": "709ae4c122a09f498e2f",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "61c1f58112d3f96bffc319a57c1010e387ba645904c96fb6e923774fea8a5255"
+    },
+    "ui_af_void_core": {
+      "file": "./assets/icons/ui_af_void_core.png",
+      "width": 114,
+      "height": 114,
+      "spriteResourceId": "c878eaee1f22f5900c73",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "ab52f4b46ec18f79b2fa991fd2379da51df224f0b53026c03120dcc235926b6a"
+    },
+    "ui_dg_corrector_pen": {
+      "file": "./assets/icons/ui_dg_corrector_pen.png",
+      "width": 110,
+      "height": 116,
+      "spriteResourceId": "700cbba8f60218d23f9d",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "f220ec7d57b0e8d9a5c7b91b883e72d28dc1f92413d9b7fafbe2602aa0a33675"
+    },
+    "ui_dg_cosmo_star": {
+      "file": "./assets/icons/ui_dg_cosmo_star.png",
+      "width": 115,
+      "height": 110,
+      "spriteResourceId": "b133517595c11159acb2",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "065da8b930a76383259e6e245f33150136089f9f274286f62e794d50e3f79b81"
+    },
+    "ui_dg_fractal_core": {
+      "file": "./assets/icons/ui_dg_fractal_core.png",
+      "width": 103,
+      "height": 113,
+      "spriteResourceId": "6a30436fe699ad0478da",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "84c3ef04dfa99da984fb0c69a4f0d153a0faba16a2a22bc6012b01ed171b1a7c"
+    },
+    "ui_dg_golden_cola": {
+      "file": "./assets/icons/ui_dg_golden_cola.png",
+      "width": 116,
+      "height": 116,
+      "spriteResourceId": "88f2ba1e15e41eccaca3",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "6d937349106f3dc7b09755e9f8a89294a596a4bc591ecee491d00369969fb726"
+    },
+    "ui_dg_multiverse_bomb": {
+      "file": "./assets/icons/ui_dg_multiverse_bomb.png",
+      "width": 103,
+      "height": 113,
+      "spriteResourceId": "854f89beb9e20d0551b9",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "d7a235999af3b4e104d8f920e738de6a907d90150978a053ab93c1c98295644d"
+    },
+    "ui_dg_ring_of_harmony": {
+      "file": "./assets/icons/ui_dg_ring_of_harmony.png",
+      "width": 106,
+      "height": 108,
+      "spriteResourceId": "ec0425c50ccdbb75edca",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "9f887230dedda225b53932336837da909c2e43644fc5253a2f94d693037200a7"
+    },
+    "ui_dg_scissors": {
+      "file": "./assets/icons/ui_dg_scissors.png",
+      "width": 110,
+      "height": 116,
+      "spriteResourceId": "c8ed270dea46af281c25",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "acba65b4a78e882a750f37d396737ebc985199aea96287aafb4b06221ee28225"
+    },
+    "ui_dg_skein": {
+      "file": "./assets/icons/ui_dg_skein.png",
+      "width": 103,
+      "height": 117,
+      "spriteResourceId": "3f3f2a375cfbe7f6b714",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "7d97ff8002d4181613ad5998e4f135516c14a61225089ba7b9ea125c2840a754"
+    },
+    "ui_dg_spacetime_gauntlet": {
+      "file": "./assets/icons/ui_dg_spacetime_gauntlet.png",
+      "width": 124,
+      "height": 119,
+      "spriteResourceId": "e152cd22426fb3019b17",
+      "sourceSha256": "323f7f407dcc54e4f9bf5170e82560922afa69526fafc3806b825afc92bf0038",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_deep_content_7e18c93f0f5508bb9c91114392341ce7.bundle",
+      "sha256": "7c73d38e5b09e9dc9399f8ede3beb9d655262c97c76158be0bd5970692ae1543"
+    },
+    "ui_book": {
+      "file": "./assets/icons/ui_book.png",
+      "width": 82,
+      "height": 94,
+      "spriteResourceId": "6808f8fde6a02b5c415e",
+      "sourceSha256": "3dee42f21245601b09a5db195762adc3dbd66ab2bce4040d5102dea9712459d9",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_common_92b8b6d12f75fcd07f2fdb042f2cb2a0.bundle",
+      "sha256": "b1a60b974d395ce3c4173796b3fe0cc8bfeb4d71950e85357e83bbb1eb1425ff"
+    },
+    "ui_dv_aio": {
+      "file": "./assets/icons/ui_dv_aio.png",
+      "width": 177,
+      "height": 189,
+      "spriteResourceId": "1d25eaab12a9812b6751",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "596ded969ef7e9179563791958ec54dc6831422f338a33169fbaa4300fe8c1d3"
+    },
+    "ui_dv_anubis": {
+      "file": "./assets/icons/ui_dv_anubis.png",
+      "width": 155,
+      "height": 193,
+      "spriteResourceId": "738aa85a12a41b19bc64",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "d149f9a316d27d64808f358881ac48512efc4646596a3e34c79d160c24140bcf"
+    },
+    "ui_dv_archeros": {
+      "file": "./assets/icons/ui_dv_archeros.png",
+      "width": 168,
+      "height": 172,
+      "spriteResourceId": "2dc5c56e3306b49a8159",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "dbfc7c6739bde98381b7c02ec9c7b7902ed8f8d19b8f515fc0e60b666f97a1d9"
+    },
+    "ui_dv_blue_dragon": {
+      "file": "./assets/icons/ui_dv_blue_dragon.png",
+      "width": 172,
+      "height": 187,
+      "spriteResourceId": "32b0122064a0f70e2e5b",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "5eaed7627205613c7ade1172cb86a9b9225d59782cf871186354eb963f1724c2"
+    },
+    "ui_dv_chaa": {
+      "file": "./assets/icons/ui_dv_chaa.png",
+      "width": 187,
+      "height": 173,
+      "spriteResourceId": "eb9830e0ad6756489841",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "8403e86cdf81e97a8cf9ca6ba79f6c66f7fe48908961320421ca8390203774d4"
+    },
+    "ui_dv_chimera": {
+      "file": "./assets/icons/ui_dv_chimera.png",
+      "width": 186,
+      "height": 185,
+      "spriteResourceId": "21489fd47b4fd456ae77",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "fd663104be0a32e77eee67b71ba089869527df2239b89152893894cf5671eb0d"
+    },
+    "ui_dv_dark_dragon": {
+      "file": "./assets/icons/ui_dv_dark_dragon.png",
+      "width": 172,
+      "height": 187,
+      "spriteResourceId": "07e6e67ff148288ad75b",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "412780ff6c31a980dc86acc452b6524208ba87a0ae3fdf6aa4662772edfbb5d7"
+    },
+    "ui_dv_dendros": {
+      "file": "./assets/icons/ui_dv_dendros.png",
+      "width": 181,
+      "height": 166,
+      "spriteResourceId": "9fe9f77d5eacc6d3bdc0",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "abd1570093a748251ff376781a8e7dd31071ed5d1918941a1c46a45e57ca7357"
+    },
+    "ui_dv_echidna": {
+      "file": "./assets/icons/ui_dv_echidna.png",
+      "width": 177,
+      "height": 183,
+      "spriteResourceId": "47287c35824ff9fb7715",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "1943e6bf6374976d3c5c84d5ce0838eab8b7db8f1a0a0b928a5deab906510da2"
+    },
+    "ui_dv_enochsis": {
+      "file": "./assets/icons/ui_dv_enochsis.png",
+      "width": 170,
+      "height": 178,
+      "spriteResourceId": "9ca3b7df6e92636e6efe",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "b4376eb1bad306dc1b62d8d6bc8f4ec03ae458e03b26d8b5b975b759f731fe34"
+    },
+    "ui_dv_entity_null": {
+      "file": "./assets/icons/ui_dv_entity_null.png",
+      "width": 184,
+      "height": 184,
+      "spriteResourceId": "66dcbf85df50637c65bd",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "65910b05e807eec37d8098ff3264f786d65792d141ea41ab55eec7b4f3ea7b2e"
+    },
+    "ui_dv_entity_void": {
+      "file": "./assets/icons/ui_dv_entity_void.png",
+      "width": 188,
+      "height": 188,
+      "spriteResourceId": "bb2ae86a5683ed380034",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "9e14ee1e2059c5b5bbcad2b04234eb75eb055592afbd753e80187d5dfc1918a5"
+    },
+    "ui_dv_entity_zero": {
+      "file": "./assets/icons/ui_dv_entity_zero.png",
+      "width": 180,
+      "height": 180,
+      "spriteResourceId": "fca61f4e00f1977b5127",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "425e6a4a7f2928f8c05c77cdac9a435b47da683544b68642f86b331a2ddc9338"
+    },
+    "ui_dv_grandius2": {
+      "file": "./assets/icons/ui_dv_grandius2.png",
+      "width": 178,
+      "height": 166,
+      "spriteResourceId": "1d688d949c93e6d47142",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "f9f94852595cd9a1b92d20c8b67c2f65d90b07b87b371e12810b7f5ea3d4d0e7"
+    },
+    "ui_dv_griffin": {
+      "file": "./assets/icons/ui_dv_griffin.png",
+      "width": 198,
+      "height": 179,
+      "spriteResourceId": "cc720226b05ff4ecffb3",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "a5541a74b3edc9d1a5793936673a71223a2c6c9d466dfd5ddba0f571f236aff4"
+    },
+    "ui_dv_hephaestus": {
+      "file": "./assets/icons/ui_dv_hephaestus.png",
+      "width": 191,
+      "height": 197,
+      "spriteResourceId": "f2e893e7604207642d19",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "634961111d26b21c32d745da53f512df7504d18ae1784ac9b6025cdbaf672a8a"
+    },
+    "ui_dv_jormungand": {
+      "file": "./assets/icons/ui_dv_jormungand.png",
+      "width": 183,
+      "height": 193,
+      "spriteResourceId": "10f04ba4de7d6381f537",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "70784e01a49de65bfb6541d8f4a8e75995f4f96d29c6ee1b2db9912d58a0bd25"
+    },
+    "ui_dv_kerberos": {
+      "file": "./assets/icons/ui_dv_kerberos.png",
+      "width": 194,
+      "height": 175,
+      "spriteResourceId": "4b7d1526bb13e1300c43",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "a4c108d477c7aa424cfc6ad3ecf77d5f5b4eb455065a56e0b9ffc099958750f7"
+    },
+    "ui_dv_kirin": {
+      "file": "./assets/icons/ui_dv_kirin.png",
+      "width": 156,
+      "height": 172,
+      "spriteResourceId": "580e2af252e52b598ae1",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "74c3677a7a7f24ea9c48394ea41a53cf297fa7152a49764a4bea4759b564c832"
+    },
+    "ui_dv_kraken": {
+      "file": "./assets/icons/ui_dv_kraken.png",
+      "width": 189,
+      "height": 181,
+      "spriteResourceId": "e5d0c1a759e30ab5428e",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "7576847881c9bb0c25940409db0792caa1dd436103a3b7f3624a7d9e04ecaaf4"
+    },
+    "ui_dv_load_of_ruin": {
+      "file": "./assets/icons/ui_dv_load_of_ruin.png",
+      "width": 198,
+      "height": 200,
+      "spriteResourceId": "63e88ac2601a96e6db15",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "955bb9ed2b7c5de7b83fa4be584a3a881732c473cc642c8fece3a3c0948cb843"
+    },
+    "ui_dv_medusa": {
+      "file": "./assets/icons/ui_dv_medusa.png",
+      "width": 201,
+      "height": 200,
+      "spriteResourceId": "9ac4d90dd8151b17b216",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "1b80afe33b933b161e079d02a67d218eeff1a8943b21cf85cb9069237099c82e"
+    },
+    "ui_dv_morack": {
+      "file": "./assets/icons/ui_dv_morack.png",
+      "width": 173,
+      "height": 167,
+      "spriteResourceId": "1482396ff40c2db7223f",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "153d8461733b23d5fbfa437af408d41a99b2e530e3aef24db43ba06461d7953d"
+    },
+    "ui_dv_noxae": {
+      "file": "./assets/icons/ui_dv_noxae.png",
+      "width": 175,
+      "height": 175,
+      "spriteResourceId": "e1b417dd2bf40c8992df",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "363921923961748ffc303c2dd7d7840f155b35c15ea54d2b12e9b2046e17663c"
+    },
+    "ui_dv_oriona": {
+      "file": "./assets/icons/ui_dv_oriona.png",
+      "width": 161,
+      "height": 189,
+      "spriteResourceId": "d074d738d6f68c7ff834",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "e7bab3e347163e01b1ea3858a92fd1b05f0640f33896ab92bbd3582ba306c453"
+    },
+    "ui_dv_ouroboros": {
+      "file": "./assets/icons/ui_dv_ouroboros.png",
+      "width": 163,
+      "height": 189,
+      "spriteResourceId": "5b0ea84060b52f3f5d47",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "1bc72fec699b44aaa72408f4aa9d1bfe9b7859f5ceb015fab31ce7723b4c8cd2"
+    },
+    "ui_dv_pegasus": {
+      "file": "./assets/icons/ui_dv_pegasus.png",
+      "width": 178,
+      "height": 174,
+      "spriteResourceId": "99095feaf5cbef443631",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "69fb2b43c3c1b2e7b8defd54fd30e21f7009161a332e3227089e5b5dbb2b4f09"
+    },
+    "ui_dv_pheonix": {
+      "file": "./assets/icons/ui_dv_pheonix.png",
+      "width": 178,
+      "height": 194,
+      "spriteResourceId": "1c1babbfee71b4527fed",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "9ad40bf99d177687ddd0d821cc0662f8c86309d2a06d5a4ad648e7ea6fd6721b"
+    },
+    "ui_dv_platum": {
+      "file": "./assets/icons/ui_dv_platum.png",
+      "width": 163,
+      "height": 167,
+      "spriteResourceId": "40cc83e766cd8a4616a0",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "b332e0bd177e8cdad1166de0bc1694b89b3fe77959eab09148cf6bdcf0cbcb06"
+    },
+    "ui_dv_quetzalcoatl": {
+      "file": "./assets/icons/ui_dv_quetzalcoatl.png",
+      "width": 174,
+      "height": 182,
+      "spriteResourceId": "3be448db7bb8e22479e2",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "b7824909066404791f42a6db43e0ca1ecffe58f1be5e6bbc4d25b8adb1b7d3bc"
+    },
+    "ui_dv_seraph": {
+      "file": "./assets/icons/ui_dv_seraph.png",
+      "width": 185,
+      "height": 180,
+      "spriteResourceId": "856d9ff887699abd7b45",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "d135329208fdc751243f655f7255c4d5dc7543a56bfcd6b466706be4e4657e1b"
+    },
+    "ui_dv_tekuma": {
+      "file": "./assets/icons/ui_dv_tekuma.png",
+      "width": 167,
+      "height": 172,
+      "spriteResourceId": "645d6a0d4af86da5bc7a",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "79eb4fd2e13265156c75ad1654468ec70e4335163328326f3109778b005d0193"
+    },
+    "ui_dv_tumtum": {
+      "file": "./assets/icons/ui_dv_tumtum.png",
+      "width": 191,
+      "height": 181,
+      "spriteResourceId": "4bef25f676153d78078d",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "412b03f7c24b96ba0c892f92654e9aada1d21f4f3d71bcd9e2baf3b967f03d56"
+    },
+    "ui_dv_typhon": {
+      "file": "./assets/icons/ui_dv_typhon.png",
+      "width": 189,
+      "height": 195,
+      "spriteResourceId": "25a3f20c39aa1d4ea63a",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "a3aec64089f520a59dfa51e13d634d89104e721e7fce0d45e4c582f4136fb639"
+    },
+    "ui_dv_valkyrie": {
+      "file": "./assets/icons/ui_dv_valkyrie.png",
+      "width": 165,
+      "height": 179,
+      "spriteResourceId": "11e37f2c29daa50fcaac",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "4e5825d7ba3d73647698a27785a13b1b4368b74a42598f3e551c37ce3f496b88"
+    },
+    "ui_dv_world_tree": {
+      "file": "./assets/icons/ui_dv_world_tree.png",
+      "width": 185,
+      "height": 188,
+      "spriteResourceId": "ff678e025d0537543f8e",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "894a82d96bb567b5831a56916d40909b4ca3c5a824763b0ae3f170f22d53ed3d"
+    },
+    "ui_dv_yggdrasil": {
+      "file": "./assets/icons/ui_dv_yggdrasil.png",
+      "width": 182,
+      "height": 191,
+      "spriteResourceId": "0a09b77c921a8172b0b2",
+      "sourceSha256": "54212ac4599faca45db3e0c4ccef4cf7b5213047f63232a1aca3f558c9d05d8d",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_divine_beast_73c46f2ac10b73c3a5bb99f335c9eb3b.bundle",
+      "sha256": "d76579a6c62e87dab0d91af6ee95d607b3b54c27232b35b0e66b630e7793835d"
+    },
+    "ui_ep_ash_1": {
+      "file": "./assets/icons/ui_ep_ash_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "89cfd810fa9ae649f44f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d0a63c8832e2d3209a4247771a1df3ca9e48b0307865345e1ac6074f0959555e"
+    },
+    "ui_ep_ash_2": {
+      "file": "./assets/icons/ui_ep_ash_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "13feb8da0a8e9a1c33c7",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "aec4c5ad7881b7af5e906e437b402b2de20a9b1d6f41c5dfc47bec12e50e69ad"
+    },
+    "ui_ep_ash_3": {
+      "file": "./assets/icons/ui_ep_ash_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "ba3c1a19e9a8e024a820",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "e9accdf8844f6ed1d7be3a85102fdff2184de0d151f9213f3b65994e579e48db"
+    },
+    "ui_ep_battle_atk_1": {
+      "file": "./assets/icons/ui_ep_battle_atk_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "f22cde9df6cb8f0929ac",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "9a4f4988a02eac04b43ef6a43116a9de986d27d7740c239ff8bbb0ed814abcb0"
+    },
+    "ui_ep_battle_atk_2": {
+      "file": "./assets/icons/ui_ep_battle_atk_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "c3591b927361c433ab7c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "a6d93d5a7952167f55185d6426b6241b9b014df3ffc806b095b62cf4707451c4"
+    },
+    "ui_ep_battle_atk_3": {
+      "file": "./assets/icons/ui_ep_battle_atk_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "734d7add67352a79b373",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "7bf8d2d7d7085f14bb3999a4dd15347263c73a13ba0c84678ed7bc53f7be2924"
+    },
+    "ui_ep_battle_hp_1": {
+      "file": "./assets/icons/ui_ep_battle_hp_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "851716280fe749e2b866",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "a14027afc73709d33a77230f30c00a8e1ee95235909aea787c3396c59f413666"
+    },
+    "ui_ep_battle_hp_2": {
+      "file": "./assets/icons/ui_ep_battle_hp_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "f6644429ba84c5343f26",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d7fde8833a31edf0cbd9ee5482262cf6e4c2e5df7e639c5a5a847bfe9d56dfd9"
+    },
+    "ui_ep_battle_hp_3": {
+      "file": "./assets/icons/ui_ep_battle_hp_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "41d4d396b8b9a06c1fef",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "94ac26f16edb1818b8deb0b03c9bb062d378786f89c5442ee3406eeda7478e49"
+    },
+    "ui_ep_brick_1": {
+      "file": "./assets/icons/ui_ep_brick_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "25ffad2fa999ecea41cc",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "5d435d58ca6613c752a2d5fb82dcfbefc4a99d8711d4d0a5ed99e1a507ab9fa7"
+    },
+    "ui_ep_brick_2": {
+      "file": "./assets/icons/ui_ep_brick_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "de3d5dd4480535ee2cef",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "e6060810e56ac8b5ba7383da9f413bb961b417cae39b5f4cf331825e8a655603"
+    },
+    "ui_ep_brick_3": {
+      "file": "./assets/icons/ui_ep_brick_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0acd65824aa11af883bb",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d8f90a50a0c25c12d59d11b9c856e76712ca1c318edf65fa3b3cdf00c128e690"
+    },
+    "ui_ep_bullet_max": {
+      "file": "./assets/icons/ui_ep_bullet_max.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "2376aabf3ad332be7e51",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "faac39cb4ed123d1cb1196f95341fa9e690e15223a3a0b748fb33f5f3e98d8f8"
+    },
+    "ui_ep_bullet_regen": {
+      "file": "./assets/icons/ui_ep_bullet_regen.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "7a6d6c422518f469dbca",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "379da819d7bd79a5414309beae8146b7526a28fb41a36868827a9b41de46d238"
+    },
+    "ui_ep_collapse_1": {
+      "file": "./assets/icons/ui_ep_collapse_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "4d5296904f4d2313f38a",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "1905ea8a0ff62c54a4737a28585c9d4f54d04e026ed065a58617210be102fe50"
+    },
+    "ui_ep_collapse_2": {
+      "file": "./assets/icons/ui_ep_collapse_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "a95b584a030624f80db5",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "34b4b3f06ecf3e0bc77194aa97a549b2b8a3cc24cb82f50982e93cbbf8d9ea39"
+    },
+    "ui_ep_collapse_3": {
+      "file": "./assets/icons/ui_ep_collapse_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "82fce2165bd9a09799d3",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "fcbf82cfffca5c4a0a5638e97c711156252402df1d4504c91735699ceaae795c"
+    },
+    "ui_ep_cri_1": {
+      "file": "./assets/icons/ui_ep_cri_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "89837d7426a8ea92bfef",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "038f453db10b71fdb34c2f839e69927881648b103dd71648bc315f44a9fb20db"
+    },
+    "ui_ep_cri_2": {
+      "file": "./assets/icons/ui_ep_cri_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "6bcf69d7945bd6cd6393",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "613b537ed2ac471bd797e12bd28ac9adf9284f7b35626c7e26ab22fe97f00a7b"
+    },
+    "ui_ep_cri_dmg_1": {
+      "file": "./assets/icons/ui_ep_cri_dmg_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "664bc7089a7c1b95c2a4",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "6c697fcc0b471f51e95c63b66b644c89e1756ea7e4217f975a6028447c0571dd"
+    },
+    "ui_ep_cri_dmg_2": {
+      "file": "./assets/icons/ui_ep_cri_dmg_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "98b93f2937c1072acc6b",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "5908182f93767e7776fd1842af0a0d500d012a11b13ef47a92dd184b64e64475"
+    },
+    "ui_ep_cri_dmg_3": {
+      "file": "./assets/icons/ui_ep_cri_dmg_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "3d35ccb49afad58d4c6f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "dab05d2028bbf4eca2f3368f320e5f8359f954167421582844be9c050e082963"
+    },
+    "ui_ep_d_fuel_1": {
+      "file": "./assets/icons/ui_ep_d_fuel_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0299dcdc3f61db273a74",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d6e8d0c934f6af20eb7857bfc7da8a63a24bf636fc5d3ed88779c39960567d27"
+    },
+    "ui_ep_d_fuel_2": {
+      "file": "./assets/icons/ui_ep_d_fuel_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "4f4b80c13e380c59346d",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "a407f3697b0cd3686bd994296e63297a0b40ca423c8620a81156250f77737dd2"
+    },
+    "ui_ep_d_fuel_3": {
+      "file": "./assets/icons/ui_ep_d_fuel_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d6e8cec82d1a60a11019",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d6ce203323394b7b517bee894d12c4d559190c35252bf34291fcb249e87503f1"
+    },
+    "ui_ep_d_weapon": {
+      "file": "./assets/icons/ui_ep_d_weapon.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e255a5f4bde252c6c5d9",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "f2ec3bf08542d66566d01d4d0d90e364f5029b74c00e002fcaf5bfd28bed3c44"
+    },
+    "ui_ep_destiny_1": {
+      "file": "./assets/icons/ui_ep_destiny_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d093c6a51a60a26bcb64",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "777d7d3301b2261fb7a0ba44ae2095f4f7168f271c3993ea40b8dd339823d37f"
+    },
+    "ui_ep_destiny_2": {
+      "file": "./assets/icons/ui_ep_destiny_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "212be628edfa5acfe69b",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "40abf76f9ed16b9a6df2e745375d1d46af6a9dc7dfc1f32f6a4284972efe12e2"
+    },
+    "ui_ep_destiny_3": {
+      "file": "./assets/icons/ui_ep_destiny_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d5ae7d76512dc32415f8",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "ed897b49526be10b2adcfa16b283ff8db7d3e4be0764a7a3667be94be7177d2d"
+    },
+    "ui_ep_dial_1": {
+      "file": "./assets/icons/ui_ep_dial_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "8c9df59f8ab9b71928d9",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "384a60e05a78ddfd09b061918cf53992e6fae4eb8760370d5df69c6ef58fce20"
+    },
+    "ui_ep_dial_2": {
+      "file": "./assets/icons/ui_ep_dial_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "adf1c10b9ad8649e2e5a",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "21c70ba49d07b06f4e73056753c144ca050aa1d587f33b2f340373f7f563bfee"
+    },
+    "ui_ep_dial_3": {
+      "file": "./assets/icons/ui_ep_dial_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0e63d05aaa455d985284",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "b1c8bc8f570fc6f4c8c60c178df84bfc2b595156fbbf232246331f90e54b55f8"
+    },
+    "ui_ep_diamond_brick": {
+      "file": "./assets/icons/ui_ep_diamond_brick.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e57d64818e22d1d31bc7",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "758d6a4758c777bb9c255bf58b55533418f02fc92029ae23228538f7f07d0253"
+    },
+    "ui_ep_double_shot_new_1": {
+      "file": "./assets/icons/ui_ep_double_shot_new_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "34cda6a513448c6e12d5",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "6b07b2c9a974445945ac8cf83812019b5f88a7c5dfff405fb1a42f4d42d2be6d"
+    },
+    "ui_ep_double_shot_new_2": {
+      "file": "./assets/icons/ui_ep_double_shot_new_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "a797fe02c694f863b536",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "f23df7d0457921e6b38a24451b47ba1ca284bd31e359bf9b39853942c9fe6843"
+    },
+    "ui_ep_dstone_1": {
+      "file": "./assets/icons/ui_ep_dstone_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "161ffe3521b433561328",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "051142efe95496d9f6a7b803766ac8a8a85c6b402d34ff21838f533ac90e650c"
+    },
+    "ui_ep_dstone_2": {
+      "file": "./assets/icons/ui_ep_dstone_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "4e2f800d4b31e8242c7f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "a55380dec29f864728cf516ef38cc2c123bdfc6ea27906533ff4e19614dc76f0"
+    },
+    "ui_ep_dstone_3": {
+      "file": "./assets/icons/ui_ep_dstone_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0e11dab1e9a408a0e307",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "60e36d97f87529487a881382b5463f2ebb0f6493a84552542a34422a10f2e21c"
+    },
+    "ui_ep_ether_1": {
+      "file": "./assets/icons/ui_ep_ether_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "396a8d81d48913e917e7",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "4f3bad94aebf5fad75e17242ccc554f1b72b42a517b17b0e35c02e4ac460d993"
+    },
+    "ui_ep_ether_2": {
+      "file": "./assets/icons/ui_ep_ether_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "f491a781e28112c9b5e9",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "3d879887e95481c814a1e6ca5670a6a44c49c5420398bb5c46a4fa24be6024e4"
+    },
+    "ui_ep_ether_3": {
+      "file": "./assets/icons/ui_ep_ether_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e44bf966d8b93c6c3f2f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d762aeb046dc270b70789f11dee5e8431e5df3de5d0988aec7d902f66fb45691"
+    },
+    "ui_ep_forge_1": {
+      "file": "./assets/icons/ui_ep_forge_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "07ceb26c992f79e8b1a9",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "e04d4644eab1737cd52757135fadc81823f4fa08eade8574a7af81bc44958df8"
+    },
+    "ui_ep_forge_2": {
+      "file": "./assets/icons/ui_ep_forge_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "4bb7b1f4a7b36f794502",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "784574cd3fc1960db355a955e7c2366e23a6409e12e958476b76017fbc48c6ed"
+    },
+    "ui_ep_gold_1": {
+      "file": "./assets/icons/ui_ep_gold_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "31ac8aba3f81333dd4e7",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "fb520d5fc92f4dc2b1a57debcd14386e87240f0b03f7e6d651dfaaabb9811eaf"
+    },
+    "ui_ep_gold_2": {
+      "file": "./assets/icons/ui_ep_gold_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d5d40cdfece012e8dc42",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "69443c3862bb5075d8e6d7dd51437194530b0fb7962da2efd0b002d867ef3d6c"
+    },
+    "ui_ep_gold_3": {
+      "file": "./assets/icons/ui_ep_gold_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "a1c367dec5d8e2b3c308",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "44bff2f31132b57194cf3f0a6e2ba87caa5bbaac10c1471931404a7bce5e1131"
+    },
+    "ui_ep_gold_brick": {
+      "file": "./assets/icons/ui_ep_gold_brick.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0ed3477dd1ac51dfb550",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "2aeda8980a0f766732fbe7b44636f47b9bf10457ebb6c48976340a2708c39b36"
+    },
+    "ui_ep_mining_speed": {
+      "file": "./assets/icons/ui_ep_mining_speed.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0f307a82cb4acacbf6ae",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "642a737e172620a81368916dab2b49bed8c38245152ea62fe4cee97f86f64e9e"
+    },
+    "ui_ep_mining_time_limit_1": {
+      "file": "./assets/icons/ui_ep_mining_time_limit_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "86e4d994e34338b04c89",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "8e40dd3815c9214b4689d2222c289e0f6a3329603eea47579bf2d7b4bb4e3e06"
+    },
+    "ui_ep_mining_time_limit_2": {
+      "file": "./assets/icons/ui_ep_mining_time_limit_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "c8267153c4aa79a4394d",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "668d10b5d53fb26e1f4dc7d5bb138c426baa5b5455773bcebfbdf2bd34478276"
+    },
+    "ui_ep_mining_time_limit_3": {
+      "file": "./assets/icons/ui_ep_mining_time_limit_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "f3a75a78eb451a25c822",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "4d86a55eada8d814a728a147fa45a6dc6a60657ab0f267e7564c449c6f83a104"
+    },
+    "ui_ep_power_1": {
+      "file": "./assets/icons/ui_ep_power_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "4baf68697e62918af0a7",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "f5c04b913a04bf6cef6e349617fe88294e2e3cd486b29ea745f9b17a7900e19b"
+    },
+    "ui_ep_power_2": {
+      "file": "./assets/icons/ui_ep_power_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "3cee2d6feab5e65fa6ee",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "f13bd9e98be4971a2e23104e6ec06572f98f96cb038f4b4af866ef744ad97913"
+    },
+    "ui_ep_power_3": {
+      "file": "./assets/icons/ui_ep_power_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d8d3290f73564164a511",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "43dafb39d2b70df34816eec013d1e19fbebbd42bab69755e802fe0852c8b1f8c"
+    },
+    "ui_ep_prestige_1": {
+      "file": "./assets/icons/ui_ep_prestige_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "7f5d9ae0e6d3bcb72d30",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "3a79926199df636c18e6f52ed68984f1b287adf99a115eed4f3e0097f0a41c67"
+    },
+    "ui_ep_prestige_2": {
+      "file": "./assets/icons/ui_ep_prestige_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "2614f6199d258ca3f9e1",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "9041441380eeeee2dee7dce782c174c77be8630f6c02527693b06dadcd85a3fd"
+    },
+    "ui_ep_prestige_3": {
+      "file": "./assets/icons/ui_ep_prestige_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "d1d013e35b114cda6b79",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "98211fb45c8cf9c973c66846a95a5b29d372f7dd0102212424d30d577d7d4e6f"
+    },
+    "ui_ep_quantum_1": {
+      "file": "./assets/icons/ui_ep_quantum_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "610bd442c6f8bc19ba9a",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "4874d976f73d17f5254f2e125ff12d2ad5ed4c7db29f12109db27dace63b77cb"
+    },
+    "ui_ep_quantum_2": {
+      "file": "./assets/icons/ui_ep_quantum_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0857951c3f1657fb08fd",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "8581c49e3d4842553befbc7cb4847ba1c0f21abcd880fae5677d75fb4e474bed"
+    },
+    "ui_ep_quantum_3": {
+      "file": "./assets/icons/ui_ep_quantum_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "6f7d6aed709b0af6523f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d5adffbdb23d24d255a6f1a2af23c20d83a7ae7803e51811e5baac6a7030a258"
+    },
+    "ui_ep_rank_1": {
+      "file": "./assets/icons/ui_ep_rank_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "b20c8ca9d690bdce329b",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "021d3ea49b10aa487563cfa3804401e6fa3342035d47dae609cdb4973ed7f61d"
+    },
+    "ui_ep_rank_2": {
+      "file": "./assets/icons/ui_ep_rank_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e5ef6ded4be9b315a600",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "7c004c23bc34ac307ef33b3045d826f7d93bc625c711da4a7e8f2253f034a8f8"
+    },
+    "ui_ep_rank_3": {
+      "file": "./assets/icons/ui_ep_rank_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "ffb3ad7a60d6396e8a49",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "cd607c6ed24f311b138ac5bdddb2385cb861cc3a48a620e2d0a90bff22b05ec4"
+    },
+    "ui_ep_revelation_1": {
+      "file": "./assets/icons/ui_ep_revelation_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "544bb57fbbf08f81951c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "e7611d5d2c2dc31e7af2da4b7bd9cd07ecc5ab0326cc0e1c2dc8e2e60f455f98"
+    },
+    "ui_ep_revelation_2": {
+      "file": "./assets/icons/ui_ep_revelation_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "632bda5273e0746b71af",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "2d5bfc0496890c46ffa776f2e956c2e044c6db9d9e727a4fb856ee5a55977284"
+    },
+    "ui_ep_revelation_3": {
+      "file": "./assets/icons/ui_ep_revelation_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "b671fdd80d2327cb9085",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "e79654692cb0634ff4f893b60c469bce5a11449e9b1ef5db3ddf1d645afd9753"
+    },
+    "ui_ep_rune": {
+      "file": "./assets/icons/ui_ep_rune.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "945b6a44574dc0a21c3f",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "5cf54af26a1d2d542a9428ae8e95f4d9dcf7edeeee05910f56807ba59367ec09"
+    },
+    "ui_ep_science_1": {
+      "file": "./assets/icons/ui_ep_science_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "7404ad83d048a2370d88",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "b9aa2cdd1e3ed9a28b3bb3f5d1afa7494d72795f7a4f9532ed268f6e386ac770"
+    },
+    "ui_ep_science_2": {
+      "file": "./assets/icons/ui_ep_science_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e4d075603d8f28162e79",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "4308f746527b49133ffaa66fea005985177e45b8e89258554ce55e2a4868d8e6"
+    },
+    "ui_ep_science_3": {
+      "file": "./assets/icons/ui_ep_science_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "26d32fe84638c42716d3",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "604512c6169a19f096505d7eb6de75f182144da07424ad3e6f51f370b3fa34fe"
+    },
+    "ui_ep_stellar_energy_1": {
+      "file": "./assets/icons/ui_ep_stellar_energy_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "ab9226fa8a3d9312ecd8",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "cc4a6d984745c69dff87f06068d7a52018cea8dd23022a356c1f2bff96530603"
+    },
+    "ui_ep_stellar_energy_2": {
+      "file": "./assets/icons/ui_ep_stellar_energy_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "f28110e2473d1f2bfa48",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "dd9d4f281cbbdf5e748e6ad3a09c9b607bc4c9dd6a87bc9a92ba586221648929"
+    },
+    "ui_ep_stellar_energy_3": {
+      "file": "./assets/icons/ui_ep_stellar_energy_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "812dc32579d5df66e35e",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "92223dece2b0a431b286ae4df9e0bb6941651051be7209dfba7aaa1d849498ea"
+    },
+    "ui_ep_super_cri_1": {
+      "file": "./assets/icons/ui_ep_super_cri_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "2f1e7dd2eac8cb8528de",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "731d8aa186a9a28add72a6c6b8672131c7ff5f6ddcf7cde365063d4514bb7830"
+    },
+    "ui_ep_super_cri_2": {
+      "file": "./assets/icons/ui_ep_super_cri_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "cdbb1b26a4adf2d21ef5",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "b2dc448971ecffe10fce0101038699103f771765faed76339abf73360721b3b0"
+    },
+    "ui_ep_super_cri_dmg_1": {
+      "file": "./assets/icons/ui_ep_super_cri_dmg_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "6b2d3ce370e60eb4d427",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "aa8f4fd0062490d8269c2c5080ad10a1782e30e6c6418ac42edf0398aae5da99"
+    },
+    "ui_ep_super_cri_dmg_2": {
+      "file": "./assets/icons/ui_ep_super_cri_dmg_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "e2773d7d45040c88244c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "b20883a845c7c1f136201bcb3dda1d3df823522371aa5b1a82756d306aaf3a04"
+    },
+    "ui_ep_super_cri_dmg_3": {
+      "file": "./assets/icons/ui_ep_super_cri_dmg_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "6e1aeaf528fe7a7ff35c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "553f41b66a4278f14cc450cc56092266fd277b169850d7d14589ec0d26d1701a"
+    },
+    "ui_ep_tachyon_1": {
+      "file": "./assets/icons/ui_ep_tachyon_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "02f8fe53e7cc3051e1cd",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "4105a9eac495bd5b0ef32d60a6601fe962ef6dfcb53e8347854c14091a42c684"
+    },
+    "ui_ep_tachyon_2": {
+      "file": "./assets/icons/ui_ep_tachyon_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "45afe188edb45baa8b1a",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "73cdf314f06c6c278f0649283df5dda53bb707f69ea08c48d369d7c5c4f2704e"
+    },
+    "ui_ep_tachyon_3": {
+      "file": "./assets/icons/ui_ep_tachyon_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "953e3c24d435ccdb8eb4",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "c9952def3b4100074a225ad74c1870180071d40581cb03c1215052d5793e8bf5"
+    },
+    "ui_ep_tap_buff_bonus_1": {
+      "file": "./assets/icons/ui_ep_tap_buff_bonus_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "bad16fcba38069770d84",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "eb1867e1e949d95f9beb967ed412be0b9c356ae9f2252dac2b69382a31e3929f"
+    },
+    "ui_ep_tap_buff_bonus_2": {
+      "file": "./assets/icons/ui_ep_tap_buff_bonus_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "22b5f03488221b7ccfdc",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "3f6d93cbc4b0fd0d0cecf2a24da679d8d13355b5ba3f71ca455106b92bc8fe2b"
+    },
+    "ui_ep_tap_buff_max_1": {
+      "file": "./assets/icons/ui_ep_tap_buff_max_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "40cc8d4503d70ec9d98a",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "94bfaf86a6ab3196662739849bd28bebad7605860ac96a07561555b13d6c5621"
+    },
+    "ui_ep_tap_buff_max_2": {
+      "file": "./assets/icons/ui_ep_tap_buff_max_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "15b134900e2be0853a7d",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "234a7509b8ab40f0b778516d48cd86185864eaa050b420df57237d185f88bc98"
+    },
+    "ui_ep_upgrade_1": {
+      "file": "./assets/icons/ui_ep_upgrade_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "666c1332ac490bb6a33c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "86101ba84997ccc606c778fc9e9497225d3ba78fa6f40fcbca994f3820940cd4"
+    },
+    "ui_ep_upgrade_2": {
+      "file": "./assets/icons/ui_ep_upgrade_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "6c2bdf64913c594fb635",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "d1c423d5838519e7f08074dc3ab52e8123506557354c5f60cb86744558823d32"
+    },
+    "ui_ep_upgrade_3": {
+      "file": "./assets/icons/ui_ep_upgrade_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "a8e582a98e0da804d1fd",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "6b1b921d6e15a93cd3543858f07f36f9c4df8e2c32ae0dc0a2500237101967f3"
+    },
+    "ui_ep_weapon_dmg_1": {
+      "file": "./assets/icons/ui_ep_weapon_dmg_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "1e69c073df88a6e08c02",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "2a1e25ddeb4e60657f7545511cd24ce8e9a3bcc3995bcbc535b0f046274c15a4"
+    },
+    "ui_ep_weapon_dmg_2": {
+      "file": "./assets/icons/ui_ep_weapon_dmg_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "451796612a3de406bdfc",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "eb8b5945609baea400c8a383f08f295d9e73b1f838dda75dbc16c5e5ea5a40d0"
+    },
+    "ui_ep_weapon_dmg_3": {
+      "file": "./assets/icons/ui_ep_weapon_dmg_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "c3afd9e7d866135d54fa",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "b3b6ea87b12cb4ba6f493baf5d2b12c6ce4793750e77c350ba36af6458f4d42a"
+    },
+    "ui_ep_weapon_lv_cost_1": {
+      "file": "./assets/icons/ui_ep_weapon_lv_cost_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "62af8fa8cabf40469bcd",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "82629ed978affbc2e4dd7dbd9fd22a7d3c208cd6095cec8146b231277f910551"
+    },
+    "ui_ep_weapon_lv_cost_2": {
+      "file": "./assets/icons/ui_ep_weapon_lv_cost_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "1bcb67e853801e280967",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "fb2771b8dd35a008468ee1a949388b9288becd76af608397235ea31c378957cf"
+    },
+    "ui_ep_weapon_lv_cost_3": {
+      "file": "./assets/icons/ui_ep_weapon_lv_cost_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "7d3107200e354163d2b5",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "de3212897c728ac0688f01ea1efdadabf17d57917b0a314a6c7ddfef8cf420ae"
+    },
+    "ui_ep_weapon_lv_effect_1": {
+      "file": "./assets/icons/ui_ep_weapon_lv_effect_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "480425ce6f111aa33512",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "de69e234dac44ce2a3a4f62f9fe33dd75b5ff29c15e6b7561ee907edee037032"
+    },
+    "ui_ep_weapon_lv_effect_2": {
+      "file": "./assets/icons/ui_ep_weapon_lv_effect_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "7374501179dfc5b1bea4",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "40993eedbb9cf40b63bd772dfb2315edc1c885d8c7a8b66d46f94e1822b33955"
+    },
+    "ui_ep_weapon_lv_effect_3": {
+      "file": "./assets/icons/ui_ep_weapon_lv_effect_3.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "5870584eb6b0df0f39be",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "33f1aa208c86322c0fd75b72046a0969119d77ac3b3d7c3dc8ba76a9a62e2775"
+    },
+    "ui_ep_weapon_spd_1": {
+      "file": "./assets/icons/ui_ep_weapon_spd_1.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "0f4819f6e5465c7c708c",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "82469066ecf9b4afd2180fe311befe35360c2f6ef6e4ee4c59930a45d471e206"
+    },
+    "ui_ep_weapon_spd_2": {
+      "file": "./assets/icons/ui_ep_weapon_spd_2.png",
+      "width": 128,
+      "height": 128,
+      "spriteResourceId": "8872954169dc6c9fea43",
+      "sourceSha256": "811cf003aef15d6a7a233ab06bb8d8c781f80b6cddcb96272a412da1749c48b2",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_upgrade_2_03f93799e78d131b849f02724187c759.bundle",
+      "sha256": "759ce49cffcae0ada30e6975d6a6e61d09c8a223a826ecdb0ac9e991e99c60a4"
+    },
+    "ui_icon_content_ash_forge": {
+      "file": "./assets/icons/ui_icon_content_ash_forge.png",
+      "width": 99,
+      "height": 69,
+      "spriteResourceId": "b6c7290a9b5841f6ca64",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "918ffe32ff81b1f0526ab4d8ffcf7f6a42c36b6ef19e122582b331479959eac1"
+    },
+    "ui_icon_content_chaos_chamber": {
+      "file": "./assets/icons/ui_icon_content_chaos_chamber.png",
+      "width": 99,
+      "height": 98,
+      "spriteResourceId": "99af5d083775e2fbb91c",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "d21d7027dea9054e7fdabef30158e8fd3de13e822614c04f0c6a5f9eb223776e"
+    },
+    "ui_icon_content_cosmic_lab_time_crystal": {
+      "file": "./assets/icons/ui_icon_content_cosmic_lab_time_crystal.png",
+      "width": 63,
+      "height": 97,
+      "spriteResourceId": "93b6597009aa31c46045",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "aee195670b83ea6a7e6dc2722a1965583fa10f811c8807a88c3fca0ad9a6df1e"
+    },
+    "ui_icon_content_cosmic_lab_time_stone": {
+      "file": "./assets/icons/ui_icon_content_cosmic_lab_time_stone.png",
+      "width": 92,
+      "height": 97,
+      "spriteResourceId": "6c35defe2ab87d0876d1",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "29928c1c5e1bddcdc67c5d72b826ca0f0a0e96231c17cdf81446f55be14db0b3"
+    },
+    "ui_icon_content_doomfire": {
+      "file": "./assets/icons/ui_icon_content_doomfire.png",
+      "width": 101,
+      "height": 88,
+      "spriteResourceId": "4c7e5775eb4ce3847d10",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "09f1839d965b751be5a263080d9773041a76a2b60d84e78f3d60b2033ea718bb"
+    },
+    "ui_icon_content_epic_upgrade_general": {
+      "file": "./assets/icons/ui_icon_content_epic_upgrade_general.png",
+      "width": 94,
+      "height": 97,
+      "spriteResourceId": "8203a4f74a891b4dfdc9",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "a9c43e5db05d6a3375f59bf6dcde67bc24d3497fddb02e919df2addd4b5e15c5"
+    },
+    "ui_icon_content_epic_upgrade_weapon": {
+      "file": "./assets/icons/ui_icon_content_epic_upgrade_weapon.png",
+      "width": 79,
+      "height": 97,
+      "spriteResourceId": "b574a23e1315bd10509a",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "f3073dfcedd294c9800dfb40e94706d2a99d6533d32a6b25c6400db5d2345c07"
+    },
+    "ui_icon_content_eternity_cube": {
+      "file": "./assets/icons/ui_icon_content_eternity_cube.png",
+      "width": 83,
+      "height": 102,
+      "spriteResourceId": "57a5dacbead512c518bd",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "1634c35221acac1e5c37eafaa6ce5de351f4afd9bc4c8e7d7e376064aa033e1b"
+    },
+    "ui_icon_content_lagrange_point": {
+      "file": "./assets/icons/ui_icon_content_lagrange_point.png",
+      "width": 72,
+      "height": 101,
+      "spriteResourceId": "576f444b6f590bbd5725",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "21773f3c54c05a797cc2a0d52281c87de3d402d13fbb6d005c30600b876967ca"
+    },
+    "ui_icon_content_library": {
+      "file": "./assets/icons/ui_icon_content_library.png",
+      "width": 83,
+      "height": 85,
+      "spriteResourceId": "123879fdc16db021dcc3",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "be65d8073c437476bc40c5d2a4aead13fd0c7686004b1989077da4b161737003"
+    },
+    "ui_icon_content_prohibited_codex": {
+      "file": "./assets/icons/ui_icon_content_prohibited_codex.png",
+      "width": 86,
+      "height": 86,
+      "spriteResourceId": "6b75b34915dd7c1c804d",
+      "sourceSha256": "82e0f9dd1b0ca3d52e32b6d0ecaa72bd753d94d7839a1a496fcb48574891eee0",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_menu_7ffb40e3f38a88f6d616e3d40b0b3892.bundle",
+      "sha256": "14c2abab1896614f94388786cccf56b64395b247c5ca7b33c8848c94de1aa709"
+    },
+    "ui_we_ares": {
+      "file": "./assets/icons/ui_we_ares.png",
+      "width": 110,
+      "height": 111,
+      "spriteResourceId": "e47d12527ccd2bc3e98d",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "3900d68f7f089b8e502bc5830ae912e49e2bfa36ed576769e52e806d9a34c832"
+    },
+    "ui_we_ascension_light": {
+      "file": "./assets/icons/ui_we_ascension_light.png",
+      "width": 83,
+      "height": 123,
+      "spriteResourceId": "13020dd95e9f06477667",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "3afe1d03c09e66de85c163cd1c4fba339fea058865fe6d22b1b6c88ea5a6a582"
+    },
+    "ui_we_atom": {
+      "file": "./assets/icons/ui_we_atom.png",
+      "width": 106,
+      "height": 116,
+      "spriteResourceId": "918ddb2f9525b258c776",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "047043948b5dfe8a0ff0ccdfede220102283955971a8fe188b4315f3893bac2e"
+    },
+    "ui_we_axe": {
+      "file": "./assets/icons/ui_we_axe.png",
+      "width": 105,
+      "height": 105,
+      "spriteResourceId": "60904b5afd710d43aa00",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "4ec5810f43c266f5bfb5e48b4748faf829ec918b0471c7ee3e0d88c2a4a06736"
+    },
+    "ui_we_bee_missile": {
+      "file": "./assets/icons/ui_we_bee_missile.png",
+      "width": 102,
+      "height": 102,
+      "spriteResourceId": "bcc62be6ba56c59a7506",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "0ebea991dff988705b990162c5be8ef13ede23ab625ba7cecc3718c39c1515b6"
+    },
+    "ui_we_bigbang": {
+      "file": "./assets/icons/ui_we_bigbang.png",
+      "width": 106,
+      "height": 106,
+      "spriteResourceId": "82bd6f4ca9e5c3cb76bb",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "a281d4ed0909d70d36265502978dce6c227088f90486e758fb51d83be1221c11"
+    },
+    "ui_we_billiard_ball": {
+      "file": "./assets/icons/ui_we_billiard_ball.png",
+      "width": 112,
+      "height": 102,
+      "spriteResourceId": "feb8a2474bf4f9543aca",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "42e024c0d2dcf03c60e39ecc08a54c6b40b5aeb3cdc799ce9e9c76ddc028f08b"
+    },
+    "ui_we_blackhole": {
+      "file": "./assets/icons/ui_we_blackhole.png",
+      "width": 107,
+      "height": 110,
+      "spriteResourceId": "0b57790b2a8db0b67a85",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "20a4bb543d806078a80be086d5c8dea31026328558732f3d213ae2a4cb77764f"
+    },
+    "ui_we_blaze_flask": {
+      "file": "./assets/icons/ui_we_blaze_flask.png",
+      "width": 86,
+      "height": 105,
+      "spriteResourceId": "3a62f43b6f37ebae3d5d",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "3667917f14bc1e367a105511f5db3a8f3e7525edb909f47428b99809ab472a07"
+    },
+    "ui_we_bunker_buster": {
+      "file": "./assets/icons/ui_we_bunker_buster.png",
+      "width": 106,
+      "height": 107,
+      "spriteResourceId": "9c448342440e983e5786",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "4bc2735faee1e4fc74a3bca684a9720f3bf1344259395dd8f0c910187ba797bf"
+    },
+    "ui_we_chain_lighting": {
+      "file": "./assets/icons/ui_we_chain_lighting.png",
+      "width": 115,
+      "height": 109,
+      "spriteResourceId": "7a9f2dff5c270a781d7d",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "da25e72c75b9a3ced2c66141611d1481514874edbf50229b877e7eb051455880"
+    },
+    "ui_we_chandelier": {
+      "file": "./assets/icons/ui_we_chandelier.png",
+      "width": 117,
+      "height": 98,
+      "spriteResourceId": "47102e0e25fd5b02ac6f",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "03db37fbf0ba4c6748a1b3e5e5dc9fbbb3b31226e9685f411c1d6df0b4f59e56"
+    },
+    "ui_we_chaos_orb": {
+      "file": "./assets/icons/ui_we_chaos_orb.png",
+      "width": 110,
+      "height": 110,
+      "spriteResourceId": "0e2d7f2f311a4f6908fc",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "145c68b68a6b624cb012f9ab99bf6ab99c15b1a6f1e2f781415ec431c218dc9e"
+    },
+    "ui_we_cherry_banana": {
+      "file": "./assets/icons/ui_we_cherry_banana.png",
+      "width": 103,
+      "height": 97,
+      "spriteResourceId": "8c61366d72c470485d6d",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "5748d0e3e40b12c367bfff1d57624d3792638b5afcc5e40c41be7e32bd0e1cdc"
+    },
+    "ui_we_chicken": {
+      "file": "./assets/icons/ui_we_chicken.png",
+      "width": 109,
+      "height": 112,
+      "spriteResourceId": "19161d07cb146f7d57fa",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "8c2139c42eea3016579ee8f55adbe39244fbc8342dfa4e7af9a941f5b281d73d"
+    },
+    "ui_we_coffee": {
+      "file": "./assets/icons/ui_we_coffee.png",
+      "width": 106,
+      "height": 89,
+      "spriteResourceId": "a52a13ab4cf8b5032247",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "eb1b5279ced47549646641f4a4c74766c3ee57127102486a5107cc559cfd90ec"
+    },
+    "ui_we_diamond_scissors": {
+      "file": "./assets/icons/ui_we_diamond_scissors.png",
+      "width": 111,
+      "height": 111,
+      "spriteResourceId": "13a8958cb1fbbed00044",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "607ebc5ab751010e8920b017169ec054b7db933302ff14ac8403dffa5d432221"
+    },
+    "ui_we_dimension_box": {
+      "file": "./assets/icons/ui_we_dimension_box.png",
+      "width": 99,
+      "height": 115,
+      "spriteResourceId": "a349ff8a82f3b0be8e36",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "105c86ef177a131c773313af98cfe0f1bfbc4f59312cdb81e664ea79a0fdd7c9"
+    },
+    "ui_we_durian": {
+      "file": "./assets/icons/ui_we_durian.png",
+      "width": 109,
+      "height": 106,
+      "spriteResourceId": "42be3821f22b7d66bf45",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "8b495a2fea87688a460248a2489f01441b47d13a468eccaf31c8ea82161c9ea3"
+    },
+    "ui_we_egg": {
+      "file": "./assets/icons/ui_we_egg.png",
+      "width": 86,
+      "height": 101,
+      "spriteResourceId": "a4f0a1487977bc3840a8",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "a7ad440fab97448f05acff58fa6a2f2887be35aee5bbfaffe4b7f8c0f86ea981"
+    },
+    "ui_we_elephant_foot": {
+      "file": "./assets/icons/ui_we_elephant_foot.png",
+      "width": 98,
+      "height": 105,
+      "spriteResourceId": "ab967382f2b09ddc2c14",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "5a774df2b3bab0cc436d0fc79e1613a5f2d7b006587888445af666bc5b181a5b"
+    },
+    "ui_we_extinction": {
+      "file": "./assets/icons/ui_we_extinction.png",
+      "width": 112,
+      "height": 109,
+      "spriteResourceId": "88c6a0cf35df63c5a944",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "e25a6b8221cd4624c619beb2af9d0480c7e3e62762f33f48c700333c55292459"
+    },
+    "ui_we_fidget_spinner": {
+      "file": "./assets/icons/ui_we_fidget_spinner.png",
+      "width": 115,
+      "height": 105,
+      "spriteResourceId": "e8413621d94456284395",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "0da8a04a88e3479b41b9bbdb9e26f51098e019f5d9704b3eb20a51fdbfb61843"
+    },
+    "ui_we_gale": {
+      "file": "./assets/icons/ui_we_gale.png",
+      "width": 107,
+      "height": 108,
+      "spriteResourceId": "c593bcbc7a5528538c37",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "0f920b4d51af1a46d50cdd681921ca74381145b0e73ec93abe49037ee5e00b96"
+    },
+    "ui_we_gas_barrel": {
+      "file": "./assets/icons/ui_we_gas_barrel.png",
+      "width": 86,
+      "height": 116,
+      "spriteResourceId": "66c232f027c50c7881f3",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "fd67bbff3b674f94d92a67a6fbbd742be3aa45fc3db2c420d817534327193ba1"
+    },
+    "ui_we_gatling": {
+      "file": "./assets/icons/ui_we_gatling.png",
+      "width": 115,
+      "height": 95,
+      "spriteResourceId": "4ccd525d9bcf5a219df6",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "921e91fd64fc7ee82fe4a83acfeb92868c0beda3e7707073b2d353f6522bc973"
+    },
+    "ui_we_god_finger": {
+      "file": "./assets/icons/ui_we_god_finger.png",
+      "width": 94,
+      "height": 121,
+      "spriteResourceId": "ac90b1790de7f03df028",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "063431dd7792224b7a3cbcf29a378aea40749f9bc29a09a229379772a2e292e1"
+    },
+    "ui_we_god_punch": {
+      "file": "./assets/icons/ui_we_god_punch.png",
+      "width": 81,
+      "height": 102,
+      "spriteResourceId": "7bfd542d3bf8f003bade",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "584847497a3d9ae6e2bc384757f17e5f4194091ae7cdf942ae3e183cb8ed09bf"
+    },
+    "ui_we_golden_scissors": {
+      "file": "./assets/icons/ui_we_golden_scissors.png",
+      "width": 107,
+      "height": 108,
+      "spriteResourceId": "fdd7935709acc82b53bb",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "e0b67980ebe581d4142aedfc05ba45b76f89d799dd1c7ef3c3fb4785ff016e8d"
+    },
+    "ui_we_gym_ball": {
+      "file": "./assets/icons/ui_we_gym_ball.png",
+      "width": 97,
+      "height": 97,
+      "spriteResourceId": "c641902caeed87763499",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "ceca5bcfd405a67256327cb48374f49e85dfc66899945205440dddeca0b44023"
+    },
+    "ui_we_hell_chain": {
+      "file": "./assets/icons/ui_we_hell_chain.png",
+      "width": 105,
+      "height": 105,
+      "spriteResourceId": "0d8dee05d9da4d9cdfe6",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "be0b5d86a9e4e3608292e5d102f9ab510fb92562e6e96a3379d0443fc039da10"
+    },
+    "ui_we_holy_shield": {
+      "file": "./assets/icons/ui_we_holy_shield.png",
+      "width": 101,
+      "height": 118,
+      "spriteResourceId": "d784f36f0358fceeef26",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "8fe5d8b0db55dd11ab7af42c4a4ed10c8f8d9621492187d7430774f1f5feb0c7"
+    },
+    "ui_we_holy_sword": {
+      "file": "./assets/icons/ui_we_holy_sword.png",
+      "width": 108,
+      "height": 109,
+      "spriteResourceId": "17ce2a9b7141cf74d563",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "c47c7fc2917a67a078b236699b2681aed4e93f1632316786d1590d7c79b2b1f6"
+    },
+    "ui_we_laser": {
+      "file": "./assets/icons/ui_we_laser.png",
+      "width": 109,
+      "height": 98,
+      "spriteResourceId": "c1276959a6702409b6f4",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "9fb3f423b1390d79d75c29c282d362f22aa5745899a2a26eb61d5a220e7cc9c7"
+    },
+    "ui_we_light_orb": {
+      "file": "./assets/icons/ui_we_light_orb.png",
+      "width": 102,
+      "height": 102,
+      "spriteResourceId": "3e8b53aa000582aa78b0",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "aa020f05f14f34691e66ca9c110d226b78a7d414c2f8a134ce7703c371596179"
+    },
+    "ui_we_magic_wand": {
+      "file": "./assets/icons/ui_we_magic_wand.png",
+      "width": 109,
+      "height": 108,
+      "spriteResourceId": "4d5db364857ec8e26da7",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "52f608b147f42714d118e6cdc81f6b47fcaf2550b5821d23e00acbf494a294d7"
+    },
+    "ui_we_meteor_shower": {
+      "file": "./assets/icons/ui_we_meteor_shower.png",
+      "width": 109,
+      "height": 105,
+      "spriteResourceId": "dc5fb3a6184a7d412984",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "a423660dfe03cf2c299eaad7c187bb8e28c1b611b2c645ebe53e4380bd047774"
+    },
+    "ui_we_mirror": {
+      "file": "./assets/icons/ui_we_mirror.png",
+      "width": 104,
+      "height": 120,
+      "spriteResourceId": "83e9b076e24d6fd2d7a4",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "4eb27fd1812c4760e3933314a806fecec79cf91bd60a737dc3326b1535eff640"
+    },
+    "ui_we_mirrorball": {
+      "file": "./assets/icons/ui_we_mirrorball.png",
+      "width": 106,
+      "height": 112,
+      "spriteResourceId": "67fe6cd1f37448cfd21d",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "a86611511b238824b271b8989f8755cc18e8cb1b3a2e82cb61682a79de3a2464"
+    },
+    "ui_we_monomol_cutter": {
+      "file": "./assets/icons/ui_we_monomol_cutter.png",
+      "width": 100,
+      "height": 117,
+      "spriteResourceId": "a9e92b040b61c7a2139e",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "d4363dfbd87d49676c5f0013603a973a1e6a39d3b51870bb0991f2506d551300"
+    },
+    "ui_we_moon_flint": {
+      "file": "./assets/icons/ui_we_moon_flint.png",
+      "width": 90,
+      "height": 98,
+      "spriteResourceId": "aebabe4e81db7069aaf5",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "5311e44592015a504eed51e5469c014d6b6fd856a15389408d90c19c7aeb8740"
+    },
+    "ui_we_nano_machine": {
+      "file": "./assets/icons/ui_we_nano_machine.png",
+      "width": 99,
+      "height": 90,
+      "spriteResourceId": "2e5be18d8e59cc43f813",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "dce03646814d2d25441dbfc5f6346008e215642ef83fdde475aff56f2f853a05"
+    },
+    "ui_we_nova": {
+      "file": "./assets/icons/ui_we_nova.png",
+      "width": 108,
+      "height": 108,
+      "spriteResourceId": "96611bdf03ec8d4c9ff1",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "9ad7b174f1ffbdd6c54f19fe47ebccc473da52c703436dc4dcf91712e35223c4"
+    },
+    "ui_we_odin": {
+      "file": "./assets/icons/ui_we_odin.png",
+      "width": 100,
+      "height": 100,
+      "spriteResourceId": "99ce38ab7058518f68c0",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "ad8dfad61a6518c7de9da49beec05348989505cf57cb5c62197a70ab29d70b29"
+    },
+    "ui_we_osiris": {
+      "file": "./assets/icons/ui_we_osiris.png",
+      "width": 114,
+      "height": 87,
+      "spriteResourceId": "362ea2474f36d6e7f2fd",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "8f147a46e26006f3898b758e92a6c0957b30681eaff023ed10e10b852039b60f"
+    },
+    "ui_we_party_missile": {
+      "file": "./assets/icons/ui_we_party_missile.png",
+      "width": 104,
+      "height": 104,
+      "spriteResourceId": "e680f6ac5c58f301ffae",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "3364b660f71dfea74edc2709f85ca30b5ed278a37c5116a8b24688d957199385"
+    },
+    "ui_we_pencil": {
+      "file": "./assets/icons/ui_we_pencil.png",
+      "width": 107,
+      "height": 109,
+      "spriteResourceId": "c02b10a09fa5a4fa1bc4",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "f80ed461e962eb8fbdf169c4335b8693ee7142106c14b51605544e00b345057a"
+    },
+    "ui_we_piranha": {
+      "file": "./assets/icons/ui_we_piranha.png",
+      "width": 109,
+      "height": 107,
+      "spriteResourceId": "04515e595fb4e89113f6",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "6f0d93d0ea1098dc6f6d71b677bce3bfd0132ea2fcfa584cbe38f10ffbf132d2"
+    },
+    "ui_we_portal": {
+      "file": "./assets/icons/ui_we_portal.png",
+      "width": 91,
+      "height": 116,
+      "spriteResourceId": "bdc32a811fffbf9934d5",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "ac1968ea1152c547a5c1dbc96dfa07112a621849fb21798920700a312232c753"
+    },
+    "ui_we_present": {
+      "file": "./assets/icons/ui_we_present.png",
+      "width": 104,
+      "height": 103,
+      "spriteResourceId": "34a8bc3edd3e78461fc6",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "1beabadc9aa94bfe00eea079be743f8b5a52090d46fb87814d5f3f888a921ec8"
+    },
+    "ui_we_prism": {
+      "file": "./assets/icons/ui_we_prism.png",
+      "width": 106,
+      "height": 74,
+      "spriteResourceId": "e943eff2869094e7a6f4",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "fe8d26ec44c058e67d6ada4b11cc37e866a4544b745be57206c6268fecccdc86"
+    },
+    "ui_we_prism_ex": {
+      "file": "./assets/icons/ui_we_prism_ex.png",
+      "width": 110,
+      "height": 74,
+      "spriteResourceId": "13789d5d49d44d2871ec",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "4268ea767a0fc26bf4e1cfc136c4bc29a279b2f7429602a11457a938cea301ef"
+    },
+    "ui_we_protocol_null": {
+      "file": "./assets/icons/ui_we_protocol_null.png",
+      "width": 92,
+      "height": 101,
+      "spriteResourceId": "b0c12990745a98412e21",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "bde669f316bc85d1c49ed5337f9354dcd2eed3334d3931acab13cf4df187e108"
+    },
+    "ui_we_protocol_void": {
+      "file": "./assets/icons/ui_we_protocol_void.png",
+      "width": 96,
+      "height": 113,
+      "spriteResourceId": "9bfb510fb536c07780ba",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "1723da27177d13aa416d79c84a3d301bd3dbad7da02cf61a1cee8228a3d1ec7b"
+    },
+    "ui_we_protocol_zero": {
+      "file": "./assets/icons/ui_we_protocol_zero.png",
+      "width": 89,
+      "height": 123,
+      "spriteResourceId": "b5fafe2f004a92151473",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "749aa4996ac9d8c0343218c5618790bacd61b98c2167923a787d8dd5d4b1cbd3"
+    },
+    "ui_we_purify_flame": {
+      "file": "./assets/icons/ui_we_purify_flame.png",
+      "width": 106,
+      "height": 122,
+      "spriteResourceId": "453815330c314b31dd17",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "59894d152fda5cb3e4c3e965a18912f5a973df6b2c1031d5ed28ec8ee0e9f14e"
+    },
+    "ui_we_q_machine": {
+      "file": "./assets/icons/ui_we_q_machine.png",
+      "width": 101,
+      "height": 92,
+      "spriteResourceId": "4fef528bad460424abff",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "1f15f06092ab848ad67b4a2642b8f973cd5f917a253c7897e68385ad9d658481"
+    },
+    "ui_we_rat": {
+      "file": "./assets/icons/ui_we_rat.png",
+      "width": 104,
+      "height": 101,
+      "spriteResourceId": "9bc70649d7245ab6b009",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "cac9c7e6afcbe9710ef7066e884702a19c7437fcf6b2fa56323c6288c4f36edf"
+    },
+    "ui_we_rugby_ball": {
+      "file": "./assets/icons/ui_we_rugby_ball.png",
+      "width": 103,
+      "height": 103,
+      "spriteResourceId": "5d0f94f0ccf185117544",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "67db3060d69e771d6756fc94b02c3cfaed9c6a23a6c9b903f9dea809cbea2cb3"
+    },
+    "ui_we_shuriken": {
+      "file": "./assets/icons/ui_we_shuriken.png",
+      "width": 95,
+      "height": 95,
+      "spriteResourceId": "1c9f61f469e3875d371f",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "47bfe258f04355d9e90baf67c9993d74594eac853898a39a8a767e8d07326d25"
+    },
+    "ui_we_singular_point": {
+      "file": "./assets/icons/ui_we_singular_point.png",
+      "width": 128,
+      "height": 110,
+      "spriteResourceId": "d7958c606ef1dd6e9f6b",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "9fda261d03f635f2f8664a51b8843ca2a490cf87d32d08325688bdba931feca2"
+    },
+    "ui_we_sniper": {
+      "file": "./assets/icons/ui_we_sniper.png",
+      "width": 103,
+      "height": 107,
+      "spriteResourceId": "74a07076dca78cc2c7e8",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "7b9c7e8555cab719d68cd8972c599c35dd918d4173b3c8222961288b5a23aac7"
+    },
+    "ui_we_snowflake": {
+      "file": "./assets/icons/ui_we_snowflake.png",
+      "width": 106,
+      "height": 105,
+      "spriteResourceId": "ecdd914c7964755ef72a",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "40f212ef45d9cbcb2fbab416664ca1e8efe503665e0b18b43975031cb6739a46"
+    },
+    "ui_we_soul_shuriken": {
+      "file": "./assets/icons/ui_we_soul_shuriken.png",
+      "width": 116,
+      "height": 116,
+      "spriteResourceId": "0382cb513ce42574c9e3",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "0da6ac6d1e3f0bd0b75b6edce49d24f316f96d72c641a13d245d1ce3bb70ab45"
+    },
+    "ui_we_sphere": {
+      "file": "./assets/icons/ui_we_sphere.png",
+      "width": 104,
+      "height": 115,
+      "spriteResourceId": "785e1336620ca6e89965",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "cb7cc50ae7472e535b42c4bd8bc9925f7d76b34d79443972ad70d127d64406eb"
+    },
+    "ui_we_star_buster": {
+      "file": "./assets/icons/ui_we_star_buster.png",
+      "width": 106,
+      "height": 107,
+      "spriteResourceId": "c38a9d1b1505f011c701",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "0aab0c9e13969a25cd0627708efa31717390eb74c7d57653c5e29046dd557ace"
+    },
+    "ui_we_starlight_trip": {
+      "file": "./assets/icons/ui_we_starlight_trip.png",
+      "width": 108,
+      "height": 104,
+      "spriteResourceId": "d3ad70057d9967cf8822",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "850254bf97d4ce62d1dd6f98b5516ed1e2540970da333ebada2a2c39b069a4c5"
+    },
+    "ui_we_sun": {
+      "file": "./assets/icons/ui_we_sun.png",
+      "width": 114,
+      "height": 92,
+      "spriteResourceId": "3594535cec7754109617",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "6960b8194afb1d7242784c3dda08f38b696c252ff6a880008d68a93df9f67d24"
+    },
+    "ui_we_thor_hammer": {
+      "file": "./assets/icons/ui_we_thor_hammer.png",
+      "width": 91,
+      "height": 123,
+      "spriteResourceId": "fccd68a7bc05c653d852",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "f19a326eb7c7614bc2bfb30c3c7e9ef1eed86cc04221cf13db983af30e862529"
+    },
+    "ui_we_thunder_hammer": {
+      "file": "./assets/icons/ui_we_thunder_hammer.png",
+      "width": 111,
+      "height": 111,
+      "spriteResourceId": "2a3507da95d0d2c74366",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "83bd8926bd6b1e7499f0217ef107fae0f5ecc6403ba44339aa4cf859ece42ef9"
+    },
+    "ui_we_top_toy": {
+      "file": "./assets/icons/ui_we_top_toy.png",
+      "width": 96,
+      "height": 106,
+      "spriteResourceId": "e081e854e89942816285",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "f5bb3dba9acdfba32463f102a8b9338862e2bb799ef2f1832397d7cf24b34dde"
+    },
+    "ui_we_tornado": {
+      "file": "./assets/icons/ui_we_tornado.png",
+      "width": 107,
+      "height": 107,
+      "spriteResourceId": "9513910bf57f7734ca6c",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "1f5e5272fa290e2b544266a35390009de263e0bfbb80eb8bc90ae98a65c48eba"
+    },
+    "ui_we_trump_card": {
+      "file": "./assets/icons/ui_we_trump_card.png",
+      "width": 96,
+      "height": 112,
+      "spriteResourceId": "20a6f0d177fc4babce2b",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "37f8b74f746dacc330b94874f52cdbfa55c71c11039ae9c6493f070272ffa9d0"
+    },
+    "ui_we_tsunami": {
+      "file": "./assets/icons/ui_we_tsunami.png",
+      "width": 109,
+      "height": 109,
+      "spriteResourceId": "ee7129f10e899ef7241c",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "eadee258b840f7c54c2a9452ed2edb028ec7b38dff82931a669b03f6efb76ccc"
+    },
+    "ui_we_ufo": {
+      "file": "./assets/icons/ui_we_ufo.png",
+      "width": 99,
+      "height": 109,
+      "spriteResourceId": "572174caca4dc3071599",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "77bd9414cab1e9077634a51ea1887e689cbe7094ca0c3e380876497f74afcb5c"
+    },
+    "ui_we_umbrella": {
+      "file": "./assets/icons/ui_we_umbrella.png",
+      "width": 94,
+      "height": 96,
+      "spriteResourceId": "d102979362a2d1191cdd",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "81ebe66dced3f7d4a831a7562a854eb38035b61bed99911152c9b32f5f48476d"
+    },
+    "ui_we_uranium": {
+      "file": "./assets/icons/ui_we_uranium.png",
+      "width": 86,
+      "height": 105,
+      "spriteResourceId": "6dc18cccf65c644846ac",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "da9d3f350f9e83471a9d4d758e401573d00ccc3fd12879a0bab9f1d845b4e71c"
+    },
+    "ui_we_volcano": {
+      "file": "./assets/icons/ui_we_volcano.png",
+      "width": 114,
+      "height": 98,
+      "spriteResourceId": "1fb90af3ec66201f0f8a",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "fcb8ea2fd3878e9bb0f533f24d7c4166184480bb5b7781ef41345250a7384b12"
+    },
+    "ui_we_wheel": {
+      "file": "./assets/icons/ui_we_wheel.png",
+      "width": 100,
+      "height": 100,
+      "spriteResourceId": "39a91cb296a672734eaf",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "97878e87c8aacc870d8559d7e51e0471b48f3cdb490e805da45f3d1fe68198e7"
+    },
+    "ui_we_wheel_saw": {
+      "file": "./assets/icons/ui_we_wheel_saw.png",
+      "width": 115,
+      "height": 110,
+      "spriteResourceId": "03f190645c40e6364cbf",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "98825f5c2334e4e70f8fb23e6cbf145c252a5fa514211cdb73952875d3711504"
+    },
+    "ui_we_zeus": {
+      "file": "./assets/icons/ui_we_zeus.png",
+      "width": 102,
+      "height": 103,
+      "spriteResourceId": "b2fea8b39d40349c1432",
+      "sourceSha256": "db99879c2ff7c0b081792ba53e021db6240112921dbaf23bfe0c2f36c7878c82",
+      "sourceBundle": "atlas_assets_atlas_atlas_icon_main_content_1717372b4babea42a09fc92105dce41e.bundle",
+      "sha256": "4d41f4fa4ce7017b5629c02ec66e664870e9baca9bdfdc7caff676398b575d79"
+    }
+  }
+}
