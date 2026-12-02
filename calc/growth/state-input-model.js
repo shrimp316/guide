@@ -19,9 +19,12 @@ function valid(value, field) { return integer(value) && value >= field.min && va
 export function knownStateValue(snapshot, definition, field) {
   const entry = read(snapshot, definition.path);
   if (!entry || typeof entry !== 'object' || Array.isArray(entry)) return null;
-  if (definition.kind === 'research' && (entry.c !== definition.cap || own(entry, 'd'))) return null;
+  if (definition.kind === 'research' && (own(entry, 'c') && entry.c !== definition.cap || own(entry, 'd'))) return null;
   if (own(entry, field.key)) return valid(entry[field.key], field) ? entry[field.key] : null;
-  if (definition.kind === 'research' && field.key === 'n') return 0; // Explicit verified Level cap proves omitted default zero.
+  // Collect retains empty RecordValue.Of(n) entries; absent records stay unknown.
+  if (definition.path[0] === 'r' && field.key === 'n' && Object.keys(entry).length === 0 && valid(0, field)) return 0;
+  if (definition.kind === 'library' && field.key === 'n' && integer(entry.c) && entry.c > 0 && !own(entry, 'd')) return 0;
+  if (definition.kind === 'research' && field.key === 'n' && entry.c === definition.cap) return 0; // Explicit verified Level cap proves omitted default zero.
   if (definition.kind === 'beast' && ['a', 'b'].includes(field.key) && integer(entry.n) && entry.n >= 1 && entry.n <= 5) return 0;
   return null;
 }

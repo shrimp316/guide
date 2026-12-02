@@ -42,7 +42,8 @@ export function enableLibraryFillTracks(snapshot, libraries, direct, objective, 
     const entry = advanced && snapshot.g?.cosmic_lab_levels?.[advanced.Id];
     const level = entry && Object.hasOwn(entry, 'n') ? entry.n : 0;
     if (!advanced || advanced.ValueUpType !== 1 || !entry || typeof entry !== 'object' || Array.isArray(entry) ||
-        Object.hasOwn(entry, 'd') || entry.c !== advanced.UpgradeLevel || !integer(level) || level > advanced.UpgradeLevel) {
+        Object.hasOwn(entry, 'd') || Object.hasOwn(entry, 'c') && entry.c !== advanced.UpgradeLevel ||
+        !Object.hasOwn(entry, 'n') && entry.c !== advanced.UpgradeLevel || !integer(level) || level > advanced.UpgradeLevel) {
       reject('서재 고급 연구의 현재 레벨·상한을 확인할 수 없어 서재 자체 상승량을 계산하지 않습니다.'); continue;
     }
     const rank = snapshot.r?.rank_max?.n;

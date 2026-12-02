@@ -7,6 +7,7 @@ import { buildExistingEfficiency } from './spec-existing.js';
 import { withSpecTransitions, withExistingTransitions } from './unified-growth.js';
 import { applyStateInputs, knownStateValue, stateInputDefinitions } from './state-input-model.js';
 import { logValue } from './engine.js';
+import { PROFILE_RESOURCE_KEYS } from './profile-bonuses.js';
 
 function snapshotAmount(value) {
   if (value && typeof value === 'object' && Number.isFinite(value.c) && value.c >= 0 && Number.isSafeInteger(value.m ?? 0)) return `${value.c}e${3 * (value.m ?? 0)}`;
@@ -45,7 +46,7 @@ function buildCandidates(state, { includeSupport = true, objectiveOverride = nul
   const automaticNames = new Set(all.flatMap(built => [...(built.candidates || []), ...(built.inputDefinitions || [])]).map(row => `${row.contentId}:${row.name}`));
   const definitions = mergeResourceDefinitions(...all.map(built => built.resources));
   const manualCandidates = [], manualBlocked = [];
-  if (manual?.communityId === account?.communityId && manual.objective === options.objective) {
+  if (manual && manual.communityId === account?.communityId && manual.objective === options.objective) {
     for (const row of [...manual.ranked, ...manual.excluded]) {
       if ((row.context || 'main') !== options.context) continue;
       const id = `manual:${row.id}`;
@@ -120,12 +121,12 @@ return buildCandidates;
 export function automaticResourceValue(profile, context, key, field, definitions) {
   if (context === 'new-world') return '';
   const definition = definitions[key] || {};
-  const snapshotKey = field === 'balance' ? definition.snapshotKey || key : definition.incomeSnapshotKey;
+  const snapshotKey = field === 'balance' ? PROFILE_RESOURCE_KEYS[key] || definition.snapshotKey || key : definition.incomeSnapshotKey;
   return snapshotKey ? snapshotAmount(profile?.snapshot?.c?.[snapshotKey]) : '';
 }
 export function unifiedResourceValues(profile, definitions, { context = 'main', objective = 'power', inputs = {}, manual = null } = {}) {
   const manualValues = {};
-  if (manual?.communityId === profile?.communityId && manual.objective === objective) for (const row of manual.ranked.filter(row => (row.context || 'main') === context)) for (const cost of row.costs) {
+  if (manual && manual.communityId === profile?.communityId && manual.objective === objective) for (const row of manual.ranked.filter(row => (row.context || 'main') === context)) for (const cost of row.costs) {
     const key = Object.entries(definitions).find(([id, definition]) => id === cost.resource || definition.snapshotKey === cost.resource)?.[0];
     if (key) manualValues[key] = { balance: cost.balance, incomePerHour: cost.incomePerHour };
   }

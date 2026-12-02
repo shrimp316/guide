@@ -2,6 +2,8 @@ import { logValue } from './engine.js';
 import { buildGrowthCatalog } from './growth-catalog.js';
 import { quoteGrowthGoal } from './forge-model.js';
 import { bigNumberLog10 } from './snapshot-view.js';
+import { PROFILE_BONUS_KEYS as profileBonusKeys } from './profile-bonuses.js';
+import { profileRecordNumber } from './profile-growth-state.js';
 
 const clone = value => structuredClone(value);
 const own = (object, key) => Object.hasOwn(object || {}, key);
@@ -338,10 +340,6 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
 
 const productionResource = { 1: '100:0', 300: '102:0', 320: '105:0', 340: '107:0', 343: '112:0',
   345: '120:0', 350: '110:0', 528: '124:0', 530: '125:0', 542: '127:0' };
-const profileBonusKeys = { 1: 'Gold', 2: 'Power', 30: 'AllWeaponDmg', 51: 'CriDmg', 53: 'SuperCriDmg', 70: 'WeaponEnhanceBonus',
-  71: 'WeaponEnhanceCostDown', 200: 'BlockHpDown', 201: 'ResearchCostDown', 202: 'RankPowerDown', 300: 'PrestigeBonus',
-  320: 'SciencePoint', 340: 'Ether', 343: 'Tachyon', 345: 'DFuel', 350: 'DStone', 356: 'CollapsePoint',
-  528: 'DestinyEnergy', 530: 'QuantumPoint', 542: 'Ash', 553: 'StellarEnergy', 370: 'BattleHp', 371: 'BattleAtk' };
 const profileLog = value => value && typeof value === 'object' ? bigNumberLog10(value) : logValue(value);
 function adjustedLog(before, delta, multiplier) {
   if (before === null) return null;
@@ -452,7 +450,7 @@ export function withExistingTransitions(candidates, sources, state) {
       const levels = Object.fromEntries(built.tracks.map(track => [track.id, track.current]));
       const id = candidate.id.slice('existing:'.length, candidate.id.lastIndexOf(':'));
       const quote = quoteGrowthGoal(built.tracks, sources.forge, { id, to: candidate.to, levels,
-        stock: state.craftedStock || {}, forgeLevel: state.snapshot.r?.forge_level?.n });
+        stock: state.craftedStock || {}, forgeLevel: profileRecordNumber(state.snapshot, 'forge_level') });
       if (quote.ok) {
         transition.craftedStock = quote.quote.stock;
         candidate = { ...candidate, gainLog10: candidate.bonusEffects ? candidate.gainLog10 : quote.logGain,

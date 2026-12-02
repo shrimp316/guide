@@ -3,6 +3,7 @@ import { quoteGrowthGoal } from './forge-model.js';
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { CURRENCY_LABELS } from './stat-labels.js';
 import { resolveLegacyBonuses } from './legacy-bonus-model.js';
+import { profileRecordNumber } from './profile-growth-state.js';
 
 // Bridge existing prerequisite-aware routes into resource-cost comparison.
 // quote.requirements includes internal intermediate goods; only leaves are
@@ -19,7 +20,7 @@ export function buildExistingEfficiency(snapshot, sources, objective = 'power', 
     if (track.prerequisiteOnly || !(track.current < track.cap)) continue;
     const targets = [...new Set([track.current + 1, ...(track.milestones || []).filter(level => level > track.current && level <= track.cap)])];
     for (const to of targets) {
-      const quote = quoteGrowthGoal(built.tracks, forge, { id: track.id, to, levels, forgeLevel: snapshot.r?.forge_level?.n });
+      const quote = quoteGrowthGoal(built.tracks, forge, { id: track.id, to, levels, forgeLevel: profileRecordNumber(snapshot, 'forge_level') });
       let costs, gainLog10, workSeconds = 0, actions;
       if (quote.ok) {
         costs = quote.quote.leaves;

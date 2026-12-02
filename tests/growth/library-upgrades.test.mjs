@@ -60,7 +60,7 @@ test('standalone libraries remain candidates when every forbidden book is owned,
 });
 
 test('wrong or absent advanced Level records are excluded, while explicit cap-only zero is supported', () => {
-  const invalid = [undefined, { n: -1, c: 20 }, { n: 21, c: 20 }, { n: null, c: 20 }, { n: '0', c: 20 }, { n: 0, c: 100 }, { n: 0, c: 20, d: true }, []];
+  const invalid = [undefined, {}, { n: -1, c: 20 }, { n: 21, c: 20 }, { n: null, c: 20 }, { n: '0', c: 20 }, { n: 0, c: 100 }, { n: 0, c: 20, d: true }, []];
   for (const value of invalid) {
     const state = snapshot(); state.g.cosmic_lab_levels[307] = value;
     const built = build(state);
@@ -69,6 +69,14 @@ test('wrong or absent advanced Level records are excluded, while explicit cap-on
   }
   const state = snapshot(); state.g.cosmic_lab_levels[307] = { c: 20 };
   assert.ok(build(state).tracks.some(row => row.id === 'library-fill:25007' && !row.prerequisiteOnly));
+});
+
+test('explicit current research without redundant cap supports both library and research candidates',()=>{
+  const state=snapshot();state.g.cosmic_lab_levels[307]={n:2};
+  const fill=build(state).tracks.find(row=>row.id==='library-fill:25007'&&!row.prerequisiteOnly);
+  const research=buildDirectTracks(state,sources.direct,'weapon').tracks.find(row=>row.id==='cosmic-library:307');
+  assert.ok(fill);assert.ok(research);assert.equal(research.current,2);
+  close(fill.gain(100,110),libraryFillGain(library(25007),advanced(25007),2,100,110));
 });
 
 test('empty libraries retain only prerequisite costs and never acquire an invented first-book gain', () => {

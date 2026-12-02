@@ -6,20 +6,18 @@ import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
 import { bigNumberLog10 } from './snapshot-view.js';
 import { getArcProductionBonus } from '../new-world/engine/world_arc.js';
+import { PROFILE_BONUS_KEYS as bonusKeys, profileBonusDecimal } from './profile-bonuses.js';
+import { profileCurrentLevel } from './profile-growth-state.js';
 
 const own = (v, k) => Object.hasOwn(v || {}, k);
 const validLevel = n => Number.isSafeInteger(n) && n >= 0;
 const decimal = n => n === -Infinity ? '0' : `${Number((10 ** (n - Math.floor(n))).toPrecision(14))}e${Math.floor(n)}`;
-const bonusKeys = {1:'Gold',2:'Power',30:'AllWeaponDmg',51:'CriDmg',53:'SuperCriDmg',70:'WeaponEnhanceBonus',71:'WeaponEnhanceCostDown',200:'BlockHpDown',201:'ResearchCostDown',202:'RankPowerDown',300:'PrestigeBonus',320:'SciencePoint',340:'Ether',343:'Tachyon',345:'DFuel',350:'DStone',528:'DestinyEnergy',530:'QuantumPoint',542:'Ash'};
 const production = {1:'100:0',300:'102:0',320:'105:0',340:'107:0',343:'112:0',345:'120:0',350:'110:0',528:'124:0',530:'125:0',542:'127:0'};
 const decreasing = new Set([71,200,201,202,204]);
 const masterCache = new WeakMap();
 function master(data) { if (!masterCache.has(data)) masterCache.set(data, new Master({sheets:data.sheets})); return masterCache.get(data); }
 function profileLevel(snapshot, group, id, key = 'n') {
-  const item = snapshot?.v === 1 ? snapshot.g?.[group]?.[id] : null;
-  if (!item || own(item, 'd')) return null;
-  const value = item[key] ?? 0;
-  return validLevel(value) ? value : null;
+  return profileCurrentLevel(snapshot,group,id,{key});
 }
 function snapshotDecimal(value) {
   const log = typeof value === 'object' ? bigNumberLog10(value) : logValue(value);
@@ -69,8 +67,7 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
       if (!trackedTypes.has(type)) return 0;
       let gain;
       if (valueType === 1) {
-        const key = bonusKeys[type];
-        const automatic = !nw && key ? snapshotDecimal(snapshot.b?.[key]) : null;
+        const automatic = profileBonusDecimal(snapshot,type,nw?'new-world':'main');
         const current = field(`currentStat:${type}`,`현재 전체 효과 ${type}`,automatic,{type:'text'});
         const downstream = field(`incrementMultiplier:${type}`,'증가분의 후속 적용 배율',null,{min:Number.MIN_VALUE});
         const currentLog = logValue(current);
@@ -119,7 +116,7 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
   const cost = (resource,log) => { if (!Number.isFinite(log) && log!==-Infinity) throw new Error('비용 범위를 확인하세요.'); return {resource,amount:decimal(log),amountLog10:log}; };
   const bnCost = (resource,value) => cost(resource,Math.log10(value.m)+3*value.e);
   const levelField = (field,group,id,cap,manual=false) => field('level','현재 강화 단계',manual?null:profileLevel(snapshot,group,id),{whole:true,max:cap});
-  const available = field => {if(!field('available','현재 게임에서 이 투자를 실행할 수 있나요?',null,{type:'boolean'}))throw new Error('현재 해금·진행 조건이 충족되지 않았습니다.');};
+  const available = (field,automatic=null) => {if(!field('available','현재 게임에서 이 투자를 실행할 수 있나요?',automatic,{type:'boolean'}))throw new Error('현재 해금·진행 조건이 충족되지 않았습니다.');};
 
   // AddDimensionTechs @3af6a6c: global effects call AddBonus directly;
   // expansion effects are mode 24 only, while acquired milestones apply too.
@@ -164,7 +161,9 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
     run({id:`supp:science:${id}`,name:`과학 생산 · ${id}`,family:'과학 생산',contentId:'science'},({field,transitionLevel,effect})=>{
       const level=levelField(field,'science_production',id,setting[`${key}LevelMax`]);
       if(level>=setting[`${key}LevelMax`])return {complete:true};
-      if(!level)available(field);
+      // Native point-upgrade actions check only cap and funds. A supplied
+      // zero-level row with remaining cap needs no extra unlock confirmation.
+      if(!level)available(field,profileLevel(snapshot,'science_production',id)===0&&snapshot.g?.science_production?.[id]?.c>0?true:null);
       const log=logValue(String(setting[`${key}Cost`]))+level*Math.log10(setting[`${key}CostUp`])*(prefix?setting[`${key}CostUpPow`]**level:1);
       transitionLevel(level+1,'science_production',id);
       return {from:level,to:level+1,costs:[cost(resource,log)],gainLog10:effect(320,1,setting[key]),note:'원본 과학 생산 강화식. 서로 다른 네 가지 투자 재화를 각각 반영합니다.'};
@@ -175,7 +174,7 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
     run({id:`supp:quantum:${id}`,name:`양자 생산 · ${id}`,family:'양자 생산',contentId:'quantum'},({field,transitionLevel,effect})=>{
       const level=levelField(field,'quantum_production',id,setting[`${key}LevelMax`]);
       if(level>=setting[`${key}LevelMax`])return {complete:true};
-      if(!level)available(field);
+      if(!level)available(field,profileLevel(snapshot,'quantum_production',id)===0&&snapshot.g?.quantum_production?.[id]?.c>0?true:null);
       transitionLevel(level+1,'quantum_production',id);
       return {from:level,to:level+1,costs:[cost(resource,logValue(String(setting[`${key}Cost`]))+level*Math.log10(setting[`${key}CostUp`]))],gainLog10:effect(530,1,setting[key])};
     });
@@ -210,10 +209,14 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
     run({id,name:`${row.label} · 카드 강화`,family:nw?'신세계 카드':'카드',contentId:nw?'new_world_cards':'cards'},({field,transitionLevel,effect})=>{
       const level=levelField(field,group,row.Id,cap,nw);
       if(level===cap)return {complete:true};
-      if(!level)available(field);
+      // CardData.IsHave @3c43d7c is Level > 0; a cap-only profile row is
+      // unowned. LevelUpCard @3b9e7b8 cannot strengthen that card yet.
+      if(!level)available(field,!nw&&profileLevel(snapshot,group,row.Id)===0?false:null);
       const cube=s.GoldenCube.find(x=>x.Id===row.Id);
-      const multiplier=field('targetMultiplier','이 카드에 적용되는 황금 큐브·세계석 전체 강화 배율',!nw&&!cube?1:null,{min:Number.MIN_VALUE});
       const vt=nw&&row.NewWorldTypeList.length?row.NewWorldValueType:row.ValueType;
+      // An existing card's multiplicative/divisive effect has the same target
+      // correction on both sides of the ratio. No current correction is needed.
+      const multiplier=level>0&&[3,4].includes(vt)?1:field('targetMultiplier','이 카드에 적용되는 황금 큐브·세계석 전체 강화 배율',!nw&&!cube?1:null,{min:Number.MIN_VALUE});
       let gainLog10=0;
       for(let i=0;i<cardTypes.length;i++) {
         if(!trackedTypes.has(cardTypes[i]))continue;

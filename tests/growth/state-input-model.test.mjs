@@ -8,6 +8,15 @@ const definitions = stateInputDefinitions(sources);
 const definition = id => definitions.find(row => row.id === id);
 const account = () => ({ communityId: 'ABC123', snapshotAt: '2026-12-02T00:00:00Z', snapshot: { v: 1, c: {}, b: {}, r: { rank_max: { n: 100 }, forge_level: { n: 20 } }, g: { beast_list: {}, book_levels: {}, cosmic_lab_levels: {} } } });
 
+test('present empty integer records supply zero only where the domain permits it', () => {
+  const snapshot={v:1,r:{rank_max:{},forge_level:{},codex_level:{}}};
+  for(const id of ['record:rank_max','record:forge_level']) {
+    const def=definition(id);assert.equal(knownStateValue(snapshot,def,def.fields[0]),0);
+    assert.equal(knownStateValue({v:1,r:{}},def,def.fields[0]),null);
+  }
+  const def=definition('record:codex_level');assert.equal(knownStateValue(snapshot,def,def.fields[0]),null);
+});
+
 test('missing state is supplemented in a clone with human-readable provenance and no snapshot mutation', () => {
   const original = account(), copy = structuredClone(original);
   const result = applyStateInputs(original, definitions, [{ id: 'record:codex_level', mode: 'missing', values: { n: '2' } }]);
@@ -50,18 +59,23 @@ test('absent beast requires explicit level, awakening and surge; known beast omi
 });
 
 test('library fill and capacity are supplied together and invalid quantity or expansion step is rejected', () => {
+  const def=definition('library:25007');
+  assert.equal(knownStateValue({g:{book_levels:{25007:{c:100}}}},def,def.fields.find(field=>field.key==='n')),0);
+  assert.equal(knownStateValue({g:{book_levels:{25007:{}}}},def,def.fields.find(field=>field.key==='n')),null);
   const change = { id: 'library:25007', mode: 'missing', values: { n: 100, c: 100 } };
   assert.equal(applyStateInputs(account(), definitions, [change]).snapshot.g.book_levels[25007].n, 100);
   for (const values of [{ n: 100 }, { n: 101, c: 100 }, { n: 100, c: 101 }]) assert.throws(() => applyStateInputs(account(), definitions, [{ ...change, values }]), /수용량/);
 });
 
-test('research explicit cap proves missing n=0; missing cap does not, supplementation uses verified cap provenance', () => {
+test('research explicit n is known without c; only omitted n requires a verified cap', () => {
   const def = definition('research:307'), field = def.fields[0];
   const original = account();
   assert.equal(knownStateValue(original.snapshot, def, field), null);
   original.snapshot.g.cosmic_lab_levels[307] = { c: 20 };
   assert.equal(knownStateValue(original.snapshot, def, field), 0);
   original.snapshot.g.cosmic_lab_levels[307] = { n: 5 };
+  assert.equal(knownStateValue(original.snapshot, def, field), 5);
+  original.snapshot.g.cosmic_lab_levels[307] = {};
   assert.equal(knownStateValue(original.snapshot, def, field), null);
   const result = applyStateInputs(original, definitions, [{ id: def.id, mode: 'missing', values: { n: 5 } }]);
   assert.deepEqual(result.snapshot.g.cosmic_lab_levels[307], { n: 5, c: 20 });

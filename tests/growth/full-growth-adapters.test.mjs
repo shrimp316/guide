@@ -159,7 +159,8 @@ test('overmind quantum reuses known target levels and its cost is linear',()=>{
   assert.equal(result.candidates.length,1);
   close(result.candidates[0].gainLog10,Math.log10(2));
   close(result.candidates[0].costs[0].amountLog10,Math.log10(75));
-  assert.equal(result.inputDefinitions[0].fields.find(f=>f.key.startsWith('target:')).source,'공개통계');
+  assert.ok(!result.inputDefinitions[0].fields.some(f=>f.key.startsWith('target:')));
+  assert.equal(result.candidates[0].stateProvenance.find(f=>f.field.startsWith('targetLevel:')).source,'공개통계');
 });
 test('weapon innovation recalculates every affected target when the global count increases',()=>{
   const a={id:'a',formula:'innovationTarget',row:{Id:5001,IncludeAllUpper:true}},b={id:'b',formula:'innovationTarget',row:{Id:5002,IncludeAllUpper:false}};

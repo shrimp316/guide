@@ -26,6 +26,13 @@ test('single weapon and inverse rank objectives count only their own library', (
   assert.equal(buildArchiveTracks(snapshot(), data, 'rank').tracks[0].gain(1, 2), Math.log10(4));
 });
 
+test('cap-only empty libraries are known empty, while malformed empty items remain unknown',()=>{
+  const state=snapshot();for(const id of Object.keys(state.g.book_levels))state.g.book_levels[id]={c:100};
+  const out=buildArchiveTracks(state,data,'weapon');assert.equal(out.excluded.length,0);assert.equal(out.tracks[0].gain(1,2),0);
+  state.g.book_levels[25007]={};
+  assert.ok(buildArchiveTracks(state,data,'weapon').excluded.some(row=>row.name==='코덱스 일부 서재 효과'));
+});
+
 test('book gate counts simulated new books but never double-counts already owned books', () => {
   const state = snapshot(4); const track = buildArchiveTracks(state, data).tracks[0];
   assert.equal(track.available(), true);
@@ -38,7 +45,7 @@ test('book gate counts simulated new books but never double-counts already owned
 });
 
 test('missing counts do not become occupied libraries and simulated filled libraries are reevaluated', () => {
-  const state = snapshot(); delete state.g.book_levels[25007].n;
+  const state = snapshot(); delete state.g.book_levels[25007];
   const built = buildArchiveTracks(state, data); const track = built.tracks[0];
   assert.ok(built.excluded.some(row => row.reason.includes('1개')));
   assert.equal(track.gain(1, 2), 3 * Math.log10(4));

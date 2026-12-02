@@ -1,12 +1,12 @@
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
 import { bigNumberLog10 } from './snapshot-view.js';
+import { PROFILE_BONUS_KEYS as bonusKeys } from './profile-bonuses.js';
 
 const own = (object, key) => Object.hasOwn(object || {}, key);
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 const decreases = new Set([71, 200, 201, 202, 204]);
 const production = new Set([1, 300, 310, 311, 320, 330, 340, 343, 345, 350, 356, 360, 361, 362, 363, 364, 527, 528, 530, 540, 541, 542, 553, 711]);
-const bonusKeys={1:'Gold',2:'Power',30:'AllWeaponDmg',51:'CriDmg',53:'SuperCriDmg',70:'WeaponEnhanceBonus',71:'WeaponEnhanceCostDown',200:'BlockHpDown',201:'ResearchCostDown',202:'RankPowerDown',300:'PrestigeBonus',320:'SciencePoint',340:'Ether',343:'Tachyon',345:'DFuel',350:'DStone',356:'CollapsePoint',528:'DestinyEnergy',530:'QuantumPoint',542:'Ash'};
 const typeLabels = {
   1: '골드 획득량', 2: '파워', 10: '총알 장전', 11: '최대 총알', 21: '기본 발사대 속도',
   30: '모든 무기 대미지', 31: '모든 무기 발사 속도', 50: '치명타 확률', 51: '치명타 대미지',
@@ -32,7 +32,10 @@ export function specObjectives(data) {
   return [...GROWTH_OBJECTIVES, ...types.map(type => ({ id: `stat:${type}`, label: typeLabels[type] || `보너스 ${type}`, types: [type] }))];
 }
 function levelValue(item, cap) {
-  if (!item || typeof item !== 'object' || own(item, 'd') || item.c !== cap) return null;
+  if (!item || typeof item !== 'object' || Array.isArray(item) || own(item, 'd') || own(item, 'c') && item.c !== cap) return null;
+  // An explicit current level does not require a redundant cap packet. Only
+  // the omitted-zero representation needs the verified Level cap witness.
+  if (!own(item, 'n') && item.c !== cap) return null;
   const level = own(item, 'n') ? item.n : 0;
   return integer(level) && level <= cap ? level : null;
 }
@@ -225,9 +228,9 @@ export function buildSpecEfficiency(snapshot, data, { objective = 'power', input
         }
         if (row.Unlock > 0) {
           const previous = epicRows.get(row.Unlock);
-          const previousLevel = previous ? own(inputs[previous.id], 'level') ? numberInput(inputs[previous.id].level, '선행 에픽 단계', { whole: true, max: previous.row.MaxLevel }) : levelValue(snapshot.g?.epic_levels?.[row.Unlock], previous.row.MaxLevel) : null;
+          const previousLevel = previous ? levelValue(snapshot.g?.epic_levels?.[row.Unlock], previous.row.MaxLevel) ?? (own(inputs[previous.id], 'level') ? numberInput(inputs[previous.id].level, '선행 에픽 단계', { whole: true, max: previous.row.MaxLevel }) : null) : null;
           if (!previous || previousLevel !== previous.row.MaxLevel) {
-            const done = field('prerequisiteComplete', '게임에서 선행 에픽 강화 조건을 완료했나요?', null, { type: 'boolean' });
+            const done = field('prerequisiteComplete', '게임에서 선행 에픽 강화 조건을 완료했나요?', previous && levelValue(snapshot.g?.epic_levels?.[row.Unlock], previous.row.MaxLevel) !== null ? false : null, { type: 'boolean' });
             if (done === false) throw new Error('선행 에픽 강화를 완료해야 합니다. 선행 비용은 이 견적에 포함하지 않습니다.');
           }
         }

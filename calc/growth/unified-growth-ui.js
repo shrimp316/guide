@@ -84,8 +84,15 @@ function drawFields() {
   const definition = initial?.inputDefinitions.find(row => row.id === $('unified-input-select').value);
   const target = $('unified-state-fields'); target.replaceChildren();
   if (!definition) { $('unified-input-note').textContent = '현재 선택한 목표에서 보충할 상태가 없습니다.'; return; }
+  const automatic = (definition.fields || []).filter(field => field.source === '공개통계');
+  if (automatic.length) {
+    const details = document.createElement('details'); details.className = 'unified-automatic-fields';
+    details.append(node('summary', `자동으로 취합한 값 ${automatic.length}개 확인`));
+    for (const field of automatic) details.append(knownField(field.label, field.value, field.sourceDetail || '프로필·확인된 공식으로 자동 적용'));
+    target.append(details);
+  }
   for (const field of definition.fields || []) {
-    if (field.source === '공개통계') { target.append(knownField(field.label, field.value)); continue; }
+    if (field.source === '공개통계') continue;
     const label = node('label', field.label);
     let input;
     if (field.options || field.type === 'boolean') {
@@ -107,7 +114,8 @@ function drawDefinitions(selected = $('unified-input-select').value) {
   const rows = missingDefinitions();
   $('unified-input-select').replaceChildren(...rows.map(row => new Option(`${row.family ? `${row.family} · ` : ''}${row.name}`, row.id)));
   if (rows.some(row => row.id === selected)) $('unified-input-select').value = selected;
-  $('unified-missing-count').textContent = `${rows.length}개 투자`;
+  const fields = (initial?.inputDefinitions || []).filter(matches).flatMap(row => row.fields || []);
+  $('unified-missing-count').textContent = `보충 대상 ${rows.length}개 투자 · 자동 적용 ${fields.filter(field => field.source === '공개통계').length}개 입력칸`;
   drawFields();
 }
 function drawResources() {

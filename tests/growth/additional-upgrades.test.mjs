@@ -44,6 +44,19 @@ const lockedSnapshot = () => {
   return state;
 };
 
+test('cap-only empty libraries feed prerequisite counts and retain sequential fill progress',()=>{
+  const state=lockedSnapshot(),row=data.forbiddenBooks.find(row=>row.Id===26014);
+  for(const id of row.requiredLibraryIds)state.g.book_levels[id]={c:1000};
+  const original=structuredClone(state),out=buildAdditionalTracks(state,data,'weapon'),book=out.tracks.find(track=>track.id==='forbidden:26014');assert.ok(book);
+  const levels=Object.fromEntries(out.tracks.map(track=>[track.id,track.current]));
+  for(const id of row.requiredLibraryIds)assert.equal(levels[`library-fill:${id}`],0);
+  const needs=book.prerequisites(1,levels);assert.equal(needs.reduce((sum,step)=>sum+step.to,0),row.NeedLibrary);
+  for(const step of needs)levels[step.id]=step.to;
+  assert.equal(book.available(levels),true);assert.deepEqual(book.prerequisites(1,levels),[]);assert.deepEqual(state,original);
+  state.g.book_levels[row.requiredLibraryIds[0]]={};
+  assert.ok(!buildAdditionalTracks(state,data,'weapon').tracks.some(track=>track.id==='forbidden:26014'));
+});
+
 test('locked book path pays ordinary books and exact prism capacity expansions before the reward', () => {
   const result = buildAdditionalTracks(lockedSnapshot(), data, 'weapon');
   const book = result.tracks.find(row => row.id === 'forbidden:26014');

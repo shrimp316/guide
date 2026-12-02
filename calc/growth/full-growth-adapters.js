@@ -1,5 +1,7 @@
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
+import { profileCurrentLevel, profileUpgradeReference, profileHubReference } from './profile-growth-state.js';
+import { PROFILE_BONUS_KEYS as bonusKeys, profileDecimal as snapshotDecimal } from './profile-bonuses.js';
 
 // Formula evidence: Upgrade 0x415c934/0x4142774; research 0x4142e88;
 // TruthUpgrade value 0x415ed94, cost 0x414d6ac (LINEAR, not exponential);
@@ -12,10 +14,6 @@ const arr = v => Array.isArray(v) ? v : [v];
 const at = (v, i) => arr(v)[i] ?? arr(v)[0];
 const decreases = new Set([71, 200, 201, 202, 204]);
 const production = new Set([1, 300, 310, 311, 320, 330, 340, 343, 345, 350, 356, 360, 361, 362, 363, 364, 527, 528, 530, 540, 541, 542, 553, 711]);
-const bonusKeys = { 1:'Gold', 2:'Power', 30:'AllWeaponDmg', 51:'CriDmg', 53:'SuperCriDmg', 70:'WeaponEnhanceBonus',
-  71:'WeaponEnhanceCostDown', 200:'BlockHpDown', 201:'ResearchCostDown', 202:'RankPowerDown', 300:'PrestigeBonus',
-  320:'SciencePoint', 340:'Ether', 343:'Tachyon', 345:'DFuel', 350:'DStone', 356:'CollapsePoint',
-  528:'DestinyEnergy', 530:'QuantumPoint', 553:'StellarEnergy', 370:'BattleHp', 371:'BattleAtk' };
 const readyFormulas = new Set(['research','upgrade','truth','quantum','cosmic','stellar','hyper','innovation','hub','carriage','cosmicBox','war','cube','overmindQuantum','innovationTarget','devil']);
 const incomeResources = {1:'100:0',300:'102:0',320:'105:0',340:'107:0',343:'112:0',345:'120:0',350:'110:0',356:'136:0',528:'124:0',530:'125:0',542:'127:0',553:'148:0'};
 const addLog = (a,b) => a === -Infinity ? b : b === -Infinity ? a : Math.max(a,b) + Math.log10(1 + 10 ** -Math.abs(a-b));
@@ -124,21 +122,10 @@ export function fullGrowthValue(action, effect, level, context = {}) {
   throw new Error('이 콘텐츠의 효과 적용식 검증이 필요합니다.');
 }
 function snapshotLevel(snapshot, action) {
-  if(action.currentIsHistorical || snapshot?.v!==1 || !action.group) return null;
-  const item=snapshot.g?.[action.group]?.[action.row.Id];
-  if(!item || own(item,'d') || !integer(item.c)) return null;
-  const n=own(item,'n')?item.n:0;
-  return integer(n)&&n<=item.c?n:null;
-}
-function snapshotNumber(value) {
-  if(value===null||value===undefined||value==='')return null;
-  const number=Number(snapshotDecimal(value));
-  return Number.isFinite(number)&&number>=0?number:null;
-}
-function snapshotDecimal(value){
-  if(value&&typeof value==='object'&&Number.isFinite(value.c)&&value.c>=0&&Number.isSafeInteger(value.m??0))return `${value.c}e${3*(value.m??0)}`;
-  if(typeof value==='number'&&Number.isFinite(value)&&value>=0||typeof value==='string')return String(value);
-  return null;
+  if(!action.group) return null;
+  return profileCurrentLevel(snapshot, action.group, action.row.Id, {
+    cap:action.row.MaxLevel??action.row.UpgradeLevel??null, historical:!!action.currentIsHistorical,
+  });
 }
 function pairs(text,{weights=false}={}) {
   if(typeof text!=='string'||!text.trim())throw new Error('ID:값 형식으로 입력하세요.');
@@ -257,15 +244,14 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
           }
         }
       }
-      if(['hyper','hub'].includes(action.formula)&&r.ReferType>0)context.reference=field('reference',`현재 참조 수치 (${r.ReferType})`,null,{min:0});
+      if(['hyper','hub'].includes(action.formula)&&r.ReferType>0)context.reference=field('reference',`현재 참조 수치 (${r.ReferType})`,action.formula==='hyper'?profileUpgradeReference(snapshot,r.ReferType,data):profileHubReference(snapshot,r.ReferType,data),{min:0});
       if(action.formula==='innovation') {
-        const record={21:'devil_rank',23:'war_rank',26:'cube_rank',38:'science_rank'}[r.ReferType];
-        if(level===0&&r.ReferType&&r.ReferMultiplier)context.reference=field('reference','이 혁신의 현재 참조 수치',record?snapshotNumber(snapshot.r?.[record]?.n):null,{min:1});
+        if((level===0||r.ReferType===24)&&r.ReferType&&r.ReferMultiplier)context.reference=field('reference','이 혁신의 현재 참조 수치',profileUpgradeReference(snapshot,r.ReferType,data),{min:1});
         else context.reference=r.ReferMultiplier?1/r.ReferMultiplier:1; // cancels from the ratio at positive levels
-        const cube=snapshot.g?.golden_cube_innovation_levels?.[r.Id];
+        const cubeLevel=profileCurrentLevel(snapshot,'golden_cube_innovation_levels',r.Id);
         const cubeAction=data.actions.find(a=>a.formula==='cube'&&a.row.Id===r.Id);
         if(!cubeAction||level>0)context.cubeMultiplier=1; // absent row, or a fixed multiplier cancels
-        else if(cubeAction&&cube&&integer(cube.n??0))context.cubeMultiplier=cubeAction.row.Bonus**(cube.n??0);
+        else if(cubeAction&&cubeLevel!==null)context.cubeMultiplier=cubeAction.row.Bonus**cubeLevel;
         else context.cubeMultiplier=field('cubeMultiplier','이 혁신에 적용 중인 황금 큐브 배율',null,{min:1});
       }
       let researchMultiplier=1;
@@ -273,8 +259,7 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
         researchMultiplier=field('researchMultiplier','현재 연구 비용 배율',snapshotDecimal(snapshot.b?.ResearchCostDown),{type:'decimal'});
         if(level===0||effects.some(e=>e.valueType===1||e.valueType===2)){
           const war=data.actions.find(a=>a.formula==='war'&&a.row.TargetType===200&&a.row.TargetId===r.Id);
-          const warItem=snapshot.g?.war_research_levels?.[war?.row.Id];
-          const warLevel=war?field('warLevel','대상 연구에 적용 중인 전쟁 AI 단계',warItem&&integer(warItem.n??0)?warItem.n??0:null,{whole:true}):0;
+          const warLevel=war?field('warLevel','대상 연구에 적용 중인 전쟁 AI 단계',profileCurrentLevel(snapshot,'war_research_levels',war.row.Id),{whole:true}):0;
           const enhancement=field('researchEnhancement','현재 대상 연구의 추가 강화 배율 (전쟁 AI 제외)',null,{min:Number.MIN_VALUE});
           if(warLevel!==null&&enhancement!==null)context.researchEffectMultiplier=(1+(war?.row.Bonus??0)*warLevel/100)*enhancement;
         }
@@ -313,20 +298,45 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
           const multiplier=action.formula==='war'?(1+r.Bonus*(level+1)/100)/(1+r.Bonus*level/100):action.formula==='cube'?r.Bonus:r.Value;
           const targetKey=`target:${e.targetTable}:${e.targetId}:${e.type}`;
           let automaticRaw=null;
+          let targetLevel=null,targetLevelSource='공개통계';
+          if(e.targetTable==='Innovation')targetLevel=profileCurrentLevel(snapshot,'innovation_levels',e.targetId,{cap:e.target.MaxLevel});
+          else if(e.targetTable==='QuantumUpgrade')targetLevel=profileCurrentLevel(snapshot,'quantum_upgrades',e.targetId,{cap:e.target.MaxLevel});
+          else if(e.targetTable==='Upgrade'){
+            targetLevel=profileCurrentLevel(snapshot,'research_levels',e.targetId,{cap:e.target.MaxLevel,historical:true});
+            const entered=inputs[`full:Upgrade:${e.targetId}`]?.level;
+            if(targetLevel===null&&entered!==undefined&&entered!==null&&entered!==''&&integer(Number(entered))&&Number(entered)<=e.target.MaxLevel){targetLevel=Number(entered);targetLevelSource='사용자입력';}
+          }else if(e.targetTable==='SoulAltar'){
+            const entered=inputs['supp:soul-altar']?.level;
+            if(entered!==undefined&&entered!==null&&entered!==''&&integer(Number(entered))){targetLevel=Number(entered)>=(e.target.Level??e.targetId)?1:0;targetLevelSource='사용자입력';}
+          }
+          if(targetLevel===0)throw new Error('대상 강화가 현재 활성화되어 있지 않습니다. 대상의 현재 단계를 먼저 올리세요.');
+          if(targetLevel!==null&&[3,4].includes(e.valueType)){
+            // Target-independent ratios cancel the active target's current
+            // raw value/reference/other multipliers exactly. No fictitious raw
+            // value is displayed or written to the shared target input.
+            base.stateProvenance.push({field:`targetLevel:${e.targetTable}:${e.targetId}`,value:targetLevel,source:targetLevelSource});
+            const currentInput=inputs.__shared?.[targetKey]??values[targetKey];
+            if(currentInput!==undefined&&Number.isFinite(Number(currentInput)))shareField(targetKey,Number(currentInput)*multiplier);
+            oldRaw=1;newRaw=multiplier;
+          }
           if(action.formula==='overmindQuantum'){
-            const q=snapshot.g?.quantum_upgrades?.[e.targetId];
-            const qLevel=q&&integer(q.n??0)?q.n??0:null;
+            const qLevel=profileCurrentLevel(snapshot,'quantum_upgrades',e.targetId,{cap:e.target.MaxLevel});
             const index=e.target.TypeList.indexOf(e.type);
             if(qLevel!==null&&qLevel>0)automaticRaw=at(e.target.ValueUp,index)**qLevel*r.Value**level;
           }
           // This is the CURRENT target's displayed raw bonus, never a requested
           // future result or a formula the user would have to derive.
-          oldRaw=field(targetKey,`현재 ${e.target.label}의 ${data.statNames[e.type]||e.type} 효과 수치`,automaticRaw,{min:Number.MIN_VALUE,shared:true});
-          if(oldRaw===null)continue;
-          newRaw=oldRaw*multiplier;
-          shareField(targetKey,newRaw);
+          if(oldRaw===undefined){
+            oldRaw=field(targetKey,`현재 ${e.target.label}의 ${data.statNames[e.type]||e.type} 효과 수치`,automaticRaw,{min:Number.MIN_VALUE,shared:true});
+            if(oldRaw===null)continue;
+            newRaw=oldRaw*multiplier;
+            shareField(targetKey,newRaw);
+          }
         }else{
-          oldRaw=fullGrowthValue(action,e,level,context);newRaw=fullGrowthValue(action,e,level+1,context);
+          oldRaw=fullGrowthValue(action,e,level,context);
+          const raisesOwnReference=action.formula==='innovation'&&r.ReferType===24||action.formula==='hub'&&r.ReferType===12;
+          const nextContext=raisesOwnReference&&context.reference!==null?{...context,reference:context.reference+1}:context;
+          newRaw=fullGrowthValue(action,e,level+1,nextContext);
           if(action.formula==='research'&&context.researchEffectMultiplier!==undefined){oldRaw*=context.researchEffectMultiplier;newRaw*=context.researchEffectMultiplier;}
           const targetKey=`target:${action.table}:${r.Id}:${e.type}`;
           if(oldRaw>0){for(const [id,entered] of Object.entries(inputs))if(own(entered,targetKey)){
@@ -372,10 +382,50 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
         if(incomeResources[e.type])incomeMultipliers[incomeResources[e.type]]=(incomeMultipliers[incomeResources[e.type]]??1)*ratio;
         calculated.push({...e,before,after,delta:after-before});
       }
+      // Innovation 11016 refers to the sum of all three innovation groups.
+      // Another innovation raises that reference too, even when its own
+      // objective is damage/gold. Preserve the resulting next research cost.
+      if(['innovation','innovationTarget'].includes(action.formula)){
+        const referenced=data.actions.find(a=>a.formula==='innovation'&&a.row.ReferType===24);
+        const active=referenced?snapshotLevel(snapshot,referenced):null;
+        const total=profileUpgradeReference(snapshot,24,data);
+        if(referenced&&referenced.row.Id!==r.Id&&active>0&&total!==null){
+          const before=Math.max(1,total*referenced.row.ReferMultiplier),after=Math.max(1,(total+1)*referenced.row.ReferMultiplier);
+          if(before!==after)for(const type of referenced.row.TypeList){
+            const ratio=referenced.row.ValueType===4?before/after:after/before;
+            const key=bonusKeys[type],current=key?logValue(snapshotDecimal(snapshot.b?.[key])):null;
+            if(current!==null&&current!==-Infinity){const next=current+Math.log10(ratio),exponent=Math.floor(next/3);bonusPatches.push({path:['b',key],value:{c:10**(next-3*exponent),m:exponent}});shareField(`currentStat:${type}`,storedDecimal(next));}
+            else for(const [id,entered]of Object.entries(inputs)){const fieldKey=`currentStat:${type}`,old=logValue(entered[fieldKey]);if(old!==null&&old!==-Infinity){sharedInputs[id]??={};sharedInputs[id][fieldKey]=storedDecimal(old+Math.log10(ratio));}}
+            if(target.types.includes(type))gainLog10+=(decreases.has(type)?-1:1)*Math.log10(ratio);
+            calculated.push({type,before:1,after:ratio,referenceTarget:referenced.row.Id});
+          }
+        }
+      }
+      // These dictionaries are current levels, and buying one level raises
+      // the reference of every active matching hub, not only the purchased row.
+      const changedHubReference={quantum_upgrades:11,hub_levels:12,stellar_enhance_levels:14,hyper_levels:15}[action.group];
+      if(changedHubReference){
+        const reference=profileHubReference(snapshot,changedHubReference,data);
+        if(reference!==null)for(const dependent of data.actions.filter(a=>a.formula==='hub'&&a.row.ReferType===changedHubReference&&a.id!==action.id)){
+          const active=snapshotLevel(snapshot,dependent);
+          if(!(active>0))continue;
+          const e=baseEffects(dependent,data)[0];
+          const before=valueFactor(fullGrowthValue(dependent,e,active,{reference}),e.valueType);
+          const after=valueFactor(fullGrowthValue(dependent,e,active,{reference:reference+1}),e.valueType);
+          const ratio=after/before,key=bonusKeys[e.type];
+          const prior=bonusPatches.findLast(p=>p.path[1]===key);
+          const current=key?logValue(snapshotDecimal(prior?.value??snapshot.b?.[key])):null;
+          if(current!==null&&current!==-Infinity){const next=current+Math.log10(ratio),exponent=Math.floor(next/3);bonusPatches.push({path:['b',key],value:{c:10**(next-3*exponent),m:exponent}});shareField(`currentStat:${e.type}`,storedDecimal(next));}
+          else for(const [id,entered]of Object.entries(inputs)){const fieldKey=`currentStat:${e.type}`,old=logValue(sharedInputs[id]?.[fieldKey]??entered[fieldKey]);if(old!==null&&old!==-Infinity){sharedInputs[id]??={};sharedInputs[id][fieldKey]=storedDecimal(old+Math.log10(ratio));}}
+          if(target.types.includes(e.type))gainLog10+=(decreases.has(e.type)?-1:1)*Math.log10(ratio);
+          if(incomeResources[e.type])incomeMultipliers[incomeResources[e.type]]=(incomeMultipliers[incomeResources[e.type]]??1)*ratio;
+          calculated.push({...e,before,after,referenceTarget:dependent.row.Id});
+        }
+      }
       if(missing.length)throw new Error(`프로필에 없는 값 입력: ${fields.filter(f=>missing.includes(f.key)).map(f=>f.label).join(' · ')}`);
       if(!(gainLog10>0)||!Number.isFinite(gainLog10))throw new Error('현재 목표의 상승 효과가 없습니다.');
       const costs=fullGrowthCost(action,level,{researchMultiplier});
-      const patches=[...(action.group&&!action.currentIsHistorical?[{path:['g',action.group,String(r.Id),'n'],value:level+1}]:[]),...bonusPatches];
+      const patches=[...(action.group&&(!action.currentIsHistorical||snapshotLevel(snapshot,action)===0)?[{path:['g',action.group,String(r.Id),'n'],value:level+1}]:[]),...bonusPatches];
       candidates.push({...base,from:level,to:level+1,gainLog10,costs,effects:calculated,
         scope:target.types.every(t=>production.has(t))?'production':'current',
         transition:{snapshot:patches,inputs:{...sharedInputs,[action.id]:{...sharedInputs[action.id],...transitionInputs}},incomeMultipliers,

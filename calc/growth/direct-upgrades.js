@@ -1,4 +1,5 @@
 import { getObjectiveTypes } from './objectives.js';
+import { profileCurrentLevel } from './profile-growth-state.js';
 
 const integer = n => Number.isSafeInteger(n) && n >= 0;
 const labId = id => `cosmic-library:${id}`;
@@ -47,7 +48,8 @@ export function cosmicLibraryGain(row, library, from, to, filledBooks) {
 }
 
 function snapshotLevel(item, cap) {
-  if (!item || typeof item !== 'object' || Array.isArray(item) || item.c !== cap || Object.hasOwn(item, 'd')) return null;
+  if (!item || typeof item !== 'object' || Array.isArray(item) || Object.hasOwn(item, 'c') && item.c !== cap || Object.hasOwn(item, 'd')) return null;
+  if (!Object.hasOwn(item, 'n') && item.c !== cap) return null;
   // The *present* Level record has an explicit cap; its omitted default n is 0.
   // A missing item/group has no such evidence and stays unknown.
   const level = Object.hasOwn(item, 'n') ? item.n : 0;
@@ -59,7 +61,6 @@ export function buildDirectTracks(snapshot, data, objectiveId = 'power') {
   const tracks = [], excluded = [], blockedTargets = [];
   const libraryById = new Map((data?.libraries || []).map(row => [row.Id, row]));
   const labLevels = snapshot?.g?.cosmic_lab_levels;
-  const books = snapshot?.g?.book_levels;
   const timeBureau = Array.isArray(snapshot?.x) && snapshot.x.includes('time_bureau');
   const rank = snapshot?.r?.rank_max?.n;
   let relevant = 0, complete = 0;
@@ -81,7 +82,7 @@ export function buildDirectTracks(snapshot, data, objectiveId = 'power') {
     if (snapshot?.v !== 1 || current === null) { blocked(row, name, '연구 레벨·최대 레벨 통계가 없어 현재 상태를 확인할 수 없습니다.'); continue; }
     if (!timeBureau && current === 0) { blocked(row, name, '시간 관리국 확장 완료 기록이 없습니다. 미해금으로 단정하지 않습니다.'); continue; }
     if (!integer(rank) || rank < library.UnlockRank) { blocked(row, name, `대상 서재의 해금 랭크 ${library.UnlockRank} 충족 여부를 확인해야 합니다.`, integer(rank) ? 'locked' : 'unknown'); continue; }
-    const filled = books?.[library.Id]?.n;
+    const filled = profileCurrentLevel(snapshot,'book_levels',library.Id);
     if (!integer(filled) || filled === 0) { blocked(row, name, '대상 서재에 채워진 서적 수가 없거나 0이어서 연구의 성장량을 계산하지 않습니다.'); continue; }
     const valueTypes = library.BonusType.flatMap((type, index) => types.includes(type) ? [library.ValueTypeList[index]] : []);
     if (valueTypes.some(value => ![3, 4].includes(value)) || ![1, 3, 4].includes(row.CostUpType) || row.ValueUpType !== 1) { blocked(row, name, '이 연구의 배율·비용 계산 방식은 아직 검증되지 않았습니다.'); continue; }

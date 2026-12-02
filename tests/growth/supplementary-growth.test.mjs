@@ -6,6 +6,24 @@ import { recommendUnifiedGrowth } from '../../calc/growth/unified-growth.js';
 const data=JSON.parse(readFileSync(new URL('../../calc/growth/supplementary-growth-data.json',import.meta.url)));
 const empty=()=>({v:1,g:{},r:{},c:{},b:{}});
 
+test('profile rune totals replace stale manual additive baselines and update the next tech step',()=>{
+  const tech={metadata:{maxPoints:100,expansionThreshold:24},nodes:[
+    {id:1,name:'rune one',circle:1,number:1,x:0,y:0,right:true,effects:[{typeCode:113,value:10,valueTypeCode:1}]},
+    {id:2,name:'rune two',circle:2,number:2,x:1,y:0,left:true,effects:[{typeCode:113,value:10,valueTypeCode:1}]},
+  ],milestones:[]};
+  const snapshot=empty();snapshot.b.Rune={c:100};
+  const inputs={__shared:{techNodes:'0'},'supp:tech:1':{'currentStat:113':'999','incrementMultiplier:113':2},'supp:tech:2':{'incrementMultiplier:113':2}};
+  const subset={...data,dimensionTech:tech};
+  const result=recommendUnifiedGrowth({snapshot,objective:'stat:113',steps:2,inputs,resources:{'dimension-tech-point':{balance:'2',incomePerHour:'1'}},buildCandidates:state=>buildSupplementaryGrowth(state.snapshot,subset,{objective:'stat:113',inputs:state.inputs})});
+  assert.equal(result.route.length,2);
+  assert.ok(Math.abs(10**result.totalGainLog10-1.4)<1e-10);
+  const field=buildSupplementaryGrowth(snapshot,subset,{objective:'stat:113',inputs}).inputDefinitions.find(row=>row.id==='supp:tech:1').fields.find(field=>field.key==='currentStat:113');
+  assert.equal(field.source,'공개통계');assert.equal(Number(field.value),100);
+  delete snapshot.b.Rune;
+  const missing=buildSupplementaryGrowth(snapshot,subset,{objective:'stat:113',inputs:{__shared:{techNodes:'0'}}});
+  assert.ok(missing.blocked.find(row=>row.id==='supp:tech:1').needs.includes('currentStat:113'));
+});
+
 test('common weapon weights override stale per-action shares and declare affected targets',()=>{
   const snapshot=empty();snapshot.g.soul_upgrade_levels={5002:{n:2,a:2,c:9999}};snapshot.g.soul_enhance_levels={5002:{n:1,a:1,c:5}};
   const id='supp:soul:5002:upgrade:damage';
@@ -72,6 +90,20 @@ test('science production reads profile before overrides, charges distinct curren
   assert.equal(rows[0].transition.incomeMultipliers['105:0'],1.05);
 });
 
+test('cap-only science and quantum production rows establish zero and purchase availability',()=>{
+  const snapshot=empty();snapshot.g.science_production=Object.fromEntries(['innovation','devil','war','cube'].map(id=>[id,{c:500}]));snapshot.g.quantum_production={quantum:{c:500},science:{c:500}};
+  for(const [objective,prefix,ids] of [['science','science',['innovation','devil','war','cube']],['stat:530','quantum',['quantum','science']]]){
+    const inputs=Object.fromEntries(ids.map(id=>[`supp:${prefix}:${id}`,{level:99,available:false}]));
+    const out=buildSupplementaryGrowth(snapshot,data,{objective,inputs});
+    for(const id of ids){
+      const actionId=`supp:${prefix}:${id}`,candidate=out.candidates.find(row=>row.id===actionId);assert.ok(candidate);assert.equal(candidate.from,0);
+      const availability=out.inputDefinitions.find(row=>row.id===actionId).fields.find(field=>field.key==='available');assert.equal(availability.source,'공개통계');assert.equal(availability.value,true);
+    }
+    const missing=buildSupplementaryGrowth(empty(),data,{objective,inputs:Object.fromEntries(ids.map(id=>[`supp:${prefix}:${id}`,{level:0}]))});
+    assert.ok(missing.blocked.find(row=>row.id===`supp:${prefix}:${ids[0]}`).needs.includes('available'));
+  }
+});
+
 test('unified route recalculates supplementary prices and profile levels without editing source',()=>{
   const snapshot=empty();snapshot.g.science_production={innovation:{n:2,c:5000}};
   const result=recommendUnifiedGrowth({snapshot,objective:'science',steps:2,resources:{'105:0':{incomePerHour:'100',balance:'10000'}},buildCandidates:state=>buildSupplementaryGrowth(state.snapshot,data,{objective:'science',inputs:state.inputs})});
@@ -89,6 +121,22 @@ test('ordinary card quote consumes exact copies and spellbooks independently of 
   assert.equal(Number(row.costs.find(c=>c.resource==='103:0').amount),quote.SpellBookNormal);
   assert.equal(result.resources['card:6001'].snapshotKey,null);
   assert.equal(result.inputDefinitions.find(x=>x.id===row.id).fields.find(f=>f.key==='level').source,'공개통계');
+});
+
+test('a cap-only card profile proves it is unowned and cannot be overridden as available',()=>{
+  const snapshot=empty();snapshot.g.card_levels={6001:{c:10}};
+  const id='supp:card:6001',out=buildSupplementaryGrowth(snapshot,data,{objective:'gold',inputs:{[id]:{available:true,level:2}}});
+  assert.ok(!out.candidates.some(row=>row.id===id));
+  const availability=out.inputDefinitions.find(row=>row.id===id).fields.find(field=>field.key==='available');
+  assert.equal(availability.source,'공개통계');assert.equal(availability.value,false);
+});
+
+test('owned New World multiplicative cards do not require a cancelling target multiplier',()=>{
+  const id='supp:card:6506',options={context:'new-world',objective:'gold',inputs:{[id]:{level:2}}};
+  const out=buildSupplementaryGrowth(empty(),data,options),candidate=out.candidates.find(row=>row.id===id);assert.ok(candidate);
+  assert.ok(!out.inputDefinitions.find(row=>row.id===id).fields.some(field=>field.key==='targetMultiplier'));
+  const supplied=buildSupplementaryGrowth(empty(),data,{...options,inputs:{[id]:{level:2,targetMultiplier:99}}}).candidates.find(row=>row.id===id);
+  assert.equal(candidate.gainLog10,supplied.gainLog10);
 });
 
 test('mythic card consumes its own molds, tokens and prism cards, not another card inventory',()=>{

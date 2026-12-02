@@ -1,6 +1,8 @@
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
 import { bigNumberLog10 } from './snapshot-view.js';
+import { PROFILE_BONUS_KEYS as keys, profileBonusDecimal } from './profile-bonuses.js';
+import { profileCurrentLevel as level, profileRecordNumber as record } from './profile-growth-state.js';
 
 // Native 2.7.3: singular cost 41585a0/value4162c54; depth3c2967c;
 // revelation cost4161524/value4161980; destiny415623c/3be193c;
@@ -12,11 +14,8 @@ const dec=l=>l===-Infinity?'0':`${Number((10**(l-Math.floor(l))).toPrecision(14)
 const add=(a,b)=>a===-Infinity?b:b===-Infinity?a:Math.max(a,b)+Math.log10(1+10**-Math.abs(a-b));
 const bn=v=>typeof v==='object'&&v!==null?bigNumberLog10(v):logValue(v);
 const packet=l=>({c:10**(l-3*Math.floor(l/3)),m:Math.floor(l/3)});
-const keys={1:'Gold',2:'Power',30:'AllWeaponDmg',51:'CriDmg',53:'SuperCriDmg',70:'WeaponEnhanceBonus',71:'WeaponEnhanceCostDown',200:'BlockHpDown',201:'ResearchCostDown',202:'RankPowerDown',300:'PrestigeBonus',320:'SciencePoint',340:'Ether',343:'Tachyon',345:'DFuel',350:'DStone',356:'CollapsePoint',528:'DestinyEnergy',530:'QuantumPoint',542:'Ash'};
 const income={1:'100:0',300:'102:0',320:'105:0',340:'107:0',343:'112:0',345:'120:0',350:'110:0',356:'136:0',528:'124:0',530:'125:0',542:'127:0'};
 const decreases=new Set([71,200,201,202,204]);
-const level=(s,g,id)=>{const v=s.g?.[g]?.[id];return v&&!own(v,'d')&&int(v.n??0)?v.n??0:null;};
-const record=(s,k)=>{const v=s.r?.[k];return typeof v==='number'?v:v?.n??null;};
 const cost=(r,l)=>{if(!Number.isFinite(l))throw Error('양수인 비용이 필요합니다.');return {resource:r,amount:dec(l),amountLog10:l};};
 const numberDecimal=v=>{const l=bn(v);return l===null?null:dec(l);};
 export function destinyIntensity(rank){const r=rank%10;return 10**Math.floor(rank/10)*(rank>1&&r===1?1.5:r>=1?r:1);}
@@ -53,7 +52,7 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
       if(type===70)invalidated.add('affectedShare:70');
       let gain;
       if(vt===1){
-        const current=field(`currentStat:${type}`,`현재 전체 ${data.statNames[type]||type}`,keys[type]?numberDecimal(snapshot.b?.[keys[type]]):null,{type:'text',shared:true});
+        const current=field(`currentStat:${type}`,`현재 전체 ${data.statNames[type]||type}`,profileBonusDecimal(snapshot,type),{type:'text',shared:true});
         const multiplier=field(`incrementMultiplier:${type}`,'증가분의 후속 적용 배율',null,{min:Number.MIN_VALUE,shared:true});
         const l=bn(current),delta=(after-before)*multiplier,r=Math.sign(delta)*10**(Math.log10(Math.abs(delta))-l);
         if(!(r>-1)||!Number.isFinite(r)||l===-Infinity)throw Error('현재 효과 기준값을 확인하세요.');
@@ -80,7 +79,7 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
     }catch(e){out.blocked.push({...base,reason:e.message,needs:fields.filter(f=>f.source==='미제공').map(f=>f.key)});}
     finally{if(fields.length)out.inputDefinitions.push({...base,fields});}
   }
-  const available=f=>{if(!f('available','현재 해금·선행 조건 충족',null,{type:'boolean'}))throw Error('선행 조건 충족 후 투자할 수 있습니다.');};
+  const available=(f,automatic=null)=>{if(!f('available','현재 해금·선행 조건 충족',automatic,{type:'boolean'}))throw Error('선행 조건 충족 후 투자할 수 있습니다.');};
   const act=(table,row,contentId,name)=>({id:`advanced:${table}:${row.Id}`,name:name||(/^s\d+:/.test(row.label)?`${data.statNames[row.Type??row.UpgradeType]||table} · ${row.Id}`:row.label),family:contentId,contentId,table});
   for(const r of s.SingularityUpgrade||[])for(const axis of ['m','1','2']){
     const prefix=axis==='m'?'Main':`SubType${axis}`,type=r[axis==='m'?'MainType':prefix],vt=r[axis==='m'?'MainValueType':`${prefix}ValueType`],up=r[axis==='m'?'MainValueUp':`${prefix}ValueUp`];
@@ -114,7 +113,10 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
     run(act('Revelation',r,'oracle'),({field,effect,setLevel})=>{
       const item=snapshot.g?.revelation_levels?.[r.Id];if(item?.d)return {complete:true};
       const cap=field('cap','현재 계시 강화 상한',item?.c??null,{whole:true});
-      const n=field('level','현재 계시 강화 단계',level(snapshot,'revelation_levels',r.Id),{whole:true,max:cap});if(n===cap)return {complete:true};if(!n)available(field);
+      const n=field('level','현재 계시 강화 단계',level(snapshot,'revelation_levels',r.Id),{whole:true,max:cap});if(n===cap)return {complete:true};
+      // RevelationUpgrade @3be0af0 checks the current level/cap and resources;
+      // a supplied, not-yet-capped row has no additional unlock predicate.
+      if(!n)available(field,level(snapshot,'revelation_levels',r.Id)!==null&&item?.c>0?true:null);
       const setting=s.OracleSetting[0],prefix=r.IsMiracleCrystalCost?'RevelationMiracleCrystal':'Revelation';
       const log=Math.log10(setting[`${prefix}Cost`])+n*Math.log10(setting[`${prefix}CostUp`])+Math.max(0,r.Circle-1)*Math.log10(setting[`${prefix}CostUpCircle`])+Math.log10(r.CostMultiplier);
       setLevel('revelation_levels',r.Id,n+1);

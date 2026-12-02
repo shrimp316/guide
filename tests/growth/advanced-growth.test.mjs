@@ -9,6 +9,20 @@ const snapshot=(g={},b={},r={})=>({v:1,g,b,r});
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 const advance=(s,inputs,c)=>{const state={snapshot:s,inputs,resources:{},levels:{},craftedStock:{},completed:[]};applyGrowthTransition(state,c.transition);return state;};
 
+test('stellar energy uses a profile-first additive baseline and sequential updates',()=>{
+ const d=only('Destiny',[2]);d.sheets.Destiny=[{...d.sheets.Destiny[0],Type:553,ValueType:1}];
+ const id='advanced:Destiny:2',s=snapshot({destiny_vault:{2:{w:{c:100,m:0}}}},{StellarEnergy:{c:100,m:0}},{destiny_rank:{n:11}});
+ const inputs={[id]:{'currentStat:553':'999','incrementMultiplier:553':2}};
+ const out=buildAdvancedGrowth(s,d,{objective:'stat:553',inputs}),c=out.candidates[0];assert.ok(c);
+ close(c.gainLog10,Math.log10(1.3));
+ const baseline=out.inputDefinitions[0].fields.find(f=>f.key==='currentStat:553');assert.equal(baseline.source,'공개통계');assert.equal(Number(baseline.value),100);
+ const a=advance(structuredClone(s),structuredClone(inputs),c),next=buildAdvancedGrowth(a.snapshot,d,{objective:'stat:553',inputs:a.inputs}).candidates[0];
+ close(c.gainLog10+next.gainLog10,Math.log10(1.6));
+ delete s.b.StellarEnergy;
+ const missing=buildAdvancedGrowth(s,d,{objective:'stat:553'});
+ assert.ok(missing.blocked[0].needs.includes('currentStat:553'));
+});
+
 test('singular subresearch uses both sublevels and tiny profile cost multiplier without underflow',()=>{
  const d=only('SingularityUpgrade',[30001]),s=snapshot({singular_research_levels:{'30001-m':{n:2,c:10},'30001-1':{n:4,c:10},'30001-2':{n:5,c:10}}},{RankPowerDown:{c:1,m:-400}});
  const r=buildAdvancedGrowth(s,d),c=r.candidates[0];assert.equal(c.id,'advanced:SingularityUpgrade:30001:2');close(c.costs[0].amountLog10,1746+2+20*9/10-1200);close(c.gainLog10,Math.log10(1.2));
@@ -30,6 +44,16 @@ test('revelation profile cap and native circle/level cost are respected',()=>{
  const c=buildAdvancedGrowth(s,d).candidates[0],set=data.sheets.OracleSetting[0],p=row.IsMiracleCrystalCost?'RevelationMiracleCrystal':'Revelation';
  close(c.costs[0].amountLog10,Math.log10(set[p+'Cost'])+Math.log10(set[p+'CostUp'])+Math.max(0,row.Circle-1)*Math.log10(set[p+'CostUpCircle'])+Math.log10(row.CostMultiplier));
  const a=advance(structuredClone(s),{},c);assert.equal(buildAdvancedGrowth(a.snapshot,d,{inputs:a.inputs}).completed.length,1);
+});
+
+test('an unlocked zero-level revelation needs no redundant availability confirmation',()=>{
+ const row=data.sheets.Revelation.find(r=>r.Type===30&&r.ValueType===2&&r.Level>0),d=only('Revelation',[row.Id]),id=`advanced:Revelation:${row.Id}`;
+ const s=snapshot({revelation_levels:{[row.Id]:{c:2}}});
+ const out=buildAdvancedGrowth(s,d,{inputs:{[id]:{available:false,level:1}}});
+ assert.equal(out.candidates[0].from,0);
+ assert.equal(out.inputDefinitions[0].fields.find(f=>f.key==='available').source,'공개통계');
+ const absent=buildAdvancedGrowth(snapshot(),d,{inputs:{[id]:{level:0,cap:2}}});
+ assert.ok(absent.blocked[0].needs.includes('available'));
 });
 test('simulation uses region final effect and common normal maps, not independent global multiplier',()=>{
  const row=data.sheets.Exploration.find(r=>r.Type===2),d=only('Exploration',[row.Id]),id=`advanced:Exploration:${row.Id}`;

@@ -1,6 +1,7 @@
 import { getObjectiveTypes } from './objectives.js';
 import { cosmicLibraryGain } from './direct-upgrades.js';
 import { libraryFillGain } from './library-upgrades.js';
+import { profileCurrentLevel } from './profile-growth-state.js';
 
 const decreasing = new Set([71,200,201,202,204]);
 const curve = (values, level) => level === 0 ? 1 : values[level - 1];
@@ -59,7 +60,7 @@ export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) 
         row.BonusType.forEach((type, i) => add(type, Math.log10(factor(row.Value[i], row.ValueTypeList[i]))));
       } else if (kind === 'cosmic-library') {
         const row = sources.direct.cosmicLab.find(row => row.Id === numeric), library = sources.direct.libraries.find(value => value.Id === row.Target);
-        const count = levels[`library-fill:${library.Id}`] ?? snapshot.g.book_levels[library.Id].n;
+        const count = levels[`library-fill:${library.Id}`] ?? profileCurrentLevel(snapshot,'book_levels',library.Id);
         const gain = cosmicLibraryGain(row, library, action.from, action.to, count);
         library.BonusType.forEach((type, i) => add(type, gain * (library.ValueTypeList[i] === 4 ? -1 : 1)));
       } else if (kind === 'library-fill') {
@@ -73,7 +74,7 @@ export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) 
         }
       } else if (kind === 'archive' && id === 'codex') {
         const before = sources.archive.codex.find(row => row.Level === action.from), after = sources.archive.codex.find(row => row.Level === action.to);
-        for (const library of sources.archive.libraries) if ((levels[`library-fill:${library.Id}`] ?? snapshot.g.book_levels[library.Id]?.n ?? 0) > 0) {
+        for (const library of sources.archive.libraries) if ((levels[`library-fill:${library.Id}`] ?? profileCurrentLevel(snapshot,'book_levels',library.Id)) > 0) {
           add(library.BonusType[0], Math.log10(after.Bonus / before.Bonus) * (library.ValueTypeList[0] === 4 ? -1 : 1));
         }
       } else throw Error('기존 투자의 공유 효과 기준이 연결되지 않았습니다.');

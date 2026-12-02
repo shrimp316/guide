@@ -3,6 +3,7 @@ import { compareManualInvestments, createManualScenario } from './manual-investm
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { CURRENCY_LABELS } from './stat-labels.js';
+import { PROFILE_BONUS_KEYS } from './profile-bonuses.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -30,7 +31,7 @@ function snapshotAmount(key) {
 const manualBonusKeys = { gold: 'Gold', rank: 'RankPowerDown', brick: 'BlockHpDown', science: 'SciencePoint', quantum: 'QuantumPoint', dimension: 'DStone', ether: 'Ether', soul: 'PrestigeBonus', destiny: 'DestinyEnergy', ash: 'Ash',
   'stat:1': 'Gold', 'stat:2': 'Power', 'stat:30': 'AllWeaponDmg', 'stat:51': 'CriDmg', 'stat:53': 'SuperCriDmg', 'stat:70': 'WeaponEnhanceBonus', 'stat:71': 'WeaponEnhanceCostDown', 'stat:200': 'BlockHpDown', 'stat:201': 'ResearchCostDown', 'stat:202': 'RankPowerDown', 'stat:300': 'PrestigeBonus', 'stat:320': 'SciencePoint', 'stat:340': 'Ether', 'stat:343': 'Tachyon', 'stat:345': 'DFuel', 'stat:350': 'DStone', 'stat:528': 'DestinyEnergy', 'stat:530': 'QuantumPoint' };
 function syncManualBaseline() {
-  const objective = $('manual-objective').value, key = manualBonusKeys[objective];
+  const objective = $('manual-objective').value, key = /^stat:\d+$/.test(objective) ? PROFILE_BONUS_KEYS[Number(objective.slice(5))] : manualBonusKeys[objective];
   const raw = document.getElementById('unified-context')?.value === 'new-world' ? null : account?.snapshot?.b?.[key];
   let value = '';
   if (raw && typeof raw === 'object' && Number.isFinite(raw.c) && raw.c > 0 && Number.isSafeInteger(raw.m ?? 0)) value = `${raw.c}e${3 * (raw.m ?? 0)}`;

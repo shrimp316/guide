@@ -8,6 +8,7 @@ import { POWER_DESCRIPTION } from './objectives.js';
 import { buildExistingEfficiency } from './spec-existing.js';
 import { getSpecObjective, setLegacyEfficiency } from './spec-efficiency-ui.js';
 import { routeTiles, renderRoadmap } from './upgrade-roadmap.js';
+import { profileRecordNumber } from './profile-growth-state.js';
 
 const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const $ = id => document.getElementById(id);
@@ -110,7 +111,7 @@ function render() {
   const objective = $('growth-objective').value;
   const built = buildGrowthCatalog(profile.snapshot, sources, objective);
   unlockRows = evaluateUnlocks(profile.snapshot, sources.unlocks); renderUnlocks(); $('content-progress').hidden = false;
-  const forgeLevel = profile.snapshot.r.forge_level?.n;
+  const forgeLevel = profileRecordNumber(profile.snapshot, 'forge_level');
   const hours = Number($('growth-budget').value);
   const result = recommendGrowth(built.tracks, sources.forge, {
     forgeLevel, steps: Number($('growth-steps').value), maxSeconds: hours > 0 ? hours * 3600 : Infinity,

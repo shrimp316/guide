@@ -3,6 +3,7 @@
 // Their separate librarian production queue is outside forge workload.
 import { getObjectiveTypes } from './objectives.js';
 import { enableLibraryFillTracks } from './library-upgrades.js';
+import { profileCurrentLevel } from './profile-growth-state.js';
 const nonnegativeInt = n => Number.isSafeInteger(n) && n >= 0;
 
 export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { codexTrack, directData } = {}) {
@@ -10,6 +11,7 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
   const tracks = [], excluded = [], blockedTargets = [];
   const owned = snapshot?.g?.forbidden_books;
   const levels = snapshot?.g?.book_levels;
+  const currentBooks = id => profileCurrentLevel(snapshot,'book_levels',id);
   const rank = snapshot?.r?.rank_max?.n;
   const books = data?.forbiddenBooks;
   if (snapshot?.v !== 1 || !owned || !levels || !Array.isArray(books) || !nonnegativeInt(rank)) {
@@ -19,7 +21,7 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
   const canAdvanceCodex = codexTrack?.id === 'archive:codex' && codexTrack.current === codex && nonnegativeInt(codexTrack.cap);
   const libraryTracks = new Map(), acceptedBooks = [];
   for (const row of data.libraries || []) {
-    const current = levels[row.Id]?.n, capacity = levels[row.Id]?.c, step = row.AddCount;
+    const current = currentBooks(row.Id), capacity = levels[row.Id]?.c, step = row.AddCount;
     if (!nonnegativeInt(current) || !nonnegativeInt(capacity) || current > capacity || !nonnegativeInt(step) || step === 0 || capacity % step !== 0 || !nonnegativeInt(row.MaxCount) || row.MaxCount % step !== 0) continue;
     const cap = nonnegativeInt(codex) ? row.MaxCount + step * Math.max((canAdvanceCodex ? codexTrack.cap : codex) - 1, 0) : capacity;
     if (!Number.isSafeInteger(cap) || cap < capacity) continue;
@@ -45,7 +47,7 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
       unlocks(from, to, state = {}) {
         return acceptedBooks.filter(book => {
           if (!book.requiredLibraryIds.includes(row.Id) || state[`forbidden:${book.Id}`] === 1) return false;
-          const other = book.requiredLibraryIds.filter(key => key !== row.Id).reduce((sum, key) => sum + (state[`library-fill:${key}`] ?? levels[key].n), 0);
+          const other = book.requiredLibraryIds.filter(key => key !== row.Id).reduce((sum, key) => sum + (state[`library-fill:${key}`] ?? currentBooks(key)), 0);
           return other + from < book.NeedLibrary && other + to >= book.NeedLibrary;
         }).map(book => `${book.label || book.Id} 금서의 서재 조건 충족`);
       },
@@ -54,7 +56,7 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
   }
   const libraryEffects = enableLibraryFillTracks(snapshot, data.libraries || [], directData, objectiveId, libraryTracks);
   excluded.push(...libraryEffects.excluded);
-  const filled = (id, state) => state[`library-fill:${id}`] ?? levels[id].n;
+  const filled = (id, state) => state[`library-fill:${id}`] ?? currentBooks(id);
   // All current master libraries add 25 slots per stone. Use already purchased
   // slots first, then largest equal-cost capacity steps, preserving simulated fills.
   function dependencies(row, state = {}) {
@@ -105,10 +107,10 @@ export function buildAdditionalTracks(snapshot, data, objectiveId = 'power', { c
     }
     if (!valid) { excluded.push({ name, reason: '이 금서의 해당 목표 효과는 고정 곱셈·나눗셈 모델로 계산할 수 없습니다.' }); continue; }
     const required = row.requiredLibraryIds;
-    if (!Array.isArray(required) || !required.length || required.some(id => !nonnegativeInt(levels[id]?.n))) {
+    if (!Array.isArray(required) || !required.length || required.some(id => !nonnegativeInt(currentBooks(id)))) {
       blocked(row, '필요한 서재의 채워진 서적 수가 통계에 없어 선행 조건을 확인할 수 없습니다.'); continue;
     }
-    const count = required.reduce((sum, id) => sum + levels[id].n, 0);
+    const count = required.reduce((sum, id) => sum + currentBooks(id), 0);
     if (!nonnegativeInt(row.requiredRank) || rank < row.requiredRank) {
       blocked(row, `해금 랭크 ${row.requiredRank}가 필요합니다. 랭크 상승 경로는 아직 계산하지 않습니다.`, nonnegativeInt(row.requiredRank) ? 'locked' : 'unknown'); continue;
     }

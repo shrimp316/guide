@@ -1,6 +1,7 @@
 // Codex is an independent multiplier on every nonempty library contribution.
 // Cosmic-lab and per-book factors cancel in a codex-only before/after ratio.
 import { getObjectiveTypes } from './objectives.js';
+import { profileCurrentLevel } from './profile-growth-state.js';
 export const CODEX_TRACK_ID = 'archive:codex';
 const integer = value => Number.isSafeInteger(value) && value >= 0;
 
@@ -25,11 +26,11 @@ export function buildArchiveTracks(snapshot, data, objectiveId = 'power') {
   const ownedIds = new Set(data.forbiddenBookIds.filter(id => owned[id]?.d === true).map(String));
   const ownedCount = state => data.forbiddenBookIds.reduce((count, id) => count + (ownedIds.has(String(id)) || state[`forbidden:${id}`] === 1 ? 1 : 0), 0);
   const relevant = data.libraries.filter(row => types.includes(row.BonusType?.[0]) && [3, 4].includes(row.ValueTypeList?.[0]));
-  const unknown = relevant.filter(row => !integer(libraries[row.Id]?.n));
+  const unknown = relevant.filter(row => !integer(profileCurrentLevel(snapshot,'book_levels',row.Id)));
   if (unknown.length) excluded.push({ name: '코덱스 일부 서재 효과', reason: `${unknown.length}개 관련 서재의 채운 수량이 없어 그 효과를 합산하지 않습니다. 확인된 서재 효과만 계산합니다.` });
   function activeLibraries(state) {
     return relevant.filter(row => {
-      const filled = state[`library-fill:${row.Id}`] ?? libraries[row.Id]?.n;
+      const filled = state[`library-fill:${row.Id}`] ?? profileCurrentLevel(snapshot,'book_levels',row.Id);
       return integer(filled) && filled > 0;
     }).length;
   }

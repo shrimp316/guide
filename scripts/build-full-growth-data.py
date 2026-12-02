@@ -14,7 +14,7 @@ database = Path(sys.argv[1])
 selected = {'Upgrade', 'Innovation', 'InnovationSetting', 'DevilOrder', 'DevilOrderSetting',
             'WarAI', 'GoldenCube', 'GoldenCubePower', 'GoldenCubeSetting', 'TruthUpgrade',
             'QuantumUpgrade', 'NetworkHub', 'CosmicLab', 'RoyalCarriage', 'CosmicBoxUpgrade',
-            'OvermindStellar', 'OvermindHyper', 'OvermindQuantum', 'Weapon', 'DivineBeast', 'SoulAltar', 'Block', 'StarSign'}
+            'OvermindStellar', 'OvermindHyper', 'OvermindQuantum', 'Weapon', 'DivineBeast', 'SoulAltar', 'Block', 'StarSign', 'Card', 'Library', 'Exploration'}
 tables = {}
 for line in (database / 'data/json/records.jsonl').open(encoding='utf-8'):
     record = json.loads(line)
@@ -113,6 +113,6 @@ data = {'schemaVersion': 1, 'dataVersion': '2.7.3',
                                 'calc/new-world/engine/status/soul_science.js', 'full-growth-adapters.js']},
         'families': list(families.values()), 'actions': actions, 'resources': resources, 'statNames': stats,
         'settings': {k: v[0] for k, v in tables.items() if k.endswith('Setting')},
-        'targets': {k: v for k, v in tables.items() if k in ['Upgrade', 'Innovation', 'DivineBeast', 'Weapon', 'QuantumUpgrade', 'SoulAltar', 'Block', 'StarSign']}}
+        'targets': {k: v for k, v in tables.items() if k in ['Upgrade', 'Innovation', 'DivineBeast', 'Weapon', 'QuantumUpgrade', 'SoulAltar', 'Block', 'StarSign', 'Card', 'Library', 'Exploration']}}
 (root / 'calc/growth/full-growth-data.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print(json.dumps({'actions': len(actions), 'formulas': dict(Counter(a['formula'] for a in actions))}, ensure_ascii=False))
