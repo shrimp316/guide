@@ -183,7 +183,9 @@ function drawRoute() {
     const actions = step.actions?.length ? step.actions : [step];
     if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
     card.append(detail); target.append(card);
-    for (const [actionIndex, action] of actions.entries()) tiles.push({ ...step, ...action, number: tiles.length + 1, detailId: card.id, phase: action.phase || (action.id === step.id || action.id === step.targetId || actionIndex === actions.length - 1 ? '목표 강화' : '선행 준비') });
+    const action = actions.at(-1);
+    tiles.push({ ...step, id: action.id || step.id, number: tiles.length + 1, detailId: card.id,
+      phase: actions.length > 1 ? '선행 포함' : action.phase || '목표 강화' });
   });
   renderRoadmap($('unified-roadmap'), tiles);
   $('unified-roadmap-section').hidden = !tiles.length;
@@ -192,7 +194,7 @@ function drawRoute() {
   $('unified-empty').hidden = route.length > 0;
   $('unified-empty').textContent = currencyMode() ? '현재 목표에서 선택한 재화만 쓰는 투자 후보가 없습니다. 비교 재화·목표를 바꾸거나 아래의 필요한 상태와 보류 사유를 확인하세요.' : result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
   $('unified-summary').replaceChildren(...[
-    [String(route.length), '계산된 추천 단계'],
+    [String(displayRoute.length), '계산된 추천 구간'],
     [route.length ? effectText(result.totalGainLog10) : '—', '선택한 목표의 누적 효과'],
     ...(currencyMode() ? [[formatLog(logValue(result.totalCurrencyCost)), `총 ${resourceName(result.currency)} 비용`]] : []),
     [result.supportTruncated ? '생산 선행 일부 탐색' : result.completeComparison ? '확인한 후보 전체' : '입력 완료 후보만', '현재 비교 범위'],
@@ -266,6 +268,8 @@ async function rebuild({ focusContent = null } = {}) {
   $('unified-panel').removeAttribute('aria-busy');
   $('unified-status').className = 'fine';
   $('unified-status').textContent = currencyMode() ? `${resourceName(result.currency)} 기준으로 확인 가능한 투자를 비교했습니다. 다른 재화 비용이 포함되거나 상태가 미확인인 투자는 아래에 따로 표시합니다.` : result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
+  if (result.stopReason === 'calculation-limit') $('unified-status').textContent += ` 계산 한도에 도달해 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다. 마지막 구간은 일부만 계산되었을 수 있습니다.`;
+  else if (result.displayGroupCount < result.requestedSteps) $('unified-status').textContent += ` 추가로 계산 가능한 투자가 없어 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다.`;
   $('unified-model-note').textContent = currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
 }
 export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {

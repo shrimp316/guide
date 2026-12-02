@@ -4,6 +4,7 @@ import { quoteGrowthGoal } from './forge-model.js';
 import { bigNumberLog10 } from './snapshot-view.js';
 import { PROFILE_BONUS_KEYS as profileBonusKeys } from './profile-bonuses.js';
 import { profileRecordNumber } from './profile-growth-state.js';
+import { canCombineRouteSteps } from './route-display.js';
 
 const clone = value => structuredClone(value);
 const own = (object, key) => Object.hasOwn(object || {}, key);
@@ -205,7 +206,10 @@ const actionRows = candidate => candidate.actions?.length ? candidate.actions : 
  */
 export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, objective = 'power',
   steps = 6, maxHours = Infinity, buildCandidates, applyCandidate, maxSupportCandidates = 12,
-  comparisonMode = 'time', currency = '1:0' } = {}) {
+  comparisonMode = 'time', currency = '1:0', stepBasis = 'purchase', maxPurchases = 2000, maxCalculationMs = Infinity } = {}) {
+  if (!['purchase', 'group'].includes(stepBasis)) throw new Error('추천 단계 기준을 확인하세요.');
+  if (!Number.isSafeInteger(maxPurchases) || maxPurchases < 1 || maxPurchases > 10000) throw new Error('최대 계산 횟수는 1~10000이어야 합니다.');
+  if (!(maxCalculationMs > 0)) throw new Error('계산 시간 한도를 확인하세요.');
   if (!['currency', 'time'].includes(comparisonMode)) throw new Error('비교 기준을 확인하세요.');
   if (comparisonMode === 'currency' && (!currency || prohibited.has(currency))) throw new Error('비교 재화를 선택하세요.');
   if (comparisonMode === 'currency' && maxHours !== Infinity) throw new Error('시간 예산은 시간 기준에서만 사용할 수 있습니다.');
@@ -218,8 +222,11 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
   let initialRanking = [], initial = {}, totalEffortLog = -Infinity, totalWaitLog = -Infinity, totalGainLog10 = 0;
   let comparisonIncomplete = false;
   let supportEvaluated = 0, supportTruncated = false;
+  let displayGroupCount = 0, stopReason = stepBasis === 'group' ? 'calculation-limit' : 'purchase-count';
+  const calculationStarted = Date.now();
   const budgetLog = maxHours === Infinity ? Infinity : maxHours === 0 ? -Infinity : Math.log10(maxHours);
-  for (let step = 0; step < steps; step++) {
+  for (let step = 0; step < (stepBasis === 'group' ? maxPurchases : steps); step++) {
+    if (Date.now() - calculationStarted >= maxCalculationMs) { stopReason = 'calculation-limit'; break; }
     state.step = step;
     const built = buildCandidates(state, { includeSupport: comparisonMode === 'time' });
     if (!built || !Array.isArray(built.candidates)) throw new Error('통합 후보 형식이 올바르지 않습니다.');
@@ -323,18 +330,23 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     ranked.sort((a, b) => (a.scoreLog === b.scoreLog ? 0 : a.scoreLog > b.scoreLog ? -1 : 1)
       || b.gainLog10 - a.gainLog10 || a.id.localeCompare(b.id) || (a.to || 0) - (b.to || 0));
     if (!step) initialRanking = ranked;
-    let selected = null;
+    let selected = null, groupBoundary = false;
     for (const candidate of ranked) {
       try {
         const prepared = preparedStates.get(candidate);
-        state = prepared ? clone(prepared.state) : commitCandidate(state, candidate, applyCandidate);
+        const nextState = prepared ? clone(prepared.state) : commitCandidate(state, candidate, applyCandidate);
+        const startsGroup = !route.length || !canCombineRouteSteps(route.at(-1), candidate);
+        // Finish the last requested run, but do not spend or apply the next one.
+        if (stepBasis === 'group' && startsGroup && displayGroupCount >= steps) { groupBoundary = true; break; }
+        state = nextState;
+        if (startsGroup) displayGroupCount++;
         if (prepared) for (const signature of prepared.signatures) visited.add(signature);
         selected = candidate; break;
       } catch (error) {
         blocked.set(candidate.id, { ...candidate, reason: `투자 후 상태 확인: ${error.message}` }); comparisonIncomplete = true;
       }
     }
-    if (!selected) break;
+    if (!selected) { stopReason = groupBoundary ? 'group-count' : 'exhausted'; break; }
     visited.add(selected.signature);
     totalEffortLog = addLog(totalEffortLog, selected.effortLog);
     totalWaitLog = totalWaitLog === null || selected.waitLog === null ? null : addLog(totalWaitLog, selected.waitLog);
@@ -343,7 +355,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
       totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
       totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog) });
   }
-  return { route, initialRanking, comparisonMode, currency,
+  return { route, initialRanking, comparisonMode, currency, stepBasis, displayGroupCount, requestedSteps: steps, stopReason,
     totalCurrencyCost: comparisonMode === 'currency' ? decimal(route.reduce((sum, row) => addLog(sum, row.costLog), -Infinity)) : null,
     blocked: [...blocked.values()], missingResources: [...missing.values()],
     inputDefinitions: initial.inputDefinitions || [], resources: initial.resources || {}, coverage: initial.coverage || '',

@@ -26,6 +26,7 @@ self.onmessage = ({ data }) => {
     const resources = unifiedResourceValues(profile, initial.resources, { inputs: resourceInputs, objective, context, manual });
     let first = true;
     const result = recommendUnifiedGrowth({ snapshot: profile.snapshot, inputs, resources, objective, steps, comparisonMode, currency,
+      stepBasis: 'group', maxCalculationMs: 90000,
       buildCandidates: (state, options) => { if (first) { first = false; return initial; } return build(state, options); },
     });
     // The simulation copy can be large; the screen only needs its resulting route.

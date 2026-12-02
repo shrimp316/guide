@@ -19,7 +19,7 @@ function singleAction(step) {
   if (step.actions?.length > 1) return null;
   return step.actions?.[0] || step;
 }
-function consecutive(previous, next) {
+export function canCombineRouteSteps(previous, next) {
   const a = singleAction(previous), b = singleAction(next);
   const aId = previous.actions?.length ? a?.id : previous.targetId || a?.id;
   const bId = next.actions?.length ? b?.id : next.targetId || b?.id;
@@ -36,7 +36,7 @@ export function groupConsecutiveRoute(route = []) {
   const groups = [];
   for (const step of route) {
     const last = groups.at(-1);
-    if (last && consecutive(last.at(-1), step)) last.push(step);
+    if (last && canCombineRouteSteps(last.at(-1), step)) last.push(step);
     else groups.push([step]);
   }
   return groups.map(steps => {
