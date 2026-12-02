@@ -186,7 +186,7 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
     const effects=allEffects.filter(e=>trackedTypes.has(e.type));
     const r=action.row, values=inputs[action.id]||{}, fields=[],missing=[];
     const base={id:action.id,name:r.label,family:action.family,contentId:action.contentId,objective,
-      comparisonBasis:'stat',source:{record:r.recordKey,evidence:data.source.evidence},stateProvenance:[]};
+      iconStatTypes:allEffects.filter(e=>target.types.includes(e.type)).map(e=>e.type),comparisonBasis:'stat',source:{record:r.recordKey,evidence:data.source.evidence},stateProvenance:[]};
     function field(key,label,automatic=null,options={}) {
       const supplied=automatic!==null&&automatic!==undefined;
       let value=supplied?automatic:options.shared&&own(inputs.__shared,key)?inputs.__shared[key]:values[key];

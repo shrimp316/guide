@@ -34,3 +34,21 @@ test('all mapped source-backed sprites exist with intact hashes and cover effici
     assert.ok(info.spriteResourceId && info.sourceSha256 && info.width > 0 && info.height > 0, sprite);
   }
 });
+
+test('related icons distinguish blessing effects and preserve exact supplemental item identities', () => {
+  assert.match(getGrowthIcon({ id: 'advanced:Destiny:2', contentId: 'destiny', iconStatTypes: [2] }).src, /ui_bo_power\.png$/);
+  assert.match(getGrowthIcon({ id: 'advanced:Destiny:4', contentId: 'destiny', iconStatTypes: [30] }).src, /ui_bo_all_weapon_dmg\.png$/);
+  assert.equal(getGrowthIcon({ id: 'supp:weapon:5002', iconStatTypes: [30] }).src, getGrowthIcon({ id: 'epic-weapon:5002' }).src);
+  assert.equal(getGrowthIcon({ id: 'supp:equip:15004' }).src, getGrowthIcon({ id: 'merge:15004' }).src);
+});
+
+test('every registered content has an existing icon and shared effect assets resolve', async () => {
+  const registry = JSON.parse(await readFile(new URL('../../calc/growth/content-registry.json', import.meta.url), 'utf8'));
+  const { STAT_ICONS, EXTRA_STAT_ICONS } = await import('../../calc/growth/growth-related-icons.js');
+  const icons = [...registry.contents.map(content => getGrowthIcon({ contentId: content.id })), ...Object.values(STAT_ICONS), ...Object.values(EXTRA_STAT_ICONS)];
+  for (const icon of icons) {
+    assert.ok(icon.src, icon.label);
+    const bytes = await readFile(new URL(`../../calc/growth/${icon.src}`, import.meta.url));
+    assert.equal(bytes.subarray(1,4).toString(), 'PNG', icon.src);
+  }
+});

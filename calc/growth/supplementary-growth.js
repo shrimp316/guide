@@ -45,7 +45,7 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
     if(dive&&action.contentId!=='dimension_tech')return;
     const fields = [], patches = [], updates = {}, sharedUpdates = {}, incomeMultipliers = {},invalidateInputKeys=new Set();
     const values = inputs[action.id] || {};
-    const base = {...action, objective, stateProvenance:[], source:data.source};
+    const base = {...action, objective, iconStatTypes:[], stateProvenance:[], source:data.source};
     function field(key,label,automatic=null,options={}) {
       const auto = automatic !== undefined && automatic !== null;
       const value = auto ? automatic : options.resolvedValue!==undefined ? options.resolvedValue : options.shared&&own(inputs.__shared,key)?inputs.__shared[key]:own(values,key) ? values[key] : options.sharedValue;
@@ -64,6 +64,7 @@ export function buildSupplementaryGrowth(snapshot, data, {objective='power', inp
       if (group && snapshot.g?.[group]?.[id]) patches.push({path:['g',group,String(id),key],value:level});
     };
     function effect(type,before,after,valueType=3,global=true) {
+      if(types.includes(type)&&!base.iconStatTypes.includes(type))base.iconStatTypes.push(type);
       if (!trackedTypes.has(type)) return 0;
       let gain;
       if (valueType === 1) {

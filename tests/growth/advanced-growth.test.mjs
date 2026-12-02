@@ -35,7 +35,7 @@ test('profile subresearch levels win over stale manual overrides',()=>{
 test('destiny remainder intensity and repeated vault investment use updated raw effect',()=>{
  assert.equal(destinyIntensity(1),1);assert.equal(destinyIntensity(10),10);assert.equal(destinyIntensity(11),15);assert.equal(destinyIntensity(12),20);
  const d=only('Destiny',[2]),s=snapshot({destiny_vault:{2:{w:{c:100,m:0}}}},{Power:{c:2,m:0}},{destiny_rank:{n:11}});
- const c=buildAdvancedGrowth(s,d).candidates[0];assert.equal(c.name,'파워 획득량 축복');close(c.gainLog10,Math.log10(2.15/2));assert.equal(c.costs[0].resource,'16:0');
+ const c=buildAdvancedGrowth(s,d).candidates[0];assert.equal(c.name,'파워 획득량 축복');assert.deepEqual(c.iconStatTypes,[2]);close(c.gainLog10,Math.log10(2.15/2));assert.equal(c.costs[0].resource,'16:0');
  const a=advance(structuredClone(s),{},c),c2=buildAdvancedGrowth(a.snapshot,d,{inputs:a.inputs}).candidates[0];close(c2.from,115);close(c.gainLog10+c2.gainLog10,Math.log10(2.3/2));
 });
 test('revelation profile cap and native circle/level cost are respected',()=>{

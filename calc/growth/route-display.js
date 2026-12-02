@@ -21,6 +21,10 @@ function singleAction(step) {
 }
 export function canCombineRouteSteps(previous, next) {
   const a = singleAction(previous), b = singleAction(next);
+  // Blessings are one continuous investment segment, even when their effects
+  // alternate. Their stored totals can also differ by serialization rounding.
+  if (a && b && previous.table === 'Destiny' && next.table === 'Destiny')
+    return ['objective', 'context', 'comparisonBasis', 'currency'].every(key => previous[key] === next[key]) && a.phase === b.phase;
   const aId = previous.actions?.length ? a?.id : previous.targetId || a?.id;
   const bId = next.actions?.length ? b?.id : next.targetId || b?.id;
   if (!a || !b || !aId || aId !== bId) return false;
@@ -68,17 +72,31 @@ export function groupConsecutiveRoute(route = []) {
     };
     // A single merged action must show the whole interval's effect as well.
     merged.actions[0].gainLog10 = merged.gainLog10;
+    if (first.table === 'Destiny') {
+      merged.actions = steps.map(step => ({ ...singleAction(step) }));
+      const kinds = new Set(steps.map(step => step.id));
+      if (kinds.size > 1) { merged.name = '운명 축복'; merged.id = 'destiny:bundle'; merged.iconStatTypes = []; }
+      merged.note = '각 축복 후 효율을 다시 계산한 연속 투자 구간입니다. 실제 투자 순서는 아래에서 확인할 수 있습니다.';
+    }
     return merged;
   });
 }
 
 // Vault totals are effects, not levels. Keep their numeric values in the
 // simulation and show the number of blessings in this recommended interval.
+export function blessingBreakdown(step) {
+  const kinds = new Map();
+  for (const row of step.displaySteps || [step]) {
+    const previous = kinds.get(row.id);
+    kinds.set(row.id, { id: row.id, name: row.name, from: previous?.from ?? row.from, to: row.to, count: (previous?.count || 0) + 1 });
+  }
+  return [...kinds.values()];
+}
 export function routePresentation(step) {
   if (step.table === 'Destiny') {
     const count = step.displaySteps?.length || 1;
     return { change: `축복 ${count}회`, target: `${count}회`,
-      detail: `저장고 누적 효과: ${formatLog(logValue(step.from))} → ${formatLog(logValue(step.to))}` };
+      detail: blessingBreakdown(step).map(row => `${step.displaySteps?.length > 1 ? `${row.name} ${row.count}회 · ` : ''}저장고 누적 효과: ${formatLog(logValue(row.from))} → ${formatLog(logValue(row.to))}`).join(' / ') };
   }
   return { change: `${step.from ?? '현재'} → ${step.to ?? '다음'}`, target: `→ ${step.to ?? '다음'}` };
 }

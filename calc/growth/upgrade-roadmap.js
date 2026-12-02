@@ -37,7 +37,7 @@ export function focusRoadmapDetail(tile, root = document) {
   if (!card) return;
   root.querySelectorAll('.ugr-detail-selected').forEach(item => item.classList.remove('ugr-detail-selected'));
   card.classList.add('ugr-detail-selected');
-  card.querySelectorAll('details').forEach(detail => { detail.open = true; });
+  card.querySelectorAll(':scope > details').forEach(detail => { detail.open = true; });
   card.tabIndex = -1;
   card.focus({ preventScroll: true });
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

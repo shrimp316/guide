@@ -29,7 +29,7 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
   if(context==='new-world')return out;
   const s=data.sheets;
   function run(action,calc){
-    const fields=[],patches=[],updates={},shared={},rates={},invalidated=new Set(),base={...action,objective,source:data.source,stateProvenance:[]};
+    const fields=[],patches=[],updates={},shared={},rates={},invalidated=new Set(),base={...action,objective,iconStatTypes:[],source:data.source,stateProvenance:[]};
     function field(key,label,auto=null,options={}){
       const v=auto!==null&&auto!==undefined?auto:inputs.__shared?.[key]??inputs[action.id]?.[key]??options.sharedValue;
       const source=auto!==null&&auto!==undefined?'공개통계':v===undefined||v===null||v===''?'미제공':'사용자입력';
@@ -42,6 +42,7 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
     }
     function setLevel(g,id,n,key='n'){patches.push({path:['g',g,String(id),key],value:n});updates.level=n;}
     function applyRatio(type,ratioLog){
+      if(types.includes(type)&&!base.iconStatTypes.includes(type))base.iconStatTypes.push(type);
       const key=keys[type],current=key?bn(snapshot.b?.[key]):null;
       if(current!==null&&current!==-Infinity)patches.push({path:['b',key],value:packet(current+ratioLog)});
       for(const [id,values]of Object.entries(inputs)){const k=`currentStat:${type}`;if(!own(values,k))continue;const l=current??bn(values[k]);if(l!==null&&l!==-Infinity)(shared[id]||={})[k]=dec(l+ratioLog);}

@@ -72,3 +72,29 @@ test('time comparison also counts merged runs and excludes the next group from t
   assert.ok(Math.abs(result.totalEffortHours - 4) < 1e-10);
   assert.equal(result.state.resources['1:0'].balance, '60');
 });
+
+test('alternating blessings remain one segment until a non-blessing and preserve order and totals', () => {
+  const sequence = ['power', 'damage', 'power', 'damage', 'epic', 'power', 'damage', 'next'];
+  const result = recommendUnifiedGrowth({ ...options, steps: 3,
+    buildCandidates: state => {
+      const id = sequence[state.step];
+      return { candidates: id ? [purchase(id, state.levels[id] || 0, ['power', 'damage'].includes(id) ? { table: 'Destiny', contentId: 'destiny', iconStatTypes: [id === 'power' ? 2 : 30] } : {})] : [] };
+    } });
+  const groups = groupConsecutiveRoute(result.route);
+  assert.deepEqual(groups.map(group => group.displaySteps.length), [4, 1, 2]);
+  assert.equal(groups[0].name, '운명 축복');
+  assert.deepEqual(groups[0].actions.map(row => row.id), ['power', 'damage', 'power', 'damage']);
+  assert.equal(groups[0].gainLog10, 4);
+  assert.ok(Math.abs(10 ** groups[0].costs[0].amountLog10 - 40) < 1e-8);
+  assert.equal(result.totalCurrencyCost, '70');
+  assert.equal(result.state.levels.next, undefined);
+  assert.equal(result.stopReason, 'group-count');
+});
+
+test('alternating blessings without a following upgrade report a partial segment at the safety limit', () => {
+  const result = recommendUnifiedGrowth({ ...options, steps: 6, maxPurchases: 25,
+    buildCandidates: state => { const id = state.step % 2 ? 'power' : 'damage'; return { candidates: [purchase(id, state.levels[id] || 0, { table: 'Destiny' })] }; } });
+  assert.equal(result.displayGroupCount, 1);
+  assert.equal(groupConsecutiveRoute(result.route)[0].displaySteps.length, 25);
+  assert.equal(result.stopReason, 'calculation-limit');
+});

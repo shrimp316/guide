@@ -1,7 +1,7 @@
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { renderRoadmap } from './upgrade-roadmap.js';
-import { groupConsecutiveRoute, routePresentation } from './route-display.js';
+import { groupConsecutiveRoute, routePresentation, blessingBreakdown } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
 
@@ -176,7 +176,10 @@ function drawRoute() {
     const presentation = routePresentation(step);
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
     card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
-    if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
+    if (step.table === 'Destiny') {
+      if (step.displaySteps.length > 1) card.append(node('p', blessingBreakdown(step).map(row => `${row.name} ${row.count}회`).join(' · '), 'fine'));
+      if (index === displayRoute.length - 1 && result.stopReason === 'calculation-limit') card.append(node('p', '계산 한도 내 축복만 표시했습니다. 다음 스펙업으로 넘어가는 시점은 아직 확인되지 않았습니다.', 'fine'));
+    } else if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
     if (presentation.detail) detail.append(node('p', presentation.detail, 'fine'));
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
@@ -199,11 +202,16 @@ function drawRoute() {
     else if (!currencyMode()) detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
     if (step.note) detail.append(node('p', step.note, 'fine'));
     const actions = step.actions?.length ? step.actions : [step];
-    if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
+    if (step.table === 'Destiny' && step.displaySteps.length > 1) {
+      const sequence = document.createElement('details'); sequence.append(node('summary', `실제 축복 순서 ${step.displaySteps.length}회`));
+      const list = node('ol', '', 'blessing-sequence');
+      for (const action of step.displaySteps) list.append(node('li', action.name));
+      sequence.append(list); detail.append(sequence);
+    } else if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
     card.append(detail); target.append(card);
     const action = actions.at(-1);
-    tiles.push({ ...step, id: action.id || step.id, number: tiles.length + 1, detailId: card.id,
-      phase: actions.length > 1 ? '선행 포함' : action.phase || '목표 강화' });
+    tiles.push({ ...step, id: step.table === 'Destiny' ? step.id : action.id || step.id, number: tiles.length + 1, detailId: card.id,
+      phase: step.table === 'Destiny' ? '운명 축복' : actions.length > 1 ? '선행 포함' : action.phase || '목표 강화' });
   });
   renderRoadmap($('unified-roadmap'), tiles);
   $('unified-roadmap-section').hidden = !tiles.length;
