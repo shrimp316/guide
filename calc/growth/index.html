@@ -14,7 +14,7 @@
 </head>
 <body>
 <main>
-  <header><div><p class="eyebrow">BRICK INC. / GROWTH LAB</p><h1>성장 효율 계산기</h1><p>커뮤니티 ID로 스펙을 불러와, 재화 비용·수급 시간 대비 효과와 다음 투자 순서를 비교하세요.</p></div><span class="badge">임시 · 스펙 자동 조회</span></header>
+  <header><div><p class="eyebrow">BRICK INC. / GROWTH LAB</p><h1>성장 효율 계산기</h1><p>커뮤니티 ID로 스펙을 불러와, 보석 등 같은 재화의 비용 대비 성장 효과와 다음 투자 순서를 비교하세요.</p></div><span class="badge">임시 · 스펙 자동 조회</span></header>
   <section class="panel lookup-panel" aria-labelledby="lookup-title">
     <h2 id="lookup-title">커뮤니티 ID로 불러오기</h2>
     <form id="lookup-form" class="lookup-form">
@@ -61,6 +61,11 @@
   <section id="unified-panel" class="panel unified-panel" aria-labelledby="unified-title" hidden>
     <div class="section-head"><div><p class="eyebrow">ONE UPGRADE ROUTE</p><h2 id="unified-title">전체 스펙업 통합 추천</h2></div><button id="unified-refresh" type="button" class="secondary">최신 스펙으로 다시 조회</button></div>
     <p>프로필에서 확인되는 상태를 사용하고, 조회되지 않는 값만 보충합니다. 같은 목표의 투자들을 비용 대비 효과로 비교하고, 한 단계 적용할 때마다 다음 순서를 다시 계산합니다.</p>
+    <div class="grid two">
+      <label>비교 기준<select id="unified-mode"><option value="currency">같은 재화의 비용 대비</option><option value="time">시간당 수급량으로 환산 (선택)</option></select></label>
+      <label id="unified-currency-label">비교 재화<select id="unified-currency"><option value="1:0">보석</option></select></label>
+    </div>
+    <p id="unified-basis-note" class="fine">기본은 보석 비용 대비 비교입니다. 시간당 수급량 입력 없이 사용할 수 있습니다.</p>
     <div class="grid four unified-controls">
       <label>플레이 범위<select id="unified-context"><option value="main">일반 세계</option><option value="new-world">신세계</option></select></label>
       <label>성장 목표<select id="unified-objective"></select></label>
@@ -81,7 +86,7 @@
       <p class="fine">공개 프로필에서 확인한 값은 자동 적용됩니다. 아래에는 현재 계산에 필요한 미제공 값과 직접 보충한 값만 입력할 수 있습니다.</p>
       <form id="unified-state-form"><label>투자 항목<select id="unified-input-select"></select></label><p id="unified-input-note" class="fine"></p><div id="unified-state-fields" class="grid three"></div><div class="manual-actions"><button type="submit" class="primary">상태를 반영해 다시 추천</button><button id="unified-reset" type="button" class="secondary">보충 입력 초기화</button></div></form>
     </details>
-    <details id="unified-acquisition" class="spec-inputs"><summary>통합 비교에 필요한 재화·수급량 <span id="unified-resource-count"></span></summary>
+    <details id="unified-acquisition" class="spec-inputs" hidden><summary>시간 기준 비교용 재화·수급량 (선택) <span id="unified-resource-count"></span></summary>
       <p class="fine">서로 다른 재화의 비용을 비교하려면 시간당 평균 수급량이 필요합니다. 프로필에 있는 보유량은 자동 적용되며, 조회되지 않는 값만 입력합니다. 모르면 비워 두고, 실제로 0인 경우에만 0을 입력하세요.</p>
       <form id="unified-resource-form"><div id="unified-resources"></div><button type="submit" class="primary">수급량을 반영해 다시 추천</button></form>
     </details>

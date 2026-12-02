@@ -61,6 +61,18 @@ function resourceValues(definitions) {
   return unifiedResourceValues(account, definitions, {context: $('unified-context').value, objective: $('unified-objective').value || 'power', inputs: resourceInputs, manual: getManualUnifiedScenario()});
 }
 function resourceName(key) { return initial?.resources?.[key]?.name || key; }
+function currencyMode() { return $('unified-mode').value === 'currency'; }
+function drawComparisonControls() {
+  const currency = $('unified-currency').value || '1:0';
+  const used = new Set(['1:0', currency, ...initial.candidates.flatMap(row => (row.costs || []).map(cost => cost.resource))]);
+  $('unified-currency').replaceChildren(...[...used].sort((a, b) => a === '1:0' ? -1 : b === '1:0' ? 1 : resourceName(a).localeCompare(resourceName(b), 'ko-KR')).map(key => new Option(resourceName(key), key)));
+  $('unified-currency').value = currency;
+  $('unified-currency-label').hidden = !currencyMode();
+  $('unified-acquisition').hidden = currencyMode();
+  $('unified-basis-note').textContent = currencyMode()
+    ? `${resourceName(currency)}만 소모하는 투자를 비용 대비 효과로 비교합니다. 수급량 입력은 필요 없습니다. 보유량을 넘는 다음 단계도 추천에 포함됩니다.`
+    : '서로 다른 재화의 비용을 수급 시간으로 환산합니다. 이 기준을 사용할 때만 아래의 평균 수급량을 입력하세요.';
+}
 function matches(row) {
   const query = $('unified-search').value.trim().toLocaleLowerCase('ko-KR');
   return !query || `${row.name || ''} ${row.family || ''} ${row.category || ''}`.toLocaleLowerCase('ko-KR').includes(query);
@@ -119,6 +131,7 @@ function drawDefinitions(selected = $('unified-input-select').value) {
   drawFields();
 }
 function drawResources() {
+  if (currencyMode()) { $('unified-resources').replaceChildren(); $('unified-resource-count').textContent = ''; return; }
   const definitions = initial.resources, values = resourceValues(definitions);
   const used = new Set([...initial.candidates, ...(initial.supportCandidates || [])].flatMap(row => row.costs || []).map(cost => cost.resource));
   for (const entry of result?.missingResources || []) used.add(typeof entry === 'string' ? entry : entry.resource || entry.key);
@@ -162,7 +175,7 @@ function drawRoute() {
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
     if (step.effortHoursText !== undefined) detail.append(node('p', `전체 비용의 수급 작업량 ${formatLog(logValue(step.effortHoursText), '시간')}`, 'fine'));
     if (step.waitHoursText !== null && step.waitHoursText !== undefined) detail.append(node('p', `보유량 반영 준비 대기 ${formatLog(logValue(step.waitHoursText), '시간')}`, 'fine'));
-    else detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
+    else if (!currencyMode()) detail.append(node('p', '보유량이 확인되지 않아 준비 대기 시간은 산정하지 않았습니다.', 'fine'));
     if (step.note) detail.append(node('p', step.note, 'fine'));
     const actions = step.actions?.length ? step.actions : [step];
     if (actions.length > 1) detail.append(node('p', `선행 순서: ${actions.map(action => `${action.name} ${action.from}→${action.to}`).join(' → ')}`, 'fine'));
@@ -173,10 +186,11 @@ function drawRoute() {
   $('unified-roadmap-section').hidden = !tiles.length;
   $('unified-route-count').textContent = `${route.length}개 투자 · 선행 포함 ${tiles.length}단계`;
   $('unified-empty').hidden = route.length > 0;
-  $('unified-empty').textContent = result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
+  $('unified-empty').textContent = currencyMode() ? '현재 목표에서 선택한 재화만 쓰는 투자 후보가 없습니다. 비교 재화·목표를 바꾸거나 아래의 필요한 상태와 보류 사유를 확인하세요.' : result?.missingResources?.length ? '서로 다른 재화를 같은 기준으로 비교하려면 아래의 시간당 수급량을 보충하세요. 확인되지 않은 비용을 0으로 가정하지 않습니다.' : '현재 조건에서 비교 가능한 다음 투자가 없습니다. 아래의 필요한 상태와 보류 사유를 확인하세요.';
   $('unified-summary').replaceChildren(...[
     [String(route.length), '계산된 추천 단계'],
     [route.length ? effectText(result.totalGainLog10) : '—', '선택한 목표의 누적 효과'],
+    ...(currencyMode() ? [[formatLog(logValue(result.totalCurrencyCost)), `총 ${resourceName(result.currency)} 비용`]] : []),
     [result.supportTruncated ? '생산 선행 일부 탐색' : result.completeComparison ? '확인한 후보 전체' : '입력 완료 후보만', '현재 비교 범위'],
   ].map(([value, label]) => { const box = node('div', '', 'stat-card'); box.append(node('span', label), node('strong', value)); return box; }));
 }
@@ -237,18 +251,18 @@ async function rebuild({ focusContent = null } = {}) {
   $('unified-panel').setAttribute('aria-busy', 'true');
   $('unified-status').className = 'fine';
   $('unified-status').textContent = '투자 후 상태와 다음 순서를 계산하고 있습니다… 화면을 이동하거나 조건을 바꿀 수 있습니다.';
-  const response = await calculate({ profile: account, inputs, resourceInputs, steps: Number($('unified-steps').value), objective, context: $('unified-context').value, manual: getManualUnifiedScenario(), focusContent });
+  const response = await calculate({ profile: account, inputs, resourceInputs, steps: Number($('unified-steps').value), objective, context: $('unified-context').value, comparisonMode: $('unified-mode').value, currency: $('unified-currency').value, manual: getManualUnifiedScenario(), focusContent });
   if (token !== version || response.requestId !== calculationId) return;
   initial = response.initial; result = response.result;
   $('unified-objective').replaceChildren(...initial.objectives.map(row => new Option(row.label, row.id)));
   const calculatedObjective = response.objective || objective;
   $('unified-objective').value = initial.objectives.some(row => row.id === calculatedObjective) ? calculatedObjective : 'power';
   if ($('unified-objective').value !== calculatedObjective) { await rebuild(); return; }
-  drawRoute(); drawDefinitions(); drawResources(); drawCoverage();
+  drawComparisonControls(); drawRoute(); drawDefinitions(); drawResources(); drawCoverage();
   $('unified-panel').removeAttribute('aria-busy');
   $('unified-status').className = 'fine';
-  $('unified-status').textContent = result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
-  $('unified-model-note').textContent = '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
+  $('unified-status').textContent = currencyMode() ? `${resourceName(result.currency)} 기준으로 확인 가능한 투자를 비교했습니다. 다른 재화 비용이 포함되거나 상태가 미확인인 투자는 아래에 따로 표시합니다.` : result.completeComparison ? '비용과 효과를 확인한 후보들을 비교하고, 각 투자 후 다음 단계를 다시 계산했습니다.' : '누락값이나 조건 때문에 보류된 투자가 있습니다. 입력이 확인된 후보 범위의 결과이며, 보충하면 통합 순서를 다시 계산합니다.';
+  $('unified-model-note').textContent = currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
 }
 export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {
   cancelCalculation();
@@ -288,7 +302,7 @@ export function initUnifiedGrowth() {
       }
     } catch (error) { fail(error); }
   });
-  for (const id of ['unified-objective', 'unified-steps']) $(id).addEventListener('change', () => { void rebuild().catch(fail); });
+  for (const id of ['unified-objective', 'unified-steps', 'unified-mode', 'unified-currency']) $(id).addEventListener('change', () => { void rebuild().catch(fail); });
   $('unified-context').addEventListener('change', () => { inputs = {}; resourceInputs = {}; $('unified-objective').value = 'power'; document.dispatchEvent(new CustomEvent('growth-context-change')); if (account) void setUnifiedAccount(account); });
   document.addEventListener('growth-manual-change', () => { if (account && datasets) void rebuild().catch(fail); });
   $('unified-search').addEventListener('input', () => { if (initial && result) { drawDefinitions(); drawCoverage(); } });

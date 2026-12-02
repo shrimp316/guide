@@ -6,12 +6,14 @@ self.onmessage = ({ data }) => {
   if (data.type === 'init') { datasets = data.datasets; return; }
   if (data.type !== 'calculate') return;
   const { requestId, profile, inputs, resourceInputs, context, steps, manual, focusContent } = data;
+  const comparisonMode = data.comparisonMode || 'currency', currency = data.currency || '1:0';
+  const buildOptions = { includeSupport: comparisonMode === 'time' };
   let objective = data.objective;
   try {
     if (!datasets) throw new Error('계산용 원본 데이터가 준비되지 않았습니다.');
     let build = createUnifiedCandidateBuilder({ datasets, profile, objective, context, manual });
     const seed = { snapshot: profile.snapshot, inputs, resources: {}, levels: {}, craftedStock: {}, completed: [], step: 0 };
-    let initial = build(seed);
+    let initial = build(seed, buildOptions);
     const contains = value => [...value.candidates, ...value.inputDefinitions, ...value.completed].some(row => row.contentId === focusContent);
     if (focusContent && !contains(initial)) for (const goal of initial.objectives) {
       if (goal.id === objective) continue;
@@ -19,11 +21,11 @@ self.onmessage = ({ data }) => {
       if (!contains(alternative)) continue;
       objective = goal.id;
       build = createUnifiedCandidateBuilder({ datasets, profile, objective, context, manual });
-      initial = build(seed); break;
+      initial = build(seed, buildOptions); break;
     }
     const resources = unifiedResourceValues(profile, initial.resources, { inputs: resourceInputs, objective, context, manual });
     let first = true;
-    const result = recommendUnifiedGrowth({ snapshot: profile.snapshot, inputs, resources, objective, steps,
+    const result = recommendUnifiedGrowth({ snapshot: profile.snapshot, inputs, resources, objective, steps, comparisonMode, currency,
       buildCandidates: (state, options) => { if (first) { first = false; return initial; } return build(state, options); },
     });
     // The simulation copy can be large; the screen only needs its resulting route.

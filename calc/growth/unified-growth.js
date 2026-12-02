@@ -118,7 +118,7 @@ export function applyGrowthTransition(state, transition) {
   return state;
 }
 
-function quote(candidate, resources, objective) {
+function quote(candidate, resources, objective, comparisonMode = 'time', currency = '1:0') {
   if (candidate.objective && candidate.objective !== objective) throw new Error('선택한 목표와 다른 효과입니다.');
   if (!(candidate.gainLog10 > 0) || !Number.isFinite(candidate.gainLog10)) throw new Error('목표 상승 효과를 확인할 수 없습니다.');
   if (!['current', 'production', undefined].includes(candidate.scope) && !candidate.normalizedToObjective) throw new Error('기간·환생·향후 보상은 선택 목표의 동일한 비교 기간으로 환산해야 합니다.');
@@ -132,6 +132,17 @@ function quote(candidate, resources, objective) {
   if (!Array.isArray(candidate.costs)) throw new Error('투자 비용이 확인되지 않았습니다.');
   const execution = logValue(candidate.executionHours ?? '0', '실행 작업 시간');
   if (execution === null) throw new Error('실행 작업 시간을 확인하세요.');
+  if (comparisonMode === 'currency') {
+    if (execution !== -Infinity) throw new Error('별도 제작 시간이 있는 투자입니다. 시간 기준에서 비교할 수 있습니다.');
+    if ([...costs].some(([key, amount]) => key !== currency && amount !== -Infinity)) {
+      throw new Error('선택한 재화 외의 비용이 있어 이 재화의 순위에서 제외했습니다.');
+    }
+    const costLog = costs.get(currency) ?? -Infinity;
+    return { ...candidate, costs: [...costs].map(([resource, amountLog10]) => ({ resource, amountLog10, amount: decimal(amountLog10) })),
+      comparisonMode, currency, costLog, missingResources: [], effortLog: -Infinity, effortHours: null, effortHoursText: undefined,
+      waitLog: null, waitHours: null, waitHoursText: null,
+      scoreLog: costLog === -Infinity ? Infinity : Math.log10(candidate.gainLog10) - costLog };
+  }
   let effort = execution, wait = -Infinity, unknownBalance = false;
   const missing = [], normalized = [];
   for (const [resource, amount] of costs) {
@@ -193,7 +204,11 @@ const actionRows = candidate => candidate.actions?.length ? candidate.actions : 
  * This is a bounded recommendation, not a global optimum or real combat DPS.
  */
 export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, objective = 'power',
-  steps = 6, maxHours = Infinity, buildCandidates, applyCandidate, maxSupportCandidates = 12 } = {}) {
+  steps = 6, maxHours = Infinity, buildCandidates, applyCandidate, maxSupportCandidates = 12,
+  comparisonMode = 'time', currency = '1:0' } = {}) {
+  if (!['currency', 'time'].includes(comparisonMode)) throw new Error('비교 기준을 확인하세요.');
+  if (comparisonMode === 'currency' && (!currency || prohibited.has(currency))) throw new Error('비교 재화를 선택하세요.');
+  if (comparisonMode === 'currency' && maxHours !== Infinity) throw new Error('시간 예산은 시간 기준에서만 사용할 수 있습니다.');
   if (typeof buildCandidates !== 'function') throw new Error('통합 후보 생성기가 필요합니다.');
   if (!Number.isSafeInteger(steps) || steps < 1 || steps > 100) throw new Error('추천 단계는 1~100이어야 합니다.');
   if (!(maxHours >= 0)) throw new Error('시간 예산을 확인하세요.');
@@ -206,7 +221,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
   const budgetLog = maxHours === Infinity ? Infinity : maxHours === 0 ? -Infinity : Math.log10(maxHours);
   for (let step = 0; step < steps; step++) {
     state.step = step;
-    const built = buildCandidates(state, { includeSupport: true });
+    const built = buildCandidates(state, { includeSupport: comparisonMode === 'time' });
     if (!built || !Array.isArray(built.candidates)) throw new Error('통합 후보 형식이 올바르지 않습니다.');
     registerTargetBindings(state,built);
     if (!step) initial = built;
@@ -221,7 +236,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
       if (visited.has(signature)) continue;
       try {
         if (!candidate.transition && typeof candidate.apply !== 'function' && !applyCandidate) throw new Error('투자 후 상태 재계산이 연결되지 않았습니다.');
-        const item = quote(candidate, state.resources, objective);
+        const item = quote(candidate, state.resources, objective, comparisonMode, currency);
         if (item.missingResources.length) {
           for (const resource of item.missingResources) {
             if (!missing.has(resource)) missing.set(resource, { resource, key: resource, field: 'incomePerHour', candidateIds: [], reason: '재화 간 비용 비교에 필요한 시간당 수급량' });
@@ -245,7 +260,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     const neededResources = new Set([...directQuotes.values()].flatMap(row => row.costs.map(cost => cost.resource)));
     const directIds = new Set((built.candidates || []).map(row => row.id));
     const supports = [];
-    for (const candidate of built.supportCandidates || []) {
+    for (const candidate of comparisonMode === 'time' ? built.supportCandidates || [] : []) {
       if (directIds.has(candidate.id) || state.completed.includes(candidate.id) || visited.has(signatureOf(candidate))) continue;
       if (!['current', 'production', undefined].includes(candidate.scope) && !candidate.normalizedToObjective) continue;
       const improvements = Object.entries(candidate.transition?.incomeMultipliers || {}).filter(([key, factor]) => neededResources.has(key) && factor > 1 && Number.isFinite(factor));
@@ -325,14 +340,21 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     totalWaitLog = totalWaitLog === null || selected.waitLog === null ? null : addLog(totalWaitLog, selected.waitLog);
     totalGainLog10 += selected.gainLog10;
     route.push({ ...selected, order: route.length + 1, totalGainLog10,
-      totalEffortHours: finiteHours(totalEffortLog), totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog) });
+      totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
+      totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog) });
   }
-  return { route, initialRanking, blocked: [...blocked.values()], missingResources: [...missing.values()],
+  return { route, initialRanking, comparisonMode, currency,
+    totalCurrencyCost: comparisonMode === 'currency' ? decimal(route.reduce((sum, row) => addLog(sum, row.costLog), -Infinity)) : null,
+    blocked: [...blocked.values()], missingResources: [...missing.values()],
     inputDefinitions: initial.inputDefinitions || [], resources: initial.resources || {}, coverage: initial.coverage || '',
-    state, totalGainLog10, totalEffortLog, totalWaitLog, totalEffortHours: finiteHours(totalEffortLog),
-    totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog), completeComparison: !comparisonIncomplete,
+    state, totalGainLog10, totalEffortLog: comparisonMode === 'time' ? totalEffortLog : null,
+    totalWaitLog: comparisonMode === 'time' ? totalWaitLog : null,
+    totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
+    totalWaitHours: comparisonMode === 'currency' || totalWaitLog === null ? null : finiteHours(totalWaitLog), completeComparison: !comparisonIncomplete,
     supportEvaluated, supportTruncated,
-    assumptions: ['같은 목표의 로그 상승량을 전체 재료 비용의 수급 작업량과 비교합니다.',
+    assumptions: comparisonMode === 'currency' ? ['같은 목표의 로그 상승량을 선택한 재화의 전체 비용으로 나누어 비교합니다.',
+      '다른 재화 비용이나 별도 제작 시간이 있는 투자는 제외하며, 수급량과 대기 시간은 사용하지 않습니다.',
+      '보유량으로 제한한 구매 목록이 아니라 매 투자 후 다음 비용과 효과를 다시 계산한 추천 순서입니다.'] : ['같은 목표의 로그 상승량을 전체 재료 비용의 수급 작업량과 비교합니다.',
       '수급량은 입력한 속도로 독립·동시에 생산된다고 가정합니다. 확인된 생산 효과는 이후 수급량에 반영합니다.',
       '매 투자 후 상태와 후보를 재계산하는 제한된 탐색이며 전역 최적 순서나 실전 DPS를 의미하지 않습니다.',
       `생산 선행 투자는 단계마다 최대 ${maxSupportCandidates}개 준비 후보와 후속 목표 투자 1개를 묶어 직접 투자보다 유리한 경우만 비교합니다.`] };
