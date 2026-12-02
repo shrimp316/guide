@@ -137,7 +137,7 @@ function render() {
   $('blocked-targets-section').hidden = !blocked.length;
   latest = { objective, inputProvenance: profile.growthInputProvenance || [], inputContext: profile.growthInputContext || null, spikeMultiplier: threshold, unlocks: unlockRows, blockedTargets: blocked, futureOpportunities:future, scope:built.scope, basis: 'base-serial-forge-seconds', assumptions: ['기초 재료 충분', '완제품 초기 재고 0', '공통 제련 속도 보너스 제외', '재료 수급·강화 실행 시간 제외', ...built.assumptions], ...result };
   $('growth-coverage').textContent = built.coverage;
-  $('growth-model-note').textContent = `${objective === 'power' ? `${POWER_DESCRIPTION} ` : ''}신수 배율은 황금 큐브·특이 강화 보정을 1로 둔 기본 모델입니다. 실제 배율과 추천 순위가 달라질 수 있습니다.`;
+  $('growth-model-note').textContent = `${objective === 'power' ? `${POWER_DESCRIPTION} ` : ''}부스터 포인트를 쓰지 않는 제작 경로로 계산합니다. 부스터 사용은 게임에서 직접 선택하세요. 신수 배율은 황금 큐브·특이 강화 보정을 1로 둔 기본 모델입니다. 실제 배율과 추천 순위가 달라질 수 있습니다.`;
   $('growth-model-details').replaceChildren(...(built.assumptions || []).map(text => el('p', text, 'fine')));
   $('growth-scope').replaceChildren(...built.scope.map(row=>{const p=el('p','','fine');p.append(el('strong',`${row.name}: `),document.createTextNode(row.coverage || '현재 목표에서 비교 가능한 항목 없음'));return p;}));
   const objectiveLabel = GROWTH_OBJECTIVES.find(item => item.id === objective)?.label || objective;

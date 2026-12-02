@@ -1,8 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { quoteForge } from '../../calc/growth/forge-model.js';
 
 const catalog = JSON.parse(await readFile(new URL('../../calc/growth/forge-data.json', import.meta.url), 'utf8'));
+
+test('automatic clock and blessing costs use ether and spell books even with booster stock', () => {
+  for (const [key, count, ether, recipeId] of [['20:0', 3, 100, 251], ['16:0', 1, 250, 230]]) {
+    const quote = quoteForge({ [key]: count }, catalog, { forgeLevel: 3, stock: { '10:0': 1e9 } });
+    assert.equal(quote.ok, true);
+    assert.deepEqual(quote.leaves, { '107:0': ether, '14:0': 3000 });
+    assert.equal(quote.crafts[recipeId], 1);
+    assert.equal(quote.stock['10:0'], 1e9);
+    assert.ok(quote.seconds > catalog.recipes.find(row => row.id === recipeId).seconds);
+  }
+});
+
+test('indirect forge chains never charge booster points or select booster recipes', () => {
+  const boosterRecipes = catalog.recipes.filter(row => row.inputs['10:0'] > 0).map(row => String(row.id));
+  for (const key of ['20:1', '17:0', '21:1', '31:1', '114:0', '129:0', '23:0', '30:0', '133:0']) {
+    const quote = quoteForge({ [key]: 1 }, catalog, { forgeLevel: 25 });
+    assert.equal(quote.ok, true, key);
+    assert.equal(quote.leaves['10:0'], undefined, key);
+    assert.ok(quote.leaves['107:0'] > 0, key);
+    assert.ok(quote.leaves['14:0'] > 0, key);
+    assert.ok(boosterRecipes.every(id => !quote.crafts[id]), key);
+  }
+});
 
 test('current APK forge rows preserve batch output and all input resources', () => {
   const blessing = catalog.recipes.find(row => row.id === 234);

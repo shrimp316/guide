@@ -24,7 +24,8 @@ export function quoteForge(requirements, catalog, { forgeLevel, stock = {} } = {
     if (path.has(key)) throw new Error('제련 제작식에 순환 참조가 있습니다.');
     const nextPath = new Set(path); nextPath.add(key);
     let best = null;
-    const eligible = recipes.filter(recipe => recipe.deterministic !== false && !recipe.unique && recipe.unlockLevel <= forgeLevel && recipe.output.count > 0 && Number.isFinite(recipe.output.count) && recipe.seconds >= 0 && Number.isFinite(recipe.seconds));
+    // Reserve booster points for discretionary in-game spending, even if owned.
+    const eligible = recipes.filter(recipe => !(recipe.inputs['10:0'] > 0) && recipe.deterministic !== false && !recipe.unique && recipe.unlockLevel <= forgeLevel && recipe.output.count > 0 && Number.isFinite(recipe.output.count) && recipe.seconds >= 0 && Number.isFinite(recipe.seconds));
     const plans = eligible.map(recipe => [[recipe, Math.ceil(quantity / recipe.output.count - 1e-12)]]);
     // Compare pure batches and bulk + small-batch remainders. This is a bounded
     // recipe search, not an integer-programming claim of global optimality.
