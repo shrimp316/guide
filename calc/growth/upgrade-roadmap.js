@@ -1,4 +1,5 @@
 import { getGrowthIcon } from './growth-icons.js';
+import { routePresentation } from './route-display.js';
 
 // Presentation only: retain every prerequisite and repeated later investment in
 // the exact order already calculated by the sequential recommendation engine.
@@ -49,11 +50,12 @@ export function renderRoadmap(target, tiles, { mode = 'route', onSelect = focusR
   const grid = node('ol', '', `ugr-grid ugr-grid-${mode}`);
   grid.setAttribute('aria-label', mode === 'route' ? '계산된 스펙업 진행 순서' : '같은 비교군의 효율 순위');
   for (const tile of tiles) {
+    const presentation = routePresentation(tile);
     const item = node('li', '', 'ugr-item');
     const button = node('button', '', 'ugr-tile'); button.type = 'button';
     button.setAttribute('aria-pressed', 'false');
     button.setAttribute('aria-controls', tile.detailId);
-    button.setAttribute('aria-label', `${tile.number}${mode === 'route' ? '번째' : '위'}, ${tile.name}, ${tile.from ?? '현재'}에서 목표 ${tile.to ?? '다음'}까지, ${tile.phase}. 비용과 효과 상세 보기`);
+    button.setAttribute('aria-label', `${tile.number}${mode === 'route' ? '번째' : '위'}, ${tile.name}, ${presentation.change}, ${tile.phase}. 비용과 효과 상세 보기`);
     const top = node('span', '', 'ugr-tile-top');
     top.append(node('span', mode === 'route' ? String(tile.number).padStart(2, '0') : `${tile.number}위`, 'ugr-number'));
     top.append(node('span', mode === 'route' && tile.number === 1 ? '다음 할 일' : tile.phase, 'ugr-phase'));
@@ -68,9 +70,9 @@ export function renderRoadmap(target, tiles, { mode = 'route', onSelect = focusR
       image.addEventListener('error', () => { image.remove(); fallback.hidden = false; }, { once: true });
       frame.append(image);
     }
-    frame.append(fallback, node('span', `→ ${tile.to ?? '다음'}`, 'ugr-target'));
+    frame.append(fallback, node('span', presentation.target, 'ugr-target'));
     const name = node('span', tile.name, 'ugr-name'); name.title = tile.name;
-    button.append(top, frame, name, node('span', `${tile.from ?? '현재'} → ${tile.to ?? '다음'}`, 'ugr-change'));
+    button.append(top, frame, name, node('span', presentation.change, 'ugr-change'));
     if (icon.kind !== 'item') button.append(node('span', icon.label || '텍스트 표시', 'ugr-icon-caption'));
     button.addEventListener('click', () => {
       grid.querySelectorAll('.ugr-tile[aria-pressed="true"]').forEach(other => other.setAttribute('aria-pressed', 'false'));

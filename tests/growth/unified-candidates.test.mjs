@@ -111,7 +111,7 @@ test('the real unified builder admits forge upgrades and keeps unpriced paths ex
   const initial = build({ ...state(account), inputs }, { includeSupport: false });
   const forged = initial.candidates.filter(row => Object.keys(row.forgeCrafts || {}).length);
   assert.ok(forged.some(row => row.id.startsWith('existing:beast:9009:')), initial.blocked.filter(row => row.id.includes('9009')).slice(0, 3).map(row => row.reason).join('\n'));
-  assert.ok(initial.blocked.some(row => row.id.includes('forbidden:') && row.reason.includes('환산')));
+  assert.ok(!initial.blocked.some(row => row.id.includes('forbidden:') && row.reason.includes('프리즘 결정')));
   assert.ok(forged.every(row => row.costs.every(cost => cost.resource === '1:0') && row.executionHours === '0'));
   const target = forged.find(row => row.id.startsWith('existing:beast:9009:'));
   const result = recommendUnifiedGrowth({ snapshot: account.snapshot, inputs, comparisonMode: 'currency', steps: 1,

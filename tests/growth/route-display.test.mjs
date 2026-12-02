@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { groupConsecutiveRoute } from '../../calc/growth/route-display.js';
+import { groupConsecutiveRoute, routePresentation } from '../../calc/growth/route-display.js';
 import { logValue } from '../../calc/growth/engine.js';
 
 const upgrade = (id, from, to, extra = {}) => ({ id, name: id, from, to,
@@ -57,4 +57,14 @@ test('huge and multiple currency costs sum independently and unknown wait stays 
   assert.equal(group.waitHoursText, null);
   const [known] = groupConsecutiveRoute(route.map(row => ({ ...row, waitHoursText: '3' })));
   close(logValue(known.waitHoursText), Math.log10(6));
+});
+
+test('blessing cards distinguish counts from huge vault effects without changing the route', () => {
+  const step = upgrade('advanced:Destiny:2', 1.006895286957e26, 1.106895286957e26, { table: 'Destiny' });
+  const before = structuredClone(step);
+  assert.deepEqual(routePresentation(step), { change: '축복 1회', target: '1회', detail: '저장고 누적 효과: 1.007e26 → 1.107e26' });
+  assert.deepEqual(step, before);
+  const [merged] = groupConsecutiveRoute([step, { ...step, from: step.to, to: 1.206895286957e26 }]);
+  assert.equal(routePresentation(merged).change, '축복 2회');
+  assert.equal(routePresentation(upgrade('epic:1', 1, 4)).change, '1 → 4');
 });

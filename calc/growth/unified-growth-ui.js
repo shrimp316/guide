@@ -1,7 +1,7 @@
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { renderRoadmap } from './upgrade-roadmap.js';
-import { groupConsecutiveRoute } from './route-display.js';
+import { groupConsecutiveRoute, routePresentation } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
 
@@ -72,7 +72,7 @@ function drawComparisonControls() {
   $('unified-currency-label').hidden = !currencyMode();
   $('unified-acquisition').hidden = currencyMode();
   $('unified-basis-note').textContent = gemForgeMode()
-    ? '보석 직접 강화와 마법서 구매 → 제련 → 스펙업을 함께 비교합니다. 마법서 1권 = 보석 0.4개, 룬·에테르·파멸의 조각·차원 파편 = 추가 보석 비용 0으로 계산합니다. 제련 시간과 시간당 수급량은 순위에 쓰지 않습니다.' : currencyMode()
+    ? '보석 직접 강화와 마법서 구매 → 제련 → 스펙업을 함께 비교합니다. 마법서 1권 = 보석 0.4개, 룬·에테르·파멸의 조각·차원 파편·프리즘 결정 = 추가 보석 비용 0으로 계산합니다. 제련 시간과 시간당 수급량은 순위에 쓰지 않습니다.' : currencyMode()
     ? `${resourceName(currency)}만 소모하는 투자를 비용 대비 효과로 비교합니다. 수급량 입력은 필요 없습니다. 보유량을 넘는 다음 단계도 추천에 포함됩니다.`
     : '서로 다른 재화의 비용을 수급 시간으로 환산합니다. 이 기준을 사용할 때만 아래의 평균 수급량을 입력하세요.';
 }
@@ -173,10 +173,12 @@ function drawRoute() {
   displayRoute.forEach((step, index) => {
     const card = node('li', '', 'route-card'); card.id = `unified-route-detail-${index}`; card.tabIndex = -1;
     const heading = node('div', '', 'route-head');
-    heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${step.from ?? '현재'} → ${step.to ?? '다음'}`));
+    const presentation = routePresentation(step);
+    heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
     card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
     if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
+    if (presentation.detail) detail.append(node('p', presentation.detail, 'fine'));
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
     if (step.gemConversion) {
       const books = step.gemMaterials?.find(row => row.resource === '103:0');

@@ -1,5 +1,6 @@
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
+import { BONUS_LABELS } from './stat-labels.js';
 import { bigNumberLog10 } from './snapshot-view.js';
 import { PROFILE_BONUS_KEYS as keys, profileBonusDecimal } from './profile-bonuses.js';
 import { profileCurrentLevel as level, profileRecordNumber as record } from './profile-growth-state.js';
@@ -124,7 +125,7 @@ export function buildAdvancedGrowth(snapshot,data,{objective='power',inputs={},c
     });
   }
   for(const r of s.Destiny||[]){if(!types.includes(r.Type))continue;
-    run(act('Destiny',r,'destiny'),({field,effect,patches,updates})=>{
+    run(act('Destiny',r,'destiny',`${(BONUS_LABELS[data.statNames[r.Type]] || data.statNames[r.Type] || '운명').replace(/ 보너스$/, '')} 축복`),({field,effect,patches,updates})=>{
       const rank=field('rank','현재 운명 랭크',record(snapshot,'destiny_rank'),{whole:true});
       const raw=field('vault','현재 저장고 누적 효과',numberDecimal(snapshot.g?.destiny_vault?.[r.Id]?.w));
       const after=raw+destinyIntensity(rank)**r.Pow;

@@ -1,4 +1,4 @@
-import { logValue } from './engine.js';
+import { formatLog, logValue } from './engine.js';
 
 function addLogs(a, b) {
   if (a === -Infinity) return b;
@@ -70,4 +70,15 @@ export function groupConsecutiveRoute(route = []) {
     merged.actions[0].gainLog10 = merged.gainLog10;
     return merged;
   });
+}
+
+// Vault totals are effects, not levels. Keep their numeric values in the
+// simulation and show the number of blessings in this recommended interval.
+export function routePresentation(step) {
+  if (step.table === 'Destiny') {
+    const count = step.displaySteps?.length || 1;
+    return { change: `축복 ${count}회`, target: `${count}회`,
+      detail: `저장고 누적 효과: ${formatLog(logValue(step.from))} → ${formatLog(logValue(step.to))}` };
+  }
+  return { change: `${step.from ?? '현재'} → ${step.to ?? '다음'}`, target: `→ ${step.to ?? '다음'}` };
 }

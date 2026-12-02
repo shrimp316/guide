@@ -41,11 +41,11 @@ test('gem mode prefers cheaper materials even when that recipe takes longer', ()
   assert.deepEqual(result.crafts, { cheap: 1 }); assert.equal(result.leaves['103:0'], 5);
 });
 
-test('only the four agreed resources are free and locked or unpriced ingredients stay excluded', () => {
-  const raw = ['14:0', '107:0', '22:0', '26:0'].map(key => row(key, key, 10));
-  const result = withGemForging([...raw, row('crystal', '109:0', 1)], catalog, state());
+test('only the five agreed resources are free and locked or unpriced ingredients stay excluded', () => {
+  const raw = ['14:0', '107:0', '22:0', '26:0', '109:0'].map(key => row(key, key, 10));
+  const result = withGemForging([...raw, row('unpriced', 'unknown:0', 1)], catalog, state());
   assert.ok(result.candidates.every(candidate => candidate.costs[0].amount === '0'));
-  assert.equal(result.candidates.length, 4); assert.equal(result.blocked[0].id, 'crystal');
+  assert.equal(result.candidates.length, 5); assert.equal(result.blocked[0].id, 'unpriced');
   assert.deepEqual(priced({ '22:0': 10, '26:0': 10 }).crafts, {});
   const locked = state(); locked.snapshot.r.forge_level.n = 1;
   assert.equal(withGemForging([row('locked', '17:0', 1)], catalog, locked).candidates.length, 0);
@@ -79,4 +79,14 @@ test('existing priced prerequisite quotes preserve leftovers without forging twi
   assert.equal(converted.costs[0].amount, '40');
   assert.equal(converted.transition.craftedStock['21:0'], 4);
   assert.deepEqual(converted.forgeCrafts, { 260: 1 });
+});
+
+test('prism stones now include free crystals and paid spellbook forging chains', () => {
+  const result = withGemForging([row('prism', '114:0', 1)], catalog, state());
+  assert.equal(result.blocked.length, 0);
+  const [candidate] = result.candidates;
+  assert.equal(candidate.gemMaterials.find(row => row.resource === '109:0').gemUnitPrice, 0);
+  assert.ok(Number(candidate.costs[0].amount) > 0);
+  assert.ok(candidate.gemMaterials.some(row => row.resource === '103:0'));
+  assert.ok(Object.hasOwn(candidate.forgeCrafts, '290'));
 });

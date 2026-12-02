@@ -4,7 +4,7 @@ import { profileRecordNumber } from './profile-growth-state.js';
 
 // User-selected purchase assumptions, not a claim about current shop inventory.
 export const GEM_PURCHASE_PRICES = Object.freeze({
-  '1:0': 1, '103:0': 0.4, '14:0': 0, '107:0': 0, '22:0': 0, '26:0': 0,
+  '1:0': 1, '103:0': 0.4, '14:0': 0, '107:0': 0, '22:0': 0, '26:0': 0, '109:0': 0,
 });
 const addLogs = (a, b) => a === -Infinity ? b : b === -Infinity ? a
   : Math.max(a, b) + Math.log1p(10 ** -Math.abs(a - b)) / Math.LN10;
