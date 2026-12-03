@@ -1,16 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { powerPercentPerGem, formatPowerPerGem, gemCostLogFromCosts, showsPowerPerGem } from '../../calc/growth/power-per-gem.js';
+import { powerPercentPerGem, formatPowerPerGem, formatTotalPowerGain, gemCostLogFromCosts, showsPowerPerGem } from '../../calc/growth/power-per-gem.js';
 import { groupConsecutiveRoute } from '../../calc/growth/route-display.js';
 import { compareSpecEfficiency } from '../../calc/growth/spec-efficiency.js';
 
 const close=(a,b,tolerance=1e-12)=>assert.ok(Math.abs(a-b)<tolerance,`${a} != ${b}`);
 
-test('display is arithmetic relative percentage gain per gem, not the logarithmic ranking score',()=>{
+test('display compounds the same log-gain-per-gem score used by the recommendation',()=>{
  const result=powerPercentPerGem(Math.log10(1.1),Math.log10(100));
- assert.equal(result.status,'known');close(10**result.percentLog10,0.1);
- assert.equal(formatPowerPerGem(Math.log10(1.1),2),'보석 1개당 파워 +0.1% · 투자 평균');
- close(10**powerPercentPerGem(Math.log10(1.5),Math.log10(116)).percentLog10,50/116);
+ assert.equal(result.status,'known');close(10**result.percentLog10,0.09535561438964504);
+ assert.equal(formatPowerPerGem(Math.log10(1.1),2),'보석당 효율 +0.09536% · 복리 환산 · 투자 평균');
+ close(10**powerPercentPerGem(Math.log10(1.5),Math.log10(116)).percentLog10,0.35015048585045966);
+});
+
+test('reported blessing and library intervals match the corrected efficiency order',()=>{
+ const blessing=powerPercentPerGem(1.398511053549207,Math.log10(4860));
+ const library=powerPercentPerGem(10.557455555807264,Math.log10(69280));
+ close(10**blessing.percentLog10,0.06628102415900627);
+ close(10**library.percentLog10,0.03509484008775429);
+ assert.ok(blessing.percentLog10>library.percentLog10);
+ assert.match(formatPowerPerGem(10.557455555807264,Math.log10(69280),'구간 평균'),/\+0\.03509% · 복리 환산 · 구간 평균/);
+ assert.doesNotMatch(formatPowerPerGem(10.557455555807264,Math.log10(69280)),/5\.21e7/i);
+ assert.equal(formatTotalPowerGain(1.398511053549207),'+2,403%');
+ assert.equal(formatTotalPowerGain(10.557455555807264),'+3.61e12%');
 });
 
 test('tiny positive gains retain their first-order percentage instead of cancelling to zero',()=>{
@@ -22,19 +34,24 @@ test('tiny positive gains retain their first-order percentage instead of cancell
  }
 });
 
-test('large gains and costs cancel in log space without overflowing intermediate powers',()=>{
- close(powerPercentPerGem(1000,1002).percentLog10,0);
- assert.equal(formatPowerPerGem(1000,1002),'보석 1개당 파워 +1% · 투자 평균');
+test('large and tiny normalized scores stay in logs instead of overflowing or underflowing',()=>{
+ close(10**powerPercentPerGem(1000,3).percentLog10,900,1e-10);
+ close(10**powerPercentPerGem(1e300,300).percentLog10,900,1e-10);
+ close(powerPercentPerGem(1000,1002).percentLog10,-999+Math.log10(Math.LN10)+2);
  close(powerPercentPerGem(1000,0).percentLog10,1002);
  assert.match(formatPowerPerGem(1000,0),/\+1e1002%/);
- close(powerPercentPerGem(1,1000).percentLog10,Math.log10(9)+2-1000);
+ close(powerPercentPerGem(1,1000).percentLog10,Math.log10(Math.LN10)+2-1000);
+ close(powerPercentPerGem(Number.MIN_VALUE,1000).percentLog10,Math.log10(Number.MIN_VALUE)-1000+Math.log10(Math.LN10)+2);
  assert.doesNotMatch(formatPowerPerGem(1,1000),/Infinity|NaN|\+0%/);
+ assert.equal(powerPercentPerGem(1,-1000).status,'out-of-range');
+ assert.match(formatPowerPerGem(1,-1000),/계산 범위 초과/);
+ assert.doesNotMatch(formatPowerPerGem(1,-1000),/Infinity|NaN/);
 });
 
 test('series and exponential branches agree with independent moderate-range arithmetic',()=>{
- for(const gain of [1e-6,0.000009999,0.00001,0.01,0.5,5,19.999,20,20.001]){
-  const expected=Math.log10(Math.expm1(gain*Math.LN10)*100/37);
-  close(powerPercentPerGem(gain,Math.log10(37)).percentLog10,expected);
+ for(const normalizedGain of [1e-6,0.000009999,0.00001,0.01,0.5,5,19.999,20,20.001]){
+  const expected=Math.log10(Math.expm1(normalizedGain*Math.LN10)*100);
+  close(powerPercentPerGem(normalizedGain*37,Math.log10(37)).percentLog10,expected);
  }
 });
 
@@ -45,7 +62,15 @@ test('zero, unknown and invalid costs never display infinite or fabricated unit 
   assert.match(formatPowerPerGem(1,cost),/비용 미확인/);
  }
  assert.equal(powerPercentPerGem(-1,0).status,'unknown-gain');
- assert.equal(formatPowerPerGem(0,0),'보석 1개당 파워 +0% · 투자 평균');
+ assert.equal(formatPowerPerGem(0,0),'보석당 효율 +0% · 복리 환산 · 투자 평균');
+});
+
+test('total power growth remains a separate stable percent display',()=>{
+ assert.equal(formatTotalPowerGain(Math.log10(1.5)),'+50%');
+ assert.equal(formatTotalPowerGain(1000),'+1e1002%');
+ assert.equal(formatTotalPowerGain(0),'+0%');
+ assert.doesNotMatch(formatTotalPowerGain(Number.MIN_VALUE),/\+0%|Infinity|NaN/);
+ assert.match(formatTotalPowerGain(null),/미확인/);
 });
 
 test('merged groups use summed gem costs and compounded gains despite stale first-step cost metadata',()=>{
@@ -54,8 +79,10 @@ test('merged groups use summed gem costs and compounded gains despite stale firs
  const [group]=groupConsecutiveRoute([step(0,10,1.1),step(1,30,1.2)]);
  assert.equal(group.displaySteps.length,2);close(group.costLog,1); // This inherited value is deliberately stale.
  const cost=gemCostLogFromCosts(group.costs);close(10**cost,40);
- close(10**powerPercentPerGem(group.gainLog10,cost).percentLog10,0.8);
- assert.equal(formatPowerPerGem(group.gainLog10,cost,'구간 평균'),'보석 1개당 파워 +0.8% · 구간 평균');
+ close(10**powerPercentPerGem(group.gainLog10,cost).percentLog10,Math.expm1(Math.log(1.32)/40)*100);
+ const weightedLogEfficiency=(Math.log10(1.1)/10*10+Math.log10(1.2)/30*30)/40;
+ close(group.gainLog10/10**cost,weightedLogEfficiency);
+ assert.match(formatPowerPerGem(group.gainLog10,cost,'구간 평균'),/복리 환산 · 구간 평균/);
 });
 
 test('cost aggregation preserves unknowns and does not count an unconverted material as zero',()=>{
@@ -72,13 +99,15 @@ test('power labels are limited to current-power comparisons on a gem basis',()=>
  for(const scope of ['production','future','reset','temporary'])assert.equal(showsPowerPerGem({objective:'power',basis:'gem',scope}),false);
 });
 
-test('adding a percentage-average display does not change the existing logarithmic recommendation order',()=>{
+test('normalized display is monotonic with real logarithmic ranking and leaves that ranking untouched',()=>{
  const rows=[{id:'small',name:'small',gainLog10:Math.log10(1.1),costs:[{resource:'1:0',amount:1}]},
-  {id:'large',name:'large',gainLog10:Math.log10(2),costs:[{resource:'1:0',amount:8}]}];
+  {id:'large',name:'large',gainLog10:Math.log10(2),costs:[{resource:'1:0',amount:8}]},
+  {id:'blessing',name:'blessing',gainLog10:1.398511053549207,costs:[{resource:'1:0',amount:4860}]},
+  {id:'library',name:'library',gainLog10:10.557455555807264,costs:[{resource:'1:0',amount:69280}]}];
  const comparison=compareSpecEfficiency(rows,{mode:'gem'});
- assert.deepEqual(comparison.ranked.map(row=>row.id),['small','large']);
+ assert.deepEqual(comparison.ranked.map(row=>row.id),['small','large','blessing','library']);
  const saved=structuredClone(comparison);
  const display=comparison.ranked.map(row=>powerPercentPerGem(row.gainLog10,row.gemCostLog10));
- assert.ok(display[1].percentLog10>display[0].percentLog10); // The arithmetic averages intentionally differ from rank order.
+ for(let index=1;index<display.length;index++)assert.ok(display[index-1].percentLog10>display[index].percentLog10);
  assert.deepEqual(comparison,saved);
 });

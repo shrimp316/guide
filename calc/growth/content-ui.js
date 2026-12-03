@@ -7,7 +7,7 @@ import { PROFILE_BONUS_KEYS } from './profile-bonuses.js';
 import { createGemValuation } from './gem-valuation.js';
 import { profileRecordNumber } from './profile-growth-state.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
-import { formatPowerPerGem, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
+import { formatPowerPerGem, formatTotalPowerGain, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -140,7 +140,8 @@ function renderComparisons() {
       const card = node('article', '', 'manual-result'); card.append(node('strong', row.name));
       if (row.reason) card.append(node('p', row.reason, 'error'));
       else {
-        card.append(node('p', `${scopeLabels[row.scope]} · 입력값 기준 ${manualEffectText(row.gainLog10, row.direction)}`));
+        const totalEffect = $('manual-objective').value === 'power' ? `전체 파워 상승률: ${formatTotalPowerGain(row.gainLog10)}` : manualEffectText(row.gainLog10, row.direction);
+        card.append(node('p', `${scopeLabels[row.scope]} · 입력값 기준 ${totalEffect}`));
         if (showsPowerPerGem({ objective: $('manual-objective').value, basis: 'gem', scope: row.scope })) {
           card.append(node('p', formatPowerPerGem(row.gainLog10, row.gemCostLog10), 'fine power-per-gem'));
         }

@@ -4,7 +4,7 @@ import { rankingTileGroups, renderRoadmap } from './upgrade-roadmap.js';
 import { createGemValuation } from './gem-valuation.js';
 import { profileRecordNumber } from './profile-growth-state.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
-import { formatPowerPerGem, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
+import { formatPowerPerGem, formatTotalPowerGain, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -36,6 +36,7 @@ function resourceValues() {
 function resourceName(key) { return resources()[key]?.name || key; }
 function effectText(gain) {
   const objective = $('spec-objective').value;
+  if (objective === 'power') return formatTotalPowerGain(gain);
   if (['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective)) {
     const decrease = -Math.expm1(-gain * Math.LN10) * 100;
     return `${decrease.toLocaleString('ko-KR', { maximumSignificantDigits: 5 })}% 감소 · 역수 효율 ×${formatLog(gain)}`;
@@ -147,7 +148,7 @@ function drawResults() {
     const head = node('div', '', 'section-head');
     const ranked = row.scoreLog !== null && row.scoreLog !== undefined;
     head.append(node('h4', `${ranked ? `${++ordinal}. ` : ''}${row.name}`), node('span', `${row.from ?? '현재'} → ${row.to ?? '다음'}`, 'goal-tag'));
-    card.append(head, node('p', `${effectText(row.gainLog10)} · ${row.family || ''}`, 'route-gain'));
+    card.append(head, node('p', `${$('spec-objective').value === 'power' ? '전체 파워 상승률: ' : ''}${effectText(row.gainLog10)} · ${row.family || ''}`, 'route-gain'));
     if (showsPowerPerGem({ objective: $('spec-objective').value, basis: $('spec-mode').value, scope: row.scope })) {
       card.append(node('p', formatPowerPerGem(row.gainLog10, row.gemCostLog10), 'fine power-per-gem'));
     }

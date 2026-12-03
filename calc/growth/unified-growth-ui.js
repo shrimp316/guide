@@ -4,7 +4,7 @@ import { renderRoadmap } from './upgrade-roadmap.js';
 import { groupConsecutiveRoute, routePresentation, blessingBreakdown, blessingOrderPreview } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
-import { formatPowerPerGem, gemCostLogFromCosts, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
+import { formatPowerPerGem, formatTotalPowerGain, gemCostLogFromCosts, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -163,6 +163,7 @@ function drawResources() {
 function effectText(gain) {
   if (!Number.isFinite(gain)) return '효과 확인 필요';
   const objective = $('unified-objective').value;
+  if (objective === 'power') return formatTotalPowerGain(gain);
   return ['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective)
     ? `${(-Math.expm1(-gain * Math.LN10) * 100).toLocaleString('ko-KR', { maximumSignificantDigits: 5 })}% 감소`
     : formatGain(gain);
@@ -176,7 +177,7 @@ function drawRoute() {
     const heading = node('div', '', 'route-head');
     const presentation = routePresentation(step);
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
-    card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
+    card.append(heading, node('p', `${$('unified-objective').value === 'power' ? '구간 전체 파워 상승률: ' : ''}${effectText(step.gainLog10 ?? step.logGain)}`, 'route-gain'));
     if (showsPowerPerGem({ objective: $('unified-objective').value, basis: currencyMode() && $('unified-currency').value === '1:0' ? 'gem' : '', scope: step.scope })) {
       card.append(node('p', formatPowerPerGem(step.gainLog10 ?? step.logGain, gemCostLogFromCosts(step.costs), '구간 평균'), 'fine power-per-gem'));
     }
