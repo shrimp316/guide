@@ -62,3 +62,8 @@ main:has(#snapshot-view[hidden]) #growth-panel{display:none}
 
 .blessing-sequence{max-height:240px;overflow:auto;padding-left:28px;font-size:12px;line-height:1.7}
 .power-per-gem{font-size:13px;font-weight:650;color:#176947}
+.shared-comparison-note{font-size:13px;padding:12px 14px;background:#edf5ed;border-radius:9px;color:#31573f}
+.candidate-metrics{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}.candidate-metrics p{margin:0;font-size:13px;color:#375444}.candidate-metrics .route-gain,.candidate-metrics .power-per-gem{font-weight:650;color:#176947}
+.candidate-status{display:inline-block;padding:3px 9px;border:1px solid #d6e3d4;border-radius:20px;background:#f0f6ee;color:#44664d;font-size:11px;white-space:nowrap}
+.candidate-details{margin-top:12px;border-top:1px solid #e0e8dd;padding-top:6px}.candidate-details>summary{font-size:12px}.candidate-details .fine{overflow-wrap:anywhere}
+@media(max-width:780px){.candidate-metrics{gap:7px 12px}.candidate-metrics p{overflow-wrap:anywhere}.spec-result .section-head{flex-wrap:wrap}.shared-comparison-note{padding:10px 12px}}

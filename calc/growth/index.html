@@ -69,34 +69,19 @@
   <section id="analysis-tools" class="analysis-tools" aria-labelledby="analysis-tools-title">
     <div class="analysis-tools-heading"><h2 id="analysis-tools-title">상세 분석 도구</h2><p>필요한 항목만 펼쳐 확인하세요. 직접 입력한 투자도 위 추천 순서에 포함할 수 있습니다.</p></div>
   <details id="spec-panel" class="panel spec-panel" aria-labelledby="spec-title" hidden>
-    <summary><span class="analysis-tool-title">개별 투자 비용·효과 비교</span><span class="analysis-tool-description">한 항목씩 비용과 효과를 확인하거나 현재 상태를 보충합니다.</span></summary>
+    <summary><span class="analysis-tool-title">개별 투자 비용·효과 비교</span><span class="analysis-tool-description">위 추천과 같은 조건으로 후보를 살펴보고, 필요한 상태만 보충합니다.</span></summary>
     <div class="section-head"><div><p class="eyebrow">COST &amp; GAIN DETAILS</p><h2 id="spec-title">개별 투자 비용·효과 상세 비교</h2></div><button id="spec-export" type="button" class="secondary" disabled>비교 결과 저장</button></div>
-    <p>조회한 강화 단계와 게임 공식으로 다음 투자의 비용·효과를 계산합니다. 빠진 현재 상태만 보충하세요.</p>
-    <div class="grid four">
-      <label>비교 목표<select id="spec-objective" aria-label="비용 효율 비교 목표"></select></label>
-      <label>비교 기준<select id="spec-mode"><option value="gem">보석·마법서 환산 비용 대비</option><option value="currency">같은 재화의 비용 대비</option></select></label>
+    <p id="spec-shared-context" class="shared-comparison-note" role="status">추천 순서의 목표·세계·비용 기준과 보충 입력을 함께 사용합니다.</p>
+    <p class="fine">각 후보는 현재 상태에서 한 번 투자했을 때의 효과입니다. 추천 순서는 투자 후 바뀐 상태로 다음 단계를 계산합니다. ‘순서 대기’는 현재 표시 경로에 포함되지 않은 후보입니다.</p>
+    <div class="grid two">
       <label>콘텐츠<select id="spec-family"><option value="">전체 콘텐츠</option></select></label>
       <label>투자 검색<input id="spec-search" type="search" placeholder="에픽·라그나로크·아티팩트…"></label>
     </div>
     <p id="spec-status" class="fine" role="status" aria-live="polite"></p>
     <p id="spec-coverage" class="fine"></p>
-    <details id="spec-inputs" class="spec-inputs"><summary>조회에 없는 현재 상태 보충</summary>
-      <form id="spec-state-form">
-        <label>투자 항목<select id="spec-input-select"></select></label>
-        <label class="spec-check"><input id="spec-allow-override" type="checkbox">조회된 값도 직접 변경하기</label>
-        <p id="spec-input-note" class="fine"></p><div id="spec-state-fields" class="grid three"></div>
-        <div class="manual-actions"><button type="submit" class="primary">현재 상태로 다시 계산</button><button id="spec-reset" type="button" class="secondary">보충 입력 초기화</button></div>
-      </form>
-      <p class="fine">입력은 현재 계정의 비교에만 사용합니다. 원본 통계는 바뀌지 않으며, 계정 변경·재조회 시 초기화됩니다.</p>
-    </details>
-    <details id="spec-acquisition" class="spec-inputs"><summary>현재 보유 재화</summary>
-      <p class="fine">보유량은 공개 통계가 있으면 채웁니다. 모르는 값은 비워 두세요. 보유량은 구매 준비 상태에만 사용하며 비용 대비 효율에서 차감하지 않습니다. 큰 수는 1.5e500 형식도 지원합니다.</p>
-      <form id="spec-resource-form"><div id="spec-resources"></div><button type="submit" class="primary">보유량 반영</button></form>
-    </details>
-    <p class="fine">같은 목표·효과 범위끼리 비교합니다. 마법서 1권 = 보석 0.4개를 적용하고 룬·에테르·파멸의 조각·차원 파편·프리즘 결정은 추가 보석 비용에서 제외합니다. 실제 필요 수량과 미확인 재료는 별도로 표시합니다.</p>
     <div class="section-head spec-result-controls"><span id="spec-count" class="small-label"></span><label>표시 개수<select id="spec-limit"><option value="30">30개</option><option value="100">100개</option><option value="all">전체</option></select></label></div>
     <div id="spec-results" aria-live="polite"></div>
-    <details><summary>조건·공식 확인이 필요한 투자 <span id="spec-blocked-count"></span></summary><div id="spec-blocked"></div></details>
+    <details><summary>입력·조건 확인이 필요한 투자 <span id="spec-blocked-count"></span></summary><div id="spec-blocked"></div></details>
   </details>
   <details id="manual-panel" class="panel manual-panel">
     <summary><span class="analysis-tool-title">직접 확인한 투자 추가</span><span class="analysis-tool-description">조회 없이 비용·효과를 비교하고, 계정 조회 후 추천에도 추가합니다.</span></summary>

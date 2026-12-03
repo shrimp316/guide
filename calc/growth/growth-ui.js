@@ -5,11 +5,8 @@ import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { evaluateUnlocks } from './unlock-state.js';
 import { buildProgressionBoard, classifyGoal } from './progression.js';
 import { POWER_DESCRIPTION } from './objectives.js';
-import { buildExistingEfficiency } from './spec-existing.js';
-import { getSpecObjective, setLegacyEfficiency } from './spec-efficiency-ui.js';
 import { routeTiles, renderRoadmap } from './upgrade-roadmap.js';
 import { profileRecordNumber } from './profile-growth-state.js';
-import { GEM_PURCHASE_PRICES } from './gem-forging.js';
 
 const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const $ = id => document.getElementById(id);
@@ -108,7 +105,6 @@ function resetResult() {
 function render() {
   resetResult();
   if (!profile || !sources) return;
-  refreshCostEfficiency();
   const objective = $('growth-objective').value;
   const built = buildGrowthCatalog(profile.snapshot, sources, objective);
   unlockRows = evaluateUnlocks(profile.snapshot, sources.unlocks); renderUnlocks(); $('content-progress').hidden = false;
@@ -188,12 +184,6 @@ function render() {
   if (!exclusions.length) $('growth-excluded').append(el('li', '추가 제외 사유 없음'));
   $('growth-export').disabled = false;
   $('growth-status').textContent = profile.growthInputProvenance?.length ? `사용자가 보충·변경한 상태 ${profile.growthInputProvenance.length}개를 반영한 추천입니다. 원본 통계와 다를 수 있습니다.` : '통계 시점의 스펙으로 계산했습니다. 실제 강화 후 다시 조회하면 경로가 갱신됩니다.';
-}
-
-export function refreshCostEfficiency() {
-  if (!profile || !sources) return;
-  const compared = buildExistingEfficiency(profile.snapshot, sources, getSpecObjective(), { forgePrices: GEM_PURCHASE_PRICES });
-  setLegacyEfficiency(compared.candidates, compared.resources);
 }
 
 export function clearGrowth() { profile = null; resetResult(); $('growth-panel').hidden = true; }

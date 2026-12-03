@@ -220,7 +220,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
   if (!Number.isSafeInteger(maxSupportCandidates) || maxSupportCandidates < 0 || maxSupportCandidates > 100) throw new Error('생산 선행 탐색 수는 0~100이어야 합니다.');
   let state = { snapshot: clone(snapshot || {}), inputs: clone(inputs), resources: clone(resources), levels: {}, craftedStock: {}, completed: [], targetBindings:{}, step: 0 };
   const route = [], blocked = new Map(), missing = new Map(), visited = new Set();
-  let initialRanking = [], initial = {}, totalEffortLog = -Infinity, totalWaitLog = -Infinity, totalGainLog10 = 0;
+  let initialRanking = [], initialBlocked = [], initial = {}, totalEffortLog = -Infinity, totalWaitLog = -Infinity, totalGainLog10 = 0;
   let comparisonIncomplete = false;
   let supportEvaluated = 0, supportTruncated = false;
   let purchaseCount = 0;
@@ -331,7 +331,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
     }
     ranked.sort((a, b) => (a.scoreLog === b.scoreLog ? 0 : a.scoreLog > b.scoreLog ? -1 : 1)
       || b.gainLog10 - a.gainLog10 || a.id.localeCompare(b.id) || (a.to || 0) - (b.to || 0));
-    if (!step) initialRanking = ranked;
+    if (!step) { initialRanking = ranked; initialBlocked = [...blocked.values()]; }
     const best = ranked[0];
     if (stepBasis === 'group' && comparisonMode === 'currency' && currency === '1:0' && !applyCandidate
       && typeof buildCandidates.blessingBatch === 'function' && best?.table === 'Destiny' && best.blessing) {
@@ -392,6 +392,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
         selected = candidate; break;
       } catch (error) {
         blocked.set(candidate.id, { ...candidate, reason: `투자 후 상태 확인: ${error.message}` }); comparisonIncomplete = true;
+        if (!step) { initialRanking = initialRanking.filter(row => row !== candidate); initialBlocked = [...blocked.values()]; }
       }
     }
     if (!selected) { stopReason = groupBoundary ? 'group-count' : 'exhausted'; break; }
@@ -404,7 +405,7 @@ export function recommendUnifiedGrowth({ snapshot, inputs = {}, resources = {}, 
       totalEffortHours: comparisonMode === 'time' ? finiteHours(totalEffortLog) : null,
       totalWaitHours: totalWaitLog === null ? null : finiteHours(totalWaitLog) });
   }
-  return { route, initialRanking, comparisonMode, currency, stepBasis, purchaseCount, displayGroupCount, requestedSteps: steps, stopReason,
+  return { route, initialRanking, initialBlocked, comparisonMode, currency, stepBasis, purchaseCount, displayGroupCount, requestedSteps: steps, stopReason,
     totalCurrencyCost: comparisonMode === 'currency' ? decimal(route.reduce((sum, row) => addLog(sum, row.costLog), -Infinity)) : null,
     blocked: [...blocked.values()], missingResources: [...missing.values()],
     inputDefinitions: initial.inputDefinitions || [], resources: initial.resources || {}, coverage: initial.coverage || '',

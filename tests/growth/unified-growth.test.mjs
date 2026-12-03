@@ -166,6 +166,8 @@ test('failed state transition rolls back spending and chooses next valid candida
   close(Number(result.state.resources.gems.balance), 10);
   assert.equal({}.polluted, undefined);
   assert.ok(result.blocked.some(r => r.id === 'broken'));
+  assert.deepEqual(result.initialRanking.map(row=>row.id),['valid']);
+  assert.ok(result.initialBlocked.some(row=>row.id==='broken'));
 });
 
 test('unmapped transitions and unnormalized future rewards never enter a route', () => {

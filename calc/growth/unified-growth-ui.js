@@ -4,7 +4,9 @@ import { renderRoadmap } from './upgrade-roadmap.js';
 import { groupConsecutiveRoute, routePresentation, blessingBreakdown, blessingOrderPreview } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
-import { formatPowerPerGem, formatTotalPowerGain, gemCostLogFromCosts, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
+import { formatTotalPowerGain, POWER_PER_GEM_NOTE } from './power-per-gem.js';
+import { growthViewStore } from './shared-growth-view.js';
+import { candidatePresentation, fieldPresentation } from './candidate-presentation.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -97,6 +99,16 @@ function selectInput(id) {
   $('unified-missing').scrollIntoView({ block: 'center', behavior: 'smooth' });
   $('unified-state-fields').querySelector('input,select')?.focus({ preventScroll: true });
 }
+export function focusUnifiedInput(id) {
+  if(growthViewStore.get().status!=='ready'||!initial?.inputDefinitions.some(row=>row.id===id&&row.fields?.some(field=>!isReadOnlyField(field))))return false;
+  selectInput(id);return true;
+}
+export function focusUnifiedResources(resource) {
+  if(growthViewStore.get().status!=='ready'||currencyMode())return false;
+  $('unified-acquisition').open=true;$('unified-acquisition').scrollIntoView({block:'center',behavior:'smooth'});
+  [...$('unified-resources').children].find(row=>row.dataset.resource===resource)?.querySelector('input')?.focus({preventScroll:true});
+  return true;
+}
 function drawFields() {
   const definition = initial?.inputDefinitions.find(row => row.id === $('unified-input-select').value);
   const target = $('unified-state-fields'); target.replaceChildren();
@@ -110,7 +122,7 @@ function drawFields() {
   }
   for (const field of definition.fields || []) {
     if (isReadOnlyField(field)) continue;
-    const label = node('label', field.label);
+    const label = node('label', fieldPresentation(field).label);
     let input;
     if (field.options || field.type === 'boolean') {
       input = document.createElement('select'); input.append(new Option('확인 필요', ''));
@@ -178,16 +190,19 @@ function drawRoute() {
     const heading = node('div', '', 'route-head');
     const presentation = routePresentation(step);
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
-    card.append(heading, node('p', `${$('unified-objective').value === 'power' ? '구간 전체 파워 상승률: ' : ''}${effectText(step.gainLog10 ?? step.logGain)}`, 'route-gain'));
-    if (showsPowerPerGem({ objective: $('unified-objective').value, basis: currencyMode() && $('unified-currency').value === '1:0' ? 'gem' : '', scope: step.scope })) {
-      card.append(node('p', formatPowerPerGem(step.gainLog10 ?? step.logGain, gemCostLogFromCosts(step.costs), '구간 평균'), 'fine power-per-gem'));
-    }
+    const visible=candidatePresentation(step,{objective:$('unified-objective').value,comparisonMode:$('unified-mode').value,currency:$('unified-currency').value,resources:initial.resources,status:'recommended',average:'구간 평균'});
+    const metrics=node('div','','candidate-metrics');metrics.append(node('p',visible.effectText,'route-gain'),node('p',visible.costText,'candidate-cost'));
+    if(visible.efficiencyText)metrics.append(node('p',visible.efficiencyText,'power-per-gem'));
+    card.append(heading,metrics);
     const investmentCount = step.purchaseCount || step.displaySteps.length;
     if (step.table === 'Destiny') {
       if (investmentCount > 1) card.append(node('p', blessingBreakdown(step).map(row => `${row.name} ${row.count}회`).join(' · '), 'fine'));
       if (index === displayRoute.length - 1 && result.stopReason === 'calculation-limit') card.append(node('p', '계산 한도 내 축복만 표시했습니다. 다음 스펙업으로 넘어가는 시점은 아직 확인되지 않았습니다.', 'fine'));
     } else if (step.displaySteps.length > 1) card.append(node('p', `연속 강화 ${step.displaySteps.length}회 · 구간 전체의 비용과 효과`, 'fine'));
     const detail = document.createElement('details'); detail.append(node('summary', '비용·효과와 선행 투자'));
+    detail.className='candidate-details';
+    if(visible.totalEffectText)detail.append(node('p',visible.totalEffectText,'fine'));
+    if(visible.efficiencyDetailText)detail.append(node('p',visible.efficiencyDetailText,'fine'));
     if (presentation.detail) detail.append(node('p', presentation.detail, 'fine'));
     detail.append(node('p', `소모 비용: ${(step.costs || []).map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ') || '추가 소모 없음'}`, 'fine'));
     if (step.gemConversion) {
@@ -281,18 +296,26 @@ function clearResults() {
 }
 function fail(error) {
   if (error.name === 'AbortError') return;
+  const token=error.growthViewToken??growthViewStore.get().token;
+  if(token!==growthViewStore.get().token)return;
+  growthViewStore.fail(token,error);
   $('unified-panel').removeAttribute('aria-busy');
   clearResults(); $('unified-status').className = 'fine error'; $('unified-status').textContent = `통합 추천 계산을 완료하지 못했습니다: ${error.message}`;
 }
 async function rebuild({ focusContent = null } = {}) {
   if (!account || !datasets) return;
   const token = version, objective = $('unified-objective').value || 'power';
+  const metadata={account:{communityId:account.communityId,snapshotAt:account.snapshotAt},objective,context:$('unified-context').value,comparisonMode:$('unified-mode').value,currency:$('unified-currency').value,
+    inputs:structuredClone(inputs),resourceInputs:structuredClone(resourceInputs),dataVersion:datasets.full.dataVersion};
+  const viewToken=growthViewStore.begin(metadata);
   clearResults();
   $('unified-empty').hidden = true;
   $('unified-panel').setAttribute('aria-busy', 'true');
   $('unified-status').className = 'fine';
   $('unified-status').textContent = '투자 후 상태와 다음 순서를 계산하고 있습니다… 화면을 이동하거나 조건을 바꿀 수 있습니다.';
-  const response = await calculate({ profile: account, inputs, resourceInputs, steps: Number($('unified-steps').value), objective, context: $('unified-context').value, comparisonMode: $('unified-mode').value, currency: $('unified-currency').value, manual: getManualUnifiedScenario(), focusContent });
+  let response;
+  try{response = await calculate({ profile: account, inputs, resourceInputs, steps: Number($('unified-steps').value), objective, context:metadata.context, comparisonMode:metadata.comparisonMode, currency:metadata.currency, manual: getManualUnifiedScenario(), focusContent });}
+  catch(error){error.growthViewToken=viewToken;throw error;}
   if (token !== version || response.requestId !== calculationId) return;
   initial = response.initial; result = response.result;
   $('unified-objective').replaceChildren(...initial.objectives.map(row => new Option(row.label, row.id)));
@@ -310,10 +333,12 @@ async function rebuild({ focusContent = null } = {}) {
   const showAverage = $('unified-objective').value === 'power' && currencyMode() && $('unified-currency').value === '1:0';
   $('unified-model-note').classList.toggle('power-per-gem-note', showAverage);
   if (showAverage) $('unified-model-note').textContent += ` ${POWER_PER_GEM_NOTE}`;
+  growthViewStore.complete(viewToken,{initial,result,objective:calculatedObjective,requestId:response.requestId});
 }
 export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {
   cancelCalculation();
   const token = ++version; account = value;
+  growthViewStore.clear();
   if (!preserveInputs) { inputs = {}; resourceInputs = {}; }
   initial = null; clearResults();
   for (const id of ['unified-state-fields', 'unified-input-select', 'unified-resources', 'unified-contents']) $(id).replaceChildren();
@@ -357,6 +382,7 @@ export function initUnifiedGrowth() {
   $('unified-refresh').addEventListener('click', () => $('lookup-form').requestSubmit());
   $('unified-state-form').addEventListener('submit', async event => {
     event.preventDefault(); const id = $('unified-input-select').value; if (!id) return;
+    const submittedVersion=version;
     const previous = inputs, values = { ...inputs[id] }, shared = { ...inputs.__shared }, sharedKeys = [];
     for (const control of $('unified-state-fields').querySelectorAll('input,select')) {
       const target = control.dataset.shared === 'true' ? shared : values;
@@ -369,10 +395,11 @@ export function initUnifiedGrowth() {
       inputs = Object.fromEntries(Object.entries(inputs).map(([actionId, actionInputs]) => [actionId, Object.fromEntries(Object.entries(actionInputs).filter(([key]) => !sharedKeys.includes(key)))]));
       inputs.__shared = shared;
     }
-    try { await rebuild(); } catch (error) { if (error.name !== 'AbortError') inputs = previous; fail(error); }
+    try { await rebuild(); } catch (error) { if (error.name !== 'AbortError'&&submittedVersion===version&&error.growthViewToken===growthViewStore.get().token) inputs = previous; fail(error); }
   });
   $('unified-resource-form').addEventListener('submit', async event => {
     event.preventDefault(); const previous = resourceInputs, next = {};
+    const submittedVersion=version;
     try {
       for (const row of $('unified-resources').children) {
         if (!row.dataset.resource) continue;
@@ -381,7 +408,7 @@ export function initUnifiedGrowth() {
         next[row.dataset.resource] = values;
       }
       resourceInputs = { ...resourceInputs, ...next }; await rebuild();
-    } catch (error) { if (error.name !== 'AbortError') resourceInputs = previous; fail(error); }
+    } catch (error) { if (error.name !== 'AbortError'&&submittedVersion===version&&(error.growthViewToken===undefined||error.growthViewToken===growthViewStore.get().token)) resourceInputs = previous; fail(error); }
   });
   $('unified-reset').addEventListener('click', () => { inputs = {}; resourceInputs = {}; void rebuild().catch(fail); });
 }
