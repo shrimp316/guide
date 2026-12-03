@@ -71,7 +71,7 @@ export function buildExistingEfficiency(snapshot, sources, objective = 'power', 
     for (const definition of resolved.inputDefinitions) definitions.set(definition.id, definition);
     if (resolved.error) { blocked.push({ ...candidate, reason: resolved.error }); continue; }
     if (!(resolved.gainLog10 > 0)) continue;
-    ready.push({ ...candidate, gainLog10: resolved.gainLog10, bonusEffects: resolved.bonusEffects, bonusInputPatches: resolved.bonusInputPatches,
+    ready.push({ ...candidate, gainLog10: resolved.gainLog10, bonusEffects: resolved.bonusEffects, bonusInputPatches: resolved.bonusInputPatches, stateProvenance: resolved.stateProvenance,
       note: `${candidate.note} 효과는 현재 대상의 실제 보정값 및 독립 추가 보너스를 기준으로 계산합니다.` });
   }
   return { candidates: ready, blocked, inputDefinitions: [...definitions.values()], resources };

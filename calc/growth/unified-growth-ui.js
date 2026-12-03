@@ -86,8 +86,9 @@ function knownField(label, value, source = '프로필·원본 데이터로 자�
   output.append(node('span', label, 'unified-known-label'), node('strong', typeof value === 'boolean' ? value ? '예' : '아니오' : String(value)), node('small', source));
   return output;
 }
+const isReadOnlyField = field => field.readOnly === true || field.source === '공개통계';
 function missingDefinitions() {
-  return (initial?.inputDefinitions || []).filter(row => row.fields?.some(field => field.source !== '공개통계') && matches(row));
+  return (initial?.inputDefinitions || []).filter(row => row.fields?.some(field => !isReadOnlyField(field)) && matches(row));
 }
 function selectInput(id) {
   $('unified-missing').open = true;
@@ -100,7 +101,7 @@ function drawFields() {
   const definition = initial?.inputDefinitions.find(row => row.id === $('unified-input-select').value);
   const target = $('unified-state-fields'); target.replaceChildren();
   if (!definition) { $('unified-input-note').textContent = '현재 선택한 목표에서 보충할 상태가 없습니다.'; return; }
-  const automatic = (definition.fields || []).filter(field => field.source === '공개통계');
+  const automatic = (definition.fields || []).filter(isReadOnlyField);
   if (automatic.length) {
     const details = document.createElement('details'); details.className = 'unified-automatic-fields';
     details.append(node('summary', `자동으로 취합한 값 ${automatic.length}개 확인`));
@@ -108,7 +109,7 @@ function drawFields() {
     target.append(details);
   }
   for (const field of definition.fields || []) {
-    if (field.source === '공개통계') continue;
+    if (isReadOnlyField(field)) continue;
     const label = node('label', field.label);
     let input;
     if (field.options || field.type === 'boolean') {
@@ -131,7 +132,7 @@ function drawDefinitions(selected = $('unified-input-select').value) {
   $('unified-input-select').replaceChildren(...rows.map(row => new Option(`${row.family ? `${row.family} · ` : ''}${row.name}`, row.id)));
   if (rows.some(row => row.id === selected)) $('unified-input-select').value = selected;
   const fields = (initial?.inputDefinitions || []).filter(matches).flatMap(row => row.fields || []);
-  $('unified-missing-count').textContent = `보충 대상 ${rows.length}개 투자 · 자동 적용 ${fields.filter(field => field.source === '공개통계').length}개 입력칸`;
+  $('unified-missing-count').textContent = `보충 대상 ${rows.length}개 투자 · 자동 적용 ${fields.filter(isReadOnlyField).length}개 입력칸`;
   drawFields();
 }
 function drawResources() {
@@ -246,7 +247,7 @@ function drawCoverage() {
     const status = candidates.length ? `비용·효과 계산 ${candidates.length}개` : completed.length ? `완료 확인 ${completed.length}개` : pending.length ? '상태·조건 확인 필요' : '현재 목표의 계산 후보 없음';
     card.append(node('p', status, 'unified-content-status'));
     if (pending.length) card.append(node('p', pending[0].reason, 'fine'));
-    const definition = initial.inputDefinitions.find(row => row.contentId === content.id && row.fields?.some(field => field.source !== '공개통계'));
+    const definition = initial.inputDefinitions.find(row => row.contentId === content.id && row.fields?.some(field => !isReadOnlyField(field)));
     if (definition) { const button = node('button', '부족한 상태 입력', 'secondary'); button.type = 'button'; button.addEventListener('click', () => selectInput(definition.id)); card.append(button); }
     const fallback = node('button', '다른 투자의 게임 표시값으로 비교', 'secondary'); fallback.type = 'button';
     fallback.addEventListener('click', () => {
@@ -266,7 +267,7 @@ function drawCoverage() {
   $('unified-blocked-count').textContent = String(shown.length);
   $('unified-blocked').replaceChildren(...shown.map(row => {
     const card = node('article', '', 'spec-blocked-row'); card.append(node('h4', row.name || row.id), node('p', row.reason || '현재 상태를 확인하세요.', 'fine'));
-    if (initial.inputDefinitions.some(definition => definition.id === row.id && definition.fields?.some(field => field.source !== '공개통계'))) {
+    if (initial.inputDefinitions.some(definition => definition.id === row.id && definition.fields?.some(field => !isReadOnlyField(field)))) {
       const button = node('button', '부족한 상태 입력', 'secondary'); button.type = 'button'; button.addEventListener('click', () => selectInput(row.id)); card.append(button);
     }
     return card;
@@ -339,7 +340,7 @@ export function initUnifiedGrowth() {
         await setUnifiedAccount(account);
       }
       if (!initial?.inputDefinitions.some(row => row.contentId === id)) await rebuild({ focusContent: id });
-      const definition = initial?.inputDefinitions.find(row => row.contentId === id && row.fields?.some(field => field.source !== '공개통계'));
+      const definition = initial?.inputDefinitions.find(row => row.contentId === id && row.fields?.some(field => !isReadOnlyField(field)));
       if (definition) selectInput(definition.id);
       else {
         $('unified-content-details').open = true; $('unified-search').value = datasets.registry.contents.find(row => row.id === id)?.name || '';

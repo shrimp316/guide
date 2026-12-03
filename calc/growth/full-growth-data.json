@@ -63291,6 +63291,381 @@
         "label": "양자 지능",
         "recordKey": "s131:r000023"
       }
+    ],
+    "DimensionTech": [
+      {
+        "Id": 16318,
+        "Name": null,
+        "Sort": 0,
+        "X": 2,
+        "Y": 6,
+        "Circle": 3,
+        "Number": 18,
+        "Left": true,
+        "Right": true,
+        "Up": true,
+        "Down": true,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          381,
+          382
+        ],
+        "TargetList": [
+          40,
+          9018
+        ],
+        "ValueTypeList": [
+          2,
+          2
+        ],
+        "ValueList": [
+          600.0,
+          250.0
+        ],
+        "label": "DimensionTech 16318",
+        "recordKey": "s123:r000068"
+      },
+      {
+        "Id": 16317,
+        "Name": null,
+        "Sort": 0,
+        "X": 2,
+        "Y": 7,
+        "Circle": 3,
+        "Number": 17,
+        "Left": false,
+        "Right": true,
+        "Up": true,
+        "Down": true,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          401,
+          203,
+          382
+        ],
+        "TargetList": [
+          0,
+          0,
+          9033
+        ],
+        "ValueTypeList": [
+          1,
+          1,
+          2
+        ],
+        "ValueList": [
+          15.0,
+          2.0,
+          100.0
+        ],
+        "label": "DimensionTech 16317",
+        "recordKey": "s123:r000079"
+      },
+      {
+        "Id": 16210,
+        "Name": null,
+        "Sort": 0,
+        "X": 4,
+        "Y": 7,
+        "Circle": 2,
+        "Number": 10,
+        "Left": false,
+        "Right": true,
+        "Up": false,
+        "Down": true,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          370,
+          382
+        ],
+        "TargetList": [
+          0,
+          9039
+        ],
+        "ValueTypeList": [
+          2,
+          2
+        ],
+        "ValueList": [
+          500.0,
+          1000.0
+        ],
+        "label": "DimensionTech 16210",
+        "recordKey": "s123:r000081"
+      },
+      {
+        "Id": 16208,
+        "Name": null,
+        "Sort": 0,
+        "X": 6,
+        "Y": 7,
+        "Circle": 2,
+        "Number": 8,
+        "Left": true,
+        "Right": false,
+        "Up": false,
+        "Down": true,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          371,
+          382
+        ],
+        "TargetList": [
+          0,
+          9045
+        ],
+        "ValueTypeList": [
+          2,
+          2
+        ],
+        "ValueList": [
+          500.0,
+          500.0
+        ],
+        "label": "DimensionTech 16208",
+        "recordKey": "s123:r000083"
+      },
+      {
+        "Id": 16315,
+        "Name": null,
+        "Sort": 0,
+        "X": 3,
+        "Y": 8,
+        "Circle": 3,
+        "Number": 15,
+        "Left": true,
+        "Right": true,
+        "Up": false,
+        "Down": false,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          401,
+          382,
+          370,
+          371
+        ],
+        "TargetList": [
+          0,
+          9030,
+          0,
+          0
+        ],
+        "ValueTypeList": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "ValueList": [
+          10.0,
+          400.0,
+          100.0,
+          100.0
+        ],
+        "label": "DimensionTech 16315",
+        "recordKey": "s123:r000091"
+      },
+      {
+        "Id": 16314,
+        "Name": null,
+        "Sort": 0,
+        "X": 4,
+        "Y": 8,
+        "Circle": 3,
+        "Number": 14,
+        "Left": true,
+        "Right": true,
+        "Up": true,
+        "Down": true,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          401,
+          382,
+          370,
+          371
+        ],
+        "TargetList": [
+          0,
+          9048,
+          0,
+          0
+        ],
+        "ValueTypeList": [
+          1,
+          2,
+          2,
+          2
+        ],
+        "ValueList": [
+          10.0,
+          300.0,
+          100.0,
+          100.0
+        ],
+        "label": "DimensionTech 16314",
+        "recordKey": "s123:r000092"
+      },
+      {
+        "Id": 16313,
+        "Name": null,
+        "Sort": 0,
+        "X": 5,
+        "Y": 8,
+        "Circle": 3,
+        "Number": 13,
+        "Left": true,
+        "Right": false,
+        "Up": false,
+        "Down": false,
+        "IsExpansion": false,
+        "Grade": 1,
+        "TypeList": [
+          382,
+          382
+        ],
+        "TargetList": [
+          9054,
+          9057
+        ],
+        "ValueTypeList": [
+          2,
+          2
+        ],
+        "ValueList": [
+          300.0,
+          300.0
+        ],
+        "label": "DimensionTech 16313",
+        "recordKey": "s123:r000093"
+      }
+    ],
+    "DimensionTechIds": [
+      16536,
+      16537,
+      16538,
+      16539,
+      16540,
+      16501,
+      16502,
+      16503,
+      16504,
+      16505,
+      16506,
+      16535,
+      16429,
+      16430,
+      16431,
+      16432,
+      16401,
+      16402,
+      16403,
+      16404,
+      16405,
+      16507,
+      16534,
+      16428,
+      16322,
+      16323,
+      16324,
+      16301,
+      16302,
+      16303,
+      16304,
+      16406,
+      16508,
+      16533,
+      16427,
+      16321,
+      16215,
+      16216,
+      16201,
+      16202,
+      16203,
+      16305,
+      16407,
+      16509,
+      16532,
+      16426,
+      16320,
+      16214,
+      16108,
+      16101,
+      16102,
+      16204,
+      16306,
+      16408,
+      16510,
+      16531,
+      16425,
+      16319,
+      16213,
+      16107,
+      16103,
+      16205,
+      16307,
+      16409,
+      16511,
+      16530,
+      16424,
+      16318,
+      16212,
+      16106,
+      16105,
+      16104,
+      16206,
+      16308,
+      16410,
+      16512,
+      16529,
+      16423,
+      16317,
+      16211,
+      16210,
+      16209,
+      16208,
+      16207,
+      16309,
+      16411,
+      16513,
+      16528,
+      16422,
+      16316,
+      16315,
+      16314,
+      16313,
+      16312,
+      16311,
+      16310,
+      16412,
+      16514,
+      16527,
+      16421,
+      16420,
+      16419,
+      16418,
+      16417,
+      16416,
+      16415,
+      16414,
+      16413,
+      16515,
+      16526,
+      16525,
+      16524,
+      16523,
+      16522,
+      16521,
+      16520,
+      16519,
+      16518,
+      16517,
+      16516
     ]
   }
 }

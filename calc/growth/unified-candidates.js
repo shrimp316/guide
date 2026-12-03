@@ -40,7 +40,7 @@ function buildCandidates(state, { includeSupport = true, objectiveOverride = nul
   const specGoals = specObjectives(datasets.spec);
   const spec = options.context === 'main' && specGoals.some(goal => goal.id === options.objective) ? buildSpecEfficiency(state.snapshot, datasets.spec, options) : { ...empty, objectives: options.context === 'main' ? specGoals : [] };
   const prices = options.context === 'main' ? forgePrices : null;
-  const legacy = options.context === 'main' ? buildExistingEfficiency(state.snapshot, datasets.sources, options.objective, { inputs: state.inputs, sharedBonusModel: true, forgePrices: prices, craftedStock: state.craftedStock }) : empty;
+  const legacy = options.context === 'main' ? buildExistingEfficiency(state.snapshot, { ...datasets.sources, full: datasets.full }, options.objective, { inputs: state.inputs, sharedBonusModel: true, forgePrices: prices, craftedStock: state.craftedStock }) : empty;
   const advanced = options.context === 'main' ? buildAdvancedGrowth(state.snapshot, datasets.advanced, options) : empty;
   const newWorld = options.context === 'new-world' ? buildNewWorldGrowth(state.snapshot, datasets.newWorld, options) : empty;
   const all = [full, supplementary, advanced, newWorld, spec, legacy];

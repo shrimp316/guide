@@ -2,6 +2,7 @@ import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
 import { profileCurrentLevel, profileUpgradeReference, profileHubReference } from './profile-growth-state.js';
 import { PROFILE_BONUS_KEYS as bonusKeys, profileDecimal as snapshotDecimal } from './profile-bonuses.js';
+import { resolveBeastCurrentEffect } from './beast-current-effects.js';
 
 // Formula evidence: Upgrade 0x415c934/0x4142774; research 0x4142e88;
 // TruthUpgrade value 0x415ed94, cost 0x414d6ac (LINEAR, not exponential);
@@ -195,7 +196,7 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
       else if(options.type==='text'){if(typeof value!=='string')throw new Error(`${label}: 문자열을 입력하세요.`);}
       else if(options.type==='decimal'){const log=logValue(value,label);if(log===null||log===-Infinity&&!options.allowZero)throw new Error(`${label}: ${options.allowZero?'0 이상 값을':'양수를'} 입력하세요.`);value=String(value);}
       else {value=Number(value);if(!Number.isFinite(value)||value<(options.min??0)||value>(options.max??Number.MAX_VALUE)||options.whole&&!integer(value))throw new Error(`${label}: 입력 범위를 확인하세요.`);}
-      const source=supplied?'공개통계':value===null?'미제공':'사용자입력';
+      const source=options.source??(supplied?'공개통계':value===null?'미제공':'사용자입력');
       fields.push({key,label,type:options.type||'number',required:true,...options,value,source});
       if(value===null)missing.push(key);else base.stateProvenance.push({field:key,value,source});
       return value;
@@ -298,8 +299,11 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
           const multiplier=action.formula==='war'?(1+r.Bonus*(level+1)/100)/(1+r.Bonus*level/100):action.formula==='cube'?r.Bonus:r.Value;
           const targetKey=`target:${e.targetTable}:${e.targetId}:${e.type}`;
           let automaticRaw=null;
+          let reconstructedBeast=false;
+          let beastRawOptions={};
           let targetLevel=null,targetLevelSource='공개통계';
           if(e.targetTable==='Innovation')targetLevel=profileCurrentLevel(snapshot,'innovation_levels',e.targetId,{cap:e.target.MaxLevel});
+          else if(e.targetTable==='DivineBeast')targetLevel=profileCurrentLevel(snapshot,'beast_list',e.targetId,{cap:5});
           else if(e.targetTable==='QuantumUpgrade')targetLevel=profileCurrentLevel(snapshot,'quantum_upgrades',e.targetId,{cap:e.target.MaxLevel});
           else if(e.targetTable==='Upgrade'){
             targetLevel=profileCurrentLevel(snapshot,'research_levels',e.targetId,{cap:e.target.MaxLevel,historical:true});
@@ -324,13 +328,26 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
             const index=e.target.TypeList.indexOf(e.type);
             if(qLevel!==null&&qLevel>0)automaticRaw=at(e.target.ValueUp,index)**qLevel*r.Value**level;
           }
+          if(e.targetTable==='DivineBeast'&&oldRaw===undefined){
+            const current=resolveBeastCurrentEffect(snapshot,data,e.targetId,e.type,inputs);
+            for(const input of current.fields){
+              if(input.key===targetKey)continue; // Added once by field() below.
+              if(!fields.some(field=>field.key===input.key))fields.push(input);
+              if(input.value===null)missing.push(input.key);
+            }
+            if(current.value!==null){
+              automaticRaw=current.value;reconstructedBeast=current.reconstructed;
+              beastRawOptions={source:current.source,sourceDetail:current.sourceDetail,readOnly:current.reconstructed};
+              base.stateProvenance.push({field:targetKey,value:current.value,source:current.source,sourceDetail:current.sourceDetail});
+            }else if(current.fields.length)throw new Error(current.reason);
+          }
           // This is the CURRENT target's displayed raw bonus, never a requested
           // future result or a formula the user would have to derive.
           if(oldRaw===undefined){
-            oldRaw=field(targetKey,`현재 ${e.target.label}의 ${data.statNames[e.type]||e.type} 효과 수치`,automaticRaw,{min:Number.MIN_VALUE,shared:true});
+            oldRaw=field(targetKey,`현재 ${e.target.label}의 ${data.statNames[e.type]||e.type} 효과 수치`,automaticRaw,{min:Number.MIN_VALUE,shared:true,...beastRawOptions});
             if(oldRaw===null)continue;
             newRaw=oldRaw*multiplier;
-            shareField(targetKey,newRaw);
+            if(!reconstructedBeast)shareField(targetKey,newRaw);
           }
         }else{
           oldRaw=fullGrowthValue(action,e,level,context);

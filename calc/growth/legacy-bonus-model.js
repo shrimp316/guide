@@ -2,6 +2,7 @@ import { getObjectiveTypes } from './objectives.js';
 import { cosmicLibraryGain } from './direct-upgrades.js';
 import { libraryFillGain } from './library-upgrades.js';
 import { profileCurrentLevel } from './profile-growth-state.js';
+import { resolveBeastCurrentEffect } from './beast-current-effects.js';
 
 const decreasing = new Set([71,200,201,202,204]);
 const curve = (values, level) => level === 0 ? 1 : values[level - 1];
@@ -12,7 +13,7 @@ const factor = (value, type) => type === 2 ? 1 + value / 100 : type === 4 ? 1 / 
 // the new adapters, rather than importing its unmodified-beast assumption.
 export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) {
   const types = getObjectiveTypes(candidate.objective), effects = new Map(), definitions = new Map();
-  const levels = {}, rawValues = new Map(), shareValues = new Map(), inputPatches = {};
+  const levels = {}, rawValues = new Map(), shareValues = new Map(), inputPatches = {}, stateProvenance = [];
   const read = (id, key, label, { shared = false, max = Infinity } = {}) => {
     const value = shared ? inputs.__shared?.[key] ?? Object.values(inputs).find(row => row?.[key] !== undefined)?.[key] : inputs[id]?.[key];
     const definition = definitions.get(id) || { id, name: candidate.name, family: candidate.family, contentId: candidate.contentId, fields: [] };
@@ -46,7 +47,19 @@ export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) 
           if (!types.includes(type)) continue;
           if (vt === 2) {
             const key = `target:DivineBeast:${id}:${type}`;
-            const raw = rawValues.has(key) ? rawValues.get(key) : read(`legacy:beast:${id}`, key, `현재 ${row.label || id}의 보정이 모두 적용된 효과 ${type}`, {shared:true});
+            let raw = rawValues.get(key);
+            if (!rawValues.has(key) && sources.full) {
+              const current = resolveBeastCurrentEffect(snapshot, sources.full, numeric, type, inputs);
+              const definition = definitions.get(`legacy:beast:${id}`) || {id:`legacy:beast:${id}`,name:row.label || candidate.name,family:candidate.family,contentId:candidate.contentId,fields:[]};
+              for (const field of [...current.fields, ...(current.reconstructed ? [current.rawField] : [])]) {
+                if (!definition.fields.some(value=>value.key===field.key)) definition.fields.push(field);
+              }
+              definitions.set(definition.id, definition);
+              if (current.value === null) throw Error(current.reason);
+              raw = current.value;
+              stateProvenance.push({field:key,value:raw,source:current.source,sourceDetail:current.sourceDetail});
+            }
+            if (raw === undefined) raw = read(`legacy:beast:${id}`, key, `현재 ${row.label || id}의 보정이 모두 적용된 효과 ${type}`, {shared:true});
             add(type, Math.log10(factor(raw * mainRatio, vt) / factor(raw, vt)));
             rawValues.set(key, raw * mainRatio);
           } else if (vt === 3 || vt === 4) add(type, Math.log10(mainRatio) * (vt === 4 ? -1 : 1));
@@ -83,5 +96,5 @@ export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) 
   } catch (failure) { error = failure.message; }
   return { bonusEffects: [...effects].map(([type, gainLog10]) => ({type, gainLog10})),
     gainLog10: [...effects].reduce((sum, [type, gain]) => sum + gain * (decreasing.has(type) ? -1 : 1), 0),
-    bonusInputPatches: inputPatches, inputDefinitions: [...definitions.values()], error };
+    bonusInputPatches: inputPatches, inputDefinitions: [...definitions.values()], stateProvenance, error };
 }
