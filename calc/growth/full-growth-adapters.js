@@ -3,6 +3,7 @@ import { logValue } from './engine.js';
 import { profileCurrentLevel, profileUpgradeReference, profileHubReference } from './profile-growth-state.js';
 import { PROFILE_BONUS_KEYS as bonusKeys, profileDecimal as snapshotDecimal } from './profile-bonuses.js';
 import { resolveBeastCurrentEffect } from './beast-current-effects.js';
+import { beastEnhanceShare } from './beast-enhance-share.js';
 
 // Formula evidence: Upgrade 0x415c934/0x4142774; research 0x4142e88;
 // TruthUpgrade value 0x415ed94, cost 0x414d6ac (LINEAR, not exponential);
@@ -379,7 +380,11 @@ export function buildFullGrowthEfficiency(snapshot, data, { objective='power', i
         }else{before=level===0&&!e.targetTable?1:valueFactor(oldRaw,e.valueType);after=valueFactor(newRaw,e.valueType);}
         if(!(before>0&&after>0)||!Number.isFinite(before)||!Number.isFinite(after))throw new Error('효과 수치 범위를 확인하세요.');
         let ratio=after/before;
-        if(e.type===70&&e.valueType!==1){const share=field('affectedShare:70','현재 무기 강화 효과 중 적용 곱연산층의 비중 (0~1)',null,{max:1});if(share===null)continue;const layer=ratio;ratio=1+(ratio-1)*share;transitionInputs['affectedShare:70']=share*layer/ratio;}
+        if(e.type===70&&e.valueType!==1){
+          const automatic=action.formula==='cube'&&e.targetTable==='DivineBeast'?beastEnhanceShare(snapshot,data,inputs):null;
+          const share=field('affectedShare:70','현재 무기 강화 효과 중 적용 곱연산층의 비중 (0~1)',automatic?.value??null,{max:1,...(automatic?{readOnly:true,sourceDetail:automatic.sourceDetail}:{})});
+          if(share===null)continue;const layer=ratio;ratio=1+(ratio-1)*share;transitionInputs['affectedShare:70']=share*layer/ratio;
+        }
         if(e.type===70&&ratio!==1)changesType70=true;
         // A target's raw enhancement (research, star, beast, quantum) changes
         // its global bonus contribution. Weapon/brick weighted aggregates

@@ -3,6 +3,7 @@ import { cosmicLibraryGain } from './direct-upgrades.js';
 import { libraryFillGain } from './library-upgrades.js';
 import { profileCurrentLevel } from './profile-growth-state.js';
 import { resolveBeastCurrentEffect } from './beast-current-effects.js';
+import { beastEnhanceShare } from './beast-enhance-share.js';
 
 const decreasing = new Set([71,200,201,202,204]);
 const curve = (values, level) => level === 0 ? 1 : values[level - 1];
@@ -14,20 +15,24 @@ const factor = (value, type) => type === 2 ? 1 + value / 100 : type === 4 ? 1 / 
 export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) {
   const types = getObjectiveTypes(candidate.objective), effects = new Map(), definitions = new Map();
   const levels = {}, rawValues = new Map(), shareValues = new Map(), inputPatches = {}, stateProvenance = [];
-  const read = (id, key, label, { shared = false, max = Infinity } = {}) => {
-    const value = shared ? inputs.__shared?.[key] ?? Object.values(inputs).find(row => row?.[key] !== undefined)?.[key] : inputs[id]?.[key];
+  const read = (id, key, label, { shared = false, max = Infinity, automatic = null } = {}) => {
+    const value = automatic ? automatic.value : shared ? inputs.__shared?.[key] ?? Object.values(inputs).find(row => row?.[key] !== undefined)?.[key] : inputs[id]?.[key];
     const definition = definitions.get(id) || { id, name: candidate.name, family: candidate.family, contentId: candidate.contentId, fields: [] };
-    if (!definition.fields.some(field => field.key === key)) definition.fields.push({ key, label, value: value ?? null, source: value === undefined || value === null || value === '' ? '미제공' : '사용자입력', type: 'number', min: 0, ...(Number.isFinite(max) ? {max} : {}), shared });
+    if (!definition.fields.some(field => field.key === key)) definition.fields.push({ key, label, value: value ?? null, source: automatic ? automatic.source : value === undefined || value === null || value === '' ? '미제공' : '사용자입력', type: 'number', min: 0, ...(Number.isFinite(max) ? {max} : {}), shared, ...(automatic ? {readOnly:true,sourceDetail:automatic.sourceDetail} : {}) });
+    if(automatic)stateProvenance.push({field:key,value,source:automatic.source,sourceDetail:automatic.sourceDetail});
     definitions.set(id, definition);
     if (value === undefined || value === null || value === '' || !Number.isFinite(Number(value)) || Number(value) < 0 || Number(value) > max) throw Error(`${label} 확인 필요`);
     return Number(value);
   };
+  let phase;
   const add = (type, log) => {
     if (!types.includes(type)) return;
     if (!Number.isFinite(log)) throw Error('기존 투자 효과의 현재 기준값을 확인하세요.');
-    if (type === 70) {
+    // Library/forbidden/codex effects are applied after research3093's
+    // additive contribution and multiply the whole resulting type-70 value.
+    if (type === 70 && phase === 'beast') {
       const id = 'legacy:bonus:70', key = 'affectedShare:70';
-      const share = shareValues.has(type) ? shareValues.get(type) : read(id, key, '현재 무기 강화 효과 중 적용 곱연산층의 비중 (0~1)', {max:1});
+      const share = shareValues.has(type) ? shareValues.get(type) : read(id, key, '현재 무기 강화 효과 중 신수 적용층의 비중 (0~1)', {max:1,automatic:beastEnhanceShare(snapshot,sources.full,inputs)});
       const layer = 10 ** log, total = 1 + share * (layer - 1);
       shareValues.set(type, share * layer / total);
       inputPatches[id] = { [key]: share * layer / total };
@@ -39,6 +44,7 @@ export function resolveLegacyBonuses(candidate, snapshot, sources, inputs = {}) 
   try {
     for (const action of candidate.actions || []) {
       const [kind, id, stage] = action.id.split(':'), numeric = Number(id);
+      phase=kind;
       if (kind === 'beast') {
         const row = sources.upgrades.beasts.find(row => row.Id === numeric);
         const mainRatio = curve(stage === 'awakening' ? row.ExBonus : row.SurgeBonus, action.to) / curve(stage === 'awakening' ? row.ExBonus : row.SurgeBonus, action.from);

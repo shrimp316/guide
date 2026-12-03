@@ -29328,6 +29328,24 @@
     "2004": "Refer_DivineBeastBattleStat"
   },
   "settings": {
+    "WeaponSetting": {
+      "CooltimeMin": 3.0,
+      "StandardPower": 0.05,
+      "EnhanceDmgBonus": 5,
+      "EnhanceMaxDefault": 500,
+      "EnhancePriceUnit": 100,
+      "EnhancePriceMultiplier": 10.0,
+      "SpecialGradeEnhances": [
+        100,
+        300,
+        500
+      ],
+      "SpecialGrade1Power": 3.0,
+      "SpecialGrade2Dmg": 100.0,
+      "SpecialGrade3Dmg": 5.0,
+      "label": "WeaponSetting ",
+      "recordKey": "s005:r000000"
+    },
     "InnovationSetting": {
       "ValueUp": 1.05,
       "UpgradeBonus": 10.0,

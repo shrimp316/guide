@@ -14,7 +14,7 @@ database = Path(sys.argv[1])
 selected = {'Upgrade', 'Innovation', 'InnovationSetting', 'DevilOrder', 'DevilOrderSetting',
             'WarAI', 'GoldenCube', 'GoldenCubePower', 'GoldenCubeSetting', 'TruthUpgrade',
             'QuantumUpgrade', 'NetworkHub', 'CosmicLab', 'RoyalCarriage', 'CosmicBoxUpgrade',
-            'OvermindStellar', 'OvermindHyper', 'OvermindQuantum', 'Weapon', 'DivineBeast', 'SoulAltar', 'Block', 'StarSign', 'Card', 'Library', 'Exploration', 'DimensionTech'}
+            'OvermindStellar', 'OvermindHyper', 'OvermindQuantum', 'Weapon', 'WeaponSetting', 'DivineBeast', 'SoulAltar', 'Block', 'StarSign', 'Card', 'Library', 'Exploration', 'DimensionTech'}
 tables = {}
 for line in (database / 'data/json/records.jsonl').open(encoding='utf-8'):
     record = json.loads(line)
