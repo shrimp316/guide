@@ -4,6 +4,7 @@ import { renderRoadmap } from './upgrade-roadmap.js';
 import { groupConsecutiveRoute, routePresentation, blessingBreakdown, blessingOrderPreview } from './route-display.js';
 import { getManualUnifiedScenario } from './content-ui.js';
 import { automaticResourceValue, unifiedResourceValues } from './unified-candidates.js';
+import { formatPowerPerGem, gemCostLogFromCosts, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -176,6 +177,9 @@ function drawRoute() {
     const presentation = routePresentation(step);
     heading.append(node('span', String(index + 1), 'route-order'), node('h3', `${step.name} · ${presentation.change}`));
     card.append(heading, node('p', effectText(step.gainLog10 ?? step.logGain), 'route-gain'));
+    if (showsPowerPerGem({ objective: $('unified-objective').value, basis: currencyMode() && $('unified-currency').value === '1:0' ? 'gem' : '', scope: step.scope })) {
+      card.append(node('p', formatPowerPerGem(step.gainLog10 ?? step.logGain, gemCostLogFromCosts(step.costs), '구간 평균'), 'fine power-per-gem'));
+    }
     const investmentCount = step.purchaseCount || step.displaySteps.length;
     if (step.table === 'Destiny') {
       if (investmentCount > 1) card.append(node('p', blessingBreakdown(step).map(row => `${row.name} ${row.count}회`).join(' · '), 'fine'));
@@ -301,6 +305,9 @@ async function rebuild({ focusContent = null } = {}) {
   else if (result.stopReason === 'blessing-only') $('unified-status').textContent += ' 현재 비교 가능한 다른 스펙업이 없어 축복 다음 구간을 만들 수 없습니다. 아래의 보류 사유와 부족한 상태를 확인하세요.';
   else if (result.displayGroupCount < result.requestedSteps) $('unified-status').textContent += ` 추가로 계산 가능한 투자가 없어 ${result.requestedSteps}개 요청 중 ${result.displayGroupCount}개 구간을 표시합니다.`;
   $('unified-model-note').textContent = gemForgeMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 필요한 보석 구매비. 보유 마법서·완제품을 차감하지 않는 신규 구매 기준이며, 추천 중 남은 제작품은 다음 투자에 재사용합니다. 해금된 확정 제작식의 배치·혼합 조합에서 보석 비용을 비교합니다. 부스터 포인트는 자동 소모하지 않으며 축복 추가 생산은 미반영입니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : currencyMode() ? '효율 = log₁₀(강화 후/전 목표 배율) ÷ 선택한 재화 비용. 투자마다 다음 비용과 효과를 다시 계산합니다. 다른 재화로의 환산과 수급 시간은 사용하지 않습니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.' : '같은 성장 목표의 효과를 전체 비용 수급 작업량으로 나누어 비교합니다. 자동 제작 비용은 부스터 포인트를 쓰지 않는 경로로 계산하며, 부스터 사용은 게임에서 직접 선택하세요. 수급량은 입력한 평균값을 사용하며, 확인된 수급 변화만 다음 단계에 반영합니다. 생산 투자 1개와 목표 투자 1개를 잇는 경로도 제한적으로 비교합니다. 전체 게임의 전역 최적해나 실전 DPS를 의미하지 않습니다.';
+  const showAverage = $('unified-objective').value === 'power' && currencyMode() && $('unified-currency').value === '1:0';
+  $('unified-model-note').classList.toggle('power-per-gem-note', showAverage);
+  if (showAverage) $('unified-model-note').textContent += ` ${POWER_PER_GEM_NOTE}`;
 }
 export async function setUnifiedAccount(value, { preserveInputs = false } = {}) {
   cancelCalculation();

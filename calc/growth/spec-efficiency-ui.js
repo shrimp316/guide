@@ -4,6 +4,7 @@ import { rankingTileGroups, renderRoadmap } from './upgrade-roadmap.js';
 import { createGemValuation } from './gem-valuation.js';
 import { profileRecordNumber } from './profile-growth-state.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
+import { formatPowerPerGem, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -118,6 +119,8 @@ function drawResults() {
   comparison = compareSpecEfficiency([...built.candidates, ...legacy], { resources: resourceValues(), mode: $('spec-mode').value, valuation });
   const rows = [...comparison.ranked, ...comparison.unranked].filter(matches);
   const target = $('spec-results'); target.replaceChildren();
+  const showAverage = $('spec-objective').value === 'power' && $('spec-mode').value === 'gem';
+  if (showAverage) target.append(node('p', POWER_PER_GEM_NOTE, 'fine power-per-gem-note'));
   const limit = $('spec-limit').value === 'all' ? rows.length : Number($('spec-limit').value);
   const visibleRows = rows.slice(0, limit);
   const tileGroups = rankingTileGroups(visibleRows);
@@ -145,6 +148,9 @@ function drawResults() {
     const ranked = row.scoreLog !== null && row.scoreLog !== undefined;
     head.append(node('h4', `${ranked ? `${++ordinal}. ` : ''}${row.name}`), node('span', `${row.from ?? '현재'} → ${row.to ?? '다음'}`, 'goal-tag'));
     card.append(head, node('p', `${effectText(row.gainLog10)} · ${row.family || ''}`, 'route-gain'));
+    if (showsPowerPerGem({ objective: $('spec-objective').value, basis: $('spec-mode').value, scope: row.scope })) {
+      card.append(node('p', formatPowerPerGem(row.gainLog10, row.gemCostLog10), 'fine power-per-gem'));
+    }
     const costText = row.costs.map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ');
     card.append(node('p', `비용: ${costText || '추가 소모 없음'}`, 'fine'));
     card.append(node('p', row.affordable === true ? '입력된 보유량으로 구매 가능' : row.affordable === false ? '현재 보유량 부족' : '보유량 확인 필요', row.affordable ? 'fine ready' : 'fine'));

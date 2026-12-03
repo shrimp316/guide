@@ -7,6 +7,7 @@ import { PROFILE_BONUS_KEYS } from './profile-bonuses.js';
 import { createGemValuation } from './gem-valuation.js';
 import { profileRecordNumber } from './profile-growth-state.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
+import { formatPowerPerGem, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
@@ -125,6 +126,7 @@ function renderComparisons() {
   if (!candidates.length) { target.append(node('p', '콘텐츠를 골라 실제 비용과 투자 후 값을 입력하면 이곳에서 비교합니다.', 'fine')); return; }
   try {
     const result = comparison(candidates);
+    if ($('manual-objective').value === 'power') target.append(node('p', POWER_PER_GEM_NOTE, 'fine power-per-gem-note'));
     let previous = '';
     for (const row of [...result.ranked, ...result.excluded]) {
       const group = row.reason ? 'excluded' : row.group;
@@ -139,6 +141,9 @@ function renderComparisons() {
       if (row.reason) card.append(node('p', row.reason, 'error'));
       else {
         card.append(node('p', `${scopeLabels[row.scope]} · 입력값 기준 ${manualEffectText(row.gainLog10, row.direction)}`));
+        if (showsPowerPerGem({ objective: $('manual-objective').value, basis: 'gem', scope: row.scope })) {
+          card.append(node('p', formatPowerPerGem(row.gainLog10, row.gemCostLog10), 'fine power-per-gem'));
+        }
         card.append(node('p', row.costs.map(cost => `${resourceLabel(cost.resource)} ${formatLog(cost.amountLog)}`).join(' + '), 'fine'));
         if (row.gemCostLog10 !== undefined && row.gemCostLog10 !== null) card.append(node('p', `환산 비용: 보석 ${formatLog(row.gemCostLog10)}개 · 마법서 ${row.bookCostText}개 상당`, 'fine'));
         if (row.unpricedCosts?.length) card.append(node('p', `확인된 비용: 보석 ${row.pricedGemCostText}개 상당 + 미환산 재료 ${row.unpricedCosts.map(cost => `${resourceLabel(cost.resource)} ${cost.amount}`).join(' · ')}`, 'fine'));
