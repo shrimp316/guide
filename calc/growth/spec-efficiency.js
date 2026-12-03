@@ -2,6 +2,7 @@ import { GROWTH_OBJECTIVES } from './objectives.js';
 import { logValue } from './engine.js';
 import { bigNumberLog10 } from './snapshot-view.js';
 import { PROFILE_BONUS_KEYS as bonusKeys } from './profile-bonuses.js';
+import { quoteGemCandidate } from './gem-comparison.js';
 
 const own = (object, key) => Object.hasOwn(object || {}, key);
 const integer = value => Number.isSafeInteger(value) && value >= 0;
@@ -371,8 +372,8 @@ function deficit(costLog, balanceLog) {
   if (balanceLog === -Infinity) return costLog;
   return costLog + Math.log10(-Math.expm1((balanceLog - costLog) * Math.LN10));
 }
-export function compareSpecEfficiency(candidates, { resources = {}, mode = 'currency' } = {}) {
-  if (!['currency', 'time'].includes(mode)) throw new Error('비용 비교 기준을 확인하세요.');
+export function compareSpecEfficiency(candidates, { resources = {}, mode = 'currency', valuation } = {}) {
+  if (!['currency', 'time', 'gem'].includes(mode)) throw new Error('비용 비교 기준을 확인하세요.');
   const ranked = [], unranked = [], excluded = [];
   for (const candidate of candidates) {
     const row = { ...candidate, scoreLog: null, group: 'unranked' };
@@ -384,7 +385,7 @@ export function compareSpecEfficiency(candidates, { resources = {}, mode = 'curr
         const amountLog10 = logValue(value.amount, '비용');
         if (amountLog10 === null) throw new Error('비용이 미확인입니다.');
         const input = resources[value.resource] || {};
-        const balanceLog = logValue(input.balance, '보유량'), incomeLog = logValue(input.incomePerHour, '시간당 수급량');
+        const balanceLog = logValue(input.balance, '보유량'), incomeLog = mode === 'gem' ? null : logValue(input.incomePerHour, '시간당 수급량');
         const wait = deficit(amountLog10, balanceLog), incomeKnown = incomeLog !== null && incomeLog !== -Infinity;
         return { ...value, amountLog10, balanceLog, incomeLog,
           effortLog: amountLog10 === -Infinity ? -Infinity : incomeKnown ? amountLog10 - incomeLog : null,
@@ -401,13 +402,20 @@ export function compareSpecEfficiency(candidates, { resources = {}, mode = 'curr
       const comparisonGroup = `${scope}${row.comparisonBasis === 'legacy-power' ? ':legacy-power' : ''}`;
       let denominator = null;
       if (!['current', 'production'].includes(scope)) row.reason = '보상 발생·초기화·기간 효과는 현재 투자와 따로 확인해야 합니다.';
-      else if (mode === 'time') {
+      else if (mode === 'gem') {
+        const { costs: quotedCosts, ...quoted } = quoteGemCandidate(row, resources, valuation, row.objective || 'power');
+        const originalBasis = row.comparisonBasis;
+        Object.assign(row, quoted, { comparisonBasis: originalBasis, effortLog: null, waitLog: null });
+        denominator = row.gemCostLog10;
+        if (denominator !== null) row.group = `${comparisonGroup}:gem`;
+        else row.reason ||= '일부 재료의 보석 환산 근거가 없어 비용·효과만 표시합니다.';
+      } else if (mode === 'time') {
         denominator = row.effortLog;
         if (denominator !== null) row.group = `${comparisonGroup}:time`;
         else row.reason = '필요한 모든 재화의 시간당 수급량을 입력하세요.';
       } else if (execution === -Infinity && paid.length <= 1) {
         denominator = paid[0]?.amountLog10 ?? -Infinity; row.group = `${comparisonGroup}:currency:${paid[0]?.resource || 'free'}`;
-      } else row.reason = '복수 재화 또는 별도 제작 작업이 있습니다. 수급량을 입력하고 시간 기준으로 비교하세요.';
+      } else row.reason = '복수 재화 또는 별도 제작 작업이 있습니다. 보석·마법서 환산 기준에서 비용 근거를 확인하세요.';
       if (denominator !== null) { row.scoreLog = denominator === -Infinity ? Infinity : Math.log10(row.gainLog10) - denominator; ranked.push(row); }
       else unranked.push(row);
     } catch (error) { row.reason = error.message; excluded.push(row); }

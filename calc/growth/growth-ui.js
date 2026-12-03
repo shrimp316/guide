@@ -9,6 +9,7 @@ import { buildExistingEfficiency } from './spec-existing.js';
 import { getSpecObjective, setLegacyEfficiency } from './spec-efficiency-ui.js';
 import { routeTiles, renderRoadmap } from './upgrade-roadmap.js';
 import { profileRecordNumber } from './profile-growth-state.js';
+import { GEM_PURCHASE_PRICES } from './gem-forging.js';
 
 const el = (tag, text, className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const $ = id => document.getElementById(id);
@@ -191,7 +192,7 @@ function render() {
 
 export function refreshCostEfficiency() {
   if (!profile || !sources) return;
-  const compared = buildExistingEfficiency(profile.snapshot, sources, getSpecObjective());
+  const compared = buildExistingEfficiency(profile.snapshot, sources, getSpecObjective(), { forgePrices: GEM_PURCHASE_PRICES });
   setLegacyEfficiency(compared.candidates, compared.resources);
 }
 

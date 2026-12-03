@@ -48,8 +48,8 @@
       <div class="manual-actions"><button id="manual-add-cost" type="button" class="secondary">재료 추가</button><button type="submit" class="primary">입력값으로 비교에 추가</button><button id="manual-clear" type="button" class="secondary">비교 목록 초기화</button></div>
     </form>
     <p id="manual-status" class="fine" role="status" aria-live="polite"></p>
-    <p class="fine">시간 효율은 각 재화를 순서대로 모으는 작업량(전체 비용 ÷ 시간당 수급량의 합) 기준입니다. 예상 대기는 모든 재화가 입력한 속도로 독립·동시에 쌓인다는 가정의 최대 부족분 수급 시간입니다. 실제 생산 공유·소모·속도 변화는 반영하지 않습니다.</p>
-    <p class="fine">시간당 수급량이 없으면 같은 단일 재화끼리만 비교합니다. 여러 재화 비용이 미확정이거나 향후 보상·환생·기간 한정 효과인 경우에는 비용과 효과만 표시합니다. 현재 스펙과 생산량 순위도 각각 나눕니다.</p>
+    <p class="fine">통합 추천과 같은 마법서 1권 = 보석 0.4개 기준으로 비용을 비교합니다. 룬·에테르·파멸의 조각·차원 파편·프리즘 결정은 추가 보석 비용에서 제외하며, 실제 필요 수량은 별도로 표시합니다. 보유량과 별도 실행 시간은 효율 점수에서 차감하거나 합산하지 않습니다.</p>
+    <p class="fine">그 밖에 환산 단가·제작식이 확인되지 않은 재료는 별도로 표시합니다. 향후 보상·환생·기간 한정 효과는 비용과 효과만 표시하며, 현재 스펙과 생산량 순위도 각각 나눕니다.</p>
     <div id="manual-results" aria-live="polite"></div>
   </details>
   <section id="account" class="panel account-panel" aria-labelledby="account-name" hidden>
@@ -100,7 +100,7 @@
     <p>조회한 강화 단계와 게임 공식으로 다음 투자의 비용·효과를 계산합니다. 빠진 현재 상태만 보충하세요.</p>
     <div class="grid four">
       <label>비교 목표<select id="spec-objective" aria-label="비용 효율 비교 목표"></select></label>
-      <label>비교 기준<select id="spec-mode"><option value="currency">같은 재화의 비용 대비</option><option value="time">시간당 수급량으로 환산</option></select></label>
+      <label>비교 기준<select id="spec-mode"><option value="gem">보석·마법서 환산 비용 대비</option><option value="currency">같은 재화의 비용 대비</option></select></label>
       <label>콘텐츠<select id="spec-family"><option value="">전체 콘텐츠</option></select></label>
       <label>투자 검색<input id="spec-search" type="search" placeholder="에픽·라그나로크·아티팩트…"></label>
     </div>
@@ -115,11 +115,11 @@
       </form>
       <p class="fine">입력은 현재 계정의 비교에만 사용합니다. 원본 통계는 바뀌지 않으며, 계정 변경·재조회 시 초기화됩니다.</p>
     </details>
-    <details id="spec-acquisition" class="spec-inputs"><summary>보유 재화·시간당 수급량</summary>
-      <p class="fine">보유량은 공개 통계가 있으면 채웁니다. 모르는 값은 비워 두세요. 시간당 수급량에는 평소 획득하는 평균 수량을 입력할 수 있습니다. 큰 수는 1.5e500 형식도 지원합니다.</p>
-      <form id="spec-resource-form"><div id="spec-resources"></div><button type="submit" class="primary">보유량·수급량 반영</button></form>
+    <details id="spec-acquisition" class="spec-inputs"><summary>현재 보유 재화</summary>
+      <p class="fine">보유량은 공개 통계가 있으면 채웁니다. 모르는 값은 비워 두세요. 보유량은 구매 준비 상태에만 사용하며 비용 대비 효율에서 차감하지 않습니다. 큰 수는 1.5e500 형식도 지원합니다.</p>
+      <form id="spec-resource-form"><div id="spec-resources"></div><button type="submit" class="primary">보유량 반영</button></form>
     </details>
-    <p class="fine">같은 목표·효과 범위끼리 비교합니다. 시간 효율은 전체 비용을 순서대로 모으는 작업량의 합이며, 준비 대기는 각 재화가 독립적으로 동시에 쌓인다는 가정입니다. 실제 생산 공유·수급 변동은 반영하지 않습니다.</p>
+    <p class="fine">같은 목표·효과 범위끼리 비교합니다. 마법서 1권 = 보석 0.4개를 적용하고 룬·에테르·파멸의 조각·차원 파편·프리즘 결정은 추가 보석 비용에서 제외합니다. 실제 필요 수량과 미확인 재료는 별도로 표시합니다.</p>
     <div class="section-head spec-result-controls"><span id="spec-count" class="small-label"></span><label>표시 개수<select id="spec-limit"><option value="30">30개</option><option value="100">100개</option><option value="all">전체</option></select></label></div>
     <div id="spec-results" aria-live="polite"></div>
     <details><summary>조건·공식 확인이 필요한 투자 <span id="spec-blocked-count"></span></summary><div id="spec-blocked"></div></details>

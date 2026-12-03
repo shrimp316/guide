@@ -4,12 +4,15 @@ import { GROWTH_OBJECTIVES } from './objectives.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { CURRENCY_LABELS } from './stat-labels.js';
 import { PROFILE_BONUS_KEYS } from './profile-bonuses.js';
+import { createGemValuation } from './gem-valuation.js';
+import { profileRecordNumber } from './profile-growth-state.js';
+import { getArchivePreparationRecipes } from './archive-upgrades.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const scenario = createManualScenario();
 const scopeLabels = { current: '현재 스펙', production: '생산량', future: '향후 보상 1회', reset: '초기화·환생', temporary: '기간 한정 효과' };
-let registry = null, account = null, started = false;
+let registry = null, account = null, started = false, forgeData = null, resourceDefinitions = {};
 
 export function manualEffectText(logGain, direction = 'increase') {
   if (direction !== 'decrease') return formatGain(logGain);
@@ -19,11 +22,17 @@ export function manualEffectText(logGain, direction = 'increase') {
 
 function canonicalResource(value) {
   const key = String(value).trim();
+  if (Object.hasOwn(resourceDefinitions, key)) return key;
+  const matches = Object.entries(resourceDefinitions).filter(([id, row]) => row.name === key || row.snapshotKey === key || forgeData?.materials?.[id]?.name === key);
+  if (matches.length === 1) return matches[0][0];
   return Object.entries(CURRENCY_LABELS).find(([id, name]) => id === key || name === key)?.[0] || key;
+}
+function resourceLabel(key) {
+  return forgeData?.materials?.[key]?.name || CURRENCY_LABELS[resourceDefinitions[key]?.snapshotKey || key] || resourceDefinitions[key]?.name || key;
 }
 function snapshotAmount(key) {
   if (document.getElementById('unified-context')?.value === 'new-world') return '';
-  const value = account?.snapshot?.c?.[key];
+  const value = account?.snapshot?.c?.[resourceDefinitions[key]?.snapshotKey || key];
   if (value && typeof value === 'object' && Number.isFinite(value.c) && value.c >= 0 && Number.isSafeInteger(value.m ?? 0)) return `${value.c}e${3 * (value.m ?? 0)}`;
   if (typeof value === 'number' && Number.isFinite(value) && value >= 0) return String(value);
   return typeof value === 'string' && /^\d+(\.\d+)?(e[+-]?\d+)?$/i.test(value) ? value : '';
@@ -72,7 +81,7 @@ function addCostRow() {
   const row = node('div', '', 'manual-cost-row');
   for (const [field, label, placeholder] of [
     ['resource', '재화·재료', '예: Gold 또는 재료 이름'], ['amount', '필요 수량', '무료는 0'],
-    ['balance', '현재 보유량', '모르면 비워 두세요'], ['incomePerHour', '시간당 수급량', '모르면 비워 두세요'],
+    ['balance', '현재 보유량', '모르면 비워 두세요'],
   ]) {
     const wrapper = node('label', label); const input = document.createElement('input');
     input.type = 'text'; input.dataset.field = field; input.placeholder = placeholder; input.autocomplete = 'off';
@@ -105,7 +114,9 @@ function inputsCandidate() {
 }
 function comparison(candidates) {
   const objective = $('manual-objective').value;
-  return compareManualInvestments({ baseline: $('manual-baseline').value, direction: ['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective) ? 'decrease' : 'increase', candidates });
+  const valuation = createGemValuation({ recipes: forgeData?.recipes || [], forgeLevel: profileRecordNumber(account?.snapshot, 'forge_level'), resources: resourceDefinitions, context: document.getElementById('unified-context')?.value || 'main' });
+  const normalized = candidates.map(row => ({ ...row, costs: row.costs?.map(cost => ({ ...cost, resource: canonicalResource(cost.resource) })) }));
+  return compareManualInvestments({ baseline: $('manual-baseline').value, direction: ['rank', 'brick', 'stat:71', 'stat:200', 'stat:201', 'stat:202', 'stat:204'].includes(objective) ? 'decrease' : 'increase', candidates: normalized, costBasis: 'gem', valuation });
 }
 function renderComparisons() {
   document.dispatchEvent(new CustomEvent('growth-manual-change'));
@@ -120,7 +131,7 @@ function renderComparisons() {
       if (previous !== group) {
         let title = '조건 부족·별도 검토 (순위 없음)';
         if (group === 'excluded') title = '입력 확인 필요';
-        else if (group.endsWith(':time')) title = `${scopeLabels[row.scope]} · 전체 비용 수급 시간 기준`;
+        else if (group.endsWith(':gem')) title = `${scopeLabels[row.scope]} · 보석 환산 비용 기준`;
         else if (group.includes(':currency:')) title = `${scopeLabels[row.scope]} · ${CURRENCY_LABELS[group.split(':currency:')[1]] || group.split(':currency:')[1]} 비용 기준`;
         target.append(node('h3', title)); previous = group;
       }
@@ -128,10 +139,12 @@ function renderComparisons() {
       if (row.reason) card.append(node('p', row.reason, 'error'));
       else {
         card.append(node('p', `${scopeLabels[row.scope]} · 입력값 기준 ${manualEffectText(row.gainLog10, row.direction)}`));
-        card.append(node('p', row.costs.map(cost => `${CURRENCY_LABELS[cost.resource] || cost.resource} ${formatLog(cost.amountLog)}`).join(' + '), 'fine'));
-        card.append(node('p', `전체 비용 수급 작업량: ${row.effortLog === null ? '수급량 미입력으로 미확정' : formatLog(row.effortLog, '시간')} · 보유량 반영 예상 대기: ${row.waitLog === null ? '보유량·수급량 미입력으로 미확정' : formatLog(row.waitLog, '시간')}`, 'fine'));
+        card.append(node('p', row.costs.map(cost => `${resourceLabel(cost.resource)} ${formatLog(cost.amountLog)}`).join(' + '), 'fine'));
+        if (row.gemCostLog10 !== undefined && row.gemCostLog10 !== null) card.append(node('p', `환산 비용: 보석 ${formatLog(row.gemCostLog10)}개 · 마법서 ${row.bookCostText}개 상당`, 'fine'));
+        if (row.unpricedCosts?.length) card.append(node('p', `확인된 비용: 보석 ${row.pricedGemCostText}개 상당 + 미환산 재료 ${row.unpricedCosts.map(cost => `${resourceLabel(cost.resource)} ${cost.amount}`).join(' · ')}`, 'fine'));
+        if (row.excludedValuationCosts?.length) card.append(node('p', `환산 비용 제외: ${row.excludedValuationCosts.map(cost => `${resourceLabel(cost.resource)} ${cost.amount}`).join(' · ')} · 실제 필요 재료는 유지`, 'fine'));
         card.append(node('p', `재료 보유: ${row.affordable === null ? '확인 필요' : row.affordable ? '입력 기준 충족' : '부족'}${row.executionSpecified ? '' : ' · 별도 실행 시간 미반영'}`, 'fine'));
-        if (group === 'unranked') card.append(node('p', '수급 조건 또는 보상 발생·초기화·지속 시간에 대한 모델이 필요해 다른 투자와 순위를 매기지 않습니다.', 'fine'));
+        if (group === 'unranked') card.append(node('p', row.valuationReason || '재료의 환산 근거 또는 보상 발생·초기화·지속 시간에 대한 모델이 필요해 통합 순위에 포함하지 않습니다.', 'fine'));
       }
       const remove = node('button', '비교에서 삭제', 'secondary'); remove.type = 'button';
       remove.addEventListener('click', () => { scenario.remove(scenario.candidates.findIndex(candidate => candidate.id === row.id)); renderComparisons(); });
@@ -148,7 +161,7 @@ export function setContentAccount(next) {
     $('manual-name').value = ''; $('manual-content').value = ''; $('manual-scope').value = 'current';
     $('manual-objective').value = 'power'; $('manual-status').textContent = '';
   }
-  $('manual-context').textContent = account ? `${account.communityId} · 통계 재화는 입력 행에서 선택하면 자동 채워집니다. 수급량과 투자 후 값은 직접 입력하세요.` : '계정 조회 없이도 직접 비교할 수 있습니다. 계정을 바꾸면 직접 입력한 비교는 초기화됩니다.';
+  $('manual-context').textContent = account ? `${account.communityId} · 조회 가능한 보유량은 자동 적용합니다. 실제 비용과 투자 후 값만 보충하세요.` : '계정 조회 없이도 직접 비교할 수 있습니다. 계정을 바꾸면 직접 입력한 비교는 초기화됩니다.';
   syncManualBaseline();
   $('manual-costs').replaceChildren(); addCostRow();
   renderCoverage(); renderComparisons();
@@ -179,6 +192,18 @@ export function initContentUI() {
     } catch (error) { $('manual-status').textContent = error.message; }
   });
   setContentAccount(account);
+  Promise.all(['forge-data.json', 'full-growth-data.json', 'archive-data.json', 'additional-data.json'].map(name => fetch(`./${name}`).then(response => { if (!response.ok) throw new Error('제작 환산 데이터를 불러오지 못했습니다.'); return response.json(); }))).then(([forge, full, archive, additional]) => {
+    forgeData = { ...forge, recipes: [...forge.recipes, ...getArchivePreparationRecipes(archive)], materials: { ...forge.materials, ...additional.materials, ...archive.materials } }; resourceDefinitions = full.resources;
+    const choices = new Map(Object.entries(CURRENCY_LABELS));
+    for (const [id, row] of Object.entries(resourceDefinitions)) choices.set(id, forgeData.materials[id]?.name || row.name);
+    $('manual-currency-list').replaceChildren(...[...choices].map(([id, label]) => { const option = document.createElement('option'); option.value = label; option.label = label; return option; }));
+    // Rows entered before metadata arrived can now use the public balance too.
+    for (const input of $('manual-costs').querySelectorAll('input[data-field="resource"]')) if (input.value.trim()) {
+      const automatic = snapshotAmount(canonicalResource(input.value));
+      if (automatic !== '') { const balance = input.closest('.manual-cost-row').querySelector('[data-field="balance"]'); balance.value = automatic; balance.readOnly = true; }
+    }
+    renderComparisons();
+  }).catch(() => { /* Direct gems/books still compare; other material values remain unknown. */ });
   fetch('./content-registry.json').then(response => { if (!response.ok) throw new Error('콘텐츠 목록을 불러오지 못했습니다.'); return response.json(); }).then(data => {
     contentCoverage(data); registry = data;
     $('manual-content').replaceChildren(new Option('직접 입력한 콘텐츠', ''), ...data.contents.map(row => new Option(row.name, row.id)));

@@ -1,4 +1,5 @@
 import { logValue } from './engine.js';
+import { quoteGemCandidate } from './gem-comparison.js';
 
 function positive(value, label) {
   const log = logValue(value, label);
@@ -20,7 +21,7 @@ function deficitLog(cost, balance) {
 
 // A user-calibrated scenario is independent of the game's automatic adapters.
 // Full cost uses sequential resource farming; readiness assumes concurrent income.
-export function compareManualInvestments({ baseline, direction = 'increase', candidates = [] }) {
+export function compareManualInvestments({ baseline, direction = 'increase', candidates = [], costBasis = 'time', valuation }) {
   if (!['increase', 'decrease'].includes(direction)) throw new Error('비교 방향이 올바르지 않습니다.');
   const base = positive(baseline, '현재 기준값');
   const rows = candidates.map(candidate => {
@@ -41,7 +42,7 @@ export function compareManualInvestments({ baseline, direction = 'increase', can
         const amountLog = logValue(cost.amount, `${resource} 비용`);
         if (amountLog === null) throw new Error(`${resource} 비용을 입력하세요.`);
         const balanceLog = logValue(cost.balance, `${resource} 보유량`);
-        const incomeLog = logValue(cost.incomePerHour, `${resource} 시간당 수급량`);
+        const incomeLog = costBasis === 'gem' ? null : logValue(cost.incomePerHour, `${resource} 시간당 수급량`);
         const deficit = deficitLog(amountLog, balanceLog);
         const hasIncome = incomeLog !== null && incomeLog !== -Infinity;
         return { ...cost, resource, amountLog, balanceLog, incomeLog,
@@ -60,6 +61,11 @@ export function compareManualInvestments({ baseline, direction = 'increase', can
       if (['future', 'reset', 'temporary'].includes(row.scope)) {
         row.group = 'unranked';
         row.scoreLog = null;
+      } else if (costBasis === 'gem') {
+        const resources = Object.fromEntries(row.costs.map(cost => [cost.resource, { balance: cost.balance }]));
+        const { costs: quotedCosts, ...quoted } = quoteGemCandidate({ ...row, executionHours: candidate.executionHours || '0' }, resources, valuation);
+        Object.assign(row, quoted, { effortLog: null, waitLog: null, valuationReason: quoted.reason || null, reason: null });
+        row.group = row.gemCostLog10 === null ? 'unranked' : `${row.scope}:gem`;
       } else if (row.effortLog !== null) {
         row.group = `${row.scope}:time`;
         row.scoreLog = row.effortLog === -Infinity ? Infinity : Math.log10(row.gainLog10) - row.effortLog;

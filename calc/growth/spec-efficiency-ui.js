@@ -1,15 +1,20 @@
 import { buildSpecEfficiency, compareSpecEfficiency } from './spec-efficiency.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { rankingTileGroups, renderRoadmap } from './upgrade-roadmap.js';
+import { createGemValuation } from './gem-valuation.js';
+import { profileRecordNumber } from './profile-growth-state.js';
+import { getArchivePreparationRecipes } from './archive-upgrades.js';
 
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
-let profile = null, data = null, built = null, comparison = null;
+let profile = null, data = null, built = null, comparison = null, forgeData = null;
 let inputs = {}, resourceInputs = {}, legacy = [], legacyResources = {};
 let version = 0;
-const loaded = fetch(new URL('spec-efficiency-data.json', import.meta.url)).then(async response => {
+const loaded = Promise.all(['spec-efficiency-data.json', 'forge-data.json', 'archive-data.json'].map(name => fetch(new URL(name, import.meta.url)).then(async response => {
   if (!response.ok) throw new Error('비용 효율 데이터를 불러오지 못했습니다.');
-  data = await response.json();
+  return response.json();
+}))).then(([spec, forge, archive]) => {
+  data = spec; forgeData = { ...forge, recipes: [...forge.recipes, ...getArchivePreparationRecipes(archive)], materials: { ...forge.materials, ...archive.materials } };
   return data;
 });
 loaded.catch(() => {});
@@ -24,7 +29,7 @@ function resources() { return { ...legacyResources, ...(built?.resources || data
 function resourceValues() {
   return Object.fromEntries(Object.entries(resources()).map(([key, resource]) => [key, {
     balance: amount(profile?.snapshot?.c?.[resource.snapshotKey || key]),
-    incomePerHour: '', ...resourceInputs[key],
+    ...resourceInputs[key],
   }]));
 }
 function resourceName(key) { return resources()[key]?.name || key; }
@@ -95,7 +100,7 @@ function drawResources() {
   for (const key of [...used].sort((a, b) => resourceName(a).localeCompare(resourceName(b), 'ko-KR'))) {
     const row = node('div', '', 'spec-resource-row'); row.dataset.resource = key;
     row.append(node('strong', resourceName(key)));
-    for (const [field, title] of [['balance', '현재 보유량'], ['incomePerHour', '시간당 수급량']]) {
+    for (const [field, title] of [['balance', '현재 보유량']]) {
       const label = node('label', `${resourceName(key)} ${title}`);
       const input = document.createElement('input'); input.type = 'text'; input.inputMode = 'decimal'; input.maxLength = 100; input.dataset.field = field;
       input.placeholder = '모르면 비워 두세요'; input.value = values[key]?.[field] ?? '';
@@ -109,7 +114,8 @@ function drawResources() {
 }
 function drawResults() {
   if (!profile || !built) return;
-  comparison = compareSpecEfficiency([...built.candidates, ...legacy], { resources: resourceValues(), mode: $('spec-mode').value });
+  const valuation = createGemValuation({ recipes: forgeData?.recipes || [], forgeLevel: profileRecordNumber(profile.snapshot, 'forge_level'), resources: resources() });
+  comparison = compareSpecEfficiency([...built.candidates, ...legacy], { resources: resourceValues(), mode: $('spec-mode').value, valuation });
   const rows = [...comparison.ranked, ...comparison.unranked].filter(matches);
   const target = $('spec-results'); target.replaceChildren();
   const limit = $('spec-limit').value === 'all' ? rows.length : Number($('spec-limit').value);
@@ -120,7 +126,8 @@ function drawResults() {
     const group = row.group || 'unranked';
     if (group !== previous) {
       ordinal = 0; previous = group;
-      const title = group === 'unranked' ? '비용·효과 확인 — 수급 조건 부족으로 순위 없음'
+      const title = group === 'unranked' ? '비용·효과 확인 — 환산 근거 확인 필요'
+        : group.endsWith(':gem') ? '보석 환산 비용 대비 효율'
         : group.includes('time') ? '전체 비용의 수급 작업량 대비 효율'
         : `${resourceName(row.costs?.filter(cost => cost.amountLog10 !== -Infinity && cost.amountLog !== -Infinity)[0]?.resource || '')} 비용 대비 효율`;
       const basis = row.comparisonBasis === 'legacy-power' ? '기존 5종 기본 보정 모델 (별도 순위)' : row.scope === 'production' ? '생산량' : '현재 스펙';
@@ -141,9 +148,11 @@ function drawResults() {
     const costText = row.costs.map(cost => `${resourceName(cost.resource)} ${formatLog(cost.amountLog10 ?? cost.amountLog ?? logValue(cost.amount))}`).join(' · ');
     card.append(node('p', `비용: ${costText || '추가 소모 없음'}`, 'fine'));
     card.append(node('p', row.affordable === true ? '입력된 보유량으로 구매 가능' : row.affordable === false ? '현재 보유량 부족' : '보유량 확인 필요', row.affordable ? 'fine ready' : 'fine'));
-    if (row.effortLog !== null && row.effortLog !== undefined) card.append(node('p', `전체 비용 수급 작업량 ${formatLog(row.effortLog, '시간')}`, 'fine'));
-    if (row.waitLog !== null && row.waitLog !== undefined) card.append(node('p', `보유량 반영 준비 대기 ${formatLog(row.waitLog, '시간')}`, 'fine'));
-    if (!ranked) card.append(node('p', row.reason || '서로 다른 재화의 효율을 비교하려면 필요한 재화의 시간당 수급량을 입력하세요.', 'fine'));
+    if (row.gemCostLog10 !== undefined && row.gemCostLog10 !== null) card.append(node('p', `환산 비용: 보석 ${formatLog(row.gemCostLog10)}개 · 마법서 ${row.bookCostText}개 상당`, 'fine'));
+    if (row.unpricedCosts?.length) card.append(node('p', `확인된 비용: 보석 ${row.pricedGemCostText}개 상당 + 미환산 재료 ${row.unpricedCosts.map(cost => `${resourceName(cost.resource)} ${cost.amount}`).join(' · ')}`, 'fine'));
+    if (row.excludedValuationCosts?.length) card.append(node('p', `환산 비용 제외: ${row.excludedValuationCosts.map(cost => `${resourceName(cost.resource)} ${cost.amount}`).join(' · ')} · 실제 필요 재료는 유지`, 'fine'));
+    if (Number(row.executionHours) > 0) card.append(node('p', `별도 기본 제작·실행 작업량 ${row.executionHours}시간 · 보석 비용에는 합산하지 않음`, 'fine'));
+    if (!ranked) card.append(node('p', row.reason || '환산 근거가 없는 재료는 통합 효율 순위에 포함하지 않습니다.', 'fine'));
     if (row.note) card.append(node('p', row.note, 'fine'));
     if (built.inputDefinitions.some(definition => definition.id === row.id)) {
       const edit = node('button', '현재 상태 확인·보충', 'secondary'); edit.type = 'button'; edit.addEventListener('click', () => selectInput(row.id)); card.append(edit);
@@ -246,7 +255,7 @@ export function initSpecEfficiency(onObjective) {
         next[key] = values;
       }
       resourceInputs = { ...resourceInputs, ...next }; drawResources(); drawResults();
-      $('spec-status').className = 'fine'; $('spec-status').textContent = '보유량과 수급량을 반영했습니다.';
+      $('spec-status').className = 'fine'; $('spec-status').textContent = '보유량을 반영했습니다. 비용 효율은 전체 투자 비용으로 비교합니다.';
     } catch (error) { fail(error); }
   });
   $('spec-reset').addEventListener('click', () => { inputs = {}; resourceInputs = {}; $('spec-allow-override').checked = false; try { rebuild(); } catch (error) { fail(error); } });
