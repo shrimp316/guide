@@ -5,17 +5,18 @@ const LEASE_MS = 90_000;
 const AUTH_URL = 'https://player-auth.services.api.unity.com/v1/authentication/';
 const EVENTS_URL = 'https://api.seasoninggames.services/events?platform=android';
 const AUTH_HEADERS = { ProjectId: 'c3c279f2-ba72-4d2a-afdb-711a5ea52736', UnityEnvironment: 'production', 'Content-Type': 'application/json' };
-const CACHE_SCHEMA = 2;
-const integerValue = value => typeof value === 'string' && /^\d+$/.test(value) ? Number(value) : value;
+const CACHE_SCHEMA = 3;
+const integerValue = value => typeof value === 'string' && /^-?\d+$/.test(value) ? Number(value) : value;
 
 export function normalizeEvents(rows) {
   if (!Array.isArray(rows)) throw new Error('invalid-events');
   return rows.filter(row => row.category === 'NEW_WORLD').map(row => {
-    // The live API encodes configData values as decimal strings.
+    // The API sends signed Int32 seeds as decimal strings. The generator uses
+    // their 32-bit pattern; retain the original sign for display and exports.
     const number = integerValue(row.configData?.Number), seed = integerValue(row.configData?.Seed);
     const start = Date.parse(row.startAt), end = Date.parse(row.endAt);
     if (!Number.isInteger(number) || number < 1 || number > 0x7fffffff
-        || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff
+        || !Number.isInteger(seed) || seed < -0x80000000 || seed > 0xffffffff
         || !Number.isFinite(start) || !Number.isFinite(end) || end <= start
         || typeof row.eventKey !== 'string' || !/^nw_[a-z0-9_]+$/.test(row.eventKey)) throw new Error('invalid-event');
     return { eventKey: row.eventKey, Number: number, Seed: seed,

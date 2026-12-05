@@ -1,4 +1,4 @@
-import { generateMaps, currentSeason, seasonId, eventStatus } from './model.js';
+import { generateMaps, currentSeason, seasonId, eventStatus, seasonAvailability } from './model.js';
 import { renderMap, oreAssets } from './render-map.js';
 
 const $ = id => document.getElementById(id);
@@ -40,6 +40,11 @@ document.querySelector('main').addEventListener('keydown', e => { const tile=e.t
 
 async function renderSeason() {
   const event = events.find(e => seasonId(e) === selected) || currentSeason(events);
+  const availability = seasonAvailability(events);
+  $('season-state').hidden = stale || availability === 'active';
+  $('season-state').textContent = availability === 'upcoming'
+    ? '현재 진행 중인 신세계가 없습니다. 다음 시즌 정보를 미리 확인했으며, 시작 시각에 자동 전환됩니다.'
+    : '다음 신세계 공개를 기다리고 있습니다. 자동 확인은 계속되며, 새 시즌 정보가 공개되면 지도가 갱신됩니다.';
   clearTimeout(boundaryTimer);
   const boundaries = events.flatMap(e => [Date.parse(e.startAt),Date.parse(e.endAt)+1]).filter(t=>t>Date.now());
   if(boundaries.length) boundaryTimer = setTimeout(()=>{ if(!manualSeason) selected=null; renderSeason().catch(showMapError); refresh(); },Math.min(2_147_000_000,Math.max(100,Math.min(...boundaries)-Date.now()+100)));

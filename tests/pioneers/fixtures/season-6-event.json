@@ -1,0 +1,8 @@
+{
+  "eventKey": "nw_magic",
+  "category": "NEW_WORLD",
+  "startAt": "2026-12-05T15:00:00.000Z",
+  "endAt": "2026-12-11T14:59:59.000Z",
+  "exposureAt": "2026-12-04T15:00:00.000Z",
+  "configData": { "Seed": "-1375504678", "Number": "6" }
+}

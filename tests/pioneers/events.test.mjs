@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createEventService, normalizeEvents, seal, unseal, REFRESH_MS } from '../../server/pioneers-events.js';
-import { currentSeason, eventStatus, generateMaps } from '../../calc/pioneers/model.js';
+import { currentSeason, eventStatus, generateMaps, seasonAvailability } from '../../calc/pioneers/model.js';
 
 const seedEvent = JSON.parse(readFileSync(new URL('../../calc/pioneers/fallback.json',import.meta.url))).events[0];
+const season6Row = JSON.parse(readFileSync(new URL('./fixtures/season-6-event.json',import.meta.url)));
 const row = e => ({category:'NEW_WORLD',eventKey:e.eventKey,startAt:e.startAt,endAt:e.endAt,configData:{Number:String(e.Number),Seed:String(e.Seed)}});
 function harness(initial={}) {
   let now=Date.parse('2026-11-30T00:00:00Z'),state=structuredClone(initial), calls=[],fail=false,rows=[row(seedEvent)];
@@ -28,7 +29,8 @@ function harness(initial={}) {
 test('normalization accepts seed zero, canonicalizes dates and rejects invalid game inputs',()=>{
   assert.equal(normalizeEvents([row({...seedEvent,Seed:0})])[0].Seed,0);
   assert.deepEqual(normalizeEvents([{category:'OTHER'}]),[]);
-  for(const seed of [-1,2**32,'12abc',NaN,'',null,'1.2']) assert.throws(()=>normalizeEvents([row({...seedEvent,Seed:seed})]));
+  for(const seed of [-(2**31)-1,2**32,'12abc',NaN,'',null,'1.2',true]) assert.throws(()=>normalizeEvents([row({...seedEvent,Seed:seed})]));
+  for(const seed of [-1,-(2**31),2**31,2**32-1]) assert.equal(normalizeEvents([row({...seedEvent,Seed:seed})])[0].Seed,seed);
   assert.equal(normalizeEvents([row({...seedEvent,Seed:'12'})])[0].Seed,12);
   assert.throws(()=>normalizeEvents([row({...seedEvent,endAt:seedEvent.startAt})]));
   assert.equal(normalizeEvents([row({...seedEvent,startAt:'2026-11-28T15:00:00Z'})])[0].startAt,seedEvent.startAt);
@@ -83,4 +85,39 @@ test('production browser generator reproduces verified season 5 map landmarks',(
   assert.equal(extreme.Tiles.find(t=>t.X===8&&t.Y===4).OreId,92005);
   assert.equal(extreme.Tiles.find(t=>t.X===6&&t.Y===7).OreId,92004);
   assert.equal(extreme.Tiles.find(t=>t.X===4&&t.Y===2).Terrain,3);
+});
+
+test('live season 6 signed seed preserves its bit pattern in every difficulty',()=>{
+  const event=normalizeEvents([season6Row])[0];
+  assert.equal(event.Seed,-1375504678); assert.equal(event.Number,6);
+  const data=JSON.parse(readFileSync(new URL('../../calc/new-world/data.json',import.meta.url)));
+  const signed=generateMaps(data,event), unsigned=generateMaps(data,{...event,Seed:event.Seed>>>0});
+  for(let i=0;i<3;i++) {
+    assert.equal(signed[i].LayoutSeed,unsigned[i].LayoutSeed);
+    assert.equal(signed[i].StartCell,unsigned[i].StartCell);
+    assert.deepEqual(signed[i].Tiles,unsigned[i].Tiles);
+    assert.equal(signed[i].event.Seed,-1375504678);
+  }
+});
+test('empty off-season is healthy, then the next signed-seed season is selected automatically',async()=>{
+  const h=harness(); await h.get();
+  h.advance(Date.parse('2026-12-05T00:00:00Z')-Date.parse('2026-11-30T00:00:00Z'));
+  h.setRows([]); const gap=await h.get();
+  assert.equal(gap.stale,false); assert.equal(gap.events.length,1);
+  assert.equal(seasonAvailability(gap.events,Date.parse(gap.checkedAt)),'waiting');
+  h.advance(REFRESH_MS+1); h.setRows([season6Row]); const upcoming=await h.get();
+  assert.equal(upcoming.stale,false);
+  assert.equal(seasonAvailability(upcoming.events,Date.parse(upcoming.checkedAt)),'upcoming');
+  assert.equal(currentSeason(upcoming.events,Date.parse(upcoming.checkedAt)).Number,6);
+  const start=Date.parse(season6Row.startAt);
+  assert.equal(seasonAvailability(upcoming.events,start),'active');
+  assert.equal(currentSeason(upcoming.events,start).Seed,-1375504678);
+});
+test('first-ever empty response and recovery after malformed response remain refreshable',async()=>{
+  const h=harness(); h.setRows([]); const empty=await h.get();
+  assert.equal(empty.stale,false); assert.ok(empty.checkedAt); assert.deepEqual(empty.events,[]);
+  h.advance(REFRESH_MS+1); h.setRows([row({...seedEvent,Seed:'bad'})]);
+  assert.equal((await h.get()).stale,true);
+  h.advance(REFRESH_MS+1); h.setRows([season6Row]); const recovered=await h.get();
+  assert.equal(recovered.stale,false); assert.equal(recovered.events[0].Number,6);
 });
