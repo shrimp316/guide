@@ -12,11 +12,11 @@ const [html, app, board, admin, rules] = await Promise.all([
   readFile(resolve(root, 'firestore.rules.example'), 'utf8'),
 ]);
 
-for (const label of ['홈', '공식홈피', '가이드', '계산기 도구', '건의게시판']) assert.match(html, new RegExp(`>${label}(?:\\s|<)`), `top navigation is missing ${label}`);
+for (const label of ['홈', '공식홈피', '가이드', '계산기 도구', '질문게시판']) assert.match(html, new RegExp(`>${label}(?:\\s|<)`), `top navigation is missing ${label}`);
 assert.match(html, /id="primaryNav"[^>]+aria-label="주요 메뉴"/, 'primary navigation is not labelled');
 assert.match(html, /class="[^"]*nav-menu-trigger[^"]*"[^>]+aria-expanded="false"/, 'dropdown trigger state is missing');
 assert.match(html, /target="_blank" rel="noopener noreferrer"/, 'official site link is not protected');
-const navOrder = ['>홈<', '>공식홈피 ', '>가이드 ', '>계산기 도구 ', '>건의게시판<', '>운영진<'].map(needle => html.indexOf(needle));
+const navOrder = ['>홈<', '>공식홈피 ', '>가이드 ', '>계산기 도구 ', '>질문게시판<', '>운영진<'].map(needle => html.indexOf(needle));
 assert.ok(navOrder.every((offset, index) => offset >= 0 && (index === 0 || offset > navOrder[index - 1])), 'top navigation order is incorrect');
 assert.match(html, /id="adminNavItem"[^>]+data-page="admin"[^>]+hidden/, 'admin navigation must start hidden');
 assert.match(html, /id="view-admin"[\s\S]*id="adminApp" hidden/, 'admin component must live in the main SPA and stay hidden until authorized');

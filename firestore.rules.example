@@ -53,6 +53,30 @@ service cloud.firestore {
         )
       );
 
+      // 질문게시판 댓글: 이 match 블록을 현재 운영 posts 규칙 안에 병합하세요.
+      // board-suggest는 기존 게시글과 링크를 보존하기 위한 저장 키입니다.
+      match /comments/{commentId} {
+        function questionExists() {
+          return get(/databases/$(database)/documents/posts/$(postId)).data.category == 'board-suggest';
+        }
+        allow read: if questionExists();
+        allow create: if signedIn() && questionExists()
+          && request.resource.data.keys().hasAll(['body', 'authorUid', 'authorName', 'createdAt'])
+          && request.resource.data.keys().hasOnly(['body', 'authorUid', 'authorName', 'createdAt'])
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.authorName is string
+          && request.resource.data.authorName.size() > 0
+          && request.resource.data.authorName.size() <= 100
+          && request.resource.data.body is string
+          && request.resource.data.body.size() > 0
+          && request.resource.data.body.size() <= 2000
+          && request.resource.data.body.matches('[\\s\\S]*[^\\s][\\s\\S]*')
+          && request.resource.data.createdAt == request.time;
+        allow delete: if signedIn()
+          && (resource.data.authorUid == request.auth.uid || admin());
+        allow update: if false;
+      }
+
       match /likes/{uid} {
         allow get: if signedIn() && (request.auth.uid == uid || admin());
         allow list: if false;

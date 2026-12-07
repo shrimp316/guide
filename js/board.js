@@ -26,6 +26,8 @@ let requestToken = 0;
 let eventsBound = false;
 let postRequestToken = 0;
 let quill = null;
+let commentSession = null;
+let commentsUnsubscribe = null;
 const boardLoadPromises = new Map();
 let hubPosts = [];
 let guideIndexes = [];
@@ -48,6 +50,7 @@ function updateAuthUI() {
   userInfo.style.display = currentUser ? 'block' : 'none';
   const adminNavItem = document.getElementById('adminNavItem');
   if (adminNavItem) adminNavItem.hidden = !isAdmin;
+  updateCommentAuthUI();
   window.dispatchEvent(new CustomEvent('brick-auth-change', {
     detail: { user: currentUser, isAdmin },
   }));
@@ -214,16 +217,16 @@ async function performBoardLoad(category) {
 }
 
 function renderBoard(posts, category) {
-  const isSuggest = category === 'board-suggest';
-  let html = `<div class="board-toolbar"><button class="write-btn" type="button" data-board-action="write" data-category="${escHtml(category)}">✏ ${isSuggest ? '건의하기' : '글 작성'}</button></div>`;
+  const isQuestion = category === 'board-suggest';
+  let html = `<div class="board-toolbar"><button class="write-btn" type="button" data-board-action="write" data-category="${escHtml(category)}">✏ ${isQuestion ? '질문하기' : '글 작성'}</button></div>`;
   if (!posts.length) {
-    html += `<div class="empty-board">${isSuggest ? '아직 건의 글이 없어요. 자유롭게 남겨주세요!' : '아직 작성된 글이 없어요. 첫 번째 공략을 작성해보세요!'}</div>`;
+    html += `<div class="empty-board">${isQuestion ? '아직 질문이 없어요. 궁금한 점을 남겨주세요!' : '아직 작성된 글이 없어요. 첫 번째 공략을 작성해보세요!'}</div>`;
   } else {
     posts.forEach(post => {
       const date = post.createdAt?.toDate?.()?.toLocaleDateString('ko-KR') || '';
       const done = post.done === true;
       html += `<button class="post-card${done ? ' done' : ''}" type="button" data-board-action="open" data-post-id="${escHtml(post.id)}">
-        <span class="post-card-heading"><span class="post-card-title">${escHtml(post.title)}</span>${isSuggest ? `<span class="${done ? 'badge-done' : 'badge-pending'}">${done ? '✓ 완료' : '대기중'}</span>` : ''}</span>
+        <span class="post-card-heading"><span class="post-card-title">${escHtml(post.title)}</span>${isQuestion ? `<span class="${done ? 'badge-done' : 'badge-pending'}">${done ? '✓ 해결됨' : '질문중'}</span>` : ''}</span>
         <span class="post-card-meta"><span>${escHtml(post.authorName)}${post.isAdmin ? ' <span class="admin-badge">✦ 운영자</span>' : ''}</span><span>${date}</span><span>♥ ${Number(post.likeCount) || 0}</span></span>
       </button>`;
     });
@@ -356,6 +359,7 @@ async function getPost(postId) {
 
 export async function openPost(postId) {
   bindBoardEvents();
+  stopComments();
   const token = ++postRequestToken;
   const route = location.href;
   const isCurrent = () => token === postRequestToken && route === location.href;
@@ -375,7 +379,7 @@ export async function openPost(postId) {
   buttons.push(`<button class="post-action-btn" type="button" data-board-action="share" data-post-id="${escHtml(postId)}">공유 링크 복사</button>`);
   buttons.push(`<button class="like-btn" type="button" data-board-action="like" data-post-id="${escHtml(post.id)}" aria-pressed="${String(liked)}">${liked ? '♥' : '♡'} 추천 <span>${Number(post.likeCount) || 0}</span></button>`);
   if (post.category === 'board-suggest' && isAdmin) {
-    buttons.push(`<button class="admin-done-btn${post.done ? ' undo' : ''}" type="button" data-board-action="toggle-done" data-post-id="${escHtml(post.id)}" data-done="${String(!post.done)}">${post.done ? '↩ 완료 취소' : '✓ 완료 표시'}</button>`);
+    buttons.push(`<button class="admin-done-btn${post.done ? ' undo' : ''}" type="button" data-board-action="toggle-done" data-post-id="${escHtml(post.id)}" data-done="${String(!post.done)}">${post.done ? '↩ 해결 취소' : '✓ 해결 표시'}</button>`);
   }
   if (canEdit) {
     buttons.push(`<button class="post-action-btn" type="button" data-board-action="edit" data-post-id="${escHtml(post.id)}">수정</button>`);
@@ -393,6 +397,115 @@ export async function openPost(postId) {
   updateShareTitle(post.title);
   const page = parsePostRoute(location.hash, location.search).page;
   history.replaceState({ page }, '', buildPostLink(location.href, postId, page));
+  if (post.category === 'board-suggest') startComments(postId);
+}
+
+function stopComments() {
+  commentsUnsubscribe?.();
+  commentsUnsubscribe = null;
+  commentSession = null;
+  document.getElementById('postComments').hidden = true;
+  document.getElementById('postCommentBody').value = '';
+}
+
+function updateCommentAuthUI() {
+  if (!commentSession) return;
+  document.getElementById('postCommentForm').hidden = !currentUser;
+  document.getElementById('postCommentLogin').hidden = Boolean(currentUser);
+  document.getElementById('postCommentSubmit').disabled = commentSession.saving;
+  document.getElementById('postCommentBody').disabled = commentSession.saving;
+  if (commentSession.comments) renderComments();
+}
+
+function renderComments() {
+  const comments = commentSession.comments;
+  document.getElementById('postCommentsTitle').textContent = `댓글 ${comments.length}`;
+  document.getElementById('postCommentList').innerHTML = comments.length ? comments.map(comment => {
+    const canDelete = currentUser && (isAdmin || comment.authorUid === currentUser.uid);
+    const date = comment.createdAt?.toDate?.()?.toLocaleString('ko-KR') || '등록 중';
+    return `<article class="comment-item"><div class="comment-meta"><span class="comment-author">${escHtml(comment.authorName)}</span><span>${escHtml(date)}</span>${canDelete ? `<button class="post-action-btn danger" type="button" data-board-action="delete-comment" data-comment-id="${escHtml(comment.id)}" aria-label="댓글 삭제">삭제</button>` : ''}</div><p class="comment-body">${escHtml(comment.body)}</p></article>`;
+  }).join('') : '<p class="board-status">아직 댓글이 없어요. 첫 답변을 남겨주세요!</p>';
+}
+
+async function startComments(postId) {
+  const session = { postId, comments: null, saving: false };
+  commentSession = session;
+  document.getElementById('postComments').hidden = false;
+  document.getElementById('postCommentsTitle').textContent = '댓글';
+  document.getElementById('postCommentList').innerHTML = '<p class="board-status">댓글을 불러오는 중...</p>';
+  updateCommentAuthUI();
+  try {
+    const { db, sdk } = await ensureFirestore();
+    if (commentSession !== session) return;
+    commentsUnsubscribe = sdk.onSnapshot(sdk.query(
+      sdk.collection(db, 'posts', postId, 'comments'), sdk.orderBy('createdAt', 'asc'),
+    ), snapshot => {
+      if (commentSession !== session) return;
+      session.comments = [];
+      snapshot.forEach(item => session.comments.push({ ...item.data(), id: item.id }));
+      renderComments();
+    }, error => {
+      if (commentSession !== session) return;
+      console.error('댓글 조회 실패:', error);
+      session.comments = null;
+      document.getElementById('postCommentList').innerHTML = '<p class="board-status board-status-error">댓글을 불러오지 못했습니다. <button class="post-action-btn" type="button" data-board-action="retry-comments">다시 시도</button></p>';
+    });
+  } catch (error) {
+    if (commentSession !== session) return;
+    console.error('댓글 연결 실패:', error);
+    document.getElementById('postCommentList').innerHTML = '<p class="board-status board-status-error">댓글을 불러오지 못했습니다. <button class="post-action-btn" type="button" data-board-action="retry-comments">다시 시도</button></p>';
+  }
+}
+
+async function submitComment() {
+  const session = commentSession;
+  const user = currentUser;
+  if (!session || session.saving) return;
+  if (!user) return showToast('댓글을 작성하려면 Google 로그인이 필요합니다.');
+  const input = document.getElementById('postCommentBody');
+  const body = input.value.trim();
+  if (!body) return showToast('댓글 내용을 입력해주세요.');
+  if (body.length > 2000) return showToast('댓글은 2,000자 이내로 입력해주세요.');
+  session.saving = true;
+  updateCommentAuthUI();
+  try {
+    const { db, sdk } = await ensureFirestore();
+    if (commentSession !== session || currentUser?.uid !== user.uid) return;
+    await sdk.addDoc(sdk.collection(db, 'posts', session.postId, 'comments'), {
+      body, authorUid: user.uid, authorName: (user.displayName || '사용자').slice(0, 100),
+      createdAt: sdk.serverTimestamp(),
+    });
+    if (commentSession === session) {
+      input.value = '';
+      showToast('댓글을 등록했어요.');
+    }
+  } catch (error) {
+    console.error('댓글 등록 실패:', error);
+    if (commentSession === session) showToast('댓글을 등록하지 못했습니다. 내용을 확인하고 다시 시도해주세요.');
+  } finally {
+    session.saving = false;
+    if (commentSession === session) updateCommentAuthUI();
+  }
+}
+
+async function deleteComment(commentId, button) {
+  const session = commentSession;
+  const user = currentUser;
+  const comment = session?.comments?.find(item => item.id === commentId);
+  if (!comment || !user || (!isAdmin && comment.authorUid !== user.uid) || button.disabled) return;
+  if (!confirm('댓글을 삭제할까요?')) return;
+  button.disabled = true;
+  try {
+    const { db, sdk } = await ensureFirestore();
+    if (commentSession !== session || currentUser?.uid !== user.uid) return;
+    await sdk.deleteDoc(sdk.doc(db, 'posts', session.postId, 'comments', commentId));
+    if (commentSession === session) showToast('댓글을 삭제했어요.');
+  } catch (error) {
+    console.error('댓글 삭제 실패:', error);
+    if (commentSession === session) showToast('댓글을 삭제하지 못했습니다. 다시 시도해주세요.');
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function toggleLike(postId, button) {
@@ -442,7 +555,7 @@ async function initializeEditor(body = '') {
     if (!quill) {
       quill = new Quill('#quillEditor', {
         theme: 'snow',
-        placeholder: '공략 내용을 입력하세요...',
+        placeholder: '내용을 입력하세요...',
         modules: { toolbar: [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ color: [] }], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote'], ['link'], ['clean']] },
       });
       quill.root.setAttribute('aria-labelledby', 'writeBodyLabel');
@@ -475,7 +588,7 @@ async function openWriteModal(category = currentCategory) {
     return;
   }
   if (!isPageActive(category)) return;
-  document.getElementById('writeModalTitle').textContent = '글 작성';
+  document.getElementById('writeModalTitle').textContent = category === 'board-suggest' ? '질문 작성' : '글 작성';
   document.getElementById('writePostId').value = '';
   setWriteCategory(category, GUIDE_HUBS[category]?.group ?? null);
   document.getElementById('writeNickname').value = currentUser?.displayName || '';
@@ -541,7 +654,7 @@ async function submitPost() {
 async function toggleDone(postId, done) {
   const { db, sdk } = await ensureFirestore();
   await sdk.updateDoc(sdk.doc(db, 'posts', postId), { done });
-  showToast(done ? '✓ 완료 표시했어요!' : '완료 취소했어요.');
+  showToast(done ? '✓ 해결된 질문으로 표시했어요!' : '해결 표시를 취소했어요.');
   closeAccessibleModal('postModal');
   if (currentCategory && !GUIDES[currentCategory]) loadGuideHub(currentCategory, currentHubGroup);
   else if (currentCategory) loadBoard(currentCategory);
@@ -612,12 +725,23 @@ function runAction(action, target) {
   if (action === 'delete-confirm') return confirmAnonymous(postId, 'delete');
   if (action === 'toggle-done') return toggleDone(postId, target.dataset.done === 'true');
   if (action === 'like') return toggleLike(postId, target);
+  if (action === 'comment-login' && !currentUser) return handleAuthButton();
+  if (action === 'delete-comment') return deleteComment(target.dataset.commentId, target);
+  if (action === 'retry-comments' && commentSession) {
+    commentsUnsubscribe?.();
+    commentsUnsubscribe = null;
+    return startComments(commentSession.postId);
+  }
 }
 
 export function bindBoardEvents() {
   if (eventsBound) return;
   eventsBound = true;
-  window.addEventListener('brick-post-close', () => { postRequestToken += 1; });
+  window.addEventListener('brick-post-close', () => { postRequestToken += 1; stopComments(); });
+  document.getElementById('postCommentForm').addEventListener('submit', event => {
+    event.preventDefault();
+    submitComment();
+  });
   document.addEventListener('click', event => {
     const target = event.target.closest('[data-board-action]');
     if (!target) return;

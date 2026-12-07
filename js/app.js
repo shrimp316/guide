@@ -24,7 +24,7 @@ const SEARCH_ITEMS = [
   { name:'신세계 계산기', desc:'신세계 종료시간 및 필요 다이아 계산', type:'계산기', page:'calc-new-world' },
   { name:'진리의 길', desc:'진리 최적 경로 찾기', type:'도구', page:'tool-path' },
   { name:'진리의 나무', desc:'세팅 프리셋 및 누적 효과', type:'도구', page:'tool-tree' },
-  { name:'건의게시판', desc:'기능 건의 및 공략 요청', type:'커뮤니티', page:'board-suggest' },
+  { name:'질문게시판', desc:'게임 질문과 답변 나누기', type:'커뮤니티', page:'board-suggest' },
 ];
 
 export const GUIDES = {
@@ -40,7 +40,7 @@ export const GUIDES = {
   'guide-dimension-guide': { title:'차원탐사 공략', desc:'차원탐사 공략 게시판' },
   'guide-dimension-train': { title:'차원열차 공략', desc:'차원열차 공략 게시판' },
   'guide-amounts': { title:'수치 정보', desc:'수치 정보 게시판' },
-  'board-suggest': { title:'건의게시판', desc:'게시판 추가 건의, 공략 요청 등 자유롭게 남겨주세요.' },
+  'board-suggest': { title:'질문게시판', desc:'궁금한 점을 질문하고 댓글로 답변을 나눠보세요.' },
 };
 
 export const GUIDE_HUBS = {

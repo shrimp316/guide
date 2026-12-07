@@ -51,7 +51,7 @@
           <button type="button" data-page="tool-path">진리의 길</button><button type="button" data-page="tool-tree">진리의 나무</button>
         </div>
       </div>
-      <button class="nav-item" type="button" data-page="board-suggest">건의게시판</button>
+      <button class="nav-item" type="button" data-page="board-suggest">질문게시판</button>
       <button class="nav-item admin-nav-item" id="adminNavItem" type="button" data-page="admin" hidden>운영진</button>
     </nav>
     <div class="auth-area">
@@ -200,6 +200,16 @@
       <div class="post-detail-meta" id="postModalMeta"></div>
       <div class="post-detail-body" id="postModalBody"></div>
       <div class="post-actions" id="postModalActions"></div>
+      <section class="post-comments" id="postComments" aria-labelledby="postCommentsTitle" hidden>
+        <h3 id="postCommentsTitle">댓글</h3>
+        <div id="postCommentList" aria-live="polite"></div>
+        <form id="postCommentForm" class="comment-form" hidden>
+          <label for="postCommentBody">댓글 작성</label>
+          <textarea id="postCommentBody" rows="3" maxlength="2000" placeholder="질문에 대한 답변이나 의견을 남겨주세요." required aria-describedby="postCommentHint"></textarea>
+          <div class="comment-form-footer"><span id="postCommentHint">최대 2,000자</span><button class="write-btn" id="postCommentSubmit" type="submit">댓글 등록</button></div>
+        </form>
+        <div class="comment-login" id="postCommentLogin"><p>댓글을 작성하려면 Google 로그인이 필요합니다.</p><button class="post-action-btn" type="button" data-board-action="comment-login">Google 로그인</button></div>
+      </section>
     </div>
   </div>
 </div>
