@@ -27,6 +27,26 @@
       <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1" data-difficulty="1">어려움<small>11×11</small></button>
       <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="true" data-difficulty="2">극한<small>13×13</small></button>
     </div>
+    <section class="routes card" id="routes" aria-labelledby="route-title" hidden>
+      <h2 id="route-title">광산 경로 최적화</h2>
+      <div class="route-buttons">
+        <button data-run="min_area">연결로 최소화</button>
+        <button data-run="min_distance">이동 거리 최소화</button>
+        <button data-run="compare">두 결과 비교</button>
+        <button id="cancel-route" hidden>계산 중지</button>
+      </div>
+      <p class="note">연결로를 줄이면 이동이 길어질 수 있어요. 이동 거리 최소화는 각 광산의 최단 거리를 유지합니다. 방식별 최대 60초가 걸립니다.</p>
+      <div id="route-status" role="status"></div>
+      <div id="route-results" hidden>
+        <table id="route-table"></table>
+        <div class="route-buttons">
+          <button data-view="none">원본 지도</button>
+          <button data-view="min_area">연결로 지도</button>
+          <button data-view="min_distance">거리 지도</button>
+        </div>
+        <div id="route-details" aria-live="polite"></div>
+      </div>
+    </section>
     <section id="panel-0" role="tabpanel" aria-labelledby="tab-0" hidden><div class="map-frame"></div></section>
     <section id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden><div class="map-frame"></div></section>
     <section id="panel-2" role="tabpanel" aria-labelledby="tab-2"><div class="map-frame"></div></section>

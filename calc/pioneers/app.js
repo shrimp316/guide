@@ -1,5 +1,6 @@
 import { generateMaps, currentSeason, seasonId, eventStatus, seasonAvailability } from './model.js';
 import { renderMap, oreAssets } from './render-map.js';
+import { setRouteMap } from './optimizer/routePanel.js';
 
 const $ = id => document.getElementById(id);
 const names = ['일반','어려움','극한'];
@@ -17,6 +18,7 @@ for (const resource of Object.values(oreAssets)) {
 
 function chooseDifficulty(n, focus = false) {
   difficulty = n;
+  setRouteMap(maps[n]);
   document.querySelectorAll('[data-difficulty]').forEach((tab,i) => {
     tab.setAttribute('aria-selected',String(i===n)); tab.tabIndex = i===n ? 0 : -1;
     $('panel-'+i).hidden = i!==n;
@@ -52,6 +54,7 @@ async function renderSeason() {
   $('season').disabled = !event;
   if(!event) {
     maps=[]; fingerprint=''; $('download').disabled=true;
+    setRouteMap(null);
     document.querySelectorAll('.map-frame').forEach(el=>el.replaceChildren());
     $('season-title').textContent=''; $('period').textContent='공개된 신세계 이벤트가 없습니다.'; $('seed').textContent=''; return;
   }
@@ -67,6 +70,7 @@ async function renderSeason() {
   maps=generated;
   maps.forEach((map,i)=>{ $('panel-'+i).querySelector('.map-frame').innerHTML=renderMap(map,names[i]); });
   fingerprint=nextFingerprint; $('download').disabled=false;
+  setRouteMap(maps[difficulty]);
   $('detail').textContent='지도의 칸을 누르면 좌표와 지형을 확인할 수 있어요.';
 }
 
