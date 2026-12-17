@@ -105,6 +105,28 @@ export function takeSpacedCell(cand, occ, size, minDist) {
   return cell;
 }
 
+// Build 10687, Pioneers::TakeSpacedCells. Retry the entire group in the
+// original shuffled order. A failed attempt must not consume cells or RNG.
+const DISTANCE_280 = 4;
+export function takeSpacedCells(cand, occupied, size, count) {
+  for (let distance = DISTANCE_280; distance >= 2; distance--) {
+    const left = cand.slice(), placed = occupied.slice();
+    for (let k = 0; k < count; k++) {
+      const index = left.findIndex(c => placed.every(o =>
+        Math.abs(c % size - o % size) + Math.abs(Math.floor(c / size) - Math.floor(o / size)) >= distance));
+      if (index === -1) break;
+      placed.push(left.splice(index, 1)[0]);
+    }
+    if (placed.length === occupied.length + count) {
+      cand.splice(0, cand.length, ...left);
+      occupied.push(...placed.slice(occupied.length));
+      return;
+    }
+  }
+  // No feasible spacing. Pick the farthest remaining cell, first on ties.
+  for (let k = 0; k < count; k++) takeSpacedCell(cand, occupied, size, Infinity);
+}
+
 // GameData::get_PioneersCalculationTime @3bf4894: Progress.CalculationTime if set (>0), else state.Timestamp; 0 without state.
 export function getPioneersCalculationTime(g) {
   const S = g.Pioneers;
@@ -215,9 +237,13 @@ export function ensurePioneers(g, number, seed, difficulty, start, end, now) {
   const dock = S.Tiles[S.StartCell]; dock.Terrain = E_TERRAIN.ORE; dock.OreId = -1;   // start tile is a mana ore
   const bag = convs.map((c) => c.Id).sort((a, b) => a - b);
   const occ = [S.StartCell];
+  // The event number, not the installed client or today's date, selects the layout.
+  const use280 = number >= 8;
+  if (use280) takeSpacedCells(cand, occ, N, oreCount - 1);
   let bi = bag.length;
   for (let k = 1; k < oreCount; k++) {
-    const t = S.Tiles[takeSpacedCell(cand, occ, N, st.OreMinDistance)];
+    const cell = use280 ? occ[k] : takeSpacedCell(cand, occ, N, st.OreMinDistance);
+    const t = S.Tiles[cell];
     t.Terrain = E_TERRAIN.ORE;
     if (k < manaCount) t.OreId = -1;
     else {
@@ -225,7 +251,10 @@ export function ensurePioneers(g, number, seed, difficulty, start, end, now) {
       t.OreId = bag[bi++];
     }
   }
-  for (let m = 0; m < magicCount; m++) S.Tiles[cand[m]].Terrain = E_TERRAIN.MAGIC;
+  // Magic tiles share the remaining candidates but only space against each other.
+  const magic = use280 ? [] : cand.slice(0, magicCount);
+  if (use280) takeSpacedCells(cand, magic, N, magicCount);
+  for (const cell of magic) S.Tiles[cell].Terrain = E_TERRAIN.MAGIC;
 
   const forest = S.Tiles.filter((t) => t.Terrain === 0 && !t.Revealed).map((t) => t.Cell);
   shuffle(forest, rng);
