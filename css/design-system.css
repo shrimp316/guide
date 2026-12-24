@@ -258,6 +258,14 @@ html[data-theme="dark-gaming"] body {
   letter-spacing: -0.3px;
 }
 
+.game-title-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  object-fit: contain;
+  vertical-align: middle;
+}
+
 .app-header .header-icon {
   display: inline-flex;
   align-items: center;

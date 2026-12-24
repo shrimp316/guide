@@ -65,7 +65,7 @@ assign('world_stone', growth('ui_we_prism', '세계석'));
 assign('world_tree', growth('ui_dv_world_tree', '세계수'));
 assign('clock_tower', growth('ui_ep_dial_1', '시간'));
 assign('ark', growth('ui_we_ufo', '방주'));
-assign('pioneers', { src: '../pioneers/assets/pioneers_icon_ore.png', label: '개척자 광석 아이콘', kind: 'related' });
+assign('pioneers', { src: '../pioneers/assets/pioneers_icon_ore.png', label: '개척단 광석 아이콘', kind: 'related' });
 assign('faith_orders', growth('ui_dv_seraph', '신앙'));
 assign('membership boosters shops_rewards content_expansion', growth('ui_ep_gold_1', '성장 지원'));
 export const RELATED_CONTENT_ICONS = Object.freeze(related);

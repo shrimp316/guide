@@ -1,4 +1,4 @@
-개척자 지도 운영
+개척단 지도 운영
 
 페이지: /calc/pioneers/index.html, 통합 메뉴 #calc-pioneers
 공개 API: GET /api/pioneers-events (시드/기간/확인 시각만 반환)

@@ -1,7 +1,7 @@
 (() => {
   const labels = {
     "신세계 계산기": "New World Calculator",
-    "개척자 지도 · 이번 시즌 광맥 보기 →": "Pioneers Map · View this season’s veins →",
+    "개척단 지도 · 이번 시즌 광맥 보기 →": "Pioneers Map · View this season’s veins →",
     "계산 종류": "Calculation type",
     "종료 시간": "Finish time",
     "필요 다이아": "Gems needed",

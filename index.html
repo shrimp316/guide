@@ -15,6 +15,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="벽돌주식회사 통합사이트">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/game/ui_icon_content_brick.png">
 <meta name="theme-color" content="#1D9E75">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -23,13 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/design-system.css">
-<link rel="stylesheet" href="css/index.css">
+<link rel="stylesheet" href="css/index.css?v=game-icons-3">
 </head>
 <body>
 
 <header class="site-header">
   <div class="topbar">
-    <button class="brand" type="button" data-page="home" aria-label="벽돌주식회사 홈으로 이동"><span aria-hidden="true">🧱</span><span>벽돌주식회사</span></button>
+    <button class="brand" type="button" data-page="home" aria-label="벽돌주식회사 홈으로 이동"><img src="icons/game/ui_icon_content_brick.png" width="28" height="28" alt=""><span>벽돌주식회사</span></button>
     <button class="menu-toggle" id="menuBtn" type="button" aria-label="메뉴 열기" aria-controls="primaryNav" aria-expanded="false">☰</button>
     <nav class="top-nav" id="primaryNav" aria-label="주요 메뉴">
       <button class="nav-item" type="button" data-page="home">홈</button>
@@ -49,7 +50,7 @@
           <button type="button" data-page="calc-ascension">득도·승천</button><button type="button" data-page="calc-forge">제련</button>
           <button type="button" data-page="calc-beast-cal">신수 계산기</button><button type="button" data-page="calc-dimension-ev">차원탐사 기댓값</button>
           <button type="button" data-page="calc-new-world">신세계 계산기</button>
-          <button type="button" data-page="calc-pioneers">개척자 지도 · 자동 갱신</button>
+          <button type="button" data-page="calc-pioneers">개척단 지도 · 자동 갱신</button>
           <button type="button" data-page="calc-dimension-tech">차원 기술 계산기</button>
           <button type="button" data-page="tool-path">진리의 길</button><button type="button" data-page="tool-tree">진리의 나무</button>
         </div>
@@ -99,15 +100,15 @@
           <div><p class="section-kicker">QUICK ACCESS</p><h2 id="quickTitle">빠른 계산</h2></div>
         </div>
         <div class="quick-grid">
-          <button class="quick-action" type="button" data-page="calc-growth"><span class="quick-icon quick-icon-green" aria-hidden="true">↗</span><span><strong>성장 효율 (임시)</strong><small>커뮤니티 ID 자동 조회·투자 추천</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-pioneers"><span class="quick-icon quick-icon-green" aria-hidden="true">▦</span><span><strong>개척자 지도</strong><small>신세계 시드 자동 갱신</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-ascension"><span class="quick-icon quick-icon-gold" aria-hidden="true">◆</span><span><strong>득도·승천</strong><small>소모량 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-dimension-ev"><span class="quick-icon quick-icon-violet" aria-hidden="true">◈</span><span><strong>차원탐사</strong><small>기대값 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-dimension-tech"><span class="quick-icon quick-icon-violet" aria-hidden="true">◇</span><span><strong>차원 기술</strong><small>프리셋 제작·투자 배정</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-forge"><span class="quick-icon quick-icon-red" aria-hidden="true">⚒</span><span><strong>제련</strong><small>강화 비용 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="calc-beast-cal"><span class="quick-icon quick-icon-green" aria-hidden="true">♞</span><span><strong>신수</strong><small>각성·육성 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="tool-path"><span class="quick-icon quick-icon-blue" aria-hidden="true">⌁</span><span><strong>진리의 길</strong><small>최적 경로 찾기</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
-          <button class="quick-action" type="button" data-page="tool-tree"><span class="quick-icon quick-icon-teal" aria-hidden="true">♧</span><span><strong>진리의 나무</strong><small>세팅과 누적 효과</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-growth"><span class="quick-icon quick-icon-green" aria-hidden="true"></span><span><strong>성장 효율 (임시)</strong><small>커뮤니티 ID 자동 조회·투자 추천</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-pioneers"><span class="quick-icon quick-icon-green" aria-hidden="true"></span><span><strong>개척단 지도</strong><small>신세계 시드 자동 갱신</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-ascension"><span class="quick-icon quick-icon-gold" aria-hidden="true"></span><span><strong>득도·승천</strong><small>소모량 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-dimension-ev"><span class="quick-icon quick-icon-violet" aria-hidden="true"></span><span><strong>차원탐사</strong><small>기대값 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-dimension-tech"><span class="quick-icon quick-icon-violet" aria-hidden="true"></span><span><strong>차원 기술</strong><small>프리셋 제작·투자 배정</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-forge"><span class="quick-icon quick-icon-red" aria-hidden="true"></span><span><strong>제련</strong><small>강화 비용 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="calc-beast-cal"><span class="quick-icon quick-icon-green" aria-hidden="true"></span><span><strong>신수</strong><small>각성·육성 계산</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="tool-path"><span class="quick-icon quick-icon-blue" aria-hidden="true"></span><span><strong>진리의 길</strong><small>최적 경로 찾기</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
+          <button class="quick-action" type="button" data-page="tool-tree"><span class="quick-icon quick-icon-teal" aria-hidden="true"></span><span><strong>진리의 나무</strong><small>세팅과 누적 효과</small></span><span class="quick-arrow" aria-hidden="true">→</span></button>
         </div>
       </section>
 

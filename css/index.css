@@ -15,6 +15,7 @@ a{text-decoration:none;color:inherit}
 .site-header{position:sticky;top:0;z-index:200;height:var(--header-h);background:rgba(255,255,255,.96);border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}
 .topbar{height:100%;max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:22px}
 .brand{min-height:44px;display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);font:inherit;font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
+.brand img{object-fit:contain}
 .top-nav{display:flex;align-items:center;gap:2px;flex:1}
 .nav-item{min-height:44px;display:flex;align-items:center;gap:5px;padding:0 12px;border-radius:var(--radius-sm);font-size:13px;color:var(--text2);cursor:pointer;transition:background .15s,color .15s;border:none;background:transparent;font-family:inherit;white-space:nowrap}
 .nav-item:hover,.nav-item.active,.nav-item[aria-current="page"]{background:var(--surface2);color:var(--text);font-weight:500}
@@ -23,7 +24,9 @@ a{text-decoration:none;color:inherit}
 .nav-dropdown[hidden]{display:none}
 .nav-dropdown button{display:block;width:100%;min-height:44px;padding:9px 11px;border:0;border-radius:var(--radius-sm);background:transparent;color:var(--text2);font:inherit;font-size:13px;text-align:left;cursor:pointer}
 .nav-dropdown button:hover,.nav-dropdown button:focus-visible{background:var(--surface2);color:var(--text)}
-.nav-dropdown-wide{display:grid;grid-template-columns:1fr 1fr;min-width:310px}
+.nav-dropdown-wide{display:grid;grid-template-columns:1fr 1fr;min-width:400px}
+.nav-dropdown-wide button{display:flex;align-items:center;gap:8px;word-break:keep-all}
+.nav-dropdown-wide button::before{content:"";flex:none;width:24px;height:24px;background:var(--game-icon) center/contain no-repeat}
 .auth-area{display:flex;align-items:center;gap:8px;min-width:0}
 .user-info{max-width:130px;font-size:11px;color:var(--text2);display:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .admin-nav-item{color:var(--brand-700);font-weight:700}
@@ -78,8 +81,19 @@ a{text-decoration:none;color:inherit}
 .quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .quick-action{min-height:116px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text);text-align:left;display:grid;grid-template-columns:44px 1fr;grid-template-rows:44px auto;gap:10px 8px;transition:border-color .15s,transform .15s,box-shadow .15s}
 .quick-action:hover{border-color:var(--teal-border);transform:translateY(-2px);box-shadow:var(--shadow-sm)}
-.quick-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
-.quick-icon-gold{background:var(--accent-light);color:var(--accent-dark)}.quick-icon-violet{background:#eeedfe;color:#534ab7}.quick-icon-red{background:#fde8e7;color:var(--danger-text)}.quick-icon-green{background:var(--brand-100);color:var(--brand-700)}.quick-icon-blue{background:#e6f1fb;color:#185fa5}.quick-icon-teal{background:#e1f5ee;color:#0f6e56}
+/* 홈 바로가기와 계산기 메뉴에서 같은 게임 아이콘을 사용합니다. */
+[data-page="calc-growth"]{--game-icon:url("../icons/game/ui_side_growthcenter.png")}
+[data-page="calc-pioneers"]{--game-icon:url("../icons/game/nw_upgrade_icon_pioneers.png")}
+[data-page="calc-ascension"]{--game-icon:url("../icons/game/ui_icon_content_ascension.png")}
+[data-page="calc-dimension-ev"]{--game-icon:url("../icons/game/ui_icon_content_exploration.png")}
+[data-page="calc-dimension-tech"]{--game-icon:url("../icons/game/ui_icon_content_dimensional_tech.png")}
+[data-page="calc-forge"]{--game-icon:url("../icons/game/ui_side_forge.png")}
+[data-page="calc-beast-cal"]{--game-icon:url("../icons/game/ui_icon_content_divine_beast.png")}
+[data-page="calc-new-world"]{--game-icon:url("../icons/game/ui_icon_content_new_world.png")}
+[data-page="tool-path"]{--game-icon:url("../icons/game/ui_icon_content_truth_path.png")}
+[data-page="tool-tree"]{--game-icon:url("../icons/game/ui_icon_content_truth_tree.png")}
+.quick-icon{width:44px;height:44px;border-radius:10px;background:var(--game-icon) center/contain no-repeat content-box border-box;padding:5px}
+.quick-icon-gold{background-color:var(--accent-light)}.quick-icon-violet{background-color:#eeedfe}.quick-icon-red{background-color:#fde8e7}.quick-icon-green{background-color:var(--brand-100)}.quick-icon-blue{background-color:#e6f1fb}.quick-icon-teal{background-color:#e1f5ee}
 .quick-action>span:nth-child(2){display:flex;flex-direction:column;align-self:center;min-width:0}.quick-action strong{font-size:14px}.quick-action small{font-size:11px;color:var(--text2)}
 .quick-arrow{grid-column:1/-1;justify-self:end;color:var(--brand-700);font-size:16px;line-height:1}
 .latest-posts-preview,.official-updates-preview,.search-result-list{display:flex;flex-direction:column;gap:8px}
@@ -285,7 +299,7 @@ a{text-decoration:none;color:inherit}
   .view{padding-left:12px;padding-right:12px}
   .home-hero{padding-left:16px;padding-right:16px}
   .quick-action{grid-template-columns:36px 1fr;padding:10px}
-  .quick-icon{width:36px;height:36px;font-size:17px}
+  .quick-icon{width:36px;height:36px;padding:4px}
   .quick-action strong{font-size:13px}
   .section-link{font-size:11px}
 }
@@ -315,7 +329,7 @@ html:lang(en) .latest-post-category{border-radius:8px;text-align:center}
 html:lang(en) .guide-header{flex-wrap:wrap}
 html:lang(en) .guide-header>div{flex:1 1 200px}
 @media(min-width:961px){
-  html:lang(en) .nav-dropdown-wide{min-width:390px}
+  html:lang(en) .nav-dropdown-wide{min-width:450px}
 }
 @media(max-width:1100px){
   .user-info{display:none!important}
@@ -333,6 +347,7 @@ html:lang(en) .guide-header>div{flex:1 1 200px}
   .auth-area{gap:4px}
   .auth-btn{padding:0 6px}
   .brand{font-size:13px;gap:4px;padding:0}
+  .brand img{width:22px;height:22px}
   .language-toggle{min-width:38px}
   .search-input{font-size:13px}
 }

@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION = '벽돌주식회사 게임 가이드와 계산�
 export const IFRAME_PAGES = {
   __proto__: null,
   'calc-growth': { src:'calc/growth/index.html', title:'성장 효율 계산기 (임시)' },
-  'calc-pioneers': { src:'calc/pioneers/index.html', title:'개척자 지도' },
+  'calc-pioneers': { src:'calc/pioneers/index.html', title:'개척단 지도' },
   'calc-ascension': { src:'calc/ascension.html', title:'득도·승천 계산기' },
   'calc-forge': { src:'calc/forge.html', title:'제련 계산기' },
   'calc-beast-cal': { src:'calc/beast-cal/beast-cal.html', title:'신수 계산기' },
