@@ -1,3 +1,4 @@
+import { searchLabels } from './search-labels.js';
 import { getStatLabel, getItemLabel } from './stat-labels.js';
 import { formatSnapshotValue, itemValue, extraItemValues, snapshotCounts } from './snapshot-view.js';
 import { showGrowth, clearGrowth } from './growth-ui.js';
@@ -43,7 +44,7 @@ function showGroup() {
   const search = $('item-search').value.trim().toLowerCase();
   const entries = Object.entries(account.snapshot.g[key] || {});
   const rows = entries.map(([id, item]) => ({ id, item, name: getItemLabel(key, id, master) }))
-    .filter(row => `${row.id} ${row.name}`.toLowerCase().includes(search));
+    .filter(row => searchLabels(row.id, row.name).includes(search));
   $('group-count').textContent = `${rows.length} / ${entries.length}개`;
   $('group-note').textContent = '일부 항목은 현재 레벨이 아닌 최고 기록입니다. 표시된 상한은 서버 통계 기준이며, 생략된 값은 미제공으로 표시합니다. 추가 값은 원본 키와 함께 표시하며 필드 의미를 임의로 해석하지 않습니다.';
   table('group-table', ['항목', '항목 ID', '기본 수치·완료 상태', '상한', '추가 값 (원본 키)'], rows.map(({ id, item, name }) => [

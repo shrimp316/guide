@@ -20,8 +20,8 @@ assert.match(html, /<h1\s+id="homeTitle">[^<]+<\/h1>/, 'home hero heading is mis
 assert.doesNotMatch(html, /id="updatesTitle"|id="updateList"|최근 업데이트/, 'recent updates section still exists');
 assert.match(html, /id="quickTitle"/, 'quick actions section is missing');
 assert.match(html, /id="latestPostsTitle"/, 'latest posts preview section is missing');
-assert.equal((html.match(/class="quick-action"/g) || []).length, 6, 'home must expose exactly six quick actions');
-for (const page of ['calc-ascension', 'calc-dimension-ev', 'calc-forge', 'calc-beast-cal', 'tool-path', 'tool-tree']) {
+assert.equal((html.match(/class="quick-action"/g) || []).length, 9, 'home must expose exactly nine quick actions');
+for (const page of ['calc-growth', 'calc-pioneers', 'calc-dimension-tech', 'calc-ascension', 'calc-dimension-ev', 'calc-forge', 'calc-beast-cal', 'tool-path', 'tool-tree']) {
   assert.match(html, new RegExp(`class="quick-action"[^>]+data-page="${page}"`), `${page} quick action is missing`);
 }
 for (const page of ['guide-dimension-train', 'guide-amounts']) {

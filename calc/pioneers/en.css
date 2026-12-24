@@ -1,0 +1,8 @@
+html:lang(en) main > * { min-width: 0; }
+html:lang(en) #route-table { overflow-wrap: anywhere; }
+html:lang(en) .legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:lang(en) .season-bar select { max-width: 100%; }
+@media (max-width: 500px) {
+  html:lang(en) .tab { padding-inline: 4px; }
+  html:lang(en) #season-title { display: block; font-size: .75em; }
+}

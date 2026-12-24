@@ -1,3 +1,4 @@
+import { searchLabels } from './search-labels.js';
 import { recommendGrowth, quoteForge } from './forge-model.js';
 import { GROWTH_OBJECTIVES } from './objectives.js';
 import { buildGrowthCatalog } from './growth-catalog.js';
@@ -48,7 +49,7 @@ function renderUnlocks() {
   unlockRows.forEach(row => counts[row.status]++);
   $('unlock-count').textContent = `완료 ${counts.unlocked} · 미해금 ${counts.locked} · 확인 필요 ${counts.unknown}`;
   const filter = $('unlock-filter').value; const query = $('unlock-search').value.trim().toLowerCase();
-  const rows = unlockRows.filter(row => (filter === 'all' || (filter === 'next' ? row.status !== 'unlocked' : row.status === 'unlocked')) && `${row.name} ${row.id}`.toLowerCase().includes(query));
+  const rows = unlockRows.filter(row => (filter === 'all' || (filter === 'next' ? row.status !== 'unlocked' : row.status === 'unlocked')) && searchLabels(row.name, row.id).includes(query));
   $('unlock-cards').replaceChildren(...rows.map(row => {
     const card = el('article', '', 'unlock-card'); const head = el('div', '', 'route-head');
     head.append(el('h3', row.name), el('span', statusLabel[row.status], `goal-tag ${row.status}`)); card.append(head);

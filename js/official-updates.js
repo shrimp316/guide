@@ -54,7 +54,7 @@ export async function loadOfficialUpdates() {
         <span class="official-update-type official-update-type-${change.changeType === 'new' ? 'new' : 'edited'}">${typeLabel}</span>
         <span class="latest-post-copy">
           <strong>${escapeHtml(change.title || '공식 업데이트')}</strong>
-          <small>${escapeHtml(describeChange(change))} · ${escapeHtml(formatDetectedAt(change.detectedAt))}</small>
+          <small><span${change.addedText ? ' translate="no"' : ''}>${escapeHtml(describeChange(change))}</span> · ${escapeHtml(formatDetectedAt(change.detectedAt))}</small>
         </span>
         <span class="latest-post-arrow" aria-hidden="true">↗</span>
       </a>`;

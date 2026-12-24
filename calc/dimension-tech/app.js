@@ -166,7 +166,7 @@ function render() {
 
 async function refreshCode(revision) {
   try {
-    const code = await encodeCode([...state.selected], state.name.trim() || '새 프리셋');
+    const code = await encodeCode([...state.selected], state.name.trim() || window.translateEnglish('새 프리셋'));
     if (state.revision !== revision) return;
     state.code = code; $('export-code').value = code; $('copy-code').disabled = false;
   } catch (error) {
@@ -372,6 +372,7 @@ function renderSaved() {
   saved.forEach((preset, index) => {
     const row = el('div', 'saved-row'), load = el('button', 'saved-load'), remove = el('button', 'saved-delete', '×');
     load.append(el('span', '', preset.name || '이름 없는 프리셋'), el('small', '', `${preset.ids.length} TECH · ${preset.budget || 100} POINTS`));
+    if (preset.name) load.setAttribute("translate", "no");
     load.addEventListener('click', () => { const before = snapshot(); restore({ ids: preset.ids.filter(id => state.byId.get(id)?.circle), name: preset.name, budget: Math.max(1, Math.min(100, Number(preset.budget) || 100)), guidePlan: preset.guidePlan }); notify('저장한 프리셋을 불러왔습니다.', () => restore(before)); });
     remove.setAttribute('aria-label', `${preset.name} 저장 프리셋 삭제`);
     remove.addEventListener('click', () => { const previous = [...saved]; saved.splice(index, 1); if (!persistSaved()) { saved = previous; return; } renderSaved(); notify('저장한 프리셋을 삭제했습니다.', () => { const beforeUndo = [...saved]; saved = previous; if (!persistSaved()) { saved = beforeUndo; return; } renderSaved(); }); });
@@ -405,7 +406,7 @@ function bindEvents() {
   for (const id of ['opt-objective', 'opt-budget', 'opt-lock']) $(id).addEventListener('change', () => { refreshOptimizerBaseline(); clearProposal(); });
   $('opt-budget').addEventListener('input', () => { refreshOptimizerBaseline(); clearProposal(); });
   $('run-optimizer').addEventListener('click', runOptimization);
-  $('apply-proposal').addEventListener('click', () => { const result = optimization.result; if (!result) return; const names = { damage: '피해량', gold: '골드', energy: '차원 에너지' }; const name = result.isMainPlan ? `메인 · 확장 ${result.options.stage === 'before' ? '전' : '후'} · ${result.allocatedPoints}P` : `다이브 · ${names[result.options.objective]} 추천`; if (result.isMainPlan) $('map-number-mode').value = 'photo'; window.dimensionStudio.setSelection(result.ids, { budget: result.options.budget, name, guidePlan: result.isMainPlan ? { stage: result.options.stage, orderedSteps: result.orderedSteps } : undefined }); });
+  $('apply-proposal').addEventListener('click', () => { const result = optimization.result; if (!result) return; const names = { damage: '피해량', gold: '골드', energy: '차원 에너지' }; const name = result.isMainPlan ? `메인 · 확장 ${result.options.stage === 'before' ? '전' : '후'} · ${result.allocatedPoints}P` : `다이브 · ${names[result.options.objective]} 추천`; if (result.isMainPlan) $('map-number-mode').value = 'photo'; window.dimensionStudio.setSelection(result.ids, { budget: result.options.budget, name: window.translateEnglish(name), guidePlan: result.isMainPlan ? { stage: result.options.stage, orderedSteps: result.orderedSteps } : undefined }); });
   $('preset-name').addEventListener('input', event => { state.name = event.target.value; render(); });
   const setBudget = value => { state.budget = Math.max(1, Math.min(100, Math.floor(Number(value) || 1))); $('budget').value = state.budget; $('budget-range').value = state.budget; render(); };
   $('budget').addEventListener('input', event => { const value = Number(event.target.value); if (event.target.value !== '' && Number.isInteger(value) && value >= 1 && value <= 100) setBudget(value); });
@@ -413,9 +414,9 @@ function bindEvents() {
   $('budget-minus').addEventListener('click', () => setBudget(state.budget - 1)); $('budget-plus').addEventListener('click', () => setBudget(state.budget + 1));
   $('detail-toggle').addEventListener('click', () => toggleNode(state.detailId));
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { state.filter = button.dataset.filter; document.querySelectorAll('[data-filter]').forEach(b => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); }); render(); }));
-  $('reset-grid').addEventListener('click', () => { if (!state.ready) return; const before = snapshot(); state.selected.clear(); state.name = '새 프리셋'; $('preset-name').value = state.name; render(); notify('선택을 초기화했습니다.', () => restore(before)); });
-  $('load-sample').addEventListener('click', async () => { try { const before = await importText(SAMPLE, '메인 · 예시'); notify('100개 기술이 선택된 예시를 불러왔습니다.', () => restore(before)); } catch (error) { notify(error.message); } });
-  $('save-preset').addEventListener('click', () => { if (!state.ready || !state.selected.size) { notify('먼저 저장할 기술을 선택해 주세요.'); return; } const previous = [...saved], item = { ...snapshot(), name: state.name.trim() || '새 프리셋', savedAt: Date.now() }; saved.unshift(item); saved = saved.slice(0, 30); if (!persistSaved()) { saved = previous; return; } notify('현재 배치를 이 브라우저에 저장했습니다.'); renderSaved(); });
+  $('reset-grid').addEventListener('click', () => { if (!state.ready) return; const before = snapshot(); state.selected.clear(); state.name = window.translateEnglish('새 프리셋'); $('preset-name').value = state.name; render(); notify('선택을 초기화했습니다.', () => restore(before)); });
+  $('load-sample').addEventListener('click', async () => { try { const before = await importText(SAMPLE, window.translateEnglish('메인 · 예시')); notify('100개 기술이 선택된 예시를 불러왔습니다.', () => restore(before)); } catch (error) { notify(error.message); } });
+  $('save-preset').addEventListener('click', () => { if (!state.ready || !state.selected.size) { notify('먼저 저장할 기술을 선택해 주세요.'); return; } const previous = [...saved], item = { ...snapshot(), name: state.name.trim() || window.translateEnglish('새 프리셋'), savedAt: Date.now() }; saved.unshift(item); saved = saved.slice(0, 30); if (!persistSaved()) { saved = previous; return; } notify('현재 배치를 이 브라우저에 저장했습니다.'); renderSaved(); });
   $('copy-code').addEventListener('click', async () => { if (!state.code) return; try { await navigator.clipboard.writeText(state.code); notify('프리셋 코드를 복사했습니다. 게임에서 붙여 넣으세요.'); } catch { $('export-code').focus(); $('export-code').select(); try { if (!document.execCommand('copy')) throw new Error(); notify('프리셋 코드를 복사했습니다.'); } catch { notify('선택된 코드를 직접 복사해 주세요.'); } } });
   $('import-open').addEventListener('click', () => { $('import-error').hidden = true; $('import-dialog').showModal(); $('import-code').focus(); });
   $('import-close').addEventListener('click', () => $('import-dialog').close());
@@ -432,7 +433,7 @@ async function start() {
     state.data = data; state.assets = assets; state.nodes = data.nodes; state.byId = new Map(state.nodes.map(n => [n.id, n])); state.ready = true;
     try { const plan = getMainBuildPlan(data, { stage: 'before', budget: 100 }); state.guidePlan = { stage: 'before', orderedSteps: plan.orderedSteps }; } catch { state.guidePlan = null; }
     buildBoard(); syncOptimizerMode();
-    await importText(SAMPLE, '메인 · 예시');
+    await importText(SAMPLE, window.translateEnglish('메인 · 예시'));
     window.dimensionStudio = {
       getData: () => data, getState: () => ({ ...snapshot(), validation: state.validation }),
       setSelection: (ids, options = {}) => { const before = snapshot(); restore({ ids, name: options.name || state.name, budget: options.budget || state.budget, guidePlan: options.guidePlan }); if (options.showPreset !== false) setTab('preset'); if (options.notify !== false) notify('계산한 배치를 프리셋에 적용했습니다.', () => restore(before)); },

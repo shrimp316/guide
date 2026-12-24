@@ -1,0 +1,18 @@
+html:lang(en) main { overflow-wrap: anywhere; }
+html:lang(en) :is(.section-head,.ugr-heading,.content-card-heading,.ugr-tile-top,.growth-summary .stat-card) { flex-wrap: wrap; }
+html:lang(en) :is(.content-state,.goal-tag,.candidate-status,.growth-panel .section-head button,.spec-panel #spec-export) { white-space: normal; max-width: 100%; }
+html:lang(en) .grid { align-items: end; }
+html:lang(en) :is(.primary, .manual-cost-row > label, .growth-actions, .section-head > div, .route-head h3) { min-width: 0; }
+html:lang(en) .lookup-form .primary { min-width: min(190px,100%); }
+html:lang(en) .manual-cost-row { grid-template-columns: 1.5fr 1fr 1fr auto; }
+html:lang(en) .spec-check input { flex-shrink: 0; }
+html:lang(en) .lookup-form input::placeholder { text-transform: none; }
+html:lang(en) .coverage { grid-template-columns: repeat(auto-fit,minmax(min(92px,100%),1fr)); }
+@media (max-width: 900px) {
+  html:lang(en) :is(.four,.manual-cost-row) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 540px) {
+  html:lang(en) :is(.four,.manual-cost-row,.spec-resource-row) { grid-template-columns: minmax(0,1fr); }
+  html:lang(en) .manual-cost-row button { grid-column: auto; }
+  html:lang(en) .badge { white-space: normal; }
+}

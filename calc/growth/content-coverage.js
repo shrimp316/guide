@@ -1,3 +1,4 @@
+import { searchLabels } from './search-labels.js';
 export const CALCULATION_LABELS = Object.freeze({
   automatic: '자동 계산 연결', prerequisite: '선행 비용 반영',
   conditional: '비용·효과 계산 (상태 보충)',
@@ -23,5 +24,5 @@ export function contentCoverage(registry, snapshot = null) {
 export function filterContentCoverage(rows, { search = '', calculation = 'all' } = {}) {
   const query = search.trim().toLocaleLowerCase('ko-KR');
   return rows.filter(row => (calculation === 'all' || row.calculation === calculation)
-    && [row.name, row.category, row.scopeNote, ...(row.groups || []), ...(row.tables || [])].join(' ').toLocaleLowerCase('ko-KR').includes(query));
+    && searchLabels(row.name, row.category, row.scopeNote, ...(row.groups || []), ...(row.tables || [])).includes(query));
 }

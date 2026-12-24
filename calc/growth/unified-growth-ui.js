@@ -1,3 +1,4 @@
+import { searchLabels } from './search-labels.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatGain, formatLog, logValue } from './engine.js';
 import { renderRoadmap } from './upgrade-roadmap.js';
@@ -81,7 +82,7 @@ function drawComparisonControls() {
 }
 function matches(row) {
   const query = $('unified-search').value.trim().toLocaleLowerCase('ko-KR');
-  return !query || `${row.name || ''} ${row.family || ''} ${row.category || ''}`.toLocaleLowerCase('ko-KR').includes(query);
+  return !query || searchLabels(row.name, row.family, row.category).includes(query);
 }
 function knownField(label, value, source = '프로필·원본 데이터로 자동 적용') {
   const output = node('div', '', 'unified-known');

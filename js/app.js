@@ -272,7 +272,10 @@ function renderSearchResults(query) {
     return;
   }
 
-  const matches = SEARCH_ITEMS.filter(item => normalizeSearch(`${item.name} ${item.desc} ${item.type}`).includes(keyword));
+  const matches = SEARCH_ITEMS.filter(({ name, desc, type }) => {
+    const fields = [name, desc, type];
+    return normalizeSearch([...fields, ...fields.map(window.translateEnglish)].join(' ')).includes(keyword);
+  });
   count.textContent = `${matches.length}개`;
   if (!matches.length) {
     list.innerHTML = '<p class="dashboard-empty">일치하는 가이드나 도구가 없습니다. 다른 검색어를 입력해 주세요.</p>';
@@ -430,6 +433,7 @@ function bindEvents() {
     }
     getBoardModule().then(board => board.handleAuthButton());
   });
+  window.addEventListener('languagechange', () => renderSearchResults(document.getElementById('searchInput').value));
   document.getElementById('searchInput').addEventListener('input', event => {
     renderSearchResults(event.target.value);
   });

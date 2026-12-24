@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+<script src="../js/language.js"></script>
+<script src="../js/tools-en.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>🎲 차원탐사 기대값 계산기</title>
 <meta property="og:title" content="🎲 차원탐사 기대값 계산기">
@@ -117,6 +120,7 @@
       canvas { max-height: 200px; }
     }
   </style>
+<link rel="stylesheet" href="../css/tools-en.css">
 </head>
 <body>
 
@@ -186,6 +190,9 @@
   }
 
   let chart, chart2, probChart, compareChart;
+  window.addEventListener('languagechange', () => {
+    if (chart) calculate();
+  });
 
   const chartDefaults = {
     responsive: true,
@@ -244,8 +251,8 @@
     if (chart) chart.destroy();
     chart = new Chart(document.getElementById("chart"), {
       type: 'line',
-      data: { labels: x, datasets: [{ label: "전체 기대 시행 횟수", data: y, borderColor: "#2196f3", tension: 0.1, fill: false, pointRadius: 0 }] },
-      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: "남은 칸 수", font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: "기대 시행 횟수", font: { size: 11 } } } } }
+      data: { labels: x, datasets: [{ label: window.translateEnglish("전체 기대 시행 횟수"), data: y, borderColor: "#2196f3", tension: 0.1, fill: false, pointRadius: 0 }] },
+      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: window.translateEnglish("남은 칸 수"), font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: window.translateEnglish("기대 시행 횟수"), font: { size: 11 } } } } }
     });
   }
 
@@ -255,8 +262,8 @@
     if (chart2) chart2.destroy();
     chart2 = new Chart(document.getElementById("chart2"), {
       type: 'line',
-      data: { labels: x, datasets: [{ label: "칸당 기대 시행 횟수", data: y, borderColor: "#f44336", tension: 0.1, fill: false, pointRadius: 0 }] },
-      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: "남은 칸 수", font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: "칸당 기대 시행 횟수", font: { size: 11 } } } } }
+      data: { labels: x, datasets: [{ label: window.translateEnglish("칸당 기대 시행 횟수"), data: y, borderColor: "#f44336", tension: 0.1, fill: false, pointRadius: 0 }] },
+      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: window.translateEnglish("남은 칸 수"), font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: window.translateEnglish("칸당 기대 시행 횟수"), font: { size: 11 } } } } }
     });
   }
 
@@ -266,8 +273,8 @@
     if (probChart) probChart.destroy();
     probChart = new Chart(document.getElementById("probChart"), {
       type: 'line',
-      data: { labels: percents.map(p => p + "%"), datasets: [{ label: "필요 시행 횟수", data: trials, borderColor: "#047857", tension: 0.1, fill: false, pointRadius: 3 }] },
-      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: "획득 누적 확률", font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: "필요 시행 횟수", font: { size: 11 } } } } }
+      data: { labels: percents.map(p => p + "%"), datasets: [{ label: window.translateEnglish("필요 시행 횟수"), data: trials, borderColor: "#047857", tension: 0.1, fill: false, pointRadius: 3 }] },
+      options: { ...chartDefaults, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: window.translateEnglish("획득 누적 확률"), font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: window.translateEnglish("필요 시행 횟수"), font: { size: 11 } } } } }
     });
   }
 
@@ -282,16 +289,16 @@
     }
     if (compareChart) compareChart.destroy();
     const datasets = [
-      { label: "기대 재화 소모", data: expectedCosts, borderColor: "#3f51b5", tension: 0.1, fill: false, pointRadius: 0 },
-      { label: "확정 강화 비용", data: fixedCosts, borderColor: "#b45309", tension: 0.1, fill: false, pointRadius: 0 }
+      { label: window.translateEnglish("기대 재화 소모"), data: expectedCosts, borderColor: "#3f51b5", tension: 0.1, fill: false, pointRadius: 0 },
+      { label: window.translateEnglish("확정 강화 비용"), data: fixedCosts, borderColor: "#b45309", tension: 0.1, fill: false, pointRadius: 0 }
     ];
     if (crossingPoint !== null) {
-      datasets.push({ label: "교차 지점", data: Array.from({length: total}, (_,i) => i+1===crossingPoint ? expectedCosts[crossingPoint-1] : null), borderColor: "red", pointBackgroundColor: "red", pointRadius: 6, type: 'line', fill: false, showLine: false });
+      datasets.push({ label: window.translateEnglish("교차 지점"), data: Array.from({length: total}, (_,i) => i+1===crossingPoint ? expectedCosts[crossingPoint-1] : null), borderColor: "red", pointBackgroundColor: "red", pointRadius: 6, type: 'line', fill: false, showLine: false });
     }
     compareChart = new Chart(document.getElementById("compareChart"), {
       type: 'line',
       data: { labels: x, datasets },
-      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { position: 'top', labels: { font: { size: 11 } } }, tooltip: { mode: 'index' } }, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: "남은 칸 수", font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: "재화 소모량", font: { size: 11 } } } } }
+      options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, legend: { position: 'top', labels: { font: { size: 11 } } }, tooltip: { mode: 'index' } }, scales: { x: { ...chartDefaults.scales.x, title: { display: true, text: window.translateEnglish("남은 칸 수"), font: { size: 11 } } }, y: { ...chartDefaults.scales.y, title: { display: true, text: window.translateEnglish("재화 소모량"), font: { size: 11 } } } } }
     });
   }
 </script>

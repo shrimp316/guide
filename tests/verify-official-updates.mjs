@@ -45,6 +45,6 @@ assert.match(monitor, /collection\('officialPosts'\)\.select\('title', 'url'\)/,
 assert.match(monitor, /PUBLIC_CHANGE_TEXT_LIMIT = 600/, 'public change text must remain bounded');
 
 const cron = JSON.parse(vercel);
-assert.deepEqual(cron.crons, [{ path: '/api/check-official-updates', schedule: '0 0 * * *' }]);
+assert.deepEqual(cron.crons, [{ path: '/api/pioneers-events', schedule: '0 15 * * *' }, { path: '/api/check-official-updates', schedule: '0 0 * * *' }]);
 
 console.log('official updates: cron security, baseline, Firestore, home, and staff UI passed');

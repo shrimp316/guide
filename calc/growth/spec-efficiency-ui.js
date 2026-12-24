@@ -1,3 +1,4 @@
+import { searchLabels } from './search-labels.js';
 import { formatLog, logValue } from './engine.js';
 import { growthViewStore, sharedComparisonRows, candidateInputDefinitions, candidateInRoute } from './shared-growth-view.js';
 import { focusUnifiedInput, focusUnifiedResources } from './unified-growth-ui.js';
@@ -7,7 +8,7 @@ const $=id=>document.getElementById(id);
 const node=(tag,text='',className='')=>Object.assign(document.createElement(tag),{textContent:text,className});
 let view=growthViewStore.get();
 const matches=row=>(!$('spec-family').value||row.family===$('spec-family').value)
-  && `${row.name||''} ${row.family||''}`.toLocaleLowerCase('ko-KR').includes($('spec-search').value.trim().toLocaleLowerCase('ko-KR'));
+  && searchLabels(row.name, row.family).includes($('spec-search').value.trim().toLocaleLowerCase('ko-KR'));
 
 function supplementButtons(card,row){
   const definitions=candidateInputDefinitions(row,view.initial);

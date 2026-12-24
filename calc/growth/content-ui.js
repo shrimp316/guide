@@ -9,6 +9,7 @@ import { profileRecordNumber } from './profile-growth-state.js';
 import { getArchivePreparationRecipes } from './archive-upgrades.js';
 import { formatPowerPerGem, formatTotalPowerGain, showsPowerPerGem, POWER_PER_GEM_NOTE } from './power-per-gem.js';
 
+const displayName = value => globalThis.translateEnglish?.(value) ?? value;
 const $ = id => document.getElementById(id);
 const node = (tag, text = '', className = '') => Object.assign(document.createElement(tag), { textContent: text, className });
 const scenario = createManualScenario();
@@ -24,9 +25,9 @@ export function manualEffectText(logGain, direction = 'increase') {
 function canonicalResource(value) {
   const key = String(value).trim();
   if (Object.hasOwn(resourceDefinitions, key)) return key;
-  const matches = Object.entries(resourceDefinitions).filter(([id, row]) => row.name === key || row.snapshotKey === key || forgeData?.materials?.[id]?.name === key);
+  const matches = Object.entries(resourceDefinitions).filter(([id, row]) => displayName(row.name) === key || displayName(forgeData?.materials?.[id]?.name) === key || row.name === key || row.snapshotKey === key || forgeData?.materials?.[id]?.name === key);
   if (matches.length === 1) return matches[0][0];
-  return Object.entries(CURRENCY_LABELS).find(([id, name]) => id === key || name === key)?.[0] || key;
+  return Object.entries(CURRENCY_LABELS).find(([id, name]) => id === key || name === key || displayName(name) === key)?.[0] || key;
 }
 function resourceLabel(key) {
   return forgeData?.materials?.[key]?.name || CURRENCY_LABELS[resourceDefinitions[key]?.snapshotKey || key] || resourceDefinitions[key]?.name || key;
@@ -68,7 +69,7 @@ function renderCoverage() {
     article.append(node('p', `${stats} — 통계 제공 여부와 계산 가능 여부는 다릅니다.`, 'fine'));
     if (row.missingInputs?.length) article.append(node('p', `추가 확인: ${row.missingInputs.join(' · ')}`, 'fine'));
     const button = node('button', '직접 비교에 추가', 'secondary'); button.type = 'button';
-    button.addEventListener('click', () => { $('manual-content').value = row.id; $('manual-name').value = row.name; $('manual-panel').open = true; $('manual-name').focus(); $('manual-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    button.addEventListener('click', () => { $('manual-content').value = row.id; $('manual-name').value = displayName(row.name); $('manual-panel').open = true; $('manual-name').focus(); $('manual-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     if (row.calculation === 'conditional') {
       const automatic = node('button', account ? '비용 효율 계산 보기' : '계정 조회 후 비용 효율 계산', 'secondary'); automatic.type = 'button';
       automatic.addEventListener('click', () => document.dispatchEvent(new CustomEvent('growth-focus-content', { detail: { contentId: row.id } }))); article.append(automatic);
@@ -186,7 +187,7 @@ export function initContentUI() {
   $('manual-baseline').addEventListener('input', renderComparisons);
   $('manual-objective').addEventListener('change', () => { scenario.clear(); syncManualBaseline(); $('manual-status').textContent = '목표를 변경해 이전 비교를 초기화했습니다. 같은 목표의 투자만 비교하세요.'; renderComparisons(); });
   document.addEventListener('growth-context-change', () => { scenario.clear(); syncManualBaseline(); $('manual-costs').replaceChildren(); addCostRow(); renderComparisons(); });
-  $('manual-content').addEventListener('change', () => { $('manual-name').value = registry?.contents.find(row => row.id === $('manual-content').value)?.name || ''; });
+  $('manual-content').addEventListener('change', () => { $('manual-name').value = displayName(registry?.contents.find(row => row.id === $('manual-content').value)?.name || ''); });
   $('manual-form').addEventListener('submit', event => {
     event.preventDefault();
     try {
@@ -202,7 +203,21 @@ export function initContentUI() {
     forgeData = { ...forge, recipes: [...forge.recipes, ...getArchivePreparationRecipes(archive)], materials: { ...forge.materials, ...additional.materials, ...archive.materials } }; resourceDefinitions = full.resources;
     const choices = new Map(Object.entries(CURRENCY_LABELS));
     for (const [id, row] of Object.entries(resourceDefinitions)) choices.set(id, forgeData.materials[id]?.name || row.name);
-    $('manual-currency-list').replaceChildren(...[...choices].map(([id, label]) => { const option = document.createElement('option'); option.value = label; option.label = label; return option; }));
+    function refreshChoices() {
+      const aliases = new Map([...$('manual-currency-list').options].map(option => [option.value, option.dataset.resourceId]));
+      for (const input of $('manual-costs').querySelectorAll('input[data-field="resource"]')) {
+        const id = aliases.get(input.value);
+        if (choices.has(id)) input.value = displayName(choices.get(id));
+      }
+      $('manual-currency-list').replaceChildren(...[...choices].map(([id, label]) => {
+        const option = document.createElement('option');
+        option.value = option.label = displayName(label);
+        option.dataset.resourceId = id;
+        return option;
+      }));
+    }
+    refreshChoices();
+    window.addEventListener('languagechange', refreshChoices);
     // Rows entered before metadata arrived can now use the public balance too.
     for (const input of $('manual-costs').querySelectorAll('input[data-field="resource"]')) if (input.value.trim()) {
       const automatic = snapshotAmount(canonicalResource(input.value));

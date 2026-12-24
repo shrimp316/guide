@@ -1,0 +1,24 @@
+html:lang(en) :is(h1, h2, .mat-name, .recipe-row, .result-cell-value, .summary-card,
+                   .effect-tag, .etag, .sk, .pbox, .toast, .goal-btn, .mode-tab, .btn) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
+html:lang(en) :is(.mat-card, .layout > *, .result-cell, .time-select, .monster-card, .step-group) {
+  min-width: 0;
+}
+html:lang(en) .toast { max-width: 90vw; width: max-content; }
+html:lang(en) .recipe-row { gap: 8px; flex-wrap: wrap; }
+html:lang(en) .step-label { width: 68px; letter-spacing: normal; }
+html:lang(en) :is(.step-legend, .summary-handle-left, .card-result, .card-compare) {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+html:lang(en) .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+html:lang(en) .pbox .btn { padding-inline: 6px; }
+@media (max-width: 380px) {
+  html:lang(en) .materials-grid { grid-template-columns: 1fr; }
+  html:lang(en) .header-actions button { padding-inline: 8px; }
+  html:lang(en) .step-row { flex-direction: column; align-items: stretch; }
+}

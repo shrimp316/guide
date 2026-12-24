@@ -1,0 +1,11 @@
+html:lang(en) .tabs a { white-space: normal; text-align: center; font-size: clamp(13px, 3.8vw, 16px); gap: 5px; }
+html:lang(en) .chip, html:lang(en) .gnum.rng { white-space: normal; max-width: 100%; }
+html:lang(en) .gtxt { min-width: 0; overflow-wrap: anywhere; }
+html:lang(en) .cardrow { padding-block: 5px; flex-wrap: wrap; }
+html:lang(en) .cardrow .cn { flex: 1 1 145px; line-height: 1.3; }
+html:lang(en) .step { margin-left: auto; }
+@media (max-width: 420px) {
+  html:lang(en) .hero strong { font-size: 30px; }
+  html:lang(en) .gcard .gico { width: 36px; height: 36px; }
+  html:lang(en) .tabs a :is(img, svg) { width: 18px; height: 18px; }
+}

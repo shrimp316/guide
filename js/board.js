@@ -227,7 +227,7 @@ function renderBoard(posts, category) {
       const done = post.done === true;
       html += `<button class="post-card${done ? ' done' : ''}" type="button" data-board-action="open" data-post-id="${escHtml(post.id)}">
         <span class="post-card-heading"><span class="post-card-title">${escHtml(post.title)}</span>${isQuestion ? `<span class="${done ? 'badge-done' : 'badge-pending'}">${done ? '✓ 해결됨' : '질문중'}</span>` : ''}</span>
-        <span class="post-card-meta"><span>${escHtml(post.authorName)}${post.isAdmin ? ' <span class="admin-badge">✦ 운영자</span>' : ''}</span><span>${date}</span><span>♥ ${Number(post.likeCount) || 0}</span></span>
+        <span class="post-card-meta"><span><span translate="no">${escHtml(post.authorName)}</span>${post.isAdmin ? ' <span class="admin-badge">✦ 운영자</span>' : ''}</span><span>${date}</span><span>♥ ${Number(post.likeCount) || 0}</span></span>
       </button>`;
     });
   }
@@ -390,7 +390,7 @@ export async function openPost(postId) {
   }
   if (!isCurrent()) return;
   document.getElementById('postModalTitle').textContent = post.title;
-  document.getElementById('postModalMeta').innerHTML = `${escHtml(post.authorName)}${post.isAdmin ? ' <span class="admin-badge">✦ 운영자</span>' : ''} · ${date}`;
+  document.getElementById('postModalMeta').innerHTML = `<span translate="no">${escHtml(post.authorName)}</span>${post.isAdmin ? ' <span class="admin-badge">✦ 운영자</span>' : ''} · ${date}`;
   document.getElementById('postModalBody').innerHTML = post.body;
   document.getElementById('postModalActions').innerHTML = buttons.join('');
   openAccessibleModal('postModal', trigger);
@@ -555,7 +555,7 @@ async function initializeEditor(body = '') {
     if (!quill) {
       quill = new Quill('#quillEditor', {
         theme: 'snow',
-        placeholder: '내용을 입력하세요...',
+        placeholder: window.translateEnglish('내용을 입력하세요...'),
         modules: { toolbar: [[{ header: [2, 3, false] }], ['bold', 'italic', 'underline'], [{ color: [] }], [{ list: 'ordered' }, { list: 'bullet' }], ['blockquote'], ['link'], ['clean']] },
       });
       quill.root.setAttribute('aria-labelledby', 'writeBodyLabel');

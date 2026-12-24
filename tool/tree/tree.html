@@ -2,6 +2,9 @@
 <html lang="ko" data-theme="dark-gaming">
 <head>
 <meta charset="UTF-8">
+<script src="../../js/language.js"></script>
+<script src="../../js/tools-en.js"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>진리의 나무 — 최적 경로 탐색</title>
 <link rel="stylesheet" href="../../css/design-system.css">
@@ -108,7 +111,7 @@
   .map-wrap {
     position: relative; border: 1px solid rgba(30,61,36,0.8);
     border-radius: 6px; overflow: hidden; background: var(--grid-bg);
-    flex-shrink: 0; box-shadow: 0 0 30px rgba(0,40,15,0.5);
+    min-width: 0; flex-shrink: 1; box-shadow: 0 0 30px rgba(0,40,15,0.5);
   }
   #grid {
     display: grid;
@@ -490,6 +493,7 @@
   .guide-step-text { flex: 1; padding-top: 2px; }
 
 </style>
+<link rel="stylesheet" href="../../css/tools-en.css">
 </head>
 <body>
 
@@ -1517,7 +1521,7 @@ document.querySelectorAll('.goal-btn').forEach(btn=>{
 document.getElementById('search-input').addEventListener('input',function(){
   const q=this.value.trim().toLowerCase();
   for(let r=0;r<N;r++) for(let c=0;c<N;c++){
-    if(q&&effects[r][c].toLowerCase().includes(q)) cells[r][c].classList.add('highlighted');
+    if(q && (effects[r][c].toLowerCase().includes(q) || window.translateEnglish(effects[r][c]).toLowerCase().includes(q))) cells[r][c].classList.add('highlighted');
     else cells[r][c].classList.remove('highlighted');
   }
 });

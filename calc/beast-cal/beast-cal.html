@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+<script src="../../js/language.js"></script>
+<script src="../../js/tools-en.js"></script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>각성·폭주 기대상승치 계산기 💎</title>
 <meta property="og:title" content="각성·폭주 기대상승치 계산기 💎">
@@ -489,6 +492,7 @@
       .card-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
+<link rel="stylesheet" href="../../css/tools-en.css">
 </head>
 <body>
 
@@ -966,6 +970,7 @@
         gemEl.textContent="💎 "+gem.toLocaleString();
         gemEl.className="result-gem card-gem"+(gem>0?"":" zero");
 
+        card.dataset.efficiency=eff;
         card.querySelector(".card-eff").textContent="효율: "+eff;
         card.querySelector(".card-oldF").textContent="x"+formatNum(oldF,2);
         card.querySelector(".card-newF").textContent="x"+formatNum(newF,2);
@@ -1017,8 +1022,8 @@
     function toggleSort(){
       const cards=Array.from(grid.querySelectorAll(".monster-card"));
       cards.sort((a,b)=>{
-        const ae=parseFloat(a.querySelector(".card-eff").textContent.replace("효율: ","")||0);
-        const be=parseFloat(b.querySelector(".card-eff").textContent.replace("효율: ","")||0);
+        const ae=Number(a.dataset.efficiency || 0);
+        const be=Number(b.dataset.efficiency || 0);
         return sortDesc?be-ae:ae-be;
       });
       sortDesc=!sortDesc;isSorted=true;
