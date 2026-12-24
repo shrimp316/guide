@@ -499,7 +499,8 @@ async function startGems() {
 function showGems(res, o, optInfo) {
   $('gBody').hidden = false; $('gdet').hidden = false;
   const h = $('ghero'), att = [...res.attempts].sort((a, b) => a.budget - b.budget);
-  $('gk').innerHTML = optInfo ? '<tr><th>1일권</th><th>총 다이아</th><th>시간</th></tr>' + optInfo.rows.map(({ k, res: rr }) => { const t = optInfo.total(rr); return `<tr><td>${k}일${k === optInfo.k ? ' ★' : ''}</td><td>${t === Infinity ? '불가' : won(t)}</td><td>${t === Infinity ? '' : dur(rr.best.r.elapsedHours)}</td></tr>`; }).join('') : '';
+  const bestDays = '<img src="../../icons/game/check_01.png" width="16" height="16" style="vertical-align:middle;object-fit:contain" alt="최적 일수">';
+  $('gk').innerHTML = optInfo ? '<tr><th>1일권</th><th>총 다이아</th><th>시간</th></tr>' + optInfo.rows.map(({ k, res: rr }) => { const t = optInfo.total(rr); return `<tr><td>${k}일${k === optInfo.k ? ' ' + bestDays : ''}</td><td>${t === Infinity ? '불가' : won(t)}</td><td>${t === Infinity ? '' : dur(rr.best.r.elapsedHours)}</td></tr>`; }).join('') : '';
   $('gatt').innerHTML = '<tr><th>예산</th><th>결과</th><th>시간 · 랭크</th></tr>' + att.map(({ budget, r }) =>
     `<tr><td>${won(budget)}</td><td class="${r.reached ? 'ok' : 'bad'}">${r.reached ? '달성' : '미달'}</td><td>${r.reached ? dur(r.elapsedHours) + ' · ' : ''}${r.finalRank}</td></tr>`).join('');
   $('gchips').innerHTML = '';

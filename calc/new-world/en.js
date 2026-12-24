@@ -42,6 +42,7 @@
     "패스": "Pass",
     "없음": "None",
     "전체": "All",
+    "최적 일수": "Best number of days",
     "최적 일수 찾기 (오래 걸림)": "Find best days (slow)",
     "필요 다이아 계산": "Calculate gems",
     "계산 중": "Calculating",

@@ -1,0 +1,72 @@
+.gi {
+  display:inline-block;
+  width:1.15em;
+  height:1.15em;
+  flex:none;
+  vertical-align:middle;
+  background:center/contain no-repeat;
+}
+.gi-yellow,.gi-green {
+  width:.82em;
+  height:.82em;
+  border-radius:50%;
+  box-shadow:inset 0 0 0 1px #0002;
+}
+.gi-yellow {background-color:#f4bd26}
+.gi-green {background-color:#31b765}
+.gi-gold {background-image:url("../calc/pioneers/assets/ui_gold.png")}
+.gi-power {background-image:url("../calc/pioneers/assets/ui_power.png")}
+.gi-science {background-image:url("../calc/pioneers/assets/ui_science_point.png")}
+.gi-soul {background-image:url("../calc/pioneers/assets/ui_soul.png")}
+.gi-weapon {background-image:url("../icons/game/ui_icon_content_weapon.png")}
+.gi-mine {background-image:url("../icons/game/ui_side_mine.png")}
+.gi-combat {background-image:url("../calc/dimension-tech/assets/tech/ui_bo_battle_atk.png")}
+.gi-ether {background-image:url("../icons/game/ui_ether.png")}
+.gi-crit {background-image:url("../icons/game/ui_bo_cri_chance.png")}
+.gi-brick {background-image:url("../icons/game/ui_icon_content_brick.png")}
+.gi-research {background-image:url("../icons/game/ui_icon_content_research.png")}
+.gi-rank {background-image:url("../icons/game/ui_icon_content_rank.png")}
+.gi-chaos {background-image:url("../calc/growth/assets/icons/ui_icon_content_chaos_chamber.png")}
+.gi-rune {background-image:url("../icons/game/ui_rune.png")}
+.gi-epic {background-image:url("../icons/game/ui_icon_content_epic_upgrade.png")}
+.gi-default {background-image:url("../icons/game/ui_unknown.png")}
+.gi-science2 {background-image:url("../icons/game/ui_icon_content_science_foundation.png")}
+.gi-reduce {background-image:url("../calc/dimension-tech/assets/tech/ui_bo_research_cost_down.png")}
+.gi-manual {background-image:url("../calc/growth/assets/icons/ui_we_god_finger.png")}
+.gi-auto {background-image:url("../icons/game/ui_up_automation.png")}
+.gi-search {background-image:url("../icons/game/icon_common_detail.png")}
+.gi-apply {background-image:url("../icons/game/check_01.png")}
+.gi-stats {background-image:url("../icons/game/ui_side_growthcenter.png")}
+.gi-node {background-image:url("../icons/game/ui_truth_stone.png")}
+.gi-exploration {background-image:url("../icons/game/ui_icon_content_exploration.png")}
+.gi-palette {background-image:url("../icons/game/ui_prism_crystal.png")}
+.gi-import {background-image:url("../icons/game/arrow_14_down.png")}
+.gi-export {background-image:url("../icons/game/arrow_14_up.png")}
+.gi-lock {background-image:url("../icons/game/icon_lock_01.png")}
+.gi-time {background-image:url("../icons/game/icon_clock.png")}
+.gi-error {background-image:url("../icons/game/btn_close_01.png")}
+.gi-warning {background-image:url("../icons/game/icon_warning_02.png")}
+.gi-guide {background-image:url("../calc/growth/assets/icons/ui_book.png")}
+.gi-tip {background-image:url("../icons/game/icon_common_info.png")}
+.gi-tree {background-image:url("../icons/game/ui_icon_content_truth_tree.png")}
+.gi-gem {background-image:url("../icons/game/ui_gem.png")}
+.gi-save {background-image:url("../icons/game/ui_side_preset.png")}
+.gi-load {background-image:url("../icons/game/ui_side_itembag.png")}
+.gi-reset {background-image:url("../icons/game/btn_reset.png")}
+.gi-sort {background-image:url("../icons/game/ui_icon_filter.png")}
+.gi-patch {background-image:url("../icons/game/ui_side_notice.png")}
+.gi-down {background-image:url("../icons/game/arrow_14_down.png")}
+.gi-up {background-image:url("../icons/game/arrow_14_up.png")}
+.gi-beast {background-image:url("../icons/game/ui_icon_content_divine_beast.png")}
+.gi-settings {background-image:url("../icons/game/ui_side_setting.png")}
+.gi-essence {background-image:url("../icons/game/ui_blessing.png")}
+.gi-fire {background-image:url("../calc/growth/assets/icons/ui_af_eternal_flame.png")}
+.gi-forge {background-image:url("../icons/game/ui_side_forge.png")}
+.gi-recipe {background-image:url("../icons/game/ui_forge_icon_recipe.png")}
+.gi-dice {background-image:url("../calc/growth/assets/icons/ui_af_quantum_dice.png")}
+.gi-target {background-image:url("../icons/game/ui_location.png")}
+.gi-money {background-image:url("../calc/pioneers/assets/ui_gold.png")}
+.gi-card {background-image:url("../icons/game/ui_icon_content_card.png")}
+.gi-globe {background-image:url("../icons/game/setting_language.png")}
+/* 흰색 원본이 밝은 바탕에서도 보이도록 대비를 보강합니다. */
+.gi-warning,.gi-target {filter:drop-shadow(0 0 1px #342613) drop-shadow(0 1px 1px #34261399)}

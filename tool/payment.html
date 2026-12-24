@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <title>벽돌주식회사 결제 필터 & 합계 계산</title>
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/game-icons.css">
   <style>
     body {
       font-family: 'Pretendard', sans-serif;
@@ -70,7 +71,7 @@
 <body>
 
   <header class="app-header">
-    <h1><span class="header-icon" aria-hidden="true">💳</span> 벽돌주식회사 결제 합계 계산</h1>
+    <h1><i class="gi gi-card" aria-hidden="true"></i> 벽돌주식회사 결제 합계 계산</h1>
   </header>
   <ol class="instructions">
     <li>Google Takeout에서 로그인한 뒤 Google Pay만 선택해 CSV를 내보냅니다.</li>
@@ -83,7 +84,7 @@
   <input type="file" id="fileInput" accept=".csv">
   <div class="actions">
     <button type="button" onclick="processCSV()">합계 계산</button>
-    <button type="button" onclick="openLink()">🌐 Google Takeout 열기</button>
+    <button type="button" onclick="openLink()"><i class="gi gi-globe" aria-hidden="true"></i> Google Takeout 열기</button>
     <button type="button" id="downloadFilteredButton" onclick="downloadFiltered()" disabled>필터 결과 CSV 다운로드</button>
   </div>
 
@@ -132,7 +133,7 @@ window.open(url, '_blank');
     function processCSV() {
       const file = document.getElementById('fileInput').files[0];
       if (!file) {
-        document.getElementById('output').textContent = "⚠️ CSV 파일을 선택하세요.";
+        document.getElementById('output').innerHTML = '<i class="gi gi-warning" aria-hidden="true"></i> CSV 파일을 선택하세요.';
         return;
       }
 
@@ -166,8 +167,8 @@ window.open(url, '_blank');
 
         document.getElementById('output').innerHTML =
           total > 0
-            ? `🧱 '벽돌주식회사' + '완료' 조건 일치 거래 ${filteredRows.length - 1}건<br>총합: <strong>${total.toLocaleString()}원</strong>`
-            : "⚠️ '벽돌주식회사' + '완료' 조건에 해당하는 내역이 없습니다.";
+            ? `<i class="gi gi-brick" aria-hidden="true"></i> '벽돌주식회사' + '완료' 조건 일치 거래 ${filteredRows.length - 1}건<br>총합: <strong>${total.toLocaleString()}원</strong>`
+            : `<i class="gi gi-warning" aria-hidden="true"></i> '벽돌주식회사' + '완료' 조건에 해당하는 내역이 없습니다.`;
 
         // CSV 다운로드 아이콘 활성화
         const downloadBtn = document.getElementById('downloadFilteredButton');

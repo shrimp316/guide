@@ -6,14 +6,16 @@
 <script src="../js/tools-en.js"></script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎲 차원탐사 기대값 계산기</title>
-<meta property="og:title" content="🎲 차원탐사 기대값 계산기">
+  <title>차원탐사 기대값 계산기</title>
+<meta property="og:title" content="차원탐사 기대값 계산기">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="벽돌주식회사 통합사이트">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="🎲 차원탐사 기대값 계산기">
+<meta name="twitter:title" content="차원탐사 기대값 계산기">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/game-icons.css">
+  <link rel="icon" type="image/png" href="../icons/game/ui_icon_content_exploration.png">
   <style>
     * { box-sizing: border-box; }
     body {
@@ -213,12 +215,12 @@
 
     if (isNaN(remaining) || remaining <= 0 || remaining > total) {
       document.getElementById("result").style.display = 'block';
-      document.getElementById("result").innerHTML = "⚠️ 올바른 남은 칸 수를 입력하세요.";
+      document.getElementById("result").innerHTML = '<i class="gi gi-warning" aria-hidden="true"></i> 올바른 남은 칸 수를 입력하세요.';
       return;
     }
     if (isNaN(cost) || cost <= 0) {
       document.getElementById("result").style.display = 'block';
-      document.getElementById("result").innerHTML = "⚠️ 올바른 시도당 재화 비용을 입력하세요.";
+      document.getElementById("result").innerHTML = '<i class="gi gi-warning" aria-hidden="true"></i> 올바른 시도당 재화 비용을 입력하세요.';
       return;
     }
 
@@ -226,16 +228,16 @@
     const expectedCost = expectedTries * cost;
     const expectedPerSlot = total / remaining;
     const strategy = (expectedCost > totalFixedCost)
-      ? "✅ <b>확정 강화</b>가 전체적으로 더 유리합니다."
-      : "🔁 <b>무작위 시도</b>가 전체적으로 더 유리합니다.";
+      ? '<i class="gi gi-apply" aria-hidden="true"></i> <b>확정 강화</b>가 전체적으로 더 유리합니다.'
+      : '<i class="gi gi-dice" aria-hidden="true"></i> <b>무작위 시도</b>가 전체적으로 더 유리합니다.';
 
     const resultEl = document.getElementById("result");
     resultEl.style.display = 'block';
     resultEl.innerHTML = `
-      🔢 <b>전체 기대 시행 횟수(상위62.3%):</b> ${expectedTries.toFixed(2)}회<br>
-      💎 <b>칸당 기대 시행 횟수(상위62.3%):</b> ${expectedPerSlot.toFixed(2)}회<br>
-      💰 <b>기대 재화 소모:</b> ${expectedCost.toFixed(2)}<br>
-      📍 <b>확정 강화 총 비용:</b> ${totalFixedCost.toFixed(2)}<br>
+      <i class="gi gi-stats" aria-hidden="true"></i> <b>전체 기대 시행 횟수(상위62.3%):</b> ${expectedTries.toFixed(2)}회<br>
+      <i class="gi gi-exploration" aria-hidden="true"></i> <b>칸당 기대 시행 횟수(상위62.3%):</b> ${expectedPerSlot.toFixed(2)}회<br>
+      <i class="gi gi-money" aria-hidden="true"></i> <b>기대 재화 소모:</b> ${expectedCost.toFixed(2)}<br>
+      <i class="gi gi-target" aria-hidden="true"></i> <b>확정 강화 총 비용:</b> ${totalFixedCost.toFixed(2)}<br>
       ${strategy}
     `;
 

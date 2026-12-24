@@ -8,6 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>진리의길 최적경로</title>
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/game-icons.css">
   <style>
     :root {
       --surface2: var(--surface-variant);
@@ -182,9 +183,15 @@
 
     // 토스트 메시지
     let toastTimer = null;
-    function showToast(msg) {
+    function showToast(msg, icon) {
       const el = document.getElementById('toast');
       el.textContent = msg;
+      if (icon) {
+        const image = document.createElement('i');
+        image.className = 'gi gi-' + icon;
+        image.setAttribute('aria-hidden', 'true');
+        el.prepend(image, ' ');
+      }
       el.classList.add('show');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
@@ -357,7 +364,7 @@
     }
 
     function findOptimalPath() {
-      if (!start || !end) { showToast('⚠ 시작점과 도착점을 지정하세요'); return; }
+      if (!start || !end) { showToast('시작점과 도착점을 지정하세요', 'warning'); return; }
       const gradeScores = getGradeScores();
       const visited = Array.from({ length: size }, () => Array(size).fill(false));
       let bestPath = [], bestScore = -Infinity;
@@ -385,9 +392,9 @@
         scoreEl.textContent = `총합 점수: ${bestScore * m} (배수 x${m})`;
         // 결과창으로 자동 스크롤
         setTimeout(() => scoreEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
-        showToast(`✓ 최적 경로 완성 — ${bestScore * m}점`);
+        showToast(`최적 경로 완성 — ${bestScore * m}점`, 'apply');
       } else {
-        showToast('⚠ 경로를 찾을 수 없습니다');
+        showToast('경로를 찾을 수 없습니다', 'warning');
         document.getElementById("totalScore").textContent = `총합 점수: 0 (배수 x${getMultiplier()})`;
       }
     }

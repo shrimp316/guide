@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="../css/game-icons.css">
+  <link rel="icon" type="image/png" href="../icons/game/ui_icon_content_ascension.png">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -326,7 +328,7 @@
     <!-- LEFT: CALC -->
     <div class="card">
       <div class="card-header">
-        <div class="card-header-icon">⚙️</div>
+        <div class="card-header-icon"><i class="gi gi-settings" aria-hidden="true"></i></div>
         <h2>계산 설정</h2>
       </div>
       <div class="card-body">
@@ -396,7 +398,7 @@
     <div class="right-panel">
       <div class="card">
         <div class="card-header">
-          <div class="card-header-icon">📊</div>
+          <div class="card-header-icon"><i class="gi gi-stats" aria-hidden="true"></i></div>
           <h2>투입 횟수별 도달 시간</h2>
         </div>
         <div class="card-body" style="padding: 0;">
@@ -505,7 +507,7 @@
         </div>`).join('');
       return `
         <div class="result-section">
-          <div class="result-section-header ${headerClass}">${icon} ${title}</div>
+          <div class="result-section-header ${headerClass}"><i class="gi gi-${icon}" aria-hidden="true"></i> ${title}</div>
           <div class="result-grid">${gridCells}</div>
         </div>`;
     }
@@ -541,7 +543,7 @@
       let html = '';
 
       // Main result
-      html += resultSection('blue', '⚙️', '기본 계산 결과', [
+      html += resultSection('blue', 'settings', '기본 계산 결과', [
         { label: '목표 수치', value: target.toLocaleString(), color: 'accent' },
         { label: '초당 상승량', value: rate.toFixed(4) + ' /s' },
         { label: '도달 시간', value: formatTime(time), color: 'accent', full: true },
@@ -554,7 +556,7 @@
         const t = Math.floor(userPoints / costPerTry);
         const r = Math.pow(1.07, t - 1);
         const sec = target / r;
-        html += resultSection('gold', '⚗️', '보유 정수 기준', [
+        html += resultSection('gold', 'essence', '보유 정수 기준', [
           { label: '투입 가능 횟수', value: t + '회' },
           { label: '초당 상승량', value: r.toFixed(4) + ' /s' },
           { label: '도달 시간', value: formatTime(sec), color: 'gold', full: true },
@@ -565,7 +567,7 @@
       // From target time
       if (targetSeconds) {
         const reqAttempts = Math.ceil(Math.log(target / targetSeconds) / Math.log(1.07) + 1);
-        html += resultSection('green', '🕒', '목표 시간 역산', [
+        html += resultSection('green', 'time', '목표 시간 역산', [
           { label: '목표 시간', value: targetTimeStr, full: true },
           { label: '최소 투입 횟수', value: reqAttempts + '회' },
           { label: '필요 정수', value: (reqAttempts * costPerTry).toLocaleString() + '개' },
@@ -576,7 +578,7 @@
       // From rate
       if (!isNaN(userRate) && userRate > 0) {
         const n = Math.ceil(Math.log(userRate) / Math.log(1.07) + 1);
-        html += resultSection('green', '🔥', '초당 상승량 역산', [
+        html += resultSection('green', 'fire', '초당 상승량 역산', [
           { label: '투입 횟수', value: n + '회' },
           { label: '투입 정수', value: (n * costPerTry).toLocaleString() + '개' },
           { label: '투입 보석', value: (n * costPerTry * POINT_VALUE).toLocaleString() + '개', color: 'green' },

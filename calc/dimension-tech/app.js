@@ -18,16 +18,20 @@ function notify(message, undo) {
 }
 function snapshot() { return { ids: [...state.selected], name: state.name, budget: state.budget, guidePlan: state.guidePlan }; }
 function restore(value) { state.selected = new Set(value.ids); state.name = value.name; state.budget = value.budget; state.guidePlan = value.guidePlan || state.guidePlan; $('preset-name').value = state.name; $('budget').value = state.budget; $('budget-range').value = state.budget; render(); }
-function iconFor(node) {
-  if (!node.circle) return '✦';
+function fallbackSprite(node) {
+  if (!node.circle) return 'dimension_tech_grade_center';
   const types = (node.effects || []).map(e => e.type || e.label || '').join(' ').toLowerCase();
-  if (/gold|골드/.test(types)) return '◈';
-  if (/spd|speed|속도/.test(types)) return 'ϟ';
-  if (/dmg|atk|damage|공격|피해/.test(types)) return '⌁';
-  if (/health|hp|체력/.test(types)) return '♧';
-  if (/point|ether|에테르|science|과학/.test(types)) return '✧';
-  if (/crit|치명/.test(types)) return '✶';
-  return node.expansion ? '◇' : '◌';
+  if (/gold|골드/.test(types)) return 'ui_bo_gold';
+  if (/spd|speed|속도/.test(types)) return 'ui_bo_all_weapon_spd';
+  if (/cri|치명/.test(types)) return 'ui_bo_cri_dmg';
+  if (/dmg|atk|damage|공격|피해/.test(types)) return 'ui_bo_battle_atk';
+  if (/health|hp|체력/.test(types)) return 'ui_bo_battle_hp';
+  if (/ether|에테르/.test(types)) return 'ui_bo_ether';
+  if (/point|science|과학/.test(types)) return 'ui_bo_science_point';
+  return node.expansion ? 'dimension_tech_grade_exp_plus' : 'dimension_tech_grade_normal';
+}
+function fallbackIcon(node) {
+  return assetImage(`assets/tech/${fallbackSprite(node)}.png`, 'node-icon');
 }
 function nodeName(node) { return !node.circle ? '신의 권능' : node.name || `${node.circle}링 · 기술 ${node.number}`; }
 function shortName(node) { return !node.circle ? 'CORE' : node.name || `${node.circle}.${String(node.number).padStart(2, '0')}`; }
@@ -100,7 +104,7 @@ function buildBoard() {
     button.style.gridColumn = node.x + 1; button.style.gridRow = node.y + 1;
     const artwork = makeTileArtwork(node);
     if (artwork) { button.classList.add('has-game-assets'); button.append(artwork, el('span', 'node-label', shortName(node))); }
-    else { button.classList.add('asset-unmapped'); button.append(el('span', 'node-icon', iconFor(node)), el('span', 'node-label', shortName(node))); }
+    else { button.classList.add('asset-unmapped'); button.append(fallbackIcon(node), el('span', 'node-label', shortName(node))); }
     const guideNumber = el('span', 'guide-number'); guideNumber.hidden = true; button.append(guideNumber);
     if (!node.circle) button.classList.add('center-node'); if (node.expansion) button.classList.add('expansion');
     button.addEventListener('click', () => { state.detailId = node.id; if (node.circle) toggleNode(node.id); else renderDetail(); });
@@ -183,7 +187,7 @@ function renderDetail() {
   $('detail-ring').textContent = node.circle ? `RING ${node.circle} / ${node.expansion ? '확장' : '일반'}` : '중앙';
   $('detail-state').textContent = !node.circle ? '기본 노드' : selected ? '선택됨' : '미선택';
   const detailArt = makeTileArtwork(node); $('detail-glyph').replaceChildren(); $('detail-glyph').classList.toggle('has-game-assets', Boolean(detailArt)); $('detail-glyph').classList.toggle('selected', selected || !node.circle);
-  if (detailArt) $('detail-glyph').append(detailArt); else $('detail-glyph').textContent = iconFor(node);
+  $('detail-glyph').append(detailArt || fallbackIcon(node));
   $('detail-name').textContent = nodeName(node); $('detail-id').textContent = (!node.circle ? `CENTRAL NODE · ${node.id}` : `TECH ${node.id} · NODE ${String(node.number).padStart(2, '0')}`) + (detailArt ? '' : ' · 원본 이미지 미확인');
   const effects = $('detail-effects'); effects.replaceChildren();
   if (!node.circle) effects.append(el('p', 'effect-description', '환생이 윤회로 업그레이드됩니다.'));
